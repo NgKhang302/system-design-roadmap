@@ -23,6 +23,7 @@
           <button class="pill-tab" data-tab="scale" role="tab" aria-selected="false">🚀 Cấp 2: Scale</button>
         </div>
         <button id="openRefsBtn" class="btn-ghost btn-ghost-accent" title="Mở trực tiếp Bản Giảng Draw.io (8 Tab) &amp; Bản Chốt (12 Tab)">🎨 Bản Giảng Draw.io</button>
+        <button id="openDictBtn" class="btn-ghost btn-ghost-dict" title="Tra cứu nhanh 90+ thuật ngữ &amp; tên công nghệ IT bằng tiếng Việt đời thường">📖 Từ Điển IT</button>
         <div class="backup-group">
           <button id="exportBtn" class="btn-ghost btn-icon" title="Sao lưu tiến độ &amp; ghi chú ra file JSON">💾 Sao lưu</button>
           <button id="importBtn" class="btn-ghost btn-icon" title="Nạp lại file sao lưu JSON">📂 Nạp</button>
@@ -93,10 +94,12 @@
         <div id="lBreadcrumb" class="l-breadcrumb"></div>
         <h2 id="lTitle"></h2>
         <p id="lSubtitle" class="l-subtitle"></p>
+        <div id="lWhatBox" class="l-what-box"></div>
       </header>
 
-      <!-- Quick in-lesson 5-step jump bar -->
+      <!-- Quick in-lesson jump bar -->
       <nav id="lessonJumpBar" class="lesson-jump-bar" aria-label="Nhảy nhanh tới từng bước trong bài">
+        <button type="button" class="jump-pill hidden" id="jumpPrimerPill" data-target="secItPrimer">📖 0. Từ IT trong bài</button>
         <button type="button" class="jump-pill" data-target="secStory">💥 1. Nỗi đau &amp; Ví dụ</button>
         <button type="button" class="jump-pill" data-target="secGlossary">🔑 2. Đào sâu Từ khóa</button>
         <button type="button" class="jump-pill" data-target="secDeepDive">🧠 3. Ghép mạch &amp; Sơ đồ</button>
@@ -110,6 +113,20 @@
       <!-- Cầu nối mạch kiến thức (Bổ trợ từ bài trước → Mở đường cho bài sau) -->
       <section id="lBridgeCard" class="l-card bridge-card hidden">
         <div id="lBridge" class="bridge-grid"></div>
+      </section>
+
+      <!-- BƯỚC 0: GIẢI NGHĨA TẤT CẢ TỪ IT & TÊN CÔNG NGHỆ XUẤT HIỆN TRONG BÀI TRƯỚC KHI HỌC -->
+      <section id="secItPrimer" class="l-card primer-card hidden">
+        <div class="nhip-kicker">BƯỚC 0 · LÀM QUEN TỪ VỰNG IT TRƯỚC KHI ĐỌC BÀI (ĐỌC LƯỚT 30 GIÂY ĐỂ KHÔNG BỊ NGỢP TÊN CÔNG NGHỆ)</div>
+        <div class="primer-head">
+          <h3 class="sec-title c-gold" style="margin:0;">📖 Giải Nghĩa Nhanh Các Từ IT &amp; Tên Công Nghệ Nhắc Tới Trong Bài Này</h3>
+          <div class="primer-head-right">
+            <span id="lPrimerCount" class="primer-count-badge"></span>
+            <button id="togglePrimerBtn" class="btn-primer-toggle" type="button" aria-expanded="true">Thu gọn</button>
+          </div>
+        </div>
+        <p class="primer-hint">Chưa cần học thuộc ngay! Chỉ cần biết mặt mũi các cái tên bên dưới bản chất là gì để khi đọc ví dụ ở Bước 1–3 bạn hiểu ngay lập tức. Khi đang đọc bài, bạn cũng có thể <strong>bấm trực tiếp vào bất kỳ từ IT nào có gạch chân nét đứt</strong> để xem lại giải thích ngay tại chỗ.</p>
+        <div id="lItPrimer" class="primer-grid"></div>
       </section>
 
       <!-- BƯỚC 1: TAI NẠN THỰC TẾ + VÍ DỤ ĐỜI THƯỜNG -->
@@ -241,14 +258,19 @@
         <button class="ref-mode-btn" data-mode="report" role="tab">📋 Bản Chốt Báo Cáo (12 Tab Draw.io)</button>
         <button class="ref-mode-btn" data-mode="db" role="tab">🗄️ 5 Cụm · 19 Bảng SQL Thật</button>
         <button class="ref-mode-btn" data-mode="summary" role="tab">📊 Tổng Hợp 7 Chương (Từ Khóa → Bản Chính)</button>
+        <button class="ref-mode-btn" data-mode="dict" role="tab">📖 Từ Điển IT (130 Từ)</button>
       </div>
       <button id="closeRefModal" class="close-modal-btn" aria-label="Đóng cửa sổ sơ đồ">&times;</button>
     </div>
     <div id="refModalBody" class="ref-modal-body"></div>
   </section>
 
+  <!-- INLINE CLICKABLE IT TERM POPOVER -->
+  <div id="itTermPopover" class="it-popover hidden" role="dialog" aria-label="Giải nghĩa nhanh thuật ngữ IT"></div>
+
   <script src="diagrams.js"></script>
   <script src="real-project-refs.js"></script>
+  <script src="it-dictionary.js"></script>
   <script src="data-topdown.js"></script>
   <script src="app.js"></script>
 </body>

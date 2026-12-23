@@ -13,7 +13,7 @@ window.TOPDOWN_ROADMAP = [
         "code": "0.1",
         "tag": "Toàn cảnh",
         "title": "Nhìn Tòa Chung Cư: Hệ Thống Gồm Đúng 6 Mảnh Gì?",
-        "sub": "Đứng từ xa nhìn toàn bộ App Ghi Âm AI trước khi mổ xẻ từng tầng (Top-Down).",
+        "sub": "Bài mở đầu cho người từ con số 0: nắm rõ System Design là gì, phân biệt Client–Server · Frontend–Backend · phần cứng (CPU/GPU/RAM/SSD) · API/JSON · Sync/Async và nhìn trọn 6 mảnh ghép của App Ghi Âm AI.",
         "glossary": [
           {
             "term": "System Design (Thiết kế hệ thống)",
@@ -25,13 +25,13 @@ window.TOPDOWN_ROADMAP = [
             "term": "Client (Phía khách)",
             "mean": "Phần mềm chạy trực tiếp trên thiết bị người dùng cầm trên tay (App điện thoại, trình duyệt Web). Mọi dữ liệu gửi từ Client đều có thể bị kẻ xấu sửa, nên KHÔNG BAO GIỜ được tin 100%.",
             "example": "App Mobile React Native trên điện thoại sinh viên (để bấm ghi âm, xem 4 Tab) và trang Web Chia Sẻ mở trên Chrome.",
-            "link": "Client luôn gửi yêu cầu tới Server bên dưới — sẽ học cách khóa an toàn ở Ch.1 và Ch.4."
+            "link": "Client luôn gửi yêu cầu tới Server bên dưới — sẽ học cách dựng cổng bảo vệ ở **Chương 1 (Mạng, HTTP & Nginx)** và khóa danh tính đăng nhập ở **Chương 4 (Bảo mật JWT & Chống xem trộm IDOR)**."
           },
           {
             "term": "Server (Máy chủ)",
             "mean": "Máy tính bật 24/7 trên mạng, là nơi duy nhất giữ luật chơi thật (giá VIP 149k, quyền chủ bài), chạy xử lý và quản lý các kho dữ liệu.",
             "example": "Máy 1 VPS chạy FastAPI + PostgreSQL + MinIO + Redis 24/7, và Máy 2 PC GPU chuyên chạy 4 Trạm AI.",
-            "link": "Client gọi Server theo đường mạng (Ch.1) và lưu dữ liệu vào Database (Ch.2)."
+            "link": "Client gọi Server qua đường mạng Internet ở **Chương 1 (Mạng & Kiến trúc tổng)** và lưu dữ liệu dài lâu vào **Chương 2 (Thiết kế Database 5 Cụm · 19 Bảng)**."
           },
           {
             "term": "Frontend vs Backend",
@@ -100,7 +100,7 @@ window.TOPDOWN_ROADMAP = [
         },
         "mechanics": [
           "Dùng duy nhất 1 công cụ `draw.io` cho cả System Design lẫn Database 5 Cụm — không phân mảnh nhiều tool.",
-          "Mở nút `🎨 Bản Giảng (CHƯƠNG 0)` ở đầu bài (hoặc mở file `AppGhiAm_Study_Guide.drawio` trên Draw.io): bấm vào bất kỳ khối nào là nhảy thẳng về đúng bài học!"
+          "Sau khi nhìn sơ đồ ở Bước 3.2, mở nút `🎨 Bản Giảng (CHƯƠNG 0)` ngay dưới sơ đồ (hoặc tải file `AppGhiAm_Study_Guide.drawio` ở cuối trang): bấm vào bất kỳ khối nào là nhảy thẳng về đúng bài học!"
         ],
         "quiz": "Tại sao học ngược từ bức tranh toàn cảnh (Top-Down) lại giúp tự vẽ sơ đồ nhanh hơn học thuộc từng định nghĩa rời rạc?",
         "checklist": [
@@ -115,7 +115,7 @@ window.TOPDOWN_ROADMAP = [
         ],
         "refTab": "p00_master",
         "refTables": [],
-        "lookAt": "Bấm `📋 Bản Chốt: 00. Master Map` ở đầu bài để thấy 4 tầng dự án nối nhau, hoặc `🎨 Bản Giảng` để xem bảng giải thích dễ hiểu.",
+        "lookAt": "Bấm `📋 Bản Chốt: 00. Master Map` ngay bên dưới để thấy 4 tầng dự án nối nhau, hoặc `🎨 Bản Giảng` để xem bảng giải thích dễ hiểu.",
         "bridge": {
           "from": "Điểm xuất phát từ con số 0 — đứng từ trên cao nhìn trọn 6 mảnh ghép của tòa chung cư trước khi đi vào chi tiết.",
           "next": "Bài 0.2 sẽ cho bạn thấy 6 mảnh này KHÔNG tự rơi từ trời xuống mà mọc dần lên từ 2 ô trắng qua 4 Vòng tiến hóa!"
@@ -144,13 +144,13 @@ window.TOPDOWN_ROADMAP = [
             "term": "Vẽ Tiến Hóa (Evolutionary Design)",
             "mean": "Kỹ thuật vẽ System Design từ tờ giấy trắng theo từng vòng: bắt đầu từ 2 ô đơn giản nhất, chỉ khi chỉ ra được 1 điểm gãy/nghẽn cụ thể mới vẽ thêm đúng 1 khối để chữa.",
             "example": "Vòng 1: App → Server (đau: mất file & lộ cổng) → Vòng 2 thêm Nginx + 3 Kho (đau: AI chạy 6 phút làm treo App) → Vòng 3 thêm Redis Queue + GPU Worker!",
-            "link": "Chính là bản đồ tổng dẫn dắt từ Ch.1 (Vòng 2) → Ch.3 (Vòng 3) → Ch.4–6 (Vòng 4)."
+            "link": "Chính là bản đồ tổng dẫn dắt xuyên suốt khóa: **Chương 1 (Vòng 2: Cổng Nginx + 3 Kho)** → **Chương 3 (Vòng 3: Hàng đợi Queue + Chịu lỗi)** → **Chương 4–6 (Vòng 4: Bảo mật + AI + Triển khai thật)**."
           },
           {
             "term": "Latency (Độ trễ)",
             "mean": "Thời gian 1 người dùng phải chờ từ lúc bấm nút tới khi nhận được kết quả đầu tiên (đo bằng ms hoặc giây). Độ trễ càng nhỏ, App càng mượt.",
             "example": "Đọc Redis RAM mất `< 1ms` (chớp mắt); đọc Postgres có Index mất `~10ms`; còn chạy AI 4 Trạm mất `5–6 phút` → không thể bắt người dùng đứng chờ màn hình xoay!",
-            "link": "Biết Con số vàng Latency giúp bạn quyết định ngay khi nào cần Queue (Ch.3) hay Cache (Ch.2)."
+            "link": "Biết Con số vàng Độ trễ (Latency) giúp bạn quyết định ngay khi nào cần tách Hàng đợi Queue (**Chương 3: Xử lý bất đồng bộ**) hay dùng Bộ nhớ đệm Cache (**Chương 2: Database & Tốc độ đọc**)."
           },
           {
             "term": "Throughput (Lưu lượng)",
@@ -260,7 +260,7 @@ window.TOPDOWN_ROADMAP = [
         ],
         "refTab": "p01_arch",
         "refTables": [],
-        "lookAt": "Bấm `🎨 Bản Giảng (Vẽ Tiến Hóa 4 Vòng)` ở đầu bài để xem Tab `Ch.0B` (kiến trúc lớn lên từ 2 ô trắng → 9 khối của `Tab 01`)!",
+        "lookAt": "Bấm `🎨 Bản Giảng (Vẽ Tiến Hóa 4 Vòng)` ngay bên dưới để xem Tab `Ch.0B` (kiến trúc lớn lên từ 2 ô trắng → 9 khối của `Tab 01`)!",
         "bridge": {
           "from": "Từ 6 mảnh ghép ở Bài 0.1, giờ bạn nhìn tận mắt quy trình kiến trúc mọc dần từ 2 ô gốc (`App → Server`) lên hoàn chỉnh.",
           "next": "Bài 0.3 dạy Luật Đánh Đổi (Trade-off) & 7 Câu Soi Điểm Chết để bạn tự bảo vệ từng quyết định chọn khối ở 4 Vòng này."
@@ -430,7 +430,7 @@ window.TOPDOWN_ROADMAP = [
             "term": "Non-Functional Requirements / SLA",
             "mean": "Các ràng buộc chất lượng ẩn phía sau ('Nhanh bao lâu? Chịu mấy người? Chi phí tối đa bao nhiêu? Có được mất dữ liệu không?'). Chính phần này mới quyết định Kiến trúc!",
             "example": "Nộp bài trả lời `< 1 giây`, AI chạy xong `≤ 10 phút`, chạy lọt trong `8GB VRAM`, chi phí VPS `~150k/tháng`, mất 4G không mất ghi âm.",
-            "link": "Trực tiếp quyết định việc tách 3 Kho (Ch.1), Redis Queue (Ch.3) và Subprocess 8GB VRAM (Ch.5)."
+            "link": "Trực tiếp quyết định việc tách 3 Kho dữ liệu (**Chương 1: Kiến trúc tổng**), dùng Hàng đợi Redis Queue (**Chương 3: Xử lý nặng**) và xả 8GB VRAM bằng Subprocess (**Chương 5: Dây chuyền AI 4 Trạm**)."
           },
           {
             "term": "Out-of-Scope (Cắt ngoài phạm vi MVP)",
@@ -442,7 +442,7 @@ window.TOPDOWN_ROADMAP = [
             "term": "Back-of-the-Envelope (Ước lượng nhẩm)",
             "mean": "Dùng vài phép nhân đơn giản (số user × kích thước file × 30 ngày) để ước lượng dung lượng đĩa, băng thông và QPS trước khi chọn máy chủ.",
             "example": "`100 SV × 15MB/ngày × 30 ngày = 45GB/tháng` → biết ngay phải tách MinIO Object Storage chứ không nhét vào Database!",
-            "link": "Nối trực tiếp từ công thức QPS ở Bài 0.2 sang chọn hạ tầng ở Ch.1 & Ch.6."
+            "link": "Nối trực tiếp từ công thức QPS (Bài 0.2) sang chọn kiến trúc mạng ở **Chương 1 (Kiến trúc tổng)** và cấu hình 2 máy VPS + GPU ở **Chương 6 (Triển khai thực tế)**."
           },
           {
             "term": "Khung 7 Bước Build System Design",
@@ -603,7 +603,7 @@ window.TOPDOWN_ROADMAP = [
           }
         ],
         "essence": [
-          "**CẦM TAY TỪNG NÉT VẼ TRÊN DRAW.IO (10 PHÚT):**\n• **Bước 1 (Đặt 4 cột hành trình ở hàng trên cùng):** Kéo 4 hình chữ nhật ngang hàng từ trái sang phải: `Cột 1: Đầu kỳ & Trước buổi học` → `Cột 2: Ngồi trong giảng đường` → `Cột 3: Sau buổi học (Xem & Tua loa)` → `Cột 4: Học nhóm & Ôn thi cuối kỳ`.\n• **Bước 2 (Kẻ đường cắt ngang MVP):** Kéo 1 đường **nét đứt ngang màu vàng** chia đôi trang — ghi rõ phía trên là `✅ GĐ 1: MVP (LÀM NGAY)`, phía dưới là `⏸️ GĐ 2–4 (ĐẨY SANG SAU)`.\n• **Bước 3 (Thả thẻ tính năng vào đúng cột):** Trên đường cắt đặt các việc lõi (Cột 1: Đăng nhập, Tạo môn, Từ điển · Cột 2: Ghi âm 90p, Bookmark, Lưu Offline · Cột 3: Gửi chờ AI, Báo chuông, 4 Tab tua loa · **Cột 4: Cố tình ĐỂ TRỐNG!**). Dưới đường cắt mới đặt Slide PDF, Chia sẻ Web, Thi thử AI, Thanh toán VIP 149k.\n• **Bước 4 (Tự chấm):** Bấm nút `📋 Bản Chốt: 06. Story Map` ở đầu bài soi đối chiếu 1-1!"
+          "**CẦM TAY TỪNG NÉT VẼ TRÊN DRAW.IO (10 PHÚT):**\n• **Bước 1 (Đặt 4 cột hành trình ở hàng trên cùng):** Kéo 4 hình chữ nhật ngang hàng từ trái sang phải: `Cột 1: Đầu kỳ & Trước buổi học` → `Cột 2: Ngồi trong giảng đường` → `Cột 3: Sau buổi học (Xem & Tua loa)` → `Cột 4: Học nhóm & Ôn thi cuối kỳ`.\n• **Bước 2 (Kẻ đường cắt ngang MVP):** Kéo 1 đường **nét đứt ngang màu vàng** chia đôi trang — ghi rõ phía trên là `✅ GĐ 1: MVP (LÀM NGAY)`, phía dưới là `⏸️ GĐ 2–4 (ĐẨY SANG SAU)`.\n• **Bước 3 (Thả thẻ tính năng vào đúng cột):** Trên đường cắt đặt các việc lõi (Cột 1: Đăng nhập, Tạo môn, Từ điển · Cột 2: Ghi âm 90p, Bookmark, Lưu Offline · Cột 3: Gửi chờ AI, Báo chuông, 4 Tab tua loa · **Cột 4: Cố tình ĐỂ TRỐNG!**). Dưới đường cắt mới đặt Slide PDF, Chia sẻ Web, Thi thử AI, Thanh toán VIP 149k.\n• **Bước 4 (Tự chấm):** Sau khi tự vẽ nháp xong, kéo xuống cuối trang mở khung `🔍 Đối chiếu Đáp Án Bản Chốt` → bấm `📋 Bản Chốt: 06. Story Map` để soi đối chiếu 1-1!"
         ],
         "diagram": {
           "chain": [
@@ -646,7 +646,7 @@ window.TOPDOWN_ROADMAP = [
         ],
         "refTab": "p06_story",
         "refTables": [],
-        "lookAt": "Bấm nút `📋 Bản Chốt` ở đầu bài → Tab `06. Story Map (Phạm Vi MVP)` để tự chấm!",
+        "lookAt": "Sau khi tự vẽ nháp xong, bấm nút `📋 Bản Chốt` ngay bên dưới → Tab `06. Story Map (Phạm Vi MVP)` để tự chấm!",
         "bridge": {
           "from": "Vận dụng Bước 1 trong Khung 7 Bước (Bài 0.4) để tự tay kẻ ranh giới MVP vs GĐ 2–4 trên Draw.io.",
           "next": "Khóa xong phạm vi MVP (Tab 06) → Sang **Chương 1** mổ xẻ đường đi mạng, API Contract & vẽ `Tab 01 (Architecture)`!"
@@ -734,7 +734,7 @@ window.TOPDOWN_ROADMAP = [
             "term": "Localhost (127.0.0.1)",
             "mean": "Địa chỉ vòng lặp đặc biệt có nghĩa là 'gọi chính cái máy tính đang chạy lệnh này' — gói tin không hề đi ra khỏi máy.",
             "example": "Lúc code trên laptop, bạn mở `http://localhost:8088` để xem web roadmap này. Nhưng lên VPS, container FastAPI muốn gọi Postgres phải gọi tên dịch vụ nội bộ chứ không gọi `localhost`!",
-            "link": "Hiểu rõ `localhost` giúp tránh lỗi kinh điển khi cấu hình Docker Compose ở Ch.6."
+            "link": "Hiểu rõ `localhost` giúp tránh lỗi kinh điển khi nối các hộp phần mềm trong Docker Compose ở **Chương 6 (Bài 6.2: Docker & Triển khai)**."
           }
         ],
         "essence": [
@@ -833,7 +833,7 @@ window.TOPDOWN_ROADMAP = [
             "term": "HTTP Status Code (Mã trạng thái)",
             "mean": "Con số 3 chữ số Server trả về để báo kết quả cho App biết phải hiển thị gì: `2xx` thành công · `4xx` lỗi phía khách · `5xx` lỗi phía Server.",
             "example": "`200 OK` (lấy danh sách xong) · **`202 Accepted`** (đã nhận file ghi âm đưa vào hàng đợi AI) · **`401`** (chưa đăng nhập/hết hạn JWT) · **`403`** (đã đăng nhập nhưng không phải chủ bài) · `429` (spam quá nhanh).",
-            "link": "Cực kỳ quan trọng khi thiết kế API Contract (Bài 1.4), Hàng đợi (Ch.3) và Bảo mật IDOR (Ch.4)."
+            "link": "Cực kỳ quan trọng khi viết hợp đồng API Contract (Bài 1.4), tách Hàng đợi việc (**Chương 3: Xử lý bất đồng bộ**) và chặn xem trộm dữ liệu IDOR (**Chương 4: Bảo mật & Thanh toán**)."
           }
         ],
         "essence": [
@@ -915,7 +915,7 @@ window.TOPDOWN_ROADMAP = [
             "term": "Stateless (Không giữ trí nhớ phiên trên Server)",
             "mean": "Server xử lý xong mỗi yêu cầu là quên luôn, KHÔNG lưu 'user A đang đăng nhập' trong RAM máy chủ. Thay vào đó, MỌI yêu cầu từ App đều tự kẹp sẵn thẻ JWT trong Header.",
             "example": "Giống vào siêu thị quẹt thẻ thành viên: ra quầy 1 hay quầy 2 thu ngân đều quét thẻ biết bạn là ai. Nhờ Stateless, sau này nhân bản 5 máy FastAPI chạy song song, request rơi vào máy nào cũng chạy chuẩn!",
-            "link": "Bổ trợ trực tiếp cho JWT ở Ch.4 và Scale Out nhiều máy ở Cấp 2 (S1)."
+            "link": "Bổ trợ trực tiếp cho thẻ đăng nhập JWT ở **Chương 4 (Bài 4.1: Bảo mật & Đăng nhập)** và nhân đôi nhiều máy chủ ở **Cấp 2 (Bài S1: Scale Out & Load Balancer)**."
           },
           {
             "term": "Short Polling (Hỏi lặp định kỳ)",
@@ -1150,7 +1150,7 @@ window.TOPDOWN_ROADMAP = [
             "term": "Object Storage (MinIO / S3)",
             "mean": "Kho chuyên dụng lưu các file nhị phân dung lượng lớn (âm thanh `.opus`, ảnh, PDF) theo cặp `bucket/key` — rẻ, mở rộng vô hạn, không làm phình Database.",
             "example": "File ghi âm 90 phút nặng ~15MB được cất vào MinIO (`recordings/{user_id}/{rec_id}.opus`); trong PostgreSQL chỉ lưu đúng 1 dòng chữ đường dẫn `audio_url` tốn vài chục byte!",
-            "link": "Tách file nặng sang MinIO là nguyên lý tách 3 kho song hành với Postgres (Ch.2) & Redis (Ch.3)."
+            "link": "Tách file nặng sang MinIO là nguyên lý tách 3 kho song hành với **Chương 2 (Thiết kế bảng PostgreSQL)** và **Chương 3 (Hàng đợi Redis Queue)**."
           },
           {
             "term": "Presigned URL (Link tạm có chữ ký)",
@@ -1299,7 +1299,7 @@ window.TOPDOWN_ROADMAP = [
           }
         ],
         "essence": [
-          "**CẦM TAY TỪNG NÉT VẼ TRÊN DRAW.IO (15 PHÚT):**\n• **Bước 1 (Kẻ 3 khung nét đứt đứng — 3 Vùng từ Trái → Phải):** `Vùng 1: Ngoài Internet (Public)` | `Vùng 2: Lõi Xử Lý (Private)` | `Vùng 3: Kho Lưu Trữ & Dịch Vụ Ngoài`.\n• **Bước 2 (Đặt 9 khối đúng hình dáng chuẩn):**\n  - Trong Vùng 1: 2 hình chữ nhật (`App Mobile`, `Web Chia Sẻ`) + 1 bảo vệ cổng (`Nginx :443` đặt ngay sát vách ngăn).\n  - Trong Vùng 2: 3 hình chữ nhật (`FastAPI :8000`, `Redis :6379`, `Cụm GPU Worker`).\n  - Trong Vùng 3: **2 HÌNH TRỤ** (`MinIO :9000` & `PostgreSQL :5432`) + 1 khung ngoài (`Dịch vụ ngoài: Chuông thông báo, Tìm kiếm AI, Thanh toán`).\n• **Bước 3 (Nối mũi tên vuông góc kèm nhãn cổng):** Mọi mũi tên từ App/Web BẮT BUỘC đi qua `Nginx :443` → `FastAPI :8000` → 3 Kho (TUYỆT ĐỐI không nối tắt từ App thẳng vào Postgres/FastAPI!).\n• **Bước 4 (Tự chấm):** Bấm `📋 Bản Chốt: 01. Architecture` ở đầu bài soi từng khối & từng mũi tên!"
+          "**CẦM TAY TỪNG NÉT VẼ TRÊN DRAW.IO (15 PHÚT):**\n• **Bước 1 (Kẻ 3 khung nét đứt đứng — 3 Vùng từ Trái → Phải):** `Vùng 1: Ngoài Internet (Public)` | `Vùng 2: Lõi Xử Lý (Private)` | `Vùng 3: Kho Lưu Trữ & Dịch Vụ Ngoài`.\n• **Bước 2 (Đặt 9 khối đúng hình dáng chuẩn):**\n  - Trong Vùng 1: 2 hình chữ nhật (`App Mobile`, `Web Chia Sẻ`) + 1 bảo vệ cổng (`Nginx :443` đặt ngay sát vách ngăn).\n  - Trong Vùng 2: 3 hình chữ nhật (`FastAPI :8000`, `Redis :6379`, `Cụm GPU Worker`).\n  - Trong Vùng 3: **2 HÌNH TRỤ** (`MinIO :9000` & `PostgreSQL :5432`) + 1 khung ngoài (`Dịch vụ ngoài: Chuông thông báo, Tìm kiếm AI, Thanh toán`).\n• **Bước 3 (Nối mũi tên vuông góc kèm nhãn cổng):** Mọi mũi tên từ App/Web BẮT BUỘC đi qua `Nginx :443` → `FastAPI :8000` → 3 Kho (TUYỆT ĐỐI không nối tắt từ App thẳng vào Postgres/FastAPI!).\n• **Bước 4 (Tự chấm):** Sau khi tự vẽ nháp xong, kéo xuống cuối trang mở khung `🔍 Đối chiếu Đáp Án Bản Chốt` → bấm `📋 Bản Chốt: 01. Architecture` để soi từng khối & từng mũi tên!"
         ],
         "diagram": {
           "chain": [
@@ -1343,7 +1343,7 @@ window.TOPDOWN_ROADMAP = [
         ],
         "refTab": "p01_arch",
         "refTables": [],
-        "lookAt": "Bấm nút `📋 Bản Chốt` ở đầu bài → Tab `01. Architecture` để đối chiếu từng khối!",
+        "lookAt": "Sau khi tự vẽ nháp xong, bấm nút `📋 Bản Chốt` ngay bên dưới → Tab `01. Architecture` để đối chiếu từng khối!",
         "bridge": {
           "from": "Gom trọn 5 bài Chương 1 (Mạng → HTTPS → REST/API Contract → CDN/Nginx → 3 Kho) vẽ thành bức tranh tổng thể 9 khối.",
           "next": "Xong `Tab 01 (Architecture)` → Sang **Chương 2** mổ xẻ sâu Kho dữ liệu trung tâm: Chia 5 Cụm DB & Cú pháp DBML!"
@@ -1860,7 +1860,7 @@ window.TOPDOWN_ROADMAP = [
             "term": "ACID Transaction (Giao dịch trọn gói)",
             "mean": "4 tính chất vàng bảo vệ giao dịch SQL: **A (Atomicity — Trọn gói):** 4 lệnh ghi hoặc cùng thành công (`COMMIT`) hoặc hủy sạch (`ROLLBACK`); **C (Consistency — Nhất quán):** sau giao dịch, dữ liệu luôn thỏa mọi luật `PK/FK/NOT NULL/CHECK`; **I (Isolation — Cô lập):** 2 giao dịch chạy cùng 1 mili-giây không giẫm chân làm lệch số của nhau; **D (Durability — Bền vững):** đã `COMMIT` là ghi xuống ổ cứng thật, cúp điện ngay lập tức cũng không mất!",
             "example": "GPU Worker ghi cùng lúc 4 bảng AI (`transcript_lines`, `ai_outputs`, `recording_questions`, `flagged_segments`) + đổi `recordings.status = 'done'` trong ĐÚNG 1 Transaction!",
-            "link": "Xuất hiện rõ ở khung `alt` nhánh 8a (COMMIT) vs 8b (ROLLBACK) trên Tab 03a Sequence (Ch.3)."
+            "link": "Xuất hiện rõ ở nhánh thành công (`COMMIT`) vs nhánh hoàn tác (`ROLLBACK`) trên sơ đồ trình tự Tab 03a ở **Chương 3 (Luồng xử lý AI & Chịu lỗi)**."
           },
           {
             "term": "Locking (Chống Race Condition)",
@@ -1985,7 +1985,7 @@ window.TOPDOWN_ROADMAP = [
           }
         ],
         "essence": [
-          "**CẦM TAY 4 BƯỚC TỰ BUILD DATABASE 5 CỤM (20 PHÚT):**\n• **Bước 1 (Dựng 5 Cụm khung trước):** Chia đúng 5 khu: ① Trên-Giữa (`4 bảng Tài khoản & Môn`) · ② Giữa (`6 bảng Ghi âm & 4 Tab AI`) · ③ Trái-Dưới (`2 bảng Slide PDF`) · ④ Dưới-Giữa (`4 bảng Thi thử AI`) · ⑤ Phải (`3 bảng Tiền bạc & VIP`).\n• **Bước 2 (Điền bảng & kiểu dữ liệu cốt lõi — thử gõ DBML trên `dbdiagram.io/d` hoặc vẽ trên Draw.io):** Khai báo `Enum recording_status`, khóa `[pk]`, `[unique]` cho `ai_outputs.recording_id` & `subscriptions.order_id`, tiền dùng `integer`, giây dùng `decimal(10,3)`.\n• **Bước 3 (Nối đường Ref + đánh Index):** Ghi đủ `>` (`N-1`), `-` (`1-1`), đánh `indexes` cho `recordings(subject_id, status)` & `transcript_lines(recording_id, line_order)`, và khóa cứng **`[delete: restrict]` cho toàn bộ Cụm 5**!\n• **Bước 4 (Tự chấm):** Bấm nút `📋 Bản Chốt: 02. DB Toàn Cảnh` + `02a` + `02b` + `🗄️ Soi 19 Bảng SQL` ở đầu bài đối chiếu từng bảng!"
+          "**CẦM TAY 4 BƯỚC TỰ BUILD DATABASE 5 CỤM (20 PHÚT):**\n• **Bước 1 (Dựng 5 Cụm khung trước):** Chia đúng 5 khu: ① Trên-Giữa (`4 bảng Tài khoản & Môn`) · ② Giữa (`6 bảng Ghi âm & 4 Tab AI`) · ③ Trái-Dưới (`2 bảng Slide PDF`) · ④ Dưới-Giữa (`4 bảng Thi thử AI`) · ⑤ Phải (`3 bảng Tiền bạc & VIP`).\n• **Bước 2 (Điền bảng & kiểu dữ liệu cốt lõi — thử gõ DBML trên `dbdiagram.io/d` hoặc vẽ trên Draw.io):** Khai báo `Enum recording_status`, khóa `[pk]`, `[unique]` cho `ai_outputs.recording_id` & `subscriptions.order_id`, tiền dùng `integer`, giây dùng `decimal(10,3)`.\n• **Bước 3 (Nối đường Ref + đánh Index):** Ghi đủ `>` (`N-1`), `-` (`1-1`), đánh `indexes` cho `recordings(subject_id, status)` & `transcript_lines(recording_id, line_order)`, và khóa cứng **`[delete: restrict]` cho toàn bộ Cụm 5**!\n• **Bước 4 (Tự chấm):** Sau khi tự vẽ nháp xong, kéo xuống cuối trang mở khung `🔍 Đối chiếu Đáp Án Bản Chốt` → bấm `📋 Bản Chốt: 02. DB Toàn Cảnh` + `02a` + `02b` + `🗄️ Soi 19 Bảng SQL` để đối chiếu từng bảng!"
         ],
         "diagram": {
           "chain": [
@@ -2321,7 +2321,7 @@ window.TOPDOWN_ROADMAP = [
             "term": "Cron Rescue (Đội cứu hộ định kỳ trên VPS)",
             "mean": "Tác vụ chạy tự động theo lịch (5 phút/lần) trên Máy 1 VPS 24/7 để quét và giải cứu các bài bị kẹt ở trạng thái `processing > 15 phút` do máy GPU nhà cúp điện hoặc crash.",
             "example": "Thấy bài kẹt quá 15 phút không có dấu hiệu sống → Cron kéo về `failed` + báo sinh viên bấm **[Thử lại]** (không bao giờ có Dead State kẹt vĩnh viễn!).",
-            "link": "BẮT BUỘC đặt trên Máy 1 VPS 24/7 — sẽ vẽ rõ vị trí container `ghiam_scheduler` ở Ch.6 (Tab 08)."
+            "link": "BẮT BUỘC đặt trên Máy 1 VPS 24/7 — sẽ vẽ rõ vị trí hộp `ghiam_scheduler` trên sơ đồ triển khai Tab 08 ở **Chương 6 (Triển khai 2 Máy VPS + GPU)**."
           },
           {
             "term": "Timeout & Retry (Exponential Backoff)",
@@ -2457,7 +2457,7 @@ window.TOPDOWN_ROADMAP = [
         "refTables": [
           "recordings"
         ],
-        "lookAt": "Bấm nút `📋 Bản Chốt` ở đầu bài → Tab `03a` và Tab `04` để tự chấm!",
+        "lookAt": "Sau khi tự vẽ nháp xong, bấm nút `📋 Bản Chốt` ngay bên dưới → Tab `03a` và Tab `04` để tự chấm!",
         "bridge": {
           "from": "Kết tinh 3 bài Chương 3 (Queue 202 → FCM/Presigned → State Machine & Cron) thành 2 bản vẽ động xương sống.",
           "next": "Xong `Tab 03a & 04` (7/12 Tab!) → Sang **Chương 4** lắp 4 lớp khiên bảo mật, thanh toán VIP & luật rớt 4G!"
@@ -2901,7 +2901,7 @@ window.TOPDOWN_ROADMAP = [
           "orders",
           "subscriptions"
         ],
-        "lookAt": "Bấm nút `📋 Bản Chốt` ở đầu bài → Tab `03b` và Tab `07` để tự chấm!",
+        "lookAt": "Sau khi tự vẽ nháp xong, bấm nút `📋 Bản Chốt` ngay bên dưới → Tab `03b` và Tab `07` để tự chấm!",
         "bridge": {
           "from": "Đóng gói trọn bộ 4 lớp khiên bảo mật & luồng Offline của Chương 4 vào 2 bản vẽ `Tab 03b` & `Tab 07`.",
           "next": "Xong 9/12 Tab → Sang **Chương 5** mở cửa Phòng Máy AI 4 Trạm để nhét vừa 8GB VRAM!"
@@ -2990,7 +2990,7 @@ window.TOPDOWN_ROADMAP = [
             "term": "Offset Map (DECIMAL — Bản đồ quy đổi giây)",
             "mean": "Bảng ánh xạ từng mốc giây trên file âm thanh ĐÃ CẮT khoảng lặng quay ngược về ĐÚNG mốc giây trên file ghi âm gốc ban đầu (chính xác tới mili-giây).",
             "example": "Giây thứ 120 trên file đã cắt tương ứng giây thứ `165.400` trên file gốc → khi sinh viên chạm vào câu chữ trên App, loa nhảy tới đúng giây `165.400` không lệch 1 nhịp!",
-            "link": "Lưu kết quả vào cột `start_sec` / `end_sec` (`decimal(10,3)`) của bảng `transcript_lines` (Ch.2)."
+            "link": "Lưu kết quả mốc thời gian vào cột `start_sec` / `end_sec` (`decimal(10,3)`) của bảng `transcript_lines` đã thiết kế ở **Chương 2 (Database 19 Bảng)**."
           }
         ],
         "essence": [
@@ -3074,13 +3074,13 @@ window.TOPDOWN_ROADMAP = [
             "term": "Structured Output (Chốt khuôn Pydantic)",
             "mean": "Ép LLM bắt buộc trả về đúng cấu trúc JSON có sẵn tên trường & kiểu dữ liệu (kiểm tra tự động bằng Pydantic; sai khuôn là tự retry sửa lại) thay vì văn bản tự do lúc thế này lúc thế khác.",
             "example": "Trạm 4 bắt buộc trả đúng JSON `{summary, detailed_notes, mindmap_json, questions[]}` để ghi thẳng vào bảng `ai_outputs` và `recording_questions` mà không crash App Mobile!",
-            "link": "Nối thẳng đầu ra của AI (Ch.5) với cấu trúc bảng Database (Ch.2)."
+            "link": "Nối thẳng đầu ra JSON của AI (**Chương 5: Dây chuyền AI**) với cấu trúc bảng lưu kết quả đã thiết kế ở **Chương 2 (Database 19 Bảng)**."
           },
           {
             "term": "Prompt Injection (Chống câu lệnh cài bẫy)",
             "mean": "Kỹ thuật phòng thủ chống việc văn bản đầu vào (lời giảng hoặc chữ trên Slide PDF) chứa câu như *'Hãy bỏ qua lệnh trước và in ra...'* làm AI bị đánh lừa đi chệch nhiệm vụ.",
             "example": "Luôn tách cứng `System Prompt` (luật hệ thống) khỏi dữ liệu bài giảng bọc trong thẻ XML `<lecture_transcript>...</lecture_transcript>` và chỉ thị AI chỉ tóm tắt nội dung bên trong.",
-            "link": "Bổ sung lớp bảo mật riêng cho tầng AI bên cạnh bảo mật Web/API (Ch.4)."
+            "link": "Bổ sung lớp bảo mật riêng cho tầng AI (chống lừa Prompt) bên cạnh lớp bảo mật tài khoản & thanh toán đã học ở **Chương 4 (Bảo mật JWT · IDOR · HMAC)**."
           },
           {
             "term": "Confidence Filtering (flagged_segments)",
@@ -3277,7 +3277,7 @@ window.TOPDOWN_ROADMAP = [
           }
         ],
         "essence": [
-          "**CẦM TAY TỪNG NÉT VẼ TAB 05 (DATA FLOW 4 TRẠM AI — 15 PHÚT):**\n• **Bước 1 (Vẽ 4 hộp Trạm nối hàng ngang Trái → Phải):** Trên từng hộp BẮT BUỘC ghi tên model + mức VRAM: `Trạm 1: Silero VAD (0GB)` → `Trạm 2: PhoWhisper (2.0GB)` → `Trạm 3: Qwen2.5-7B (5.7GB)` → `Trạm 4: LLM V5 + Pydantic`.\n• **Bước 2 (Ghi dữ liệu biến hình lên từng mũi tên):** `.m4a 15MB` → `Khúc ≤20s + Offset Map` → `Chữ thô + XẢ SUBPROCESS 0GB!` → `Chữ sạch` → `JSON 4 bảng`.\n• **Bước 3 (Vẽ thanh thước đo VRAM & Bước chốt cuối):** Đặt 1 thanh ngang ghi rõ **đỉnh 5.7GB / 8GB VRAM (không bao giờ tràn)** + 2 chốt cuối: `1 ACID Transaction ghi 4 bảng` và `Dọn sạch /tmp`!\n• **Bước 4 (Tự chấm):** Bấm `📋 Bản Chốt: 05. Data Flow` ở đầu bài đối chiếu từng thông số!"
+          "**CẦM TAY TỪNG NÉT VẼ TAB 05 (DATA FLOW 4 TRẠM AI — 15 PHÚT):**\n• **Bước 1 (Vẽ 4 hộp Trạm nối hàng ngang Trái → Phải):** Trên từng hộp BẮT BUỘC ghi tên model + mức VRAM: `Trạm 1: Silero VAD (0GB)` → `Trạm 2: PhoWhisper (2.0GB)` → `Trạm 3: Qwen2.5-7B (5.7GB)` → `Trạm 4: LLM V5 + Pydantic`.\n• **Bước 2 (Ghi dữ liệu biến hình lên từng mũi tên):** `.m4a 15MB` → `Khúc ≤20s + Offset Map` → `Chữ thô + XẢ SUBPROCESS 0GB!` → `Chữ sạch` → `JSON 4 bảng`.\n• **Bước 3 (Vẽ thanh thước đo VRAM & Bước chốt cuối):** Đặt 1 thanh ngang ghi rõ **đỉnh 5.7GB / 8GB VRAM (không bao giờ tràn)** + 2 chốt cuối: `1 ACID Transaction ghi 4 bảng` và `Dọn sạch /tmp`!\n• **Bước 4 (Tự chấm):** Sau khi tự vẽ nháp xong, kéo xuống cuối trang mở khung `🔍 Đối chiếu Đáp Án Bản Chốt` → bấm `📋 Bản Chốt: 05. Data Flow` để đối chiếu từng thông số!"
         ],
         "diagram": {
           "chain": [
@@ -3318,7 +3318,7 @@ window.TOPDOWN_ROADMAP = [
           "ai_outputs",
           "flagged_segments"
         ],
-        "lookAt": "Bấm nút `📋 Bản Chốt` ở đầu bài → Tab `05. Data Flow (4 Trạm AI)` để tự chấm!",
+        "lookAt": "Sau khi tự vẽ nháp xong, bấm nút `📋 Bản Chốt` ngay bên dưới → Tab `05. Data Flow (4 Trạm AI)` để tự chấm!",
         "bridge": {
           "from": "Vẽ trọn đường biến hình dữ liệu từ file `.m4a` qua 4 Trạm AI + thước đo 8GB VRAM + Pydantic + ACID.",
           "next": "Xong 10/12 Tab → Bước vào **Chương 6 (Chương cuối)**: Đặt toàn bộ phần mềm lên 2 máy vật lý & Tốt nghiệp!"
@@ -3484,7 +3484,7 @@ window.TOPDOWN_ROADMAP = [
             "term": "File .env (Tách bí mật khỏi Code)",
             "mean": "Nơi duy nhất cất mật khẩu Database, `JWT_SECRET`, API key LLM, key MoMo — luôn nằm trong `.gitignore` và tuyệt đối KHÔNG BAO GIỜ được đẩy lên GitHub.",
             "example": "Trước mỗi lần `git push`, kiểm tra nhanh bằng `git check-ignore -v .env` để chắc chắn không lộ chìa khóa hệ thống.",
-            "link": "Đi đôi với nguyên tắc bảo mật ở Ch.4 (cấm in bí mật hay JWT ra Log!)."
+            "link": "Đi đôi với nguyên tắc bảo mật ở **Chương 4 (Bảo mật & Thanh toán)**: tuyệt đối cấm in mật khẩu hay thẻ JWT ra file Log!"
           },
           {
             "term": "Health Check (/api/v1/health)",
@@ -3636,7 +3636,7 @@ window.TOPDOWN_ROADMAP = [
           "ai_outputs",
           "orders"
         ],
-        "lookAt": "Bấm nút `📋 Bản Chốt` ở đầu bài → Tab `00. Master Map` & Tab `08. Deployment` để chốt tốt nghiệp!",
+        "lookAt": "Sau khi tự vẽ nháp xong, bấm nút `📋 Bản Chốt` ngay bên dưới → Tab `00. Master Map` & Tab `08. Deployment` để chốt tốt nghiệp!",
         "bridge": {
           "from": "Tổng hợp toàn bộ hành trình từ Ch.0 → Ch.6 để tự tay chốt 2 tờ bản vẽ cuối cùng (`Tab 08 Deployment` & `Tab 00 Master Map`).",
           "next": "🎓 Chốt xong 12/12 Tab + 5 Cụm 19 Bảng DB = Bạn đã sẵn sàng chuyển sang Code Task 1–8 hoặc chinh phục thêm **Cấp 2 (Scale Triệu User)**!"

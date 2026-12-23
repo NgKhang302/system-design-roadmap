@@ -1866,4 +1866,314 @@ summary:focus-visible,
   .g-row-ex { margin-left: 0; }
 }
 
+/* ==========================================================
+   IT DICTIONARY · STEP 0 PRIMER · LESSON SCOPE · INLINE POPOVER
+   ========================================================== */
+.btn-ghost-dict {
+  border-color: rgba(251, 191, 36, 0.42);
+  color: #fde68a;
+  background: rgba(251, 191, 36, 0.10);
+}
+.btn-ghost-dict:hover {
+  border-color: var(--gold);
+  background: rgba(251, 191, 36, 0.22);
+  color: #fff;
+}
+
+/* Crystal-clear Lesson Scope Box inside Hero */
+.l-what-box {
+  margin-top: 14px;
+  padding: 13px 15px;
+  border-radius: 10px;
+  background: rgba(15, 23, 42, 0.65);
+  border: 1px solid rgba(56, 189, 248, 0.25);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.l-what-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px;
+  font-size: 13.4px;
+  line-height: 1.55;
+  color: var(--text);
+}
+.l-what-row strong {
+  color: #bae6fd;
+  white-space: nowrap;
+}
+.what-chip {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 600;
+  color: #e0f2fe;
+  background: rgba(56, 189, 248, 0.14);
+  border: 1px solid rgba(56, 189, 248, 0.32);
+  border-radius: 6px;
+  padding: 1px 7px;
+  margin: 2px 3px 2px 0;
+}
+
+/* Step 0: Pre-reading IT Terminology Primer */
+.primer-card {
+  border-color: rgba(251, 191, 36, 0.36);
+  background: rgba(45, 36, 14, 0.22);
+}
+.primer-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+.primer-head-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.primer-count-badge {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #fde68a;
+  background: rgba(251, 191, 36, 0.16);
+  border: 1px solid rgba(251, 191, 36, 0.36);
+  padding: 2px 9px;
+  border-radius: 999px;
+}
+.btn-primer-toggle {
+  background: var(--bg-card);
+  border: 1px solid var(--border-strong);
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 7px;
+  cursor: pointer;
+}
+.btn-primer-toggle:hover {
+  color: #fff;
+  border-color: var(--gold);
+}
+.primer-hint {
+  font-size: 13.2px;
+  color: var(--text-muted);
+  line-height: 1.55;
+  margin-bottom: 14px;
+}
+.primer-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 10px;
+}
+.primer-item {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.primer-item:hover {
+  border-color: rgba(251, 191, 36, 0.45);
+}
+.primer-item-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.primer-term {
+  font-family: var(--mono);
+  font-size: 13.4px;
+  font-weight: 800;
+  color: #fde68a;
+}
+.primer-cat {
+  font-size: 11px;
+  font-weight: 600;
+  color: #bae6fd;
+  background: rgba(56, 189, 248, 0.12);
+  border: 1px solid rgba(56, 189, 248, 0.28);
+  padding: 1px 7px;
+  border-radius: 999px;
+}
+.primer-mean {
+  font-size: 13.4px;
+  line-height: 1.58;
+  color: var(--text);
+}
+.primer-learn {
+  margin-top: 2px;
+}
+.primer-jump-btn {
+  background: transparent;
+  border: none;
+  padding: 0;
+  color: var(--cyan);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: left;
+}
+.primer-jump-btn:hover {
+  color: #fff;
+  text-decoration: underline;
+}
+
+/* Inline clickable IT term inside prose (calm, subtle underline) */
+.it-inline-term {
+  display: inline;
+  background: transparent;
+  border: none;
+  border-bottom: 1.5px dotted rgba(251, 191, 36, 0.65);
+  padding: 0 1px;
+  margin: 0;
+  font: inherit;
+  color: inherit;
+  cursor: help;
+  border-radius: 2px;
+  transition: background 0.12s ease, color 0.12s ease, border-color 0.12s ease;
+}
+.it-inline-term:hover,
+.it-inline-term:focus-visible {
+  background: rgba(251, 191, 36, 0.18);
+  border-bottom-color: var(--gold);
+  color: #fef08a;
+  outline: none;
+}
+
+/* Floating Interactive Popover */
+.it-popover {
+  position: fixed;
+  z-index: 260;
+  background: #0f172a;
+  border: 1px solid rgba(251, 191, 36, 0.55);
+  border-radius: 12px;
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.65);
+  padding: 14px 16px;
+  max-width: calc(100vw - 24px);
+}
+.it-pop-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+.it-pop-term {
+  font-family: var(--mono);
+  font-size: 14px;
+  font-weight: 800;
+  color: #fde68a;
+}
+.it-pop-cat {
+  display: inline-block;
+  margin-top: 3px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #bae6fd;
+  background: rgba(56, 189, 248, 0.14);
+  border: 1px solid rgba(56, 189, 248, 0.3);
+  border-radius: 999px;
+  padding: 1px 8px;
+}
+.it-pop-close {
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0 4px;
+}
+.it-pop-close:hover { color: #fff; }
+.it-pop-body {
+  font-size: 13.5px;
+  line-height: 1.62;
+  color: var(--text);
+}
+.it-pop-foot {
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--border-strong);
+}
+.it-pop-jump {
+  background: rgba(56, 189, 248, 0.12);
+  border: 1px solid rgba(56, 189, 248, 0.38);
+  color: #e0f2fe;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 5px 10px;
+  border-radius: 7px;
+  cursor: pointer;
+  width: 100%;
+  text-align: left;
+}
+.it-pop-jump:hover {
+  background: rgba(56, 189, 248, 0.24);
+  color: #fff;
+}
+.it-pop-note {
+  font-size: 12px;
+  color: #86efac;
+  font-weight: 600;
+}
+
+/* Searchable IT Dictionary Modal Tab */
+.dict-modal-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 16px;
+  padding: 14px 16px;
+  background: rgba(251, 191, 36, 0.08);
+  border: 1px solid rgba(251, 191, 36, 0.3);
+  border-radius: 12px;
+}
+.dict-modal-head strong {
+  display: block;
+  font-size: 15px;
+  color: #fde68a;
+  margin-bottom: 3px;
+}
+.dict-modal-head p {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+.dict-search-input {
+  min-width: 280px;
+  flex: 0 1 360px;
+  background: #090d14;
+  border: 1px solid var(--border-strong);
+  border-radius: 9px;
+  padding: 9px 13px;
+  color: var(--text);
+  font-size: 13.5px;
+}
+.dict-search-input:focus {
+  outline: none;
+  border-color: var(--gold);
+}
+.dict-modal-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+  gap: 12px;
+}
+.dict-empty {
+  grid-column: 1 / -1;
+  padding: 24px;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+
 

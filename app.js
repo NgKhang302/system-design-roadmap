@@ -33,6 +33,137 @@
       .replace(/\n/g, "<br/>");
   }
 
+  // ===== IT TERMINOLOGY DICTIONARY ENGINE (AUTO-PRIMER + INLINE POPOVER) =====
+  const IT_DICT = Array.isArray(window.IT_DICTIONARY) ? window.IT_DICTIONARY : [];
+  const IT_DICT_BY_KEY = {};
+  const IT_ALIAS_TO_KEY = {};
+  const IT_ALL_ALIASES = [];
+  IT_DICT.forEach(entry => {
+    IT_DICT_BY_KEY[entry.key] = entry;
+    (entry.aliases || [entry.term]).forEach(al => {
+      const clean = String(al || "").trim();
+      if (!clean) return;
+      const lower = clean.toLowerCase();
+      if (!IT_ALIAS_TO_KEY[lower]) {
+        IT_ALIAS_TO_KEY[lower] = entry.key;
+        IT_ALL_ALIASES.push(clean);
+      }
+    });
+  });
+  IT_ALL_ALIASES.sort((a, b) => b.length - a.length);
+
+  function escapeRegex(s) {
+    return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  }
+
+  const IT_TERM_REGEX = IT_ALL_ALIASES.length
+    ? new RegExp(`(?<![A-Za-z0-9_\\/\\-])(${IT_ALL_ALIASES.map(escapeRegex).join("|")})(?![A-Za-z0-9_])`, "g")
+    : null;
+
+  function extractLessonItTerms(lesson) {
+    if (!IT_TERM_REGEX || !lesson) return [];
+    // Skip terms whose primary concept is already a main Bước 2 glossary card in THIS lesson
+    const taughtInStep2 = new Set();
+    const step2Titles = (lesson.glossary || []).map(g => String(g.term || "")).join(" | ");
+    if (step2Titles) {
+      IT_TERM_REGEX.lastIndex = 0;
+      let mTitle;
+      while ((mTitle = IT_TERM_REGEX.exec(step2Titles)) !== null) {
+        const k = IT_ALIAS_TO_KEY[mTitle[1].toLowerCase()];
+        if (k) taughtInStep2.add(k);
+      }
+    }
+
+    const corpus = [
+      lesson.sub || "",
+      lesson.story ? `${lesson.story.problem || ""} ${lesson.story.analogy || ""}` : "",
+      ...(lesson.glossary || []).map(g => `${g.mean || ""} ${g.example || ""} ${g.link || ""}`),
+      ...(lesson.essence || []),
+      ...(lesson.mechanics || []),
+      ...(lesson.choices || []).map(c => `${c.pick || ""} ${c.skip || ""} ${c.why || ""}`),
+      lesson.quiz || "",
+      lesson.cmd || ""
+    ].join("\n");
+
+    const foundKeys = [];
+    const seen = new Set();
+    IT_TERM_REGEX.lastIndex = 0;
+    let m;
+    while ((m = IT_TERM_REGEX.exec(corpus)) !== null) {
+      const k = IT_ALIAS_TO_KEY[m[1].toLowerCase()];
+      if (k && !seen.has(k) && !taughtInStep2.has(k)) {
+        seen.add(k);
+        foundKeys.push(k);
+      }
+    }
+    return foundKeys.map(k => IT_DICT_BY_KEY[k]).filter(Boolean);
+  }
+
+  function annotateItTermsHtml(htmlStr) {
+    if (!IT_TERM_REGEX || !htmlStr) return htmlStr;
+    // Split out HTML tags and <code>...</code> blocks so we NEVER break markup
+    const parts = String(htmlStr).split(/(<code\b[^>]*>[\s\S]*?<\/code>|<[^>]+>)/g);
+    return parts.map(part => {
+      if (!part || part.startsWith("<")) return part;
+      IT_TERM_REGEX.lastIndex = 0;
+      return part.replace(IT_TERM_REGEX, match => {
+        const k = IT_ALIAS_TO_KEY[match.toLowerCase()];
+        if (!k) return match;
+        return `<button type="button" class="it-inline-term" data-it-key="${k}" title="Bấm xem giải thích nhanh: ${escapeHtml(IT_DICT_BY_KEY[k].term)}">${match}</button>`;
+      });
+    }).join("");
+  }
+
+  function formatRichMd(str) {
+    return annotateItTermsHtml(formatInlineMd(str));
+  }
+
+  let activePopoverAnchor = null;
+  function hideItPopover() {
+    const pop = document.getElementById("itTermPopover");
+    if (pop) pop.classList.add("hidden");
+    activePopoverAnchor = null;
+  }
+
+  function showItPopover(key, anchorEl) {
+    const entry = IT_DICT_BY_KEY[key];
+    const pop = document.getElementById("itTermPopover");
+    if (!entry || !pop || !anchorEl) return;
+    if (activePopoverAnchor === anchorEl && !pop.classList.contains("hidden")) {
+      hideItPopover();
+      return;
+    }
+    activePopoverAnchor = anchorEl;
+    const learnLink = entry.learnAt && entry.learnAt.id && entry.learnAt.id !== activeLessonId
+      ? `<div class="it-pop-foot"><button type="button" class="it-pop-jump" data-jump-lesson="${entry.learnAt.id}">👉 Xem bài dạy kỹ: ${escapeHtml(entry.learnAt.label)}</button></div>`
+      : (entry.learnAt ? `<div class="it-pop-foot"><span class="it-pop-note">📌 Đang học ngay trong bài này!</span></div>` : "");
+    pop.innerHTML = `
+      <div class="it-pop-head">
+        <div>
+          <div class="it-pop-term">${escapeHtml(entry.term)}</div>
+          <span class="it-pop-cat">${escapeHtml(entry.cat)}</span>
+        </div>
+        <button type="button" class="it-pop-close" aria-label="Đóng">&times;</button>
+      </div>
+      <div class="it-pop-body">${formatInlineMd(entry.essence)}</div>
+      ${learnLink}
+    `;
+    pop.classList.remove("hidden");
+
+    const rect = anchorEl.getBoundingClientRect();
+    const popW = Math.min(360, window.innerWidth - 24);
+    pop.style.width = `${popW}px`;
+    const popH = pop.offsetHeight || 160;
+    let left = rect.left + (rect.width / 2) - (popW / 2);
+    left = Math.max(12, Math.min(left, window.innerWidth - popW - 12));
+    let top = rect.bottom + 8;
+    if (top + popH > window.innerHeight - 12) {
+      top = Math.max(12, rect.top - popH - 8);
+    }
+    pop.style.left = `${Math.round(left)}px`;
+    pop.style.top = `${Math.round(top)}px`;
+  }
+
   function clipAtWord(str, maxLen) {
     const s = String(str || "").trim();
     if (s.length <= maxLen) return s;
@@ -533,12 +664,31 @@
       syncLevelTabs();
     }
 
+    hideItPopover();
     document.getElementById("viewMap").classList.add("hidden");
     document.getElementById("viewLesson").classList.remove("hidden");
 
     document.getElementById("lBreadcrumb").textContent = `${lesson.chBadge}  ·  ${lesson.tag}`;
     document.getElementById("lTitle").textContent = lesson.isLab ? lesson.title : `Bài ${lesson.code}: ${lesson.title}`;
-    document.getElementById("lSubtitle").innerHTML = formatInlineMd(lesson.sub || "");
+    document.getElementById("lSubtitle").innerHTML = formatRichMd(lesson.sub || "");
+
+    // Clear, concrete Lesson Scope Box (zero vagueness!)
+    const whatBox = document.getElementById("lWhatBox");
+    if (whatBox) {
+      const refTabIds = Array.isArray(lesson.refTabs) && lesson.refTabs.length
+        ? lesson.refTabs
+        : (lesson.refTab ? [lesson.refTab] : []);
+      const tabNames = refTabIds.map(tid => getTabShortLabel(tid)).join(" · ");
+      const coreTerms = (lesson.glossary || []).map(g => String(g.term || "").split("(")[0].trim()).filter(Boolean);
+      const kindLabel = lesson.isLab
+        ? "🎨 Bài Thực Hành Tự Vẽ (tự vẽ nháp từ giấy trắng → chấm chéo với Bản Chốt ở cuối trang)"
+        : `📘 Bài Lý Thuyết Nền Tảng — Thuộc chủ đề: ${lesson.chTitle}`;
+      whatBox.innerHTML = `
+        <div class="l-what-row"><strong>🎯 Loại bài:</strong> <span>${escapeHtml(kindLabel)}</span></div>
+        ${coreTerms.length ? `<div class="l-what-row"><strong>🔑 Trọng tâm sẽ đào sâu (${coreTerms.length} khái niệm):</strong> <span>${coreTerms.map(t => `<span class="what-chip">${escapeHtml(t)}</span>`).join(" ")}</span></div>` : ""}
+        ${tabNames ? `<div class="l-what-row"><strong>📋 Ứng dụng vào bản vẽ thật:</strong> <span>${escapeHtml(tabNames)}${(lesson.refTables && lesson.refTables.length) ? ` (+ ${lesson.refTables.length} bảng SQL)` : ""}</span></div>` : ""}
+      `;
+    }
 
     // Knowledge Bridge (Bổ trợ từ bài trước → Dẫn sang bài sau)
     const bridgeCard = document.getElementById("lBridgeCard");
@@ -548,11 +698,11 @@
       bridgeEl.innerHTML = `
         <div class="bridge-item">
           <div class="bridge-tag prev">⬅️ Nối từ bài trước</div>
-          <div>${formatInlineMd(lesson.bridge.from || "")}</div>
+          <div>${formatRichMd(lesson.bridge.from || "")}</div>
         </div>
         <div class="bridge-item">
           <div class="bridge-tag next">➡️ Bổ trợ sang bài sau</div>
-          <div>${formatInlineMd(lesson.bridge.next || "")}</div>
+          <div>${formatRichMd(lesson.bridge.next || "")}</div>
         </div>
       `;
     } else {
@@ -560,13 +710,52 @@
       bridgeEl.innerHTML = "";
     }
 
+    // Bước 0: Tự động liệt kê & giải nghĩa các tên công nghệ / từ IT xuất hiện trong bài TRƯỚC KHI HỌC
+    const primerCard = document.getElementById("secItPrimer");
+    const primerGrid = document.getElementById("lItPrimer");
+    const primerCount = document.getElementById("lPrimerCount");
+    const primerToggle = document.getElementById("togglePrimerBtn");
+    const jumpPrimerPill = document.getElementById("jumpPrimerPill");
+    if (primerCard && primerGrid) {
+      const itTerms = extractLessonItTerms(lesson);
+      if (itTerms.length > 0) {
+        primerCard.classList.remove("hidden");
+        if (jumpPrimerPill) jumpPrimerPill.classList.remove("hidden");
+        if (primerCount) primerCount.textContent = `${itTerms.length} thuật ngữ IT`;
+        primerGrid.classList.remove("hidden");
+        if (primerToggle) {
+          primerToggle.textContent = "Thu gọn";
+          primerToggle.setAttribute("aria-expanded", "true");
+        }
+        primerGrid.innerHTML = itTerms.map(t => {
+          const jumpHtml = t.learnAt && t.learnAt.id && t.learnAt.id !== lesson.id
+            ? `<div class="primer-learn"><button type="button" class="primer-jump-btn" data-jump-lesson="${t.learnAt.id}">→ Học kỹ ở ${escapeHtml(t.learnAt.label)}</button></div>`
+            : "";
+          return `
+            <div class="primer-item">
+              <div class="primer-item-head">
+                <span class="primer-term">${escapeHtml(t.term)}</span>
+                <span class="primer-cat">${escapeHtml(t.cat)}</span>
+              </div>
+              <div class="primer-mean">${formatInlineMd(t.essence)}</div>
+              ${jumpHtml}
+            </div>
+          `;
+        }).join("");
+      } else {
+        primerCard.classList.add("hidden");
+        if (jumpPrimerPill) jumpPrimerPill.classList.add("hidden");
+        primerGrid.innerHTML = "";
+      }
+    }
+
     // Bước 1: Story (Tai nạn thật + Ví dụ đời thường)
     const storyCard = document.getElementById("secStory");
     if (storyCard) {
       if (lesson.story && (lesson.story.problem || lesson.story.analogy)) {
         storyCard.classList.remove("hidden");
-        document.getElementById("lStoryProblem").innerHTML = formatInlineMd(lesson.story.problem || "");
-        document.getElementById("lStoryAnalogy").innerHTML = formatInlineMd(lesson.story.analogy || "");
+        document.getElementById("lStoryProblem").innerHTML = formatRichMd(lesson.story.problem || "");
+        document.getElementById("lStoryAnalogy").innerHTML = formatRichMd(lesson.story.analogy || "");
       } else {
         storyCard.classList.add("hidden");
       }
@@ -582,15 +771,15 @@
         </div>
         <div class="g-deep-row">
           <span class="g-row-lbl c-cyan">Bản chất:</span>
-          <span>${formatInlineMd(g.mean || "")}</span>
+          <span>${formatRichMd(g.mean || "")}</span>
         </div>
         ${g.example ? `<div class="g-deep-row g-row-ex">
           <span class="g-row-lbl c-gold">💡 Ví dụ thật:</span>
-          <span>${formatInlineMd(g.example)}</span>
+          <span>${formatRichMd(g.example)}</span>
         </div>` : ""}
         ${g.link ? `<div class="g-deep-row g-row-link">
           <span class="g-row-lbl c-green">🔗 Liên hệ:</span>
-          <span>${formatInlineMd(g.link)}</span>
+          <span>${formatRichMd(g.link)}</span>
         </div>` : ""}
       </div>
     `).join("");
@@ -600,7 +789,7 @@
       return (blocks || []).map(raw => {
         const lines = String(raw || "").split("\n").map(l => l.trim()).filter(Boolean);
         if (lines.length <= 1) {
-          return `<div class="essence-para">${formatInlineMd(raw)}</div>`;
+          return `<div class="essence-para">${formatRichMd(raw)}</div>`;
         }
         const parts = [];
         let listItems = [];
@@ -613,13 +802,13 @@
         lines.forEach((line, idx) => {
           const bulletMatch = line.match(/^(?:[•\-–]|\d+\)|\d+\.)\s+(.*)$/);
           if (bulletMatch) {
-            listItems.push(`<li>${formatInlineMd(bulletMatch[1])}</li>`);
+            listItems.push(`<li>${formatRichMd(bulletMatch[1])}</li>`);
           } else if (idx === 0 && line.endsWith(":")) {
             flushList();
-            parts.push(`<div class="essence-subhead">${formatInlineMd(line)}</div>`);
+            parts.push(`<div class="essence-subhead">${formatRichMd(line)}</div>`);
           } else {
             flushList();
-            parts.push(`<p class="essence-para">${formatInlineMd(line)}</p>`);
+            parts.push(`<p class="essence-para">${formatRichMd(line)}</p>`);
           }
         });
         flushList();
@@ -632,14 +821,14 @@
     document.getElementById("lDiagram").innerHTML = window.renderDiagramSVG(lesson.diagram);
 
     // Mechanics + Why A over B decision table
-    document.getElementById("lMechanics").innerHTML = (lesson.mechanics || []).map(m => `<li>${formatInlineMd(m)}</li>`).join("");
+    document.getElementById("lMechanics").innerHTML = (lesson.mechanics || []).map(m => `<li>${formatRichMd(m)}</li>`).join("");
     const choicesWrap = document.getElementById("lChoicesWrap");
     if (Array.isArray(lesson.choices) && lesson.choices.length > 0) {
       const rows = lesson.choices.map(c => `
         <tr>
-          <td class="cell-pick">✅ ${formatInlineMd(c.pick)}</td>
-          <td class="cell-skip">❌ ${formatInlineMd(c.skip)}</td>
-          <td class="cell-why">${formatInlineMd(c.why)}</td>
+          <td class="cell-pick">✅ ${formatRichMd(c.pick)}</td>
+          <td class="cell-skip">❌ ${formatRichMd(c.skip)}</td>
+          <td class="cell-why">${formatRichMd(c.why)}</td>
         </tr>
       `).join("");
       choicesWrap.innerHTML = `
@@ -671,7 +860,7 @@
       cmdCard.classList.add("hidden");
       practiceRow.className = "one-col-grid";
     }
-    document.getElementById("lQuiz").innerHTML = formatInlineMd(lesson.quiz || "");
+    document.getElementById("lQuiz").innerHTML = formatRichMd(lesson.quiz || "");
     const quizAnsBox = document.getElementById("lQuizAnswer");
     const flipBtn = document.getElementById("toggleQuizAnsBtn");
     if (quizAnsBox && flipBtn) {
@@ -680,7 +869,7 @@
       flipBtn.textContent = "👁️ Lật xem đáp án & giải thích";
       if (lesson.quizAnswer) {
         flipBtn.classList.remove("hidden");
-        quizAnsBox.innerHTML = `<div class="quiz-ans-label">✅ Đáp án &amp; giải thích chuẩn kỹ sư:</div><div>${formatInlineMd(lesson.quizAnswer)}</div>`;
+        quizAnsBox.innerHTML = `<div class="quiz-ans-label">✅ Đáp án &amp; giải thích chuẩn kỹ sư:</div><div>${formatRichMd(lesson.quizAnswer)}</div>`;
       } else {
         flipBtn.classList.add("hidden");
         quizAnsBox.innerHTML = "";
@@ -1377,6 +1566,52 @@
         </div>
         <div class="sum-modal-grid">${cards}</div>
       `;
+    } else if (inspectorMode === "dict") {
+      drawioRenderSeq++;
+      clearDrawioTimeout();
+      body.classList.remove("mode-live-drawio");
+      drawioFrameReady = false;
+      pendingDrawioXml = null;
+      body.innerHTML = `
+        <div class="dict-modal-head">
+          <div>
+            <strong>📖 Từ Điển Thuật Ngữ &amp; Công Nghệ IT Cho Người Mới Từ Con Số 0 (${IT_DICT.length} từ)</strong>
+            <p>Mọi tên công nghệ (Nginx, FastAPI, MinIO, Docker, Redis...) và khái niệm IT xuất hiện trong khóa đều được giải thích bằng tiếng Việt đời thường.</p>
+          </div>
+          <input id="dictSearchInput" class="dict-search-input" type="text" placeholder="Gõ từ cần tra (VD: Nginx, FastAPI, VPS, JWT, ACID...)" aria-label="Tìm thuật ngữ IT" />
+        </div>
+        <div id="dictModalGrid" class="dict-modal-grid"></div>
+      `;
+      const renderDictCards = query => {
+        const q = String(query || "").trim().toLowerCase();
+        const filtered = IT_DICT.filter(t => {
+          if (!q) return true;
+          const hay = `${t.term} ${(t.aliases || []).join(" ")} ${t.cat} ${t.essence}`.toLowerCase();
+          return hay.includes(q);
+        });
+        const grid = document.getElementById("dictModalGrid");
+        if (!grid) return;
+        if (!filtered.length) {
+          grid.innerHTML = `<div class="dict-empty">Không tìm thấy từ khớp "<strong>${escapeHtml(q)}</strong>". Thử gõ tên ngắn hơn (VD: Nginx, API, Redis, Docker...).</div>`;
+          return;
+        }
+        grid.innerHTML = filtered.map(t => `
+          <div class="primer-item">
+            <div class="primer-item-head">
+              <span class="primer-term">${escapeHtml(t.term)}</span>
+              <span class="primer-cat">${escapeHtml(t.cat)}</span>
+            </div>
+            <div class="primer-mean">${formatInlineMd(t.essence)}</div>
+            ${t.learnAt && t.learnAt.id ? `<div class="primer-learn"><button type="button" class="primer-jump-btn" data-jump-lesson="${t.learnAt.id}">→ Học kỹ ở ${escapeHtml(t.learnAt.label)}</button></div>` : ""}
+          </div>
+        `).join("");
+      };
+      renderDictCards("");
+      const dInput = document.getElementById("dictSearchInput");
+      if (dInput) {
+        dInput.addEventListener("input", e => renderDictCards(e.target.value));
+        setTimeout(() => dInput.focus(), 60);
+      }
     } else {
       drawioRenderSeq++;
       clearDrawioTimeout();
@@ -1419,6 +1654,49 @@
   if (openSummaryBtn) {
     openSummaryBtn.addEventListener("click", () => openInspector("summary", null, []));
   }
+  const openDictBtn = document.getElementById("openDictBtn");
+  if (openDictBtn) {
+    openDictBtn.addEventListener("click", () => openInspector("dict", null, []));
+  }
+
+  const togglePrimerBtn = document.getElementById("togglePrimerBtn");
+  if (togglePrimerBtn) {
+    togglePrimerBtn.addEventListener("click", () => {
+      const grid = document.getElementById("lItPrimer");
+      if (!grid) return;
+      const hidden = grid.classList.toggle("hidden");
+      togglePrimerBtn.textContent = hidden ? "Mở xem lại" : "Thu gọn";
+      togglePrimerBtn.setAttribute("aria-expanded", String(!hidden));
+    });
+  }
+
+  // Delegated inline IT term click + popover actions + jump-to-lesson buttons
+  document.addEventListener("click", e => {
+    const inlineBtn = e.target.closest(".it-inline-term");
+    if (inlineBtn) {
+      e.stopPropagation();
+      showItPopover(inlineBtn.dataset.itKey, inlineBtn);
+      return;
+    }
+    const jumpBtn = e.target.closest("[data-jump-lesson]");
+    if (jumpBtn) {
+      const targetId = jumpBtn.dataset.jumpLesson;
+      hideItPopover();
+      if (modalOpen) closeInspector();
+      if (targetId) navigateToLesson(targetId);
+      return;
+    }
+    if (e.target.closest(".it-pop-close")) {
+      hideItPopover();
+      return;
+    }
+    const pop = document.getElementById("itTermPopover");
+    if (pop && !pop.classList.contains("hidden") && !pop.contains(e.target)) {
+      hideItPopover();
+    }
+  });
+  window.addEventListener("scroll", hideItPopover, { passive: true });
+  window.addEventListener("resize", hideItPopover, { passive: true });
 
   const curLesson = () => flatAll.find(n => n.id === activeLessonId);
   document.getElementById("openRefsBtn").addEventListener("click", () => {
@@ -1434,7 +1712,10 @@
   document.getElementById("closeRefModal").addEventListener("click", closeInspector);
   document.getElementById("refBackdrop").addEventListener("click", closeInspector);
   document.addEventListener("keydown", e => {
-    if (e.key === "Escape" && modalOpen) closeInspector();
+    if (e.key === "Escape") {
+      hideItPopover();
+      if (modalOpen) closeInspector();
+    }
   });
   document.querySelectorAll(".ref-mode-btn").forEach(btn => {
     btn.addEventListener("click", () => {
