@@ -987,6 +987,37 @@ summary:focus-visible,
 }
 .diagram-stage svg { max-width: 100%; height: auto; display: block; }
 
+/* Guided Diagram Citation Box inside Step 3.2 */
+.diagram-cite-box {
+  margin-top: 14px;
+  padding: 14px 16px;
+  border-radius: 10px;
+  background: rgba(56, 189, 248, 0.08);
+  border: 1px solid rgba(56, 189, 248, 0.28);
+  border-left: 4px solid var(--cyan);
+}
+.diagram-cite-box.is-lab-warn {
+  background: rgba(251, 191, 36, 0.09);
+  border-color: rgba(251, 191, 36, 0.34);
+  border-left-color: var(--gold);
+}
+.diagram-cite-quote {
+  font-size: 13.8px;
+  line-height: 1.65;
+  color: var(--text);
+}
+.diagram-cite-quote strong {
+  color: #e0f2fe;
+}
+.diagram-cite-box.is-lab-warn .diagram-cite-quote strong {
+  color: #fef08a;
+}
+.diagram-cite-box .lesson-link-bar {
+  margin-top: 11px;
+  padding-top: 11px;
+  border-top: 1px dashed rgba(148, 163, 184, 0.28);
+}
+
 .two-col-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; scroll-margin-top: 84px; }
 .one-col-grid { display: grid; grid-template-columns: 1fr; gap: 18px; scroll-margin-top: 84px; }
 
@@ -1107,6 +1138,7 @@ summary:focus-visible,
   font-size: 13.5px;
 }
 .ref-actions { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 10px; }
+.extra-details-body .callout-look.hidden + .ref-actions { margin-top: 0; }
 .btn-ref {
   display: inline-flex;
   align-items: center;

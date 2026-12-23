@@ -733,13 +733,10 @@
     document.getElementById("lNoteArea").value = state.notes[id] || "";
     document.getElementById("lSaveBadge").textContent = "Đã lưu tự động ✓";
 
-    // Unified Contextual Link Bar + Bottom Reference Actions
+    // Guided Diagram Citation (Step 3.2) + Spoiler-safe Bottom Reference Drawer
     renderLessonLinks(lesson);
-
-    // Extra reference details (auto-open on Lab/Graduation lessons, collapsed on theory lessons!)
-    document.getElementById("lLookAt").innerHTML = `<strong>👉 Gợi ý đối chiếu bản chốt:</strong> ${formatInlineMd(lesson.lookAt || "")}`;
     const det = document.getElementById("extraDetails");
-    if (det) det.open = !!lesson.isLab;
+    if (det) det.open = false;
 
     const list = getTabLessons();
     const idx = list.findIndex(n => n.id === id);
@@ -1217,8 +1214,13 @@
   }
 
   function renderLessonLinks(lesson) {
+    const citeBox = document.getElementById("lessonDiagramCite");
+    const citeQuote = document.getElementById("lCiteQuote");
     const bar = document.getElementById("lessonLinkBar");
     const extra = document.getElementById("extraRefActions");
+    const extraSum = document.getElementById("extraDetailsSummary");
+    const lookAtEl = document.getElementById("lLookAt");
+
     const reportTabIds = Array.isArray(lesson.refTabs) && lesson.refTabs.length
       ? lesson.refTabs
       : (lesson.refTab ? [lesson.refTab] : []);
@@ -1227,50 +1229,98 @@
     const shortCh = lesson.chBadge.split("·")[0].trim();
     const studyTabId = getStudyTabForLesson(lesson);
 
-    if (bar) {
-      bar.innerHTML = `<span class="lesson-link-label">🔗 Liên kết sơ đồ:</span>`;
+    function appendRefButtons(container) {
+      if (!container) return;
       if (isCore) {
         const bStudy = document.createElement("button");
+        bStudy.type = "button";
         bStudy.className = "btn-ref btn-ref-gold";
         bStudy.textContent = lesson.id === "c0_2" ? "🎨 Bản Giảng (Vẽ Tiến Hóa 4 Vòng)" : `🎨 Bản Giảng (${shortCh})`;
         bStudy.title = "Mở bảng giảng giải thích dễ hiểu của chương này trên Draw.io";
         bStudy.addEventListener("click", () => openInspector("study", studyTabId, tables));
-        bar.appendChild(bStudy);
+        container.appendChild(bStudy);
       }
       reportTabIds.forEach(tid => {
         const bRep = document.createElement("button");
+        bRep.type = "button";
         bRep.className = "btn-ref btn-ref-blue";
         bRep.textContent = `📋 Bản Chốt: ${getTabShortLabel(tid)}`;
         bRep.title = "Mở đúng Tab tương ứng trong Bản Chốt 12 Tab Draw.io";
         bRep.addEventListener("click", () => openInspector("report", tid, tables));
-        bar.appendChild(bRep);
+        container.appendChild(bRep);
       });
       if (tables.length > 0) {
         const bDb = document.createElement("button");
+        bDb.type = "button";
         bDb.className = "btn-ref btn-ref-green";
         bDb.textContent = `🗄️ Soi ${tables.length} Bảng SQL`;
         bDb.title = "Xem định nghĩa bảng SQL thật & tự cuộn tới bảng liên quan bài này";
         bDb.addEventListener("click", () => openInspector("db", "p02_db_5c", tables));
-        bar.appendChild(bDb);
+        container.appendChild(bDb);
       }
     }
 
-    if (extra) {
-      extra.innerHTML = "";
+    function appendDownloadLinks(container) {
+      if (!container) return;
       if (isCore) {
         const a1 = document.createElement("a");
-        a1.href = "./drawio/AppGhiAm_Study_Guide.drawio";
-        a1.download = "";
+        a1.href = DRAWIO_FILES.study.url;
+        a1.download = DRAWIO_FILES.study.filename;
         a1.className = "btn-ref btn-ref-gold";
         a1.textContent = "⬇️ Tải Bản Giảng (8 Tab .drawio)";
-        extra.appendChild(a1);
+        container.appendChild(a1);
       }
       const a2 = document.createElement("a");
-      a2.href = "./drawio/AppGhiAmBaiGiang_SystemDesign_v3.0.drawio";
-      a2.download = "";
+      a2.href = DRAWIO_FILES.report.url;
+      a2.download = DRAWIO_FILES.report.filename;
       a2.className = "btn-ref btn-ref-ghost";
       a2.textContent = "⬇️ Tải Bản Chốt (12 Tab .drawio)";
-      extra.appendChild(a2);
+      container.appendChild(a2);
+    }
+
+    if (lesson.isLab) {
+      if (citeBox) citeBox.classList.add("is-lab-warn");
+      if (citeQuote) {
+        citeQuote.innerHTML =
+          "<strong>🎨 Bài thực hành tự vẽ — ĐỪNG mở đáp án vội!</strong> Hãy đọc đề bài ở <strong>Bước 4</strong>, tự vẽ nháp từ giấy trắng 15–20 phút trước rồi mới kéo xuống mở khung <strong>🔍 Đối chiếu Đáp Án Bản Chốt</strong> ở cuối trang để tự chấm nhé.";
+      }
+      if (bar) {
+        bar.innerHTML = "";
+        bar.classList.add("hidden");
+      }
+      if (extraSum) {
+        extraSum.textContent = "🔍 Tự vẽ nháp xong chưa? Bấm mở Đáp Án Bản Chốt để chấm chéo & tải file .drawio";
+      }
+      if (lookAtEl) {
+        lookAtEl.classList.remove("hidden");
+        lookAtEl.innerHTML = `<strong>👉 Tiêu chí đối chiếu Đáp Án Bản Chốt:</strong> ${formatInlineMd(lesson.lookAt || "Mở Bản Chốt để so sánh từng khối và mũi tên với bản nháp của bạn.")}`;
+      }
+      if (extra) {
+        extra.innerHTML = "";
+        appendRefButtons(extra);
+        appendDownloadLinks(extra);
+      }
+    } else {
+      if (citeBox) citeBox.classList.remove("is-lab-warn");
+      if (citeQuote) {
+        citeQuote.innerHTML = `<strong>📌 Trích dẫn đối chiếu (học xong 3.1 &amp; nhìn sơ đồ trên rồi mới bấm mở xem):</strong> ${formatInlineMd(lesson.lookAt || "Mở Bản Giảng & Bản Chốt để xem khối kiến thức này nằm ở đâu trong sơ đồ thật của dự án.")}`;
+      }
+      if (bar) {
+        bar.classList.remove("hidden");
+        bar.innerHTML = `<span class="lesson-link-label">👉 Mở đối chiếu ngay:</span>`;
+        appendRefButtons(bar);
+      }
+      if (extraSum) {
+        extraSum.textContent = "📎 Tải File .drawio Về Mở Trên VS Code / Draw.io Desktop";
+      }
+      if (lookAtEl) {
+        lookAtEl.classList.add("hidden");
+        lookAtEl.innerHTML = "";
+      }
+      if (extra) {
+        extra.innerHTML = "";
+        appendDownloadLinks(extra);
+      }
     }
   }
 

@@ -93,10 +93,9 @@
         <div id="lBreadcrumb" class="l-breadcrumb"></div>
         <h2 id="lTitle"></h2>
         <p id="lSubtitle" class="l-subtitle"></p>
-        <div id="lessonLinkBar" class="lesson-link-bar"></div>
       </header>
 
-      <!-- Quick in-lesson 4-step jump bar -->
+      <!-- Quick in-lesson 5-step jump bar -->
       <nav id="lessonJumpBar" class="lesson-jump-bar" aria-label="Nhảy nhanh tới từng bước trong bài">
         <button type="button" class="jump-pill" data-target="secStory">💥 1. Nỗi đau &amp; Ví dụ</button>
         <button type="button" class="jump-pill" data-target="secGlossary">🔑 2. Đào sâu Từ khóa</button>
@@ -145,8 +144,12 @@
         </div>
 
         <div class="dd-block dd-divider">
-          <h3 class="sec-title c-cyan">📐 3.2 Sơ Đồ Trực Quan</h3>
+          <h3 class="sec-title c-cyan">📐 3.2 Sơ Đồ Trực Quan &amp; Đối Chiếu Bản Vẽ Thật</h3>
           <div id="lDiagram" class="diagram-stage"></div>
+          <div id="lessonDiagramCite" class="diagram-cite-box">
+            <div id="lCiteQuote" class="diagram-cite-quote"></div>
+            <div id="lessonLinkBar" class="lesson-link-bar"></div>
+          </div>
         </div>
 
         <div id="secChoicesAnchor" class="dd-block dd-divider">
@@ -209,9 +212,9 @@
         <textarea id="lNoteArea" class="note-area" aria-label="Ghi chú cá nhân cho bài học" placeholder="Tự tóm tắt lại theo lời của bạn, hoặc ghi câu hỏi còn vướng tại đây..."></textarea>
       </section>
 
-      <!-- Đối chiếu & Tải file Draw.io (Gập gọn ở bài lý thuyết, TỰ MỞ SẴN ở bài Tự Vẽ!) -->
+      <!-- Đối chiếu đáp án & Tải file Draw.io (Luôn gập gọn để không lộ đáp án trước khi học/vẽ!) -->
       <details class="extra-details" id="extraDetails">
-        <summary>📎 Gợi Ý Đối Chiếu &amp; Tải File .drawio Về Mở Trên VS Code / Draw.io Desktop</summary>
+        <summary id="extraDetailsSummary">📎 Tải File .drawio Về Mở Trên VS Code / Draw.io Desktop</summary>
         <div class="extra-details-body">
           <div id="lLookAt" class="callout-look" style="margin-top:0;"></div>
           <div id="extraRefActions" class="ref-actions"></div>
