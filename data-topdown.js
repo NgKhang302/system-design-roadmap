@@ -32,6 +32,30 @@ window.TOPDOWN_ROADMAP = [
             "mean": "Máy tính bật 24/7 trên mạng, là nơi duy nhất giữ luật chơi thật (giá VIP 149k, quyền chủ bài), chạy xử lý và quản lý các kho dữ liệu.",
             "example": "Máy 1 VPS chạy FastAPI + PostgreSQL + MinIO + Redis 24/7, và Máy 2 PC GPU chuyên chạy 4 Trạm AI.",
             "link": "Client gọi Server theo đường mạng (Ch.1) và lưu dữ liệu vào Database (Ch.2)."
+          },
+          {
+            "term": "Frontend vs Backend",
+            "mean": "**Frontend** là phần giao diện bạn nhìn thấy & bấm được trên màn hình (App Mobile, Web). **Backend** là phần code chạy ngầm trên máy chủ (Server) để kiểm tra quyền, tính tiền, lưu Database và gọi AI.",
+            "example": "Trong App Ghi Âm: màn hình bấm nút Ghi âm & 4 Tab đọc bài là **Frontend**; FastAPI kiểm tra thẻ đăng nhập, cất file vào MinIO và giao việc cho GPU là **Backend**.",
+            "link": "Nối trực tiếp với Client–Server ở trên và là 2 đầu của bản hợp đồng API Contract ở Bài 1.4."
+          },
+          {
+            "term": "CPU · GPU · RAM vs Ổ cứng (Disk / SSD)",
+            "mean": "**CPU** là bộ não đa năng xử lý logic & API; **GPU** là dàn hàng nghìn nhân tính song song chuyên chạy AI (dùng bộ nhớ riêng **VRAM**); **RAM** là bàn làm việc siêu nhanh (`<1ms`) nhưng **tắt điện là mất sạch**; **Ổ cứng (SSD)** là tủ hồ sơ chậm hơn RAM nhưng **tắt điện vẫn còn nguyên**.",
+            "example": "Redis chạy trên **RAM** nên siêu nhanh (phải bật AOF ghi ra ổ cứng chống cúp điện); PostgreSQL & MinIO cất trên **Ổ cứng (Volume)** để bền vững; AI chạy trên **8GB VRAM của GPU**.",
+            "link": "Phải nắm rõ 4 linh kiện này ngay từ Bài 0.1 thì mới hiểu trọn vẹn Con số vàng độ trễ (0.2), Redis Cache (2.4), Redis AOF (3.1), 8GB VRAM (5.1) và Docker Volume (6.2)!"
+          },
+          {
+            "term": "API & JSON",
+            "mean": "**API** là 'người bồi bàn' đứng giữa để Frontend gửi yêu cầu và Backend trả kết quả theo đúng quy ước. **JSON** là hộp đựng dữ liệu dạng cặp `\"tên\": giá trị` (VD: `{\"title\": \"Giải tích 1\", \"duration\": 5400}`) nhẹ, gọn mà mọi ngôn ngữ lập trình đều đọc được.",
+            "example": "App Mobile muốn lấy danh sách môn học → gọi **API** `GET /api/v1/subjects` → FastAPI trả về chuỗi **JSON** chứa danh sách tên các môn.",
+            "link": "Là tiền đề bắt buộc trước khi học sâu REST API (Bài 1.3), API Contract (Bài 1.4) và cột JSONB (Bài 2.1)."
+          },
+          {
+            "term": "Đồng bộ (Sync) vs Bất đồng bộ (Async)",
+            "mean": "**Đồng bộ (Sync):** Gửi yêu cầu xong phải đứng yên chờ làm xong mới được đi tiếp (hợp việc nhanh `< 0.5 giây`). **Bất đồng bộ (Async):** Gửi phiếu yêu cầu xong đi làm việc khác ngay, lát nữa làm xong hệ thống tự báo ngược lại (bắt buộc cho việc lâu `> 2–3 giây`).",
+            "example": "Đăng nhập mất `0.1s` → chạy **Đồng bộ**. Chạy AI tóm tắt 90 phút mất `6 phút` → bắt buộc chạy **Bất đồng bộ** (trả `HTTP 202` + Redis Queue + Push FCM)!",
+            "link": "Tư duy xương sống giải thích toàn bộ Bài 0.2, HTTP 202 (1.2), 5 Kiểu Cập Nhật (1.3) và trọn bộ Chương 3!"
           }
         ],
         "essence": [
@@ -84,7 +108,10 @@ window.TOPDOWN_ROADMAP = [
           "Phân biệt rạch ròi vai trò của **Client** (App Mobile / Trình duyệt Web trên tay người dùng — không đáng tin 100%) và **Server** (máy chủ bật 24/7 chạy luật nghiệp vụ & giữ dữ liệu thật).",
           "Gọi tên đúng **6 mảnh ghép toàn hệ thống** tương ứng 7 Chương: (1) Phạm vi MVP → (2) Kiến trúc tổng & Mạng → (3) Database 19 bảng (5 Cụm) → (4) Xử lý nặng & Tự cứu hộ → (5) An ninh & Thanh toán → (6) Phòng máy AI & Triển khai 2 máy VPS + GPU.",
           "Hiểu vì sao học ngược **Top-Down** (nhìn toàn cảnh sản phẩm thật trước → mổ xẻ từng tầng) giúp tự vẽ sơ đồ nhanh và nhớ bản chất hơn học thuộc định nghĩa rời rạc.",
-          "Biết cách dùng **Bản Giảng Draw.io (8 Tab)** song song với Web Lộ Trình: học Chương nào mở đúng Tab giảng của Chương đó để đối chiếu trực quan."
+          "Biết cách dùng **Bản Giảng Draw.io (8 Tab)** song song với Web Lộ Trình: học Chương nào mở đúng Tab giảng của Chương đó để đối chiếu trực quan.",
+          "Phân biệt rạch ròi **Frontend** (giao diện bấm) vs **Backend** (xử lý ngầm & giữ luật) và hiểu **API + JSON** là cầu nối & định dạng dữ liệu giữa hai bên.",
+          "Phân biệt bản chất phần cứng: **CPU** (xử lý logic) · **GPU + VRAM** (chạy AI) · **RAM** (siêu nhanh `<1ms`, mất điện là bay) · **Ổ cứng SSD** (bền vững khi tắt máy).",
+          "Phân biệt **Đồng bộ (Sync — đứng chờ xong mới đi tiếp)** vs **Bất đồng bộ (Async — gửi phiếu xong đi làm việc khác, lát xong báo lại)**."
         ],
         "refTab": "p00_master",
         "refTables": [],
@@ -139,6 +166,7 @@ window.TOPDOWN_ROADMAP = [
           }
         ],
         "essence": [
+          "💡 **Mẹo học Top-Down (đừng ngợp!):** Ở Bài 0.2 này bạn chỉ cần nhìn bức tranh lớn để hiểu *khi gặp nỗi đau nào thì thêm khối nào* — chưa cần thuộc chi tiết Nginx, Redis, JWT hay ACID ngay lập tức, vì từ Chương 1 đến Chương 6 ta sẽ mổ kỹ từng khối một!",
           "**CÁCH DÂN SENIOR VẼ SYSTEM DESIGN TỪ GIẤY TRẮNG (TIẾN HÓA 4 VÒNG):**\n• **Vòng 1 (Khởi điểm 2 ô):** `App Điện Thoại → 1 Máy Server`. *(Hỏi ngay: tắt máy mất sạch dữ liệu? Mở cổng trần ra đường bị hack?)*\n• **Vòng 2 (+Bảo vệ & 3 Kho):** Đặt `Nginx :443` chắn cửa; tách `PostgreSQL` (chữ/tiền), `MinIO` (file 15MB), `Redis` (RAM). *(Hỏi ngay: AI chạy 6 phút → điện thoại treo chờ sập luôn?)*\n• **Vòng 3 (+Bất đồng bộ & Tách bếp):** Bơm phiếu việc vào `Redis Queue` trả `HTTP 202 (<1s)` → `GPU Worker` lấy làm nền → xong rung chuông báo ngược!\n• **Vòng 4 (+An ninh & Tự cứu):** Bọc `JWT + IDOR + HMAC`, thêm `Offline SQLite` khi rớt 4G, `Cron Rescue` trên VPS cứu cúp điện, và đường hầm `WireGuard VPN` nối Máy GPU nhà!",
           "**BẢNG CON SỐ VÀNG ĐỘ TRỄ (LATENCY — NHỚ ĐỂ ĐOÁN CHỖ CHẬM TRONG 3 GIÂY):**\n• Đọc trên **RAM / Redis**: `< 1 ms` (nhanh nhất!) · Đọc **PostgreSQL có Index**: `2 – 10 ms` · Đọc **PostgreSQL quét cả bảng không Index**: `500 ms – 5 giây` · Vòng **mạng Internet Việt Nam**: `30 – 150 ms` · Chạy **AI 4 Trạm**: `5 – 6 phút` (bắt buộc tách Queue!).",
           "**BẢN ĐỒ PHẢN XẠ CHỌN KHỐI (GẶP NỖI ĐAU NÀO → VẼ NGAY KHỐI ĐÓ):**\n• File ảnh/âm thanh/video nặng? → **Object Storage (MinIO/S3) + Presigned URL**\n• Việc chạy lâu `> 2–3 giây`? → **Message Queue + Worker nền (HTTP 202)**\n• Đọc lặp lại cực nhiều? → **Index DB + Redis Cache + CDN**\n• Sợ mất tiền/bấm đúp/xem trộm? → **ACID + Locking + Idempotency + JWT/IDOR/HMAC**\n• Sợ cúp điện/rớt mạng? → **State Machine + Cron Rescue (trên VPS) + Offline SQLite**"
@@ -642,6 +670,10 @@ window.TOPDOWN_ROADMAP = [
       "keywords": [
         "System Design",
         "Client vs Server",
+        "Sync vs Async",
+        "API & JSON",
+        "CPU · GPU · RAM vs Ổ cứng",
+        "Frontend vs Backend",
         "Top-Down",
         "Vẽ Tiến Hóa 4 Vòng",
         "Latency vs Throughput",
@@ -2464,6 +2496,12 @@ window.TOPDOWN_ROADMAP = [
         "sub": "Lưu mật khẩu không bao giờ lộ và phát thẻ căn cước JWT lưu trong két SecureStore của điện thoại.",
         "glossary": [
           {
+            "term": "Encoding (Base64) vs Encryption (Mã hóa) vs Hashing (Băm)",
+            "mean": "3 khái niệm bảo mật hay bị nhầm nhất — PHẢI phân biệt rạch ròi trước khi học Argon2 & JWT: (1) **Encoding (Base64)** chỉ là đổi định dạng chữ để truyền qua mạng, **AI CŨNG mở ra đọc được** (KHÔNG phải bảo mật!); (2) **Encryption (HTTPS/TLS, AES)** là khóa bằng chìa bí mật, **có chìa là giải mã ngược lại được**; (3) **Hashing (Argon2, SHA-256)** là xay **1 chiều vĩnh viễn**, KHÔNG BAO GIỜ dịch ngược lại chữ gốc được!",
+            "example": "Mật khẩu người dùng phải **Hash (Argon2)** để không ai dịch ngược được; dữ liệu đi trên Wi-Fi phải **Encrypt (HTTPS)** để Server mở ra đọc được; còn phần Payload của thẻ JWT chỉ **Encode (Base64)** nên tuyệt đối CẤM nhét mật khẩu vào đó!",
+            "link": "Hiểu đúng 3 anh em này ở đây là bạn hiểu ngay gốc rễ của Argon2, JWT (4.1), HTTPS (1.2) và chữ ký HMAC (4.3)!"
+          },
+          {
             "term": "Password Hashing (Argon2)",
             "mean": "Băm mật khẩu 1 chiều kèm chuỗi muối ngẫu nhiên (Salt) — KHÔNG thể dịch ngược ra mật khẩu gốc. Khi đăng nhập, Server băm mật khẩu khách nhập rồi so khớp với chuỗi băm trong DB.",
             "example": "Mật khẩu `'123456'` biến thành `'$argon2id$v=19$...'` trong bảng `users`. Lỡ hacker chôm được cả file backup DB cũng bó tay không biết mật khẩu thật của sinh viên!",
@@ -2520,6 +2558,7 @@ window.TOPDOWN_ROADMAP = [
         ],
         "quiz": "Nếu hacker tự sửa `user_id: 42` trong JWT thành `user_id: 1` (Admin) rồi gửi lên FastAPI, chuyện gì xảy ra?",
         "checklist": [
+          "Phân biệt rạch ròi 3 khái niệm hay nhầm nhất: **Encoding (Base64 — ai cũng đọc được, không phải bảo mật)** vs **Encryption (mã hóa 2 chiều có chìa như HTTPS)** vs **Hashing (băm 1 chiều không dịch ngược như Argon2)**.",
           "Hiểu bản chất **Password Hashing (Argon2)** là băm 1 chiều có kèm muối (Salt) — kẻ trộm lấy được cả bảng `users` cũng không dịch ngược ra mật khẩu gốc (cấm lưu chữ thường hoặc MD5/SHA1).",
           "Hiểu cấu trúc **3 phần của thẻ JWT** (`Header.Payload.Signature`) và cơ chế kiểm tra chữ ký bằng `SECRET_KEY` ở Server.",
           "Biết rủi ro chết người của **JWT Payload**: ai cũng giải mã Base64 đọc được → **tuyệt đối KHÔNG nhét mật khẩu hay bí mật vào Payload**, và giải thích được điều gì xảy ra nếu hacker tự sửa `user_id` trong JWT.",
@@ -2849,6 +2888,7 @@ window.TOPDOWN_ROADMAP = [
     ],
     "summary": {
       "keywords": [
+        "Encoding vs Encryption vs Hashing",
         "Password Hashing (Argon2 + Salt)",
         "JWT (Header · Payload · Signature)",
         "Access / Refresh Token",
