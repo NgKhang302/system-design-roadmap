@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>System Design &amp; Database — Lộ Trình Học Từ Sản Phẩm Thật (Top-Down)</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand" id="goHomeBtn" role="button" tabindex="0" aria-label="Về trang chủ Lộ trình">
+        <span class="brand-logo" aria-hidden="true">🏗️</span>
+        <div>
+          <h1>System Design &amp; Database</h1>
+          <p>Học cuốn chiếu Ch.0 → Ch.6 · Khớp 12/12 Tab Draw.io</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <div class="pill-tabs" id="levelTabs" role="tablist" aria-label="Chọn cấp độ học">
+          <button class="pill-tab active" data-tab="core" role="tab" aria-selected="true">🏗️ Giáo Trình Chính (Ch.0–6)</button>
+          <button class="pill-tab" data-tab="scale" role="tab" aria-selected="false">🚀 Cấp 2: Scale</button>
+        </div>
+        <button id="openRefsBtn" class="btn-ghost btn-ghost-accent" title="Mở trực tiếp Bản Giảng Draw.io (8 Tab) &amp; Bản Chốt (12 Tab)">🎨 Bản Giảng Draw.io</button>
+        <div class="backup-group">
+          <button id="exportBtn" class="btn-ghost btn-icon" title="Sao lưu tiến độ &amp; ghi chú ra file JSON">💾 Sao lưu</button>
+          <button id="importBtn" class="btn-ghost btn-icon" title="Nạp lại file sao lưu JSON">📂 Nạp</button>
+        </div>
+        <input id="importFile" type="file" accept="application/json" hidden />
+      </div>
+    </div>
+  </header>
+
+  <!-- VIEW 1: CLEAN TOP-TO-BOTTOM STUDY ROADMAP -->
+  <main id="viewMap" class="view-map">
+    <!-- Single streamlined command bar (no redundant banners) -->
+    <section class="study-cmd-bar">
+      <div class="cmd-row-top">
+        <div class="cmd-cta-group">
+          <button id="resumeLearnBtn" class="btn-resume" title="Nhảy thẳng vào bài đang học dở hoặc bài kế tiếp chưa xong">▶️ Bắt đầu học</button>
+          <div class="cmd-progress-meta">
+            <div class="p-stats">
+              <span>✅ Đạt: <strong id="statDone">0</strong>/<span id="statTotal">0</span></span>
+              <span>🟡 Đang học: <strong id="statDoing">0</strong></span>
+              <span>📝 Ghi chú: <strong id="statNotes">0</strong></span>
+            </div>
+            <div class="p-track" title="Tiến độ hoàn thành">
+              <div id="pFill" class="p-fill"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="cmd-controls">
+          <div class="search-wrap">
+            <input id="searchInput" class="search-box" type="text" aria-label="Tìm bài học hoặc khái niệm" placeholder="Tìm bài, khái niệm (VD: DBML, ACID, VRAM...)" />
+            <button id="clearSearchBtn" class="search-clear-btn hidden" type="button" aria-label="Xóa tìm kiếm">&times;</button>
+          </div>
+          <div class="tree-zoom-group" role="group" aria-label="Độ chi tiết hiển thị lộ trình" title="Chọn mức chi tiết hiển thị từng bài">
+            <button class="tz-btn" data-depth="1">🪵 Gọn</button>
+            <button class="tz-btn active" data-depth="2">🍃 Khái niệm</button>
+            <button class="tz-btn" data-depth="3">🔬 Chi tiết</button>
+          </div>
+          <button id="toggleAllChBtn" class="btn-ghost" type="button" title="Thu gọn hoặc mở rộng tất cả các chương">📁 Thu gọn</button>
+          <button id="openSummaryBtn" class="btn-ghost btn-ghost-accent" type="button" title="Xem bảng tổng hợp từ khóa, bản chất và đầu ra khớp 12/12 Tab của cả 7 Chương">📊 Tổng hợp 7 Chương</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="map-layout">
+      <aside id="mapQuickNav" class="map-quick-nav" aria-label="Mục lục nhanh các chương"></aside>
+      <div id="mapTree" class="org-tree-canvas"></div>
+    </div>
+  </main>
+
+  <!-- VIEW 2: FULL-PAGE LESSON -->
+  <main id="viewLesson" class="view-lesson hidden">
+    <aside class="lesson-sidebar" id="lessonSidebar" aria-label="Danh sách bài học"></aside>
+    <article class="lesson-main">
+      <div class="lesson-top-nav">
+        <div class="lesson-top-left">
+          <button id="backToMapBtn" class="btn-back">← Về Lộ Trình</button>
+          <button id="toggleSidebarBtn" class="btn-back mobile-only-btn" type="button" aria-expanded="false">☰ Danh sách bài</button>
+        </div>
+        <div class="lesson-status-bar" role="group" aria-label="Trạng thái bài học">
+          <button class="st-btn" data-status="todo">⬜ Chưa học</button>
+          <button class="st-btn" data-status="doing">🟡 Đang học</button>
+          <button class="st-btn" data-status="done">✅ Đã thấm</button>
+        </div>
+      </div>
+
+      <header class="lesson-hero">
+        <div id="lBreadcrumb" class="l-breadcrumb"></div>
+        <h2 id="lTitle"></h2>
+        <p id="lSubtitle" class="l-subtitle"></p>
+        <div id="lessonLinkBar" class="lesson-link-bar"></div>
+      </header>
+
+      <!-- Quick in-lesson 4-step jump bar -->
+      <nav id="lessonJumpBar" class="lesson-jump-bar" aria-label="Nhảy nhanh tới từng bước trong bài">
+        <button type="button" class="jump-pill" data-target="secStory">💥 1. Nỗi đau &amp; Ví dụ</button>
+        <button type="button" class="jump-pill" data-target="secGlossary">🔑 2. Đào sâu Từ khóa</button>
+        <button type="button" class="jump-pill" data-target="secDeepDive">🧠 3. Ghép mạch &amp; Sơ đồ</button>
+        <button type="button" class="jump-pill" data-target="secChoicesAnchor">⚖️ Chọn A hay B</button>
+        <button type="button" class="jump-pill" data-target="practiceRow">🃏 4. Lật thẻ kiểm tra</button>
+        <button type="button" class="jump-pill hidden" id="jumpAssignPill" data-target="lAssignmentCard">🎯 Đề bài vẽ</button>
+        <button type="button" class="jump-pill" data-target="secGate">✅ 5. Chốt kiến thức</button>
+        <button type="button" class="jump-pill" data-target="secNotes">📝 Ghi chú &amp; AI kèm</button>
+      </nav>
+
+      <!-- Cầu nối mạch kiến thức (Bổ trợ từ bài trước → Mở đường cho bài sau) -->
+      <section id="lBridgeCard" class="l-card bridge-card hidden">
+        <div id="lBridge" class="bridge-grid"></div>
+      </section>
+
+      <!-- BƯỚC 1: TAI NẠN THỰC TẾ + VÍ DỤ ĐỜI THƯỜNG -->
+      <section id="secStory" class="l-card story-card hidden">
+        <div class="nhip-kicker">BƯỚC 1 · ĐỌC 30 GIÂY ĐỂ HIỂU VÌ SAO CẦN BÀI NÀY</div>
+        <div class="story-grid">
+          <div class="story-box story-problem">
+            <div class="story-label c-rose">💥 Tai nạn thật nếu KHÔNG có kiến thức này</div>
+            <p id="lStoryProblem" class="story-text"></p>
+          </div>
+          <div class="story-box story-analogy">
+            <div class="story-label c-gold">💡 Ví dụ đời thường siêu dễ nhớ</div>
+            <p id="lStoryAnalogy" class="story-text"></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- BƯỚC 2: ĐÀO SÂU TỪNG TỪ KHÓA (BẢN CHẤT + VÍ DỤ THẬT + LIÊN HỆ BỔ TRỢ) -->
+      <section id="secGlossary" class="l-card glossary-card">
+        <div class="nhip-kicker">BƯỚC 2 · ĐÀO SÂU TỪNG TỪ KHÓA (BẢN CHẤT · VÍ DỤ THẬT · LIÊN HỆ BỔ TRỢ)</div>
+        <h3 class="sec-title c-cyan">🔑 Các Từ Khóa Cốt Lõi Trong Bài — Hiểu Tới Gốc Không Học Vẹt</h3>
+        <div id="lGlossary" class="glossary-deep-list"></div>
+      </section>
+
+      <!-- BƯỚC 3: GHÉP MẠCH VẬN HÀNH · SƠ ĐỒ TRỰC QUAN · CHỌN A HAY B (1 KHỐI LIỀN MẠCH) -->
+      <section id="secDeepDive" class="l-card deepdive-card">
+        <div class="nhip-kicker">BƯỚC 3 · GHÉP CÁC TỪ KHÓA VÀO BÀI TOÁN THẬT &amp; TƯ DUY ĐÁNH ĐỔI</div>
+
+        <div class="dd-block">
+          <h3 class="sec-title c-blue">🧠 3.1 Cách Các Mảnh Ghép Kết Nối Với Nhau</h3>
+          <div id="lEssence" class="essence-blocks"></div>
+        </div>
+
+        <div class="dd-block dd-divider">
+          <h3 class="sec-title c-cyan">📐 3.2 Sơ Đồ Trực Quan</h3>
+          <div id="lDiagram" class="diagram-stage"></div>
+        </div>
+
+        <div id="secChoicesAnchor" class="dd-block dd-divider">
+          <h3 class="sec-title c-amber">⚖️ 3.3 Lưu Ý Thực Chiến &amp; Tại Sao Chọn Cách Này (Không Chọn Cách Khác)?</h3>
+          <ul id="lMechanics" class="l-list"></ul>
+          <div id="lChoicesWrap" class="choices-wrap"></div>
+        </div>
+      </section>
+
+      <!-- BƯỚC 4: TỰ KIỂM TRA KIỂU LẬT THẺ (+ MẪU KHUNG / DBML NẾU CẦN) -->
+      <div id="practiceRow" class="two-col-grid">
+        <section id="cmdCard" class="l-card">
+          <div class="cmd-head">
+            <h3 class="sec-title c-purple" style="margin:0;">💻 Mẫu Khung / DBML / Lệnh Thực Chiến</h3>
+            <button id="copyCmdBtn" class="btn-copy-sm" type="button" title="Copy đoạn mẫu này">📋 Copy mẫu</button>
+          </div>
+          <pre id="lCmd" class="code-box"></pre>
+        </section>
+        <section class="l-card quiz-card">
+          <div class="nhip-kicker">BƯỚC 4 · TỰ NHẨM 10 GIÂY RỒI LẬT XEM ĐÁP ÁN</div>
+          <h3 class="sec-title c-rose">🃏 Câu Hỏi Tự Kiểm Tra ("Nếu gãy thì sao?")</h3>
+          <p id="lQuiz" class="l-prose"></p>
+          <div class="quiz-actions">
+            <button id="toggleQuizAnsBtn" class="btn-flip-ans" type="button" aria-expanded="false">👁️ Lật xem đáp án &amp; giải thích</button>
+          </div>
+          <div id="lQuizAnswer" class="quiz-answer-box hidden"></div>
+        </section>
+      </div>
+
+      <!-- ĐỀ BÀI NỘP CHẤM (CHỈ HIỆN Ở 7 BÀI THỰC HÀNH VẼ / TỐT NGHIỆP) -->
+      <section id="lAssignmentCard" class="l-card assign-card hidden">
+        <div class="assign-head">
+          <h3 class="sec-title c-gold" style="margin:0;">🎯 Đề Bài Thực Hành &amp; Nộp AI Chấm Điểm (Tự Vẽ Không Nhìn Đáp Án!)</h3>
+          <button id="btnCopySubmitPrompt" class="btn-ref btn-ref-gold" type="button">📋 Copy Mẫu Nộp Bài Cho AI Chấm</button>
+        </div>
+        <div id="lAssignBody" class="l-prose"></div>
+        <ul id="lAssignRubric" class="l-list" style="margin-top:10px;"></ul>
+        <p class="assign-tip">👉 Mẹo: Vẽ nháp 10–20 phút trước → Bấm nút <strong>📋 Copy Mẫu Nộp Bài</strong> ở góc trên → Dán vào khung chat kèm ảnh chụp bản vẽ (hoặc code DBML) để AI Tech Lead chấm lỗi &amp; hỏi xoáy 2 câu!</p>
+      </section>
+
+      <!-- BƯỚC 5: CHỐT KIẾN THỨC CẦN NẮM & GHI CHÚ FEYNMAN + AI KÈM 1-1 -->
+      <section id="secGate" class="l-card gate-card">
+        <div class="nhip-kicker">BƯỚC 5 · CHỐT KIẾN THỨC &amp; TỰ DIỄN ĐẠT LẠI BẰNG LỜI CỦA BẠN</div>
+        <div class="gate-head">
+          <h3 class="sec-title c-green" style="margin:0;">✅ Kiến Thức Cần Nắm Trọn Vẹn Sau Bài Này (Tick đủ mới qua bài tiếp)</h3>
+          <span id="lGateBadge" class="gate-badge">0 / 0</span>
+        </div>
+        <div id="lChecklist" class="checklist-wrap"></div>
+      </section>
+
+      <section id="secNotes" class="l-card note-card">
+        <div class="note-head">
+          <h3 class="sec-title c-gold" style="margin:0;">📝 Ghi Chú Kiểu Feynman (Tự nói lại theo ý hiểu của bạn)</h3>
+          <div class="note-head-actions">
+            <span id="lSaveBadge" class="save-badge">Đã lưu tự động ✓</span>
+            <button id="btnAskAiTutor" class="btn-tutor" type="button" title="Copy sẵn bối cảnh bài + ghi chú để dán vào chat nhờ AI giảng lại hoặc chấm ý hiểu">💬 Nhờ AI kèm bài này</button>
+          </div>
+        </div>
+        <p class="note-tip">Mẹo nhớ siêu lâu: Thử gõ 2–3 câu giải thích bài này cho 1 người không học IT nghe. Chỗ nào thấy cấn → bấm <strong>💬 Nhờ AI kèm bài này</strong> rồi dán qua chat!</p>
+        <textarea id="lNoteArea" class="note-area" aria-label="Ghi chú cá nhân cho bài học" placeholder="Tự tóm tắt lại theo lời của bạn, hoặc ghi câu hỏi còn vướng tại đây..."></textarea>
+      </section>
+
+      <!-- Đối chiếu & Tải file Draw.io (Gập gọn ở bài lý thuyết, TỰ MỞ SẴN ở bài Tự Vẽ!) -->
+      <details class="extra-details" id="extraDetails">
+        <summary>📎 Gợi Ý Đối Chiếu &amp; Tải File .drawio Về Mở Trên VS Code / Draw.io Desktop</summary>
+        <div class="extra-details-body">
+          <div id="lLookAt" class="callout-look" style="margin-top:0;"></div>
+          <div id="extraRefActions" class="ref-actions"></div>
+        </div>
+      </details>
+
+      <footer class="lesson-footer">
+        <button id="prevLessonBtn" class="btn-nav">← Bài trước</button>
+        <div style="text-align:center;">
+          <div id="lProgressLabel" class="l-prog-label"></div>
+          <div id="lGateHint" class="gate-hint"></div>
+        </div>
+        <button id="nextLessonBtn" class="btn-nav btn-nav-primary">Bài tiếp theo →</button>
+      </footer>
+    </article>
+  </main>
+
+  <!-- LIVE INTERACTIVE DRAW.IO & SQL INSPECTOR MODAL -->
+  <div id="refBackdrop" class="modal-backdrop hidden"></div>
+  <section id="refModal" class="ref-modal hidden" role="dialog" aria-modal="true" aria-label="Bản Giảng Draw.io và Bản Chốt Hệ Thống" aria-hidden="true">
+    <div class="ref-modal-head">
+      <div class="ref-mode-tabs" role="tablist">
+        <button class="ref-mode-btn active" data-mode="study" role="tab">🎨 Bản Giảng Học (8 Tab Draw.io)</button>
+        <button class="ref-mode-btn" data-mode="report" role="tab">📋 Bản Chốt Báo Cáo (12 Tab Draw.io)</button>
+        <button class="ref-mode-btn" data-mode="db" role="tab">🗄️ 5 Cụm · 19 Bảng SQL Thật</button>
+        <button class="ref-mode-btn" data-mode="summary" role="tab">📊 Tổng Hợp 7 Chương (Từ Khóa → Bản Chính)</button>
+      </div>
+      <button id="closeRefModal" class="close-modal-btn" aria-label="Đóng cửa sổ sơ đồ">&times;</button>
+    </div>
+    <div id="refModalBody" class="ref-modal-body"></div>
+  </section>
+
+  <script src="diagrams.js"></script>
+  <script src="real-project-refs.js"></script>
+  <script src="data-topdown.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

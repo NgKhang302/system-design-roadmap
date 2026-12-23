@@ -1,0 +1,709 @@
+<mxfile host="app.diagrams.net" modified="2026-12-22T08:15:00.000Z" agent="Antigravity Visual Teaching Draw.io Engine v2.0" version="24.7.17" type="device" pages="8">
+  <diagram id="study_ch0" name="Ch.0 — Nhìn Tòa Nhà &amp; Cắt MVP">
+    <mxGraphModel dx="1840" dy="960" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1840" pageHeight="960" background="#181818" gridColor="#262626" adaptiveColors="none" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="t0_z1" value="BƯỚC 1: QUY TRÌNH 5 BƯỚC TỰ VẼ TỪ GIẤY TRẮNG (BÀI 0.2)" style="rounded=1;arcSize=4;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=16;spacingTop=10;fillColor=#1e222a;strokeColor=#475569;strokeWidth=1.5;dashed=1;dashPattern=6 4;fontColor=#94a3b8;fontSize=12;fontStyle=1;fontFamily=Helvetica;shadow=0;" vertex="1" parent="1">
+          <mxGeometry x="40" y="108" width="1760" height="235" as="geometry" />
+        </mxCell>
+        <mxCell id="t0_z2" value="BƯỚC 2: CÁCH CẮT PHẠM VI (STORY MAP — TỰ VẼ TAB 06)" style="rounded=1;arcSize=4;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=16;spacingTop=10;fillColor=#1e222a;strokeColor=#475569;strokeWidth=1.5;dashed=1;dashPattern=6 4;fontColor=#94a3b8;fontSize=12;fontStyle=1;fontFamily=Helvetica;shadow=0;" vertex="1" parent="1">
+          <mxGeometry x="40" y="380" width="1760" height="340" as="geometry" />
+        </mxCell>
+        <mxCell id="t0_e1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#38bdf8;strokeWidth=1.8;endArrow=classic;endFill=1;fontColor=#f8fafc;fontSize=10;fontStyle=1;fontFamily=Helvetica;labelBackgroundColor=#181818;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="t0_s1" target="t0_s2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="t0_e2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#38bdf8;strokeWidth=1.8;endArrow=classic;endFill=1;fontColor=#f8fafc;fontSize=10;fontStyle=1;fontFamily=Helvetica;labelBackgroundColor=#181818;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="t0_s2" target="t0_s3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="t0_e3" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#38bdf8;strokeWidth=1.8;endArrow=classic;endFill=1;fontColor=#f8fafc;fontSize=10;fontStyle=1;fontFamily=Helvetica;labelBackgroundColor=#181818;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="t0_s3" target="t0_s4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="t0_e4" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#38bdf8;strokeWidth=1.8;endArrow=classic;endFill=1;fontColor=#f8fafc;fontSize=10;fontStyle=1;fontFamily=Helvetica;labelBackgroundColor=#181818;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="t0_s4" target="t0_s5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="t0_ml0" value="Làm sau" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748b;strokeWidth=1.8;endArrow=classic;endFill=1;fontColor=#f8fafc;fontSize=10;fontStyle=1;fontFamily=Helvetica;labelBackgroundColor=#181818;dashed=1;dashPattern=6 4;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="t0_m0" target="t0_l0">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="t0_ml1" value="Làm sau" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748b;strokeWidth=1.8;endArrow=classic;endFill=1;fontColor=#f8fafc;fontSize=10;fontStyle=1;fontFamily=Helvetica;labelBackgroundColor=#181818;dashed=1;dashPattern=6 4;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="t0_m1" target="t0_l1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="t0_ml2" value="Làm sau" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748b;strokeWidth=1.8;endArrow=classic;endFill=1;fontColor=#f8fafc;fontSize=10;fontStyle=1;fontFamily=Helvetica;labelBackgroundColor=#181818;dashed=1;dashPattern=6 4;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="t0_m2" target="t0_l2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="t0_ml3" value="Làm sau" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748b;strokeWidth=1.8;endArrow=classic;endFill=1;fontColor=#f8fafc;fontSize=10;fontStyle=1;fontFamily=Helvetica;labelBackgroundColor=#181818;dashed=1;dashPattern=6 4;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="t0_m3" target="t0_l3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="study_ch0_ban" value="&lt;b style='font-size:15px;'&gt;CHƯƠNG 0 (BẢN GIẢNG) — NHÌN TÒA CHUNG CƯ TRƯỚC KHI ĐÀO MÓNG &amp; CÁCH CẮT PHẠM VI MVP&lt;/b&gt;&lt;br/&gt;&lt;font color='#94a3b8' style='font-size:11px;'&gt;Đọc từ trái sang phải: Hiểu 5 bước tư duy → Kẻ 1 đường cắt ngang tách cái gì LÀM NGAY (MVP) vs cái gì LÀM SAU (GĐ 2–4).&lt;/font&gt;" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacingLeft=18;spacingRight=18;fillColor=#1e293b;strokeColor=#38bdf8;strokeWidth=2;fontColor=#f8fafc;fontSize=14;fontFamily=Helvetica;shadow=0;" vertex="1" parent="1">
+          <mxGeometry x="40" y="20" width="1760" height="62" as="geometry" />
+        </mxCell>
+        <UserObject id="t0_s1" label="&lt;b style='font-size:12px;'&gt;① Chốt Yêu Cầu (Khung 7 Bước)&lt;/b&gt;&lt;br/&gt;&amp;bull; App làm gì? Không làm gì?&lt;br/&gt;&amp;bull; Viết ra giấy trước khi vẽ.&lt;br/&gt;&lt;font color='#94a3b8' style='font-size:10px;'&gt;&lt;b&gt;Click → Bài 0.4&lt;/b&gt;&lt;/font&gt;" link="https://ngkhang302.github.io/system-design-roadmap/#lesson/c0_4">
+          <mxCell style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=14;spacingRight=14;spacingTop=10;spacingBottom=10;fillColor=#172e4a;strokeColor=#38bdf8;strokeWidth=1.8;fontColor=#f1f5f9;fontSize=11;fontFamily=Helvetica;shadow=0;" vertex="1" parent="1">
+            <mxGeometry x="70" y="152" width="310" height="165" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject id="t0_s2" label="&lt;b style='font-size:12px;'&gt;② Ước Lượng Số &amp; Khung 7 Bước&lt;/b&gt;&lt;br/&gt;&amp;bull; 100 SV × 15MB = 45GB/tháng.&lt;br/&gt;&amp;bull; Số nhỏ → Chọn công nghệ gọn!&lt;br/&gt;&lt;font color='#94a3b8' style='font-size:10px;'&gt;&lt;b&gt;Click → Bài 0.4&lt;/b&gt;&lt;/font&gt;" link="https://ngkhang302.github.io/system-design-roadmap/#lesson/c0_4">
+          <mxCell style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=14;spacingRight=14;spacingTop=10;spacingBottom=10;fillColor=#123338;strokeColor=#06b6d4;strokeWidth=1.8;fontColor=#ecfeff;fontSize=11;fontFamily=Helvetica;shadow=0;" vertex="1" parent="1">
+            <mxGeometry x="416" y="152" width="310" height="165" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject id="t0_s3" label="&lt;b style='font-size:12px;'&gt;③ Vẽ Tổng Thể&lt;/b&gt;&lt;br/&gt;&amp;bull; Chỉ vẽ 5–9 khối lớn nhất.&lt;br/&gt;&amp;bull; Đọc từ trái sang phải.&lt;br/&gt;&lt;font color='#94a3b8' style='font-size:10px;'&gt;&lt;b&gt;Click → Bài 0.1&lt;/b&gt;&lt;/font&gt;" link="https://ngkhang302.github.io/system-design-roadmap/#lesson/c0_1">
+          <mxCell style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=14;spacingRight=14;spacingTop=10;spacingBottom=10;fillColor=#133326;strokeColor=#22c55e;strokeWidth=2;fontColor=#f0fdf4;fontSize=11;fontFamily=Helvetica;shadow=0;" vertex="1" parent="1">
+            <mxGeometry x="762" y="152" width="310" height="165" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject id="t0_s4" label="&lt;b style='font-size:12px;'&gt;④ Luật Vẽ 6 Loại Sơ Đồ&lt;/b&gt;&lt;br/&gt;&amp;bull; Hình trụ = Kho · Hình thoi = If/Else.&lt;br/&gt;&amp;bull; Sequence có đường đời &amp; khung alt.&lt;br/&gt;&lt;font color='#94a3b8' style='font-size:10px;'&gt;&lt;b&gt;Click → Bài 0.4&lt;/b&gt;&lt;/font&gt;" link="https://ngkhang302.github.io/system-design-roadmap/#lesson/c0_4">
+          <mxCell style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=14;spacingRight=14;spacingTop=10;spacingBottom=10;fillColor=#2c1842;strokeColor=#c084fc;strokeWidth=2;fontColor=#faf5ff;fontSize=11;fontFamily=Helvetica;shadow=0;" vertex="1" parent="1">
+            <mxGeometry x="1108" y="152" width="310" height="165" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject id="t0_s5" label="&lt;b style='font-size:12px;'&gt;⑤ Soi 7 Điểm Chết&lt;/b&gt;&lt;br/&gt;&amp;bull; Rớt 4G? Cúp điện? Hacker?&lt;br/&gt;&amp;bull; Vẽ thêm đường tự cứu!&lt;br/&gt;&lt;font color='#94a3b8' style='font-size:10px;'&gt;&lt;b&gt;Click → Bài 0.3&lt;/b&gt;&lt;/font&gt;" link="https://ngkhang302.github.io/system-design-roadmap/#lesson/c0_3">
+          <mxCell style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=14;spacingRight=14;spacingTop=10;spacingBottom=10;fillColor=#382610;strokeColor=#f59e0b;strokeWidth=1.8;fontColor=#fef3c7;fontSize=11;fontFamily=Helvetica;shadow=0;" vertex="1" parent="1">
+            <mxGeometry x="1454" y="152" width="310" height="165" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject id="t0_m0" label="&lt;b style='font-size:12px;'&gt;✅ LÀM NGAY (MVP) — CỘT 1: Đầu Kỳ &amp; Trước Giờ Học&lt;/b&gt;&lt;br/&gt;&amp;bull; Đăng nhập · Tạo môn · Từ điển môn&lt;br/&gt;&lt;font color='#94a3b8' style='font-size:10px;'&gt;&lt;b&gt;Trên đường ranh giới MVP&lt;/b&gt;&lt;/font&gt;" link="https://ngkhang302.github.io/system-design-roadmap/#lesson/c0_lab">
+          <mxCell style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=14;spacingRight=14;spacingTop=10;spacingBottom=10;fillColor=#133326;strokeColor=#22c55e;strokeWidth=2;fontColor=#f0fdf4;fontSize=11;fontFamily=Helvetica;shadow=0;" vertex="1" parent="1">
+            <mxGeometry x="70" y="425" width="396" height="118" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject id="t0_l0" label="&lt;b style='font-size:12px;'&gt;⏸️ ĐẨY SANG SAU (GĐ 2–4)&lt;/b&gt;&lt;br/&gt;&amp;bull; GĐ 2: Đính kèm Slide PDF trước giờ&lt;br/&gt;&lt;font color='#94a3b8' style='font-size:10px;'&gt;&lt;b&gt;Cố tình CHƯA làm để ra MVP nhanh!&lt;/b&gt;&lt;/font&gt;" link="https://ngkhang302.github.io/system-design-roadmap/#lesson/c0_lab">
+          <mxCell style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=14;spacingRight=14;spacingTop=10;spacingBottom=10;fillColor=#23223b;strokeColor=#818cf8;strokeWidth=1.6;dashed=1;dashPattern=5 4;fontColor=#eef2ff;fontSize=11;fontFamily=Helvetica;shadow=0;" vertex="1" parent="1">
+            <mxGeometry x="70" y="578" width="396" height="118" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject id="t0_m1" label="&lt;b style='font-size:12px;'&gt;✅ LÀM NGAY (MVP) — CỘT 2: Ngồi Trong Giảng Đường&lt;/b&gt;&lt;br/&gt;&amp;bull; Ghi âm nền 90p · Bookmark · Lưu máy khi rớt mạng&lt;br/&gt;&lt;font color='#94a3b8' style='font-size:10px;'&gt;&lt;b&gt;Trên đường ranh giới MVP&lt;/b&gt;&lt;/font&gt;" link="https://ngkhang302.github.io/system-design-roadmap/#lesson/c0_lab">
+          <mxCell style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=14;spacingRight=14;spacingTop=10;spacingBottom=10;fillColor=#133326;strokeColor=#22c55e;strokeWidth=2;fontColor=#f0fdf4;fontSize=11;fontFamily=Helvetica;shadow=0;" vertex="1" parent="1">
+            <mxGeometry x="502" y="425" width="396" height="118" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject id="t0_l1" label="&lt;b style='font-size:12px;'&gt;⏸️ ĐẨY SANG SAU (GĐ 2–4)&lt;/b&gt;&lt;br/&gt;&amp;bull; GĐ 2: Chụp/đánh dấu khớp trang Slide&lt;br/&gt;&lt;font color='#94a3b8' style='font-size:10px;'&gt;&lt;b&gt;Cố tình CHƯA làm để ra MVP nhanh!&lt;/b&gt;&lt;/font&gt;" link="https://ngkhang302.github.io/system-design-roadmap/#lesson/c0_lab">
+          <mxCell style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=14;spacingRight=14;spacingTop=10;spacingBottom=10;fillColor=#23223b;strokeColor=#818cf8;strokeWidth=1.6;dashed=1;dashPattern=5 4;fontColor=#eef2ff;fontSize=11;fontFamily=Helvetica;shadow=0;" vertex="1" parent="1">
+            <mxGeometry x="502" y="578" width="396" height="118" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject id="t0_m2" label="&lt;b style='font-size:12px;'&gt;✅ LÀM NGAY (MVP) — CỘT 3: Sau Buổi Học (Xem &amp; Tua Loa)&lt;/b&gt;&lt;br/&gt;&amp;bull; Gửi bài chờ AI · Xong báo chuông · Mở 4 Tab &amp; tua loa&lt;br/&gt;&lt;font color='#94a3b8' style='font-size:10px;'&gt;&lt;b&gt;Trên đường ranh giới MVP&lt;/b&gt;&lt;/font&gt;" link="https://ngkhang302.github.io/system-design-roadmap/#lesson/c0_lab">
+          <mxCell style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=14;spacingRight=14;spacingTop=10;spacingBottom=10;fillColor=#133326;strokeColor=#22c55e;strokeWidth=2;fontColor=#f0fdf4;fontSize=11;fontFamily=Helvetica;shadow=0;" vertex="1" parent="1">
+            <mxGeometry x="934" y="425" width="396" height="118" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject id="t0_l2" label="&lt;b style='font-size:12px;'&gt;⏸️ ĐẨY SANG SAU (GĐ 2–4)&lt;/b&gt;&lt;br/&gt;&amp;bull; GĐ 2: Sửa &amp; báo lỗi dòng chữ AI sai&lt;br/&gt;&lt;font color='#94a3b8' style='font-size:10px;'&gt;&lt;b&gt;Cố tình CHƯA làm để ra MVP nhanh!&lt;/b&gt;&lt;/font&gt;" link="https://ngkhang302.github.io/system-design-roadmap/#lesson/c0_lab">
+          <mxCell style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=14;spacingRight=14;spacingTop=10;spacingBottom=10;fillColor=#23223b;strokeColor=#818cf8;strokeWidth=1.6;dashed=1;dashPattern=5 4;fontColor=#eef2ff;fontSize=11;fontFamily=Helvetica;shadow=0;" vertex="1" parent="1">
+            <mxGeometry x="934" y="578" width="396" height="118" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject id="t0_m3" label="&lt;b style='font-size:12px;'&gt;✅ LÀM NGAY (MVP) — CỘT 4: Học Nhóm &amp; Ôn Thi Cuối Kỳ&lt;/b&gt;&lt;br/&gt;&amp;bull; (Cố tình ĐỂ TRỐNG ở MVP để ra App nhanh!)&lt;br/&gt;&lt;font color='#94a3b8' style='font-size:10px;'&gt;&lt;b&gt;Trên đường ranh giới MVP&lt;/b&gt;&lt;/font&gt;" link="https://ngkhang302.github.io/system-design-roadmap/#lesson/c0_lab">
+          <mxCell style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=14;spacingRight=14;spacingTop=10;spacingBottom=10;fillColor=#123338;strokeColor=#06b6d4;strokeWidth=1.8;fontColor=#ecfeff;fontSize=11;fontFamily=Helvetica;shadow=0;" vertex="1" parent="1">
+            <mxGeometry x="1366" y="425" width="396" height="118" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject id="t0_l3" label="&lt;b style='font-size:12px;'&gt;⏸️ ĐẨY SANG SAU (GĐ 2–4)&lt;/b&gt;&lt;br/&gt;&amp;bull; GĐ 2: Chia sẻ Web · GĐ 3: Thi thử AI · GĐ 4: VIP 149k&lt;br/&gt;&lt;font color='#94a3b8' style='font-size:10px;'&gt;&lt;b&gt;Cố tình CHƯA làm để ra MVP nhanh!&lt;/b&gt;&lt;/font&gt;" link="https://ngkhang302.github.io/system-design-roadmap/#lesson/c0_lab">
+          <mxCell style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=14;spacingRight=14;spacingTop=10;spacingBottom=10;fillColor=#23223b;strokeColor=#818cf8;strokeWidth=1.6;dashed=1;dashPattern=5 4;fontColor=#eef2ff;fontSize=11;fontFamily=Helvetica;shadow=0;" vertex="1" parent="1">
+            <mxGeometry x="1366" y="578" width="396" height="118" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject id="t0_tip" label="&lt;b style='font-size:12px;'&gt;💡 TẠI SAO PHẢI KẺ ĐƯỜNG CẮT MVP TRƯỚC KHI VẼ?&lt;/b&gt;&lt;br/&gt;&amp;bull; Nếu không kẻ đường cắt MVP (Out-of-Scope), bạn sẽ tham nhét hết Chia sẻ Web, Thi thử AI, Thanh toán VIP vào làm chung → 6 tháng vẫn chưa có App chạy!&lt;br/&gt;&amp;bull; Bài tập Ch.0: Tự vẽ lại đúng 4 cột (Cột 4 để trống MVP!) + 1 đường cắt ngang trên Draw.io → xong là khớp 100% Tab 06 của bản chốt!&lt;br/&gt;&lt;font color='#94a3b8' style='font-size:10px;'&gt;&lt;b&gt;Mẹo học &amp; tự vẽ lại&lt;/b&gt;&lt;/font&gt;" link="https://ngkhang302.github.io/system-design-roadmap/#lesson/c0_lab">
+          <mxCell style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=14;spacingRight=14;spacingTop=10;spacingBottom=10;fillColor=#2b2314;strokeColor=#eab308;strokeWidth=1.8;fontColor=#fefce8;fontSize=11;fontFamily=Helvetica;shadow=0;" vertex="1" parent="1">
+            <mxGeometry x="40" y="752" width="1760" height="128" as="geometry" />
+          </mxCell>
+        </UserObject>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="study_ch0b" name="Ch.0B — Vẽ Tiến Hóa 4 Vòng">
+    <mxGraphModel dx="1880" dy="990" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1880" pageHeight="990" background="#181818" gridColor="#262626" adaptiveColors="none" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="ev_z1" value="VÒNG 1: KHỞI ĐIỂM (2 Ô)" style="rounded=1;arcSize=4;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=16;spacingTop=10;fillColor=#1e222a;strokeColor=#475569;strokeWidth=1.5;dashed=1;dashPattern=6 4;fontColor=#94a3b8;fontSize=12;fontStyle=1;fontFamily=Helvetica;shadow=0;" vertex="1" parent="1">
+          <mxGeometry x="40" y="110" width="410" height="445" as="geometry" />
+        </mxCell>
+        <mxCell id="ev_z2" value="VÒNG 2: +CỬA &amp; 3 KHO" style="rounded=1;arcSize=4;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=16;spacingTop=10;fillColor=#1e222a;strokeColor=#475569;strokeWidth=1.5;dashed=1;dashPattern=6 4;fontColor=#94a3b8;fontSize=12;fontStyle=1;fontFamily=Helvetica;shadow=0;" vertex="1" parent="1">
+          <mxGeometry x="495" y="110" width="425" height="445" as="geometry" />
+        </mxCell>
+        <mxCell id="ev_z3" value="VÒNG 3: +QUEUE &amp; BẾP AI" style="rounded=1;arcSize=4;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=16;spacingTop=10;fillColor=#1e222a;strokeColor=#475569;strokeWidth=1.5;dashed=1;dashPattern=6 4;fontColor=#94a3b8;fontSize=12;fontStyle=1;fontFamily=Helvetica;shadow=0;" vertex="1" parent="1">
+          <mxGeometry x="965" y="110" width="425" height="445" as="geometry" />
+        </mxCell>
+        <mxCell id="ev_z4" value="VÒNG 4: +KHIÊN &amp; TỰ CỨU" style="rounded=1;arcSize=4;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=16;spacingTop=10;fillColor=#1e222a;strokeColor=#475569;strokeWidth=1.5;dashed=1;dashPattern=6 4;fontColor=#94a3b8;fontSize=12;fontStyle=1;fontFamily=Helvetica;shadow=0;" vertex="1" parent="1">
+          <mxGeometry x="1435" y="110" width="405" height="445" as="geometry" />
+        </mxCell>
+        <mxCell id="ev_e1" value="Gửi thẳng" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#ef4444;strokeWidth=1.8;endArrow=classic;endFill=1;fontColor=#f8fafc;fontSize=10;fontStyle=1;fontFamily=Helvetica;labelBackgroundColor=#181818;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="ev_1a" target="ev_1b">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ev_e2" value="Nội bộ :8000" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#38bdf8;strokeWidth=1.8;endArrow=classic;endFill=1;fontColor=#f8fafc;fontSize=10;fontStyle=1;fontFamily=Helvetica;labelBackgroundColor=#181818;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="ev_2a" target="ev_2b">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ev_e3" value="BRPOP nền" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#c084fc;strokeWidth=1.8;endArrow=classic;endFill=1;fontColor=#f8fafc;fontSize=10;fontStyle=1;fontFamily=Helvetica;labelBackgroundColor=#181818;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="ev_3a" target="ev_3b">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ev_e4" value="Vận hành 24/7" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#22c55e;strokeWidth=1.8;endArrow=classic;endFill=1;fontColor=#f8fafc;fontSize=10;fontStyle=1;fontFamily=Helvetica;labelBackgroundColor=#181818;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="ev_4a" target="ev_4b">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ev_p12" value="Tiến hóa 2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#38bdf8;strokeWidth=1.8;endArrow=classic;endFill=1;fontColor=#f8fafc;fontSize=10;fontStyle=1;fontFamily=Helvetica;labelBackgroundColor=#181818;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="ev_1a" target="ev_2a">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ev_p23" value="Tiến hóa 3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#eab308;strokeWidth=1.8;endArrow=classic;endFill=1;fontColor=#f8fafc;fontSize=10;fontStyle=1;fontFamily=Helvetica;labelBackgroundColor=#181818;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="ev_2a" target="ev_3a">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ev_p34" value="Tiến hóa 4" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#22c55e;strokeWidth=1.8;endArrow=classic;endFill=1;fontColor=#f8fafc;fontSize=10;fontStyle=1;fontFamily=Helvetica;labelBackgroundColor=#181818;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="ev_3a" target="ev_4a">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="study_ch0b_ban" value="&lt;b style='font-size:15px;'&gt;BÀI 0.2 (BẢN GIẢNG) — CÁCH DÂN SENIOR VẼ SYSTEM DESIGN TỪ TRANG TRẮNG: TIẾN HÓA 4 VÒNG!&lt;/b&gt;&lt;br/&gt;&lt;font color='#94a3b8' style='font-size:11px;'&gt;KHÔNG AI vẽ 9 khối ngay giây đầu! Luôn bắt đầu từ 2 ô (Vòng 1) → Hỏi 'Gãy ở đâu?' → Mọc thêm từng khối ở Vòng 2, 3, 4!&lt;/font&gt;" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacingLeft=18;spacingRight=18;fillColor=#1e293b;strokeColor=#38bdf8;strokeWidth=2;fontColor=#f8fafc;fontSize=14;fontFamily=Helvetica;shadow=0;" vertex="1" parent="1">
+          <mxGeometry x="40" y="20" width="1800" height="62" as="geometry" />
+        </mxCell>
+        <UserObject id="ev_1a" label="&lt;b style='font-size:12px;'&gt;App Điện Thoại&lt;/b&gt;&lt;br/&gt;&amp;bull; Ghi âm 90p &amp; gửi bài&lt;br/&gt;&lt;font color='#94a3b8' style='font-size:10px;'&gt;&lt;b&gt;Client&lt;/b&gt;&lt;/font&gt;" link="https://ngkhang302.github.io/system-design-roadmap/#lesson/c0_2">
+          <mxCell style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=14;spacingRight=14;spacingTop=10;spacingBottom=10;fillColor=#172e4a;strokeColor=#38bdf8;strokeWidth=1.8;fontColor=#f1f5f9;fontSize=11;fontFamily=Helvetica;shadow=0;" vertex="1" parent="1">
+            <mxGeometry x="80" y="165" width="330" height="100" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject id="ev_1b" label="&lt;b style='font-size:12px;'&gt;1 Máy Server Duy Nhất&lt;/b&gt;&lt;br/&gt;&amp;bull; Vừa giữ file, vừa giữ DB, vừa chạy AI!&lt;br/&gt;&lt;font color='#94a3b8' style='font-size:10px;'&gt;&lt;b&gt;❌ Gãy: Tắt máy mất sạch + treo 6 phút!&lt;/b&gt;&lt;/font&gt;" link="https://ngkhang302.github.io/system-design-roadmap/#lesson/c0_2">
+          <mxCell style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=14;spacingRight=14;spacingTop=10;spacingBottom=10;fillColor=#3b161b;strokeColor=#ef4444;strokeWidth=2;fontColor=#fef2f2;fontSize=11;fontFamily=Helvetica;shadow=0;" vertex="1" parent="1">
+            <mxGeometry x="80" y="345" width="330" height="145" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject id="ev_2a" label="&lt;b style='font-size:12px;'&gt;App → CDN / Nginx :443&lt;/b&gt;&lt;br/&gt;&amp;bull; Bọc HTTPS · Chặn &gt;100MB · Giấu kín nhà&lt;br/&gt;&lt;font color='#94a3b8' style='font-size:10px;'&gt;&lt;b&gt;Chữa lỗi lộ cổng &amp; spam&lt;/b&gt;&lt;/font&gt;" link="https://ngkhang302.github.io/system-design-roadmap/#lesson/c0_2">
+          <mxCell style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=14;spacingRight=14;spacingTop=10;spacingBottom=10;fillColor=#382610;strokeColor=#f59e0b;strokeWidth=1.8;fontColor=#fef3c7;fontSize=11;fontFamily=Helvetica;shadow=0;" vertex="1" parent="1">
+            <mxGeometry x="530" y="165" width="355" height="105" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject id="ev_2b" label="&lt;b style='font-size:12px;'&gt;FastAPI :8000 → Tách 3 Kho&lt;/b&gt;&lt;br/&gt;&amp;bull; MinIO (file 15MB) · Postgres (chữ/tiền) · Redis (RAM)&lt;br/&gt;&lt;font color='#94a3b8' style='font-size:10px;'&gt;&lt;b&gt;❌ Vẫn gãy: Chạy AI 6 phút → App đứng chờ sập!&lt;/b&gt;&lt;/font&gt;" link="https://ngkhang302.github.io/system-design-roadmap/#lesson/c0_2">
+          <mxCell style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=14;spacingRight=14;spacingTop=10;spacingBottom=10;fillColor=#133326;strokeColor=#22c55e;strokeWidth=2;fontColor=#f0fdf4;fontSize=11;fontFamily=Helvetica;shadow=0;" vertex="1" parent="1">
+            <mxGeometry x="530" y="345" width="355" height="145" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject id="ev_3a" label="&lt;b style='font-size:12px;'&gt;FastAPI → Redis Queue (202)&lt;/b&gt;&lt;br/&gt;&amp;bull; Cất MinIO → Kẹp phiếu JSON → Trả 202 (&lt;1s)!&lt;br/&gt;&lt;font color='#94a3b8' style='font-size:10px;'&gt;&lt;b&gt;Chữa lỗi treo chờ 6 phút&lt;/b&gt;&lt;/font&gt;" link="https://ngkhang302.github.io/system-design-roadmap/#lesson/c0_2">
+          <mxCell style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=14;spacingRight=14;spacingTop=10;spacingBottom=10;fillColor=#2b2314;strokeColor=#eab308;strokeWidth=1.8;fontColor=#fefce8;fontSize=11;fontFamily=Helvetica;shadow=0;" vertex="1" parent="1">
+            <mxGeometry x="1000" y="165" width="355" height="105" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject id="ev_3b" label="&lt;b style='font-size:12px;'&gt;GPU Worker (4 Trạm) → FCM&lt;/b&gt;&lt;br/&gt;&amp;bull; BRPOP làm nền (đỉnh 5.7GB) → ACID 4 bảng → Rung chuông!&lt;br/&gt;&lt;font color='#94a3b8' style='font-size:10px;'&gt;&lt;b&gt;❌ Vẫn gãy: Rớt 4G, cúp điện, hacker xem trộm?&lt;/b&gt;&lt;/font&gt;" link="https://ngkhang302.github.io/system-design-roadmap/#lesson/c0_2">
+          <mxCell style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=14;spacingRight=14;spacingTop=10;spacingBottom=10;fillColor=#2c1842;strokeColor=#c084fc;strokeWidth=2;fontColor=#faf5ff;fontSize=11;fontFamily=Helvetica;shadow=0;" vertex="1" parent="1">
+            <mxGeometry x="1000" y="345" width="355" height="145" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject id="ev_4a" label="&lt;b style='font-size:12px;'&gt;4 Lớp Khiên &amp; Offline SQLite&lt;/b&gt;&lt;br/&gt;&amp;bull; JWT/IDOR/SQLi/XSS · HMAC + Lock tiền · Lưu SQLite khi mất 4G&lt;br/&gt;&lt;font color='#94a3b8' style='font-size:10px;'&gt;&lt;b&gt;Chữa lỗi an ninh &amp; rớt mạng&lt;/b&gt;&lt;/font&gt;" link="https://ngkhang302.github.io/system-design-roadmap/#lesson/c0_2">
+          <mxCell style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=14;spacingRight=14;spacingTop=10;spacingBottom=10;fillColor=#133326;strokeColor=#22c55e;strokeWidth=2;fontColor=#f0fdf4;fontSize=11;fontFamily=Helvetica;shadow=0;" vertex="1" parent="1">
+            <mxGeometry x="1465" y="165" width="345" height="115" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject id="ev_4b" label="&lt;b style='font-size:12px;'&gt;2 Máy VPS+GPU &amp; Observability&lt;/b&gt;&lt;br/&gt;&amp;bull; VPS 6 container (Cron Rescue + Backup) ↔ WireGuard ↔ Máy GPU nhà + Logs/Metrics!&lt;br/&gt;&lt;font color='#94a3b8' style='font-size:10px;'&gt;&lt;b&gt;✅ ĐỦ CHUẨN ĐI LÀM 100%!&lt;/b&gt;&lt;/font&gt;" link="https://ngkhang302.github.io/system-design-roadmap/#lesson/c0_2">
+          <mxCell style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=12;align=left;verticalAlign=top;spacingLeft=14;spacingRight=14;spacingTop=12;spacingBottom=10;fillColor=#162c3d;strokeColor=#0ea5e9;strokeWidth=1.8;fontColor=#e0f2fe;fontSize=11;fontFamily=Helvetica;shadow=0;" vertex="1" parent="1">
+            <mxGeometry x="1465" y="345" width="345" height="145" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject id="ev_lat" label="&lt;b style='font-size:12px;'&gt;⏱️ BẢNG CON SỐ VÀNG ĐỘ TRỄ (LATENCY) &amp; PHẢN XẠ CHỌN KHỐI (DÙNG CHO MỌI DỰ ÁN!)&lt;/b&gt;&lt;br/&gt;&amp;bull; 1. RAM / Redis: &lt; 1 ms  |  Postgres có Index: 2–10 ms  |  Quét không Index: 500ms–5s  |  Mạng Internet VN: 30–150 ms  |  AI chạy nặng: 5–6 phút.&lt;br/&gt;&amp;bull; 2. PHẢN XẠ: File nặng → MinIO + Presigned URL  ·  Việc &gt; 3 giây → Queue + Worker (202)  ·  Đọc nhiều → Index + Redis Cache + CDN  ·  Tiền bạc → ACID + Locking + HMAC.&lt;br/&gt;&lt;font color='#94a3b8' style='font-size:10px;'&gt;&lt;b&gt;Click → Học Bài 0.2 (Latency, QPS &amp; Bản Đồ Phản Xạ)&lt;/b&gt;&lt;/font&gt;" link="https://ngkhang302.github.io/system-design-roadmap/#lesson/c0_2">
+          <mxCell style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=14;spacingRight=14;spacingTop=10;spacingBottom=10;fillColor=#123338;strokeColor=#06b6d4;strokeWidth=1.8;fontColor=#ecfeff;fontSize=11;fontFamily=Helvetica;shadow=0;" vertex="1" parent="1">
+            <mxGeometry x="40" y="595" width="1800" height="145" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject id="ev_tip" label="&lt;b style='font-size:12px;'&gt;💡 BÍ QUYẾT ÁP DỤNG CHO BẤT KỲ DỰ ÁN MỚI NÀO TRONG ĐỜI&lt;/b&gt;&lt;br/&gt;&amp;bull; 1) Đừng cố thuộc lòng 9 khối của App Ghi Âm! Hãy thuộc CÂU HỎI TIẾN HÓA: Bắt đầu 2 ô → Cần lưu gì (3 Kho) → Có việc nào &gt; 3s không (Queue) → Gãy ở 7 điểm chết nào (Khiên + Cứu hộ)!&lt;br/&gt;&amp;bull; 2) Sau khi hiểu trọn 4 Vòng ở đây, 6 chương tiếp theo (Ch.1 → Ch.6) chỉ đơn giản là phóng to kỹ từng Vòng để bạn tự tay vẽ ra đủ 12/12 Tab!&lt;br/&gt;&lt;font color='#94a3b8' style='font-size:10px;'&gt;&lt;b&gt;Mẹo học &amp; tự vẽ lại&lt;/b&gt;&lt;/font&gt;" link="https://ngkhang302.github.io/system-design-roadmap/#lesson/c0_2">
+          <mxCell style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=14;spacingRight=14;spacingTop=10;spacingBottom=10;fillColor=#2b2314;strokeColor=#eab308;strokeWidth=1.8;fontColor=#fefce8;fontSize=11;fontFamily=Helvetica;shadow=0;" vertex="1" parent="1">
+            <mxGeometry x="40" y="780" width="1800" height="130" as="geometry" />
+          </mxCell>
+        </UserObject>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="study_ch1" name="Ch.1 — Mạng, API Contract &amp; 3 Kho">
+    <mxGraphModel dx="1880" dy="980" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1880" pageHeight="980" background="#181818" gridColor="#262626" adaptiveColors="none" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="t1_z1" value="NGOÀI INTERNET (CÔNG KHAI — PUBLIC IP)" style="rounded=1;arcSize=4;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=16;spacingTop=10;fillColor=#1e222a;strokeColor=#475569;strokeWidth=1.5;dashed=1;dashPattern=6 4;fontColor=#94a3b8;fontSize=12;fontStyle=1;fontFamily=Helvetica;shadow=0;" vertex="1" parent="1">
+          <mxGeometry x="40" y="108" width="720" height="610" as="geometry" />
+        </mxCell>
+        <mxCell id="t1_z2" value="TRONG NHÀ KÍN (MẠNG NỘI BỘ — PRIVATE IP: NGƯỜI NGOÀI CẤM VÀO!)" style="rounded=1;arcSize=4;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=16;spacingTop=10;fillColor=#1e222a;strokeColor=#475569;strokeWidth=1.5;dashed=1;dashPattern=6 4;fontColor=#94a3b8;fontSize=12;fontStyle=1;fontFamily=Helvetica;shadow=0;" vertex="1" parent="1">
+          <mxGeometry x="840" y="108" width="1000" height="610" as="geometry" />
+        </mxCell>
+        <mxCell id="t1_e0" value="Tìm thấy IP" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#38bdf8;strokeWidth=1.8;endArrow=classic;endFill=1;fontColor=#f8fafc;fontSize=10;fontStyle=1;fontFamily=Helvetica;labelBackgroundColor=#181818;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="t1_app" target="t1_http">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="t1_e1" value="HTTPS :443" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#38bdf8;strokeWidth=1.8;endArrow=classic;endFill=1;fontColor=#f8fafc;fontSize=10;fontStyle=1;fontFamily=Helvetica;labelBackgroundColor=#181818;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="t1_http" target="t1_ng">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="t1_e2" value="Chuyển nội bộ :8000" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#f59e0b;strokeWidth=1.8;endArrow=classic;endFill=1;fontColor=#f8fafc;fontSize=10;fontStyle=1;fontFamily=Helvetica;labelBackgroundColor=#181818;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="t1_ng" target="t1_api">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="800" y="522" />
+              <mxPoint x="800" y="485" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="t1_ec" value="Chốt đầu cắm" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#22d3ee;strokeWidth=1.8;endArrow=classic;endFill=1;fontColor=#f8fafc;fontSize=10;fontStyle=1;fontFamily=Helvetica;labelBackgroundColor=#181818;dashed=1;dashPattern=6 4;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="t1_contract" target="t1_api">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="t1_e3" value="Cất file .m4a" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0ea5e9;strokeWidth=1.8;endArrow=classic;endFill=1;fontColor=#f8fafc;fontSize=10;fontStyle=1;fontFamily=Helvetica;labelBackgroundColor=#181818;exitX=1;exitY=0.2;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="t1_api" target="t1_minio">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1295" y="425" />
+              <mxPoint x="1295" y="230" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="t1_e4" value="Đọc/Ghi chữ" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#22c55e;strokeWidth=1.8;endArrow=classic;endFill=1;fontColor=#f8fafc;fontSize=10;fontStyle=1;fontFamily=Helvetica;labelBackgroundColor=#181818;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="t1_api" target="t1_pg">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1295" y="485" />
+              <mxPoint x="1295" y="422" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="t1_e5" value="Cache / Queue" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#eab308;strokeWidth=1.8;endArrow=classic;endFill=1;fontColor=#f8fafc;fontSize=10;fontStyle=1;fontFamily=Helvetica;labelBackgroundColor=#181818;exitX=1;exitY=0.8;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="t1_api" target="t1_redis">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1295" y="545" />
+              <mxPoint x="1295" y="612" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="study_ch1_ban" value="&lt;b style='font-size:15px;'&gt;CHƯƠNG 1 (BẢN GIẢNG) — 1 CÚ BẤM ĐI ĐÂU? CHỐT API CONTRACT THẾ NÀO? &amp; TẠI SAO TÁCH 3 KHO?&lt;/b&gt;&lt;br/&gt;&lt;font color='#94a3b8' style='font-size:11px;'&gt;Đọc theo số ① → ② → ③ → ④ → ⑤: Không nhồi thuật ngữ lạ — mỗi hộp giải thích rõ 'Thiếu nó thì chết ở đâu?'&lt;/font&gt;" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacingLeft=18;spacingRight=18;fillColor=#1e293b;strokeColor=#38bdf8;strokeWidth=2;fontColor=#f8fafc;fontSize=14;fontFamily=Helvetica;shadow=0;" vertex="1" parent="1">
+          <mxGeometry x="40" y="20" width="1800" height="62" as="geometry" />
+        </mxCell>
+        <UserObject id="t1_app" label="&lt;b style='font-size:12px;'&gt;① Điện Thoại &amp; Danh Bạ DNS&lt;/b&gt;&lt;br/&gt;&amp;bull; Gõ tên ghiam.vn → DNS đổi ra số nhà IP + cổng Port.&lt;br/&gt;&amp;bull; Không có DNS thì phải gõ 103.245.12.88 bằng tay!&lt;br/&gt;&lt;font color='#94a3b8' style='font-size:10px;'&gt;&lt;b&gt;Click → Học Bài 1.1 (IP, Port &amp; DNS)&lt;/b&gt;&lt;/font&gt;" link="https://ngkhang302.github.io/system-design-roadmap/#lesson/c1_1">
+          <mxCell style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=14;spacingRight=14;spacingTop=10;spacingBottom=10;fillColor=#172e4a;strokeColor=#38bdf8;strokeWidth=1.8;fontColor=#f1f5f9;fontSize=11;fontFamily=Helvetica;shadow=0;" vertex="1" parent="1">
+            <mxGeometry x="70" y="150" width="320" height="185" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject id="t1_http" label="&lt;b style='font-size:12px;'&gt;② Đường Ống TCP &amp; Ổ Khóa HTTPS&lt;/b&gt;&lt;br/&gt;&amp;bull; TCP chia file 15MB thành gói, mất gói tự gửi lại (0 mất chữ).&lt;br/&gt;&amp;bull; HTTPS mã hóa đường truyền + mã 200/202/401/429/500.&lt;br/&gt;&lt;font color='#94a3b8' style='font-size:10px;'&gt;&lt;b&gt;Click → Học Bài 1.2 (TCP/UDP &amp; HTTPS)&lt;/b&gt;&lt;/font&gt;" link="https://ngkhang302.github.io/system-design-roadmap/#lesson/c1_2">
+          <mxCell style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=14;spacingRight=14;spacingTop=10;spacingBottom=10;fillColor=#123338;strokeColor=#06b6d4;strokeWidth=1.8;fontColor=#ecfeff;fontSize=11;fontFamily=Helvetica;shadow=0;" vertex="1" parent="1">
+            <mxGeometry x="70" y="390" width="320" height="265" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject id="t1_ng" label="&lt;b style='font-size:12px;'&gt;③ Bảo Vệ Cổng — Nginx (:443)&lt;/b&gt;&lt;br/&gt;&amp;bull; Cửa DUY NHẤT mở ra ngoài đường (Public IP).&lt;br/&gt;&amp;bull; Gỡ khóa HTTPS &amp; chặn file &gt; 100MB, chặn spam!&lt;br/&gt;&amp;bull; Giấu sạch FastAPI &amp; 3 Kho vào bên trong nhà.&lt;br/&gt;&lt;font color='#94a3b8' style='font-size:10px;'&gt;&lt;b&gt;Thiếu nó → Lộ mật khẩu + đầy đĩa · Bài 1.5&lt;/b&gt;&lt;/font&gt;" link="https://ngkhang302.github.io/system-design-roadmap/#lesson/c1_5">
+          <mxCell style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=14;spacingRight=14;spacingTop=10;spacingBottom=10;fillColor=#382610;strokeColor=#f59e0b;strokeWidth=1.8;fontColor=#fef3c7;fontSize=11;fontFamily=Helvetica;shadow=0;" vertex="1" parent="1">
+            <mxGeometry x="425" y="390" width="305" height="265" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject id="t1_contract" label="&lt;b style='font-size:12px;'&gt;📜 Hợp Đồng API Contract (/api/v1/...)&lt;/b&gt;&lt;br/&gt;&amp;bull; URL danh từ số nhiều + Method + JSON + Cursor Pagination.&lt;br/&gt;&amp;bull; Thống nhất 1 khuôn mã lỗi (error_code + message).&lt;br/&gt;&lt;font color='#94a3b8' style='font-size:10px;'&gt;&lt;b&gt;Click → Học Bài 1.4 (Cầm tay API Contract)&lt;/b&gt;&lt;/font&gt;" link="https://ngkhang302.github.io/system-design-roadmap/#lesson/c1_4">
+          <mxCell style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=14;spacingRight=14;spacingTop=10;spacingBottom=10;fillColor=#123338;strokeColor=#06b6d4;strokeWidth=1.8;fontColor=#ecfeff;fontSize=11;fontFamily=Helvetica;shadow=0;" vertex="1" parent="1">
+            <mxGeometry x="880" y="150" width="350" height="160" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject id="t1_api" label="&lt;b style='font-size:12px;'&gt;④ Lễ Tân Điều Phối — FastAPI (:8000)&lt;/b&gt;&lt;br/&gt;&amp;bull; Nằm kín trong nhà (Private IP), chỉ nghe lời Nginx.&lt;br/&gt;&amp;bull; Nhận yêu cầu theo chuẩn REST không giữ trí nhớ trong RAM (Stateless).&lt;br/&gt;&lt;font color='#94a3b8' style='font-size:10px;'&gt;&lt;b&gt;Click → Học Bài 1.3 (REST &amp; Stateless)&lt;/b&gt;&lt;/font&gt;" link="https://ngkhang302.github.io/system-design-roadmap/#lesson/c1_3">
+          <mxCell style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=14;spacingRight=14;spacingTop=10;spacingBottom=10;fillColor=#133326;strokeColor=#22c55e;strokeWidth=2;fontColor=#f0fdf4;fontSize=11;fontFamily=Helvetica;shadow=0;" vertex="1" parent="1">
+            <mxGeometry x="880" y="385" width="350" height="200" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject id="t1_minio" label="&lt;b style='font-size:12px;'&gt;⑤A Kho File Nặng — MinIO (:9000)&lt;/b&gt;&lt;br/&gt;&amp;bull; Chuyên cất file âm thanh 15MB &amp; Slide PDF.&lt;br/&gt;&amp;bull; Khi nghe lại → cấp link tạm nghe thẳng, khỏi qua FastAPI!&lt;br/&gt;&lt;font color='#94a3b8' style='font-size:10px;'&gt;&lt;b&gt;Nhét file vào DB sẽ phình sập DB! · Bài 1.5&lt;/b&gt;&lt;/font&gt;" link="https://ngkhang302.github.io/system-design-roadmap/#lesson/c1_5">
+          <mxCell style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=12;align=left;verticalAlign=top;spacingLeft=14;spacingRight=14;spacingTop=12;spacingBottom=10;fillColor=#162c3d;strokeColor=#0ea5e9;strokeWidth=1.8;fontColor=#e0f2fe;fontSize=11;fontFamily=Helvetica;shadow=0;" vertex="1" parent="1">
+            <mxGeometry x="1360" y="155" width="440" height="150" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject id="t1_pg" label="&lt;b style='font-size:12px;'&gt;⑤B Kho Hồ Sơ Bảng — PostgreSQL (:5432)&lt;/b&gt;&lt;br/&gt;&amp;bull; Chỉ cất chữ, số, liên kết (19 bảng) + chuỗi đường dẫn audio_url.&lt;br/&gt;&lt;font color='#94a3b8' style='font-size:10px;'&gt;&lt;b&gt;Nhẹ, tìm siêu nhanh, an toàn tuyệt đối · Bài 1.5&lt;/b&gt;&lt;/font&gt;" link="https://ngkhang302.github.io/system-design-roadmap/#lesson/c1_5">
+          <mxCell style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=12;align=left;verticalAlign=top;spacingLeft=14;spacingRight=14;spacingTop=12;spacingBottom=10;fillColor=#162c3d;strokeColor=#0ea5e9;strokeWidth=1.8;fontColor=#e0f2fe;fontSize=11;fontFamily=Helvetica;shadow=0;" vertex="1" parent="1">
+            <mxGeometry x="1360" y="350" width="440" height="145" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject id="t1_redis" label="&lt;b style='font-size:12px;'&gt;⑤C Kho RAM Siêu Tốc — Redis (:6379)&lt;/b&gt;&lt;br/&gt;&amp;bull; Nằm trên RAM (&lt;1ms): chứa danh sách việc chờ &amp; bộ nhớ tạm.&lt;br/&gt;&lt;font color='#94a3b8' style='font-size:10px;'&gt;&lt;b&gt;Tách riêng để giảm tải cho DB · Bài 1.5&lt;/b&gt;&lt;/font&gt;" link="https://ngkhang302.github.io/system-design-roadmap/#lesson/c1_5">
+          <mxCell style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=14;spacingRight=14;spacingTop=10;spacingBottom=10;fillColor=#2b2314;strokeColor=#eab308;strokeWidth=1.8;fontColor=#fefce8;fontSize=11;fontFamily=Helvetica;shadow=0;" vertex="1" parent="1">
+            <mxGeometry x="1360" y="540" width="440" height="145" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject id="t1_tip" label="&lt;b style='font-size:12px;'&gt;💡 MẸO NHỚ TRỌN ĐỜI CHƯƠNG 1 (TỰ VẼ TAB 01 TRONG 2 PHÚT)&lt;/b&gt;&lt;br/&gt;&amp;bull; 1. Vẽ 1 đường ranh giới: Ngoài đường chỉ có Điện thoại → TCP/HTTPS → Nginx (:443). Trong nhà kín mới tới FastAPI (:8000) + API Contract và 3 Kho.&lt;br/&gt;&amp;bull; 2. Nhớ câu thần chú 3 Kho: File nặng → MinIO (hình trụ) · Chữ &amp; Tiền → PostgreSQL (hình trụ) · Nhanh trên RAM → Redis!&lt;br/&gt;&lt;font color='#94a3b8' style='font-size:10px;'&gt;&lt;b&gt;Mẹo học &amp; tự vẽ lại&lt;/b&gt;&lt;/font&gt;" link="https://ngkhang302.github.io/system-design-roadmap/#lesson/c1_lab">
+          <mxCell style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=14;spacingRight=14;spacingTop=10;spacingBottom=10;fillColor=#2b2314;strokeColor=#eab308;strokeWidth=1.8;fontColor=#fefce8;fontSize=11;fontFamily=Helvetica;shadow=0;" vertex="1" parent="1">
+            <mxGeometry x="40" y="760" width="1800" height="130" as="geometry" />
+          </mxCell>
+        </UserObject>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="study_ch2" name="Ch.2 — Chia DB 5 Cụm &amp; DBML">
+    <mxGraphModel dx="1900" dy="1020" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1900" pageHeight="1020" background="#181818" gridColor="#262626" adaptiveColors="none" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="t2_e1" value="1 môn → N buổi (CASCADE)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#38bdf8;strokeWidth=1.8;endArrow=classic;endFill=1;fontColor=#f8fafc;fontSize=10;fontStyle=1;fontFamily=Helvetica;labelBackgroundColor=#181818;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.64;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="t2_c1" target="t2_c2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="t2_e2" value="1 buổi → N slide" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#06b6d4;strokeWidth=1.8;endArrow=classic;endFill=1;fontColor=#f8fafc;fontSize=10;fontStyle=1;fontFamily=Helvetica;labelBackgroundColor=#181818;exitX=0.18;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="t2_c2" target="t2_c3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="t2_e3" value="Tổng hợp 15 buổi" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#c084fc;strokeWidth=1.8;endArrow=classic;endFill=1;fontColor=#f8fafc;fontSize=10;fontStyle=1;fontFamily=Helvetica;labelBackgroundColor=#181818;exitX=0.72;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="t2_c2" target="t2_c4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="t2_e4" value="RESTRICT (Cấm xóa sổ tiền!)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#f59e0b;strokeWidth=1.8;endArrow=classic;endFill=1;fontColor=#f8fafc;fontSize=10;fontStyle=1;fontFamily=Helvetica;labelBackgroundColor=#181818;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.12;entryDx=0;entryDy=0;" edge="1" parent="1" source="t2_c1" target="t2_c5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="study_ch2_ban" value="&lt;b style='font-size:15px;'&gt;CHƯƠNG 2 (BẢN GIẢNG) — CẦM TAY CHIA 5 CỤM DB (DOMAIN GROUPING) + CÚ PHÁP DBML TRÊN DBDIAGRAM.IO&lt;/b&gt;&lt;br/&gt;&lt;font color='#94a3b8' style='font-size:11px;'&gt;Bố cục 5 cụm khớp y hệt ảnh DB của bạn: ① Trên-Giữa · ② Giữa · ③ Trái-Dưới · ④ Dưới-Giữa · ⑤ Phải (Tiền bạc khóa RESTRICT!).&lt;/font&gt;" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacingLeft=18;spacingRight=18;fillColor=#1e293b;strokeColor=#38bdf8;strokeWidth=2;fontColor=#f8fafc;fontSize=14;fontFamily=Helvetica;shadow=0;" vertex="1" parent="1">
+          <mxGeometry x="40" y="20" width="1820" height="62" as="geometry" />
+        </mxCell>
+        <UserObject id="t2_c1" label="&lt;b style='font-size:12px;'&gt;① CỤM TRÊN-GIỮA: Tài Khoản &amp; Môn Học (4 bảng — MVP)&lt;/b&gt;&lt;br/&gt;&amp;bull; users (bảng gốc mọi thứ) ──► user_devices (điện thoại nhận Push)&lt;br/&gt;&amp;bull; users ──► subjects (môn học) ──► subject_keywords (từ điển mớm AI)&lt;br/&gt;&lt;font color='#94a3b8' style='font-size:10px;'&gt;&lt;b&gt;Gom theo Miền nghiệp vụ + Giai đoạn MVP · Bài 2.2&lt;/b&gt;&lt;/font&gt;" link="https://ngkhang302.github.io/system-design-roadmap/#lesson/c2_2">
+          <mxCell style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=14;spacingRight=14;spacingTop=10;spacingBottom=10;fillColor=#133326;strokeColor=#22c55e;strokeWidth=2;fontColor=#f0fdf4;fontSize=11;fontFamily=Helvetica;shadow=0;" vertex="1" parent="1">
+            <mxGeometry x="420" y="118" width="920" height="150" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject id="t2_c2" label="&lt;b style='font-size:12px;'&gt;② CỤM GIỮA: Trái Tim Ghi Âm &amp; 4 Tab AI — Index + Cache + ACID (6 bảng — MVP)&lt;/b&gt;&lt;br/&gt;&amp;bull; recordings (audio_url trỏ MinIO + ENUM 5 trạng thái + Index subject_id/status).&lt;br/&gt;&amp;bull; Khi AI chạy xong → mở ĐÚNG 1 ACID TRANSACTION ghi trọn 4 bảng con cùng lúc:&lt;br/&gt;&amp;bull; 1) transcript_lines (DECIMAL giây + Index) ──► transcript_reports (báo sai)&lt;br/&gt;&amp;bull; 2) ai_outputs (1–1 UNIQUE: Tóm tắt + Mindmap JSONB) · recording_questions · flagged_segments&lt;br/&gt;&lt;font color='#94a3b8' style='font-size:10px;'&gt;&lt;b&gt;Click → Học Bài 2.4 (Index, Cache, ACID &amp; Migration)&lt;/b&gt;&lt;/font&gt;" link="https://ngkhang302.github.io/system-design-roadmap/#lesson/c2_4">
+          <mxCell style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=14;spacingRight=14;spacingTop=10;spacingBottom=10;fillColor=#172e4a;strokeColor=#38bdf8;strokeWidth=1.8;fontColor=#f1f5f9;fontSize=11;fontFamily=Helvetica;shadow=0;" vertex="1" parent="1">
+            <mxGeometry x="40" y="330" width="1300" height="220" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject id="t2_c3" label="&lt;b style='font-size:12px;'&gt;③ CỤM TRÁI-DƯỚI: Slide PDF &amp; Cú Pháp DBML (2 bảng — GĐ 2)&lt;/b&gt;&lt;br/&gt;&amp;bull; slides ──► slide_pages (nối Ref: slide_pages.slide_id &gt; slides.id).&lt;br/&gt;&amp;bull; Gõ 5 khối DBML (Enum · Table · indexes · Ref · TableGroup) trên dbdiagram.io!&lt;br/&gt;&lt;font color='#94a3b8' style='font-size:10px;'&gt;&lt;b&gt;Click → Học Bài 2.3 (Cú pháp DBML chuẩn dbdiagram)&lt;/b&gt;&lt;/font&gt;" link="https://ngkhang302.github.io/system-design-roadmap/#lesson/c2_3">
+          <mxCell style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=14;spacingRight=14;spacingTop=10;spacingBottom=10;fillColor=#123338;strokeColor=#06b6d4;strokeWidth=1.8;fontColor=#ecfeff;fontSize=11;fontFamily=Helvetica;shadow=0;" vertex="1" parent="1">
+            <mxGeometry x="40" y="610" width="540" height="155" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject id="t2_c4" label="&lt;b style='font-size:12px;'&gt;④ CỤM DƯỚI-GIỮA: Thi Thử AI &amp; Kiểu Dữ Liệu / Chuẩn Hóa 1NF–3NF (4 bảng — GĐ 3)&lt;/b&gt;&lt;br/&gt;&amp;bull; exams ──► exam_questions (JSONB) · exam_results ──► question_responses.&lt;br/&gt;&amp;bull; Chọn đúng kiểu: uuid · integer tiền (cấm float!) · decimal giây · enum · timestamptz!&lt;br/&gt;&lt;font color='#94a3b8' style='font-size:10px;'&gt;&lt;b&gt;Click → Học Bài 2.1 (Kiểu dữ liệu, 1NF–3NF &amp; JSONB)&lt;/b&gt;&lt;/font&gt;" link="https://ngkhang302.github.io/system-design-roadmap/#lesson/c2_1">
+          <mxCell style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=14;spacingRight=14;spacingTop=10;spacingBottom=10;fillColor=#2c1842;strokeColor=#c084fc;strokeWidth=2;fontColor=#faf5ff;fontSize=11;fontFamily=Helvetica;shadow=0;" vertex="1" parent="1">
+            <mxGeometry x="620" y="610" width="720" height="155" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject id="t2_c5" label="&lt;b style='font-size:12px;'&gt;⑤ CỤM PHẢI: Tiền Bạc &amp; Gói VIP (3 bảng — GĐ 4)&lt;/b&gt;&lt;br/&gt;&amp;bull; orders (hóa đơn MoMo/VNPay — tiền integer, CẤM float!)&lt;br/&gt;&amp;bull; ──(1–1 dấu -)──► subscriptions (gói VIP: active / canceled)&lt;br/&gt;&amp;bull; ──(1–N dấu &gt;)──► subscription_members (bảng trung gian ≤4 bạn)&lt;br/&gt;&amp;bull; ⚠️ LUẬT SẮT: [delete: restrict] — CẤM xóa User làm mất sổ tiền!&lt;br/&gt;&lt;font color='#94a3b8' style='font-size:10px;'&gt;&lt;b&gt;Bài học dùng CASCADE · Tiền dùng RESTRICT! · Bài 2.2&lt;/b&gt;&lt;/font&gt;" link="https://ngkhang302.github.io/system-design-roadmap/#lesson/c2_2">
+          <mxCell style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=14;spacingRight=14;spacingTop=10;spacingBottom=10;fillColor=#382610;strokeColor=#f59e0b;strokeWidth=1.8;fontColor=#fef3c7;fontSize=11;fontFamily=Helvetica;shadow=0;" vertex="1" parent="1">
+            <mxGeometry x="1410" y="118" width="450" height="647" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject id="t2_tip" label="&lt;b style='font-size:12px;'&gt;💡 3 LUẬT VÀNG ĐỂ TỰ CHIA NHÓM DB &amp; VIẾT DBML BẤT KỲ DỰ ÁN NÀO&lt;/b&gt;&lt;br/&gt;&amp;bull; 1. Gạch chân Danh từ → thành Table. Gặp 1-N tách bảng con (Ref: con.fk &gt; cha.id); gặp 1-1 thêm [unique] (dấu -); gặp N-N đẻ bảng trung gian.&lt;br/&gt;&amp;bull; 2. Gom bảng thành Cụm (TableGroup) theo Miền nghiệp vụ + Giai đoạn ra mắt (MVP ở Giữa/Trên · GĐ sau ở Dưới · Tiền bạc tách riêng bên Phải khóa RESTRICT!).&lt;br/&gt;&amp;bull; 3. Mở Bài 2.3 lấy mẫu DBML dán thử vào dbdiagram.io/d, sau đó đối chiếu với Tab 02. DB Toàn Cảnh trong Bản Chốt!&lt;br/&gt;&lt;font color='#94a3b8' style='font-size:10px;'&gt;&lt;b&gt;Mẹo học &amp; tự vẽ lại&lt;/b&gt;&lt;/font&gt;" link="https://ngkhang302.github.io/system-design-roadmap/#lesson/c2_lab">
+          <mxCell style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=14;spacingRight=14;spacingTop=10;spacingBottom=10;fillColor=#2b2314;strokeColor=#eab308;strokeWidth=1.8;fontColor=#fefce8;fontSize=11;fontFamily=Helvetica;shadow=0;" vertex="1" parent="1">
+            <mxGeometry x="40" y="800" width="1820" height="150" as="geometry" />
+          </mxCell>
+        </UserObject>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="study_ch3" name="Ch.3 — Hàng Đợi 202 &amp; Cứu Hộ">
+    <mxGraphModel dx="1880" dy="1020" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1880" pageHeight="1020" background="#181818" gridColor="#262626" adaptiveColors="none" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="t3_z1" value="PHẦN A: MÔ HÌNH QUÁN TRÀ SỮA — TẠI SAO KHÔNG ĐỨNG CHỜ AI CHẠY? (BÀI 3.1 &amp; 3.2)" style="rounded=1;arcSize=4;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=16;spacingTop=10;fillColor=#1e222a;strokeColor=#475569;strokeWidth=1.5;dashed=1;dashPattern=6 4;fontColor=#94a3b8;fontSize=12;fontStyle=1;fontFamily=Helvetica;shadow=0;" vertex="1" parent="1">
+          <mxGeometry x="40" y="108" width="1800" height="270" as="geometry" />
+        </mxCell>
+        <mxCell id="t3_z2" value="PHẦN B: VÒNG ĐỜI 5 TRẠNG THÁI, BẤM THỬ LẠI &amp; CRON CỨU HỘ TRÊN VPS (BÀI 3.3)" style="rounded=1;arcSize=4;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=16;spacingTop=10;fillColor=#1e222a;strokeColor=#475569;strokeWidth=1.5;dashed=1;dashPattern=6 4;fontColor=#94a3b8;fontSize=12;fontStyle=1;fontFamily=Helvetica;shadow=0;" vertex="1" parent="1">
+          <mxGeometry x="40" y="412" width="1800" height="385" as="geometry" />
+        </mxCell>
+        <mxCell id="t3_e1" value="Upload → 202" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#38bdf8;strokeWidth=1.8;endArrow=classic;endFill=1;fontColor=#f8fafc;fontSize=10;fontStyle=1;fontFamily=Helvetica;labelBackgroundColor=#181818;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="t3_a" target="t3_b">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="t3_e2" value="LPUSH JSON" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#eab308;strokeWidth=1.8;endArrow=classic;endFill=1;fontColor=#f8fafc;fontSize=10;fontStyle=1;fontFamily=Helvetica;labelBackgroundColor=#181818;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="t3_b" target="t3_c">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="t3_e3" value="BRPOP" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#c084fc;strokeWidth=1.8;endArrow=classic;endFill=1;fontColor=#f8fafc;fontSize=10;fontStyle=1;fontFamily=Helvetica;labelBackgroundColor=#181818;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="t3_c" target="t3_d">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="t3_se1" value="Xong MinIO" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#38bdf8;strokeWidth=1.8;endArrow=classic;endFill=1;fontColor=#f8fafc;fontSize=10;fontStyle=1;fontFamily=Helvetica;labelBackgroundColor=#181818;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="t3_s1" target="t3_s2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="t3_se2" value="BRPOP" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#eab308;strokeWidth=1.8;endArrow=classic;endFill=1;fontColor=#f8fafc;fontSize=10;fontStyle=1;fontFamily=Helvetica;labelBackgroundColor=#181818;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="t3_s2" target="t3_s3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="t3_se3" value="OK" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#22c55e;strokeWidth=1.8;endArrow=classic;endFill=1;fontColor=#f8fafc;fontSize=10;fontStyle=1;fontFamily=Helvetica;labelBackgroundColor=#181818;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="t3_s3" target="t3_s4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="t3_se_fail" value="Lỗi AI / File hỏng" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#ef4444;strokeWidth=1.8;endArrow=classic;endFill=1;fontColor=#f8fafc;fontSize=10;fontStyle=1;fontFamily=Helvetica;labelBackgroundColor=#181818;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.35;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="t3_s3" target="t3_s5">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="925" y="482" />
+              <mxPoint x="1615" y="482" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="t3_se_retry" value="Bấm [Thử lại] → queued" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#38bdf8;strokeWidth=1.8;endArrow=classic;endFill=1;fontColor=#f8fafc;fontSize=10;fontStyle=1;fontFamily=Helvetica;labelBackgroundColor=#181818;dashed=1;dashPattern=6 4;exitX=0.65;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="t3_s5" target="t3_s2">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1705" y="452" />
+              <mxPoint x="560" y="452" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="t3_se4" value="Cúp điện &gt;15p!" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#ef4444;strokeWidth=1.8;endArrow=classic;endFill=1;fontColor=#f8fafc;fontSize=10;fontStyle=1;fontFamily=Helvetica;labelBackgroundColor=#181818;dashed=1;dashPattern=6 4;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.36;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="t3_s3" target="t3_cron">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="t3_se5" value="Kéo về failed" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#f59e0b;strokeWidth=1.8;endArrow=classic;endFill=1;fontColor=#f8fafc;fontSize=10;fontStyle=1;fontFamily=Helvetica;labelBackgroundColor=#181818;exitX=0.89;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="t3_cron" target="t3_s5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="study_ch3_ban" value="&lt;b style='font-size:15px;'&gt;CHƯƠNG 3 (BẢN GIẢNG) — BÍ QUYẾT QUÁN TRÀ SỮA: NỘP BÀI 90P TRẢ LỜI &lt; 1 GIÂY &amp; CÚP ĐIỆN KHÔNG CHẾT!&lt;/b&gt;&lt;br/&gt;&lt;font color='#94a3b8' style='font-size:11px;'&gt;Nửa trên: Tách Quầy Thu Ngân (FastAPI) khỏi Bếp (GPU Worker). Nửa dưới: 5 trạng thái khóa chặt + Cron trên VPS tự cứu hộ khi cúp điện.&lt;/font&gt;" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacingLeft=18;spacingRight=18;fillColor=#1e293b;strokeColor=#38bdf8;strokeWidth=2;fontColor=#f8fafc;fontSize=14;fontFamily=Helvetica;shadow=0;" vertex="1" parent="1">
+          <mxGeometry x="40" y="20" width="1800" height="62" as="geometry" />
+        </mxCell>
+        <UserObject id="t3_a" label="&lt;b style='font-size:12px;'&gt;① Khách gọi món (App)&lt;/b&gt;&lt;br/&gt;&amp;bull; Gửi file .m4a (15MB).&lt;br/&gt;&amp;bull; Nhận giấy hẹn HTTP 202 (&lt;1s) rồi tắt máy đi ăn trưa!&lt;br/&gt;&lt;font color='#94a3b8' style='font-size:10px;'&gt;&lt;b&gt;Bài 3.1&lt;/b&gt;&lt;/font&gt;" link="https://ngkhang302.github.io/system-design-roadmap/#lesson/c3_1">
+          <mxCell style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=14;spacingRight=14;spacingTop=10;spacingBottom=10;fillColor=#172e4a;strokeColor=#38bdf8;strokeWidth=1.8;fontColor=#f1f5f9;fontSize=11;fontFamily=Helvetica;shadow=0;" vertex="1" parent="1">
+            <mxGeometry x="70" y="152" width="360" height="195" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject id="t3_b" label="&lt;b style='font-size:12px;'&gt;② Thu ngân (FastAPI)&lt;/b&gt;&lt;br/&gt;&amp;bull; Cất file vào MinIO.&lt;br/&gt;&amp;bull; Kẹp tờ phiếu JSON bé xíu vào Redis (LPUSH) → trả 202 ngay!&lt;br/&gt;&lt;font color='#94a3b8' style='font-size:10px;'&gt;&lt;b&gt;KHÔNG nhét 15MB vào Redis!&lt;/b&gt;&lt;/font&gt;" link="https://ngkhang302.github.io/system-design-roadmap/#lesson/c3_1">
+          <mxCell style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=14;spacingRight=14;spacingTop=10;spacingBottom=10;fillColor=#133326;strokeColor=#22c55e;strokeWidth=2;fontColor=#f0fdf4;fontSize=11;fontFamily=Helvetica;shadow=0;" vertex="1" parent="1">
+            <mxGeometry x="510" y="152" width="390" height="195" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject id="t3_c" label="&lt;b style='font-size:12px;'&gt;③ Thanh kẹp bill (Redis AOF)&lt;/b&gt;&lt;br/&gt;&amp;bull; Giữ thứ tự 100 đơn chờ.&lt;br/&gt;&amp;bull; Bật ghi đĩa AOF: cúp điện cũng không bay mất đơn!&lt;br/&gt;&lt;font color='#94a3b8' style='font-size:10px;'&gt;&lt;b&gt;LPUSH → BRPOP&lt;/b&gt;&lt;/font&gt;" link="https://ngkhang302.github.io/system-design-roadmap/#lesson/c3_1">
+          <mxCell style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=14;spacingRight=14;spacingTop=10;spacingBottom=10;fillColor=#2b2314;strokeColor=#eab308;strokeWidth=1.8;fontColor=#fefce8;fontSize=11;fontFamily=Helvetica;shadow=0;" vertex="1" parent="1">
+            <mxGeometry x="980" y="152" width="380" height="195" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject id="t3_d" label="&lt;b style='font-size:12px;'&gt;④ Bếp (Worker) → Chuông FCM&lt;/b&gt;&lt;br/&gt;&amp;bull; Bốc 1 đơn/lần (BRPOP) chạy AI.&lt;br/&gt;&amp;bull; Lưu ACID 4 bảng → Rung chuông FCM gọi khách quay lại mở 4 Tab!&lt;br/&gt;&lt;font color='#94a3b8' style='font-size:10px;'&gt;&lt;b&gt;Bài 3.2 (FCM + Presigned URL)&lt;/b&gt;&lt;/font&gt;" link="https://ngkhang302.github.io/system-design-roadmap/#lesson/c3_2">
+          <mxCell style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=14;spacingRight=14;spacingTop=10;spacingBottom=10;fillColor=#2c1842;strokeColor=#c084fc;strokeWidth=2;fontColor=#faf5ff;fontSize=11;fontFamily=Helvetica;shadow=0;" vertex="1" parent="1">
+            <mxGeometry x="1440" y="152" width="370" height="195" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject id="t3_s1" label="&lt;b style='font-size:12px;'&gt;1. uploading&lt;/b&gt;&lt;br/&gt;&amp;bull; Đang đẩy file lên MinIO.&lt;br/&gt;&lt;font color='#94a3b8' style='font-size:10px;'&gt;&lt;b&gt;Bắt đầu&lt;/b&gt;&lt;/font&gt;" link="https://ngkhang302.github.io/system-design-roadmap/#lesson/c3_3">
+          <mxCell style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=14;spacingRight=14;spacingTop=10;spacingBottom=10;fillColor=#172e4a;strokeColor=#38bdf8;strokeWidth=1.8;fontColor=#f1f5f9;fontSize=11;fontFamily=Helvetica;shadow=0;" vertex="1" parent="1">
+            <mxGeometry x="70" y="520" width="270" height="120" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject id="t3_s2" label="&lt;b style='font-size:12px;'&gt;2. queued&lt;/b&gt;&lt;br/&gt;&amp;bull; File an toàn trên MinIO.&lt;br/&gt;&amp;bull; Phiếu đã vào Redis.&lt;br/&gt;&lt;font color='#94a3b8' style='font-size:10px;'&gt;&lt;b&gt;Chờ GPU&lt;/b&gt;&lt;/font&gt;" link="https://ngkhang302.github.io/system-design-roadmap/#lesson/c3_3">
+          <mxCell style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=14;spacingRight=14;spacingTop=10;spacingBottom=10;fillColor=#2b2314;strokeColor=#eab308;strokeWidth=1.8;fontColor=#fefce8;fontSize=11;fontFamily=Helvetica;shadow=0;" vertex="1" parent="1">
+            <mxGeometry x="420" y="520" width="280" height="120" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject id="t3_s3" label="&lt;b style='font-size:12px;'&gt;3. processing&lt;/b&gt;&lt;br/&gt;&amp;bull; GPU đang chạy 4 Trạm AI.&lt;br/&gt;&lt;font color='#94a3b8' style='font-size:10px;'&gt;&lt;b&gt;Đang xử lý&lt;/b&gt;&lt;/font&gt;" link="https://ngkhang302.github.io/system-design-roadmap/#lesson/c3_3">
+          <mxCell style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=14;spacingRight=14;spacingTop=10;spacingBottom=10;fillColor=#2c1842;strokeColor=#c084fc;strokeWidth=2;fontColor=#faf5ff;fontSize=11;fontFamily=Helvetica;shadow=0;" vertex="1" parent="1">
+            <mxGeometry x="780" y="520" width="290" height="120" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject id="t3_s4" label="&lt;b style='font-size:12px;'&gt;4A. done (Đích)&lt;/b&gt;&lt;br/&gt;&amp;bull; ACID 4 bảng thành công!&lt;br/&gt;&amp;bull; Bắn FCM mở 4 Tab.&lt;br/&gt;&lt;font color='#94a3b8' style='font-size:10px;'&gt;&lt;b&gt;Thành công&lt;/b&gt;&lt;/font&gt;" link="https://ngkhang302.github.io/system-design-roadmap/#lesson/c3_3">
+          <mxCell style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=14;spacingRight=14;spacingTop=10;spacingBottom=10;fillColor=#133326;strokeColor=#22c55e;strokeWidth=2;fontColor=#f0fdf4;fontSize=11;fontFamily=Helvetica;shadow=0;" vertex="1" parent="1">
+            <mxGeometry x="1160" y="520" width="290" height="120" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject id="t3_s5" label="&lt;b style='font-size:12px;'&gt;4B. failed (Hạ cánh an toàn)&lt;/b&gt;&lt;br/&gt;&amp;bull; Lỗi / Cúp điện đều về đây.&lt;br/&gt;&amp;bull; ROLLBACK sạch — KHÔNG treo mãi!&lt;br/&gt;&lt;font color='#94a3b8' style='font-size:10px;'&gt;&lt;b&gt;Bấm [Thử lại] về queued&lt;/b&gt;&lt;/font&gt;" link="https://ngkhang302.github.io/system-design-roadmap/#lesson/c3_3">
+          <mxCell style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=14;spacingRight=14;spacingTop=10;spacingBottom=10;fillColor=#3b161b;strokeColor=#ef4444;strokeWidth=2;fontColor=#fef2f2;fontSize=11;fontFamily=Helvetica;shadow=0;" vertex="1" parent="1">
+            <mxGeometry x="1510" y="520" width="300" height="120" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject id="t3_cron" label="&lt;b style='font-size:12px;'&gt;🚑 ĐỘI CỨU HỘ CHẠY TRÊN VPS 24/7 (ghiam_scheduler — 5 phút/lần): Thấy bài nào kẹt 'processing' &gt; 15 phút (máy GPU nhà cúp điện!) → kéo về 'failed'!&lt;/b&gt;&lt;br/&gt;&amp;bull; Sinh viên bấm [Thử lại] chỉ đẩy lại phiếu Redis về trạng thái queued (file đã có sẵn trên MinIO — KHÔNG phải upload lại 15MB!).&lt;br/&gt;&lt;font color='#94a3b8' style='font-size:10px;'&gt;&lt;b&gt;Click → Học Bài 3.3 (State Machine &amp; Cron Rescue)&lt;/b&gt;&lt;/font&gt;" link="https://ngkhang302.github.io/system-design-roadmap/#lesson/c3_3">
+          <mxCell style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=14;spacingRight=14;spacingTop=10;spacingBottom=10;fillColor=#382610;strokeColor=#f59e0b;strokeWidth=1.8;fontColor=#fef3c7;fontSize=11;fontFamily=Helvetica;shadow=0;" vertex="1" parent="1">
+            <mxGeometry x="420" y="680" width="1390" height="92" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject id="t3_tip" label="&lt;b style='font-size:12px;'&gt;💡 KHI NÀO CẦN VẼ SƠ ĐỒ KIỂU CHƯƠNG 3?&lt;/b&gt;&lt;br/&gt;&amp;bull; Bất kỳ việc gì máy chạy lâu hơn 3 giây (AI, xuất video, gửi 1.000 mail) → BẮT BUỘC vẽ Queue (202) + State Machine + Cron Rescue (đặt trên VPS 24/7)!&lt;br/&gt;&amp;bull; Bài tập Ch.3: Tự vẽ lại Tab 03a (12 bước) và Tab 04 (5 trạng thái + lỗi trực tiếp + nút Thử lại + Cron Rescue) rồi so với Bản Chốt!&lt;br/&gt;&lt;font color='#94a3b8' style='font-size:10px;'&gt;&lt;b&gt;Mẹo học &amp; tự vẽ lại&lt;/b&gt;&lt;/font&gt;" link="https://ngkhang302.github.io/system-design-roadmap/#lesson/c3_lab">
+          <mxCell style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=14;spacingRight=14;spacingTop=10;spacingBottom=10;fillColor=#2b2314;strokeColor=#eab308;strokeWidth=1.8;fontColor=#fefce8;fontSize=11;fontFamily=Helvetica;shadow=0;" vertex="1" parent="1">
+            <mxGeometry x="40" y="825" width="1800" height="128" as="geometry" />
+          </mxCell>
+        </UserObject>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="study_ch4" name="Ch.4 — 4 Lớp Khiên &amp; Offline">
+    <mxGraphModel dx="1880" dy="990" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1880" pageHeight="990" background="#181818" gridColor="#262626" adaptiveColors="none" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="t4_z1" value="4 LỚP KHIÊN BẢO VỆ HỆ THỐNG (BÀI 4.1, 4.2, 4.3)" style="rounded=1;arcSize=4;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=16;spacingTop=10;fillColor=#1e222a;strokeColor=#475569;strokeWidth=1.5;dashed=1;dashPattern=6 4;fontColor=#94a3b8;fontSize=12;fontStyle=1;fontFamily=Helvetica;shadow=0;" vertex="1" parent="1">
+          <mxGeometry x="40" y="108" width="1800" height="330" as="geometry" />
+        </mxCell>
+        <mxCell id="t4_z2" value="LUẬT RẼ NHÁNH KHI RỚT 4G GIẢNG ĐƯỜNG (FLOWCHART HÌNH THOI — TAB 07)" style="rounded=1;arcSize=4;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=16;spacingTop=10;fillColor=#1e222a;strokeColor=#475569;strokeWidth=1.5;dashed=1;dashPattern=6 4;fontColor=#94a3b8;fontSize=12;fontStyle=1;fontFamily=Helvetica;shadow=0;" vertex="1" parent="1">
+          <mxGeometry x="40" y="475" width="1800" height="305" as="geometry" />
+        </mxCell>
+        <mxCell id="t4_e1" value="Sạch spam" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#f59e0b;strokeWidth=1.8;endArrow=classic;endFill=1;fontColor=#f8fafc;fontSize=10;fontStyle=1;fontFamily=Helvetica;labelBackgroundColor=#181818;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="t4_k1" target="t4_k2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="t4_e2" value="Đúng người" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#38bdf8;strokeWidth=1.8;endArrow=classic;endFill=1;fontColor=#f8fafc;fontSize=10;fontStyle=1;fontFamily=Helvetica;labelBackgroundColor=#181818;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="t4_k2" target="t4_k3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="t4_e3" value="Đúng chủ" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#22c55e;strokeWidth=1.8;endArrow=classic;endFill=1;fontColor=#f8fafc;fontSize=10;fontStyle=1;fontFamily=Helvetica;labelBackgroundColor=#181818;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="t4_k3" target="t4_k4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="t4_oe1" value="Kiểm tra" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#38bdf8;strokeWidth=1.8;endArrow=classic;endFill=1;fontColor=#f8fafc;fontSize=10;fontStyle=1;fontFamily=Helvetica;labelBackgroundColor=#181818;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="t4_o1" target="t4_d1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="t4_oe2" value="KHÔNG" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#ef4444;strokeWidth=1.8;endArrow=classic;endFill=1;fontColor=#f8fafc;fontSize=10;fontStyle=1;fontFamily=Helvetica;labelBackgroundColor=#181818;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="t4_d1" target="t4_o2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="t4_oe_yes" value="CÓ MẠNG NGAY" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#22c55e;strokeWidth=1.8;endArrow=classic;endFill=1;fontColor=#f8fafc;fontSize=10;fontStyle=1;fontFamily=Helvetica;labelBackgroundColor=#181818;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="t4_d1" target="t4_o3">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="575" y="535" />
+              <mxPoint x="1575" y="535" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="t4_oe3" value="Có mạng lại!" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#22c55e;strokeWidth=1.8;endArrow=classic;endFill=1;fontColor=#f8fafc;fontSize=10;fontStyle=1;fontFamily=Helvetica;labelBackgroundColor=#181818;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="t4_o2" target="t4_o3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="study_ch4_ban" value="&lt;b style='font-size:15px;'&gt;CHƯƠNG 4 (BẢN GIẢNG) — 4 LỚP KHIÊN CHỐNG HACK TÀI KHOẢN / TIỀN BẠC &amp; RẼ NHÁNH MẤT MẠNG&lt;/b&gt;&lt;br/&gt;&lt;font color='#94a3b8' style='font-size:11px;'&gt;Đọc từ trái sang phải: 1 yêu cầu phải vượt qua ĐỦ 4 lớp khiên mới được chạm vào dữ liệu hoặc mở khóa gói VIP 149k!&lt;/font&gt;" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacingLeft=18;spacingRight=18;fillColor=#1e293b;strokeColor=#38bdf8;strokeWidth=2;fontColor=#f8fafc;fontSize=14;fontFamily=Helvetica;shadow=0;" vertex="1" parent="1">
+          <mxGeometry x="40" y="20" width="1800" height="62" as="geometry" />
+        </mxCell>
+        <UserObject id="t4_k1" label="&lt;b style='font-size:12px;'&gt;🛡️ Khiên 1: Rate Limit (429)&lt;/b&gt;&lt;br/&gt;&amp;bull; Chặn bot spam theo IP ở Nginx &amp; theo tài khoản Free ở Redis.&lt;br/&gt;&amp;bull; Bảo vệ VPS và ví tiền API AI không bị đốt sạch!&lt;br/&gt;&lt;font color='#94a3b8' style='font-size:10px;'&gt;&lt;b&gt;Vượt ngưỡng → Đá HTTP 429 · Bài 4.3&lt;/b&gt;&lt;/font&gt;" link="https://ngkhang302.github.io/system-design-roadmap/#lesson/c4_3">
+          <mxCell style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=14;spacingRight=14;spacingTop=10;spacingBottom=10;fillColor=#382610;strokeColor=#f59e0b;strokeWidth=1.8;fontColor=#fef3c7;fontSize=11;fontFamily=Helvetica;shadow=0;" vertex="1" parent="1">
+            <mxGeometry x="70" y="152" width="400" height="250" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject id="t4_k2" label="&lt;b style='font-size:12px;'&gt;🪪 Khiên 2: Argon2 + JWT (401)&lt;/b&gt;&lt;br/&gt;&amp;bull; Mật khẩu băm 1 chiều Argon2 (lộ DB cũng bó tay).&lt;br/&gt;&amp;bull; Cấp thẻ JWT ký bằng SECRET_KEY → sửa 1 chữ hỏng chữ ký ngay!&lt;br/&gt;&amp;bull; Cất vào SecureStore điện thoại.&lt;br/&gt;&lt;font color='#94a3b8' style='font-size:10px;'&gt;&lt;b&gt;Sai/hết hạn thẻ → Đá HTTP 401 · Bài 4.1&lt;/b&gt;&lt;/font&gt;" link="https://ngkhang302.github.io/system-design-roadmap/#lesson/c4_1">
+          <mxCell style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=14;spacingRight=14;spacingTop=10;spacingBottom=10;fillColor=#172e4a;strokeColor=#38bdf8;strokeWidth=1.8;fontColor=#f1f5f9;fontSize=11;fontFamily=Helvetica;shadow=0;" vertex="1" parent="1">
+            <mxGeometry x="520" y="152" width="400" height="250" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject id="t4_k3" label="&lt;b style='font-size:12px;'&gt;🔒 Khiên 3: Chống IDOR (403)&lt;/b&gt;&lt;br/&gt;&amp;bull; Có JWT đúng mới biết 'bạn là SV A', chưa chắc bài #99 của bạn!&lt;br/&gt;&amp;bull; Mọi câu SQL &amp; Presigned URL BẮT BUỘC kẹp:&lt;br/&gt;&amp;bull; WHERE id = $1 AND user_id = jwt.id&lt;br/&gt;&lt;font color='#94a3b8' style='font-size:10px;'&gt;&lt;b&gt;Không phải chủ → Đá 403/404 · Bài 4.2&lt;/b&gt;&lt;/font&gt;" link="https://ngkhang302.github.io/system-design-roadmap/#lesson/c4_2">
+          <mxCell style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=14;spacingRight=14;spacingTop=10;spacingBottom=10;fillColor=#133326;strokeColor=#22c55e;strokeWidth=2;fontColor=#f0fdf4;fontSize=11;fontFamily=Helvetica;shadow=0;" vertex="1" parent="1">
+            <mxGeometry x="970" y="152" width="400" height="250" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject id="t4_k4" label="&lt;b style='font-size:12px;'&gt;💰 Khiên 4: HMAC + Idempotent&lt;/b&gt;&lt;br/&gt;&amp;bull; Giá 149k lấy trên Server (cấm tin App!).&lt;br/&gt;&amp;bull; Webhook MoMo bắt buộc khớp chữ ký HMAC-SHA256 (sai → đá 400).&lt;br/&gt;&amp;bull; UPDATE ... WHERE status='pending' → bắn trùng 3 lần vẫn chỉ cộng 1 lần VIP!&lt;br/&gt;&lt;font color='#94a3b8' style='font-size:10px;'&gt;&lt;b&gt;Chống hack VIP &amp; chống đúp · Bài 4.3&lt;/b&gt;&lt;/font&gt;" link="https://ngkhang302.github.io/system-design-roadmap/#lesson/c4_3">
+          <mxCell style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=14;spacingRight=14;spacingTop=10;spacingBottom=10;fillColor=#3b161b;strokeColor=#ef4444;strokeWidth=2;fontColor=#fef2f2;fontSize=11;fontFamily=Helvetica;shadow=0;" vertex="1" parent="1">
+            <mxGeometry x="1420" y="152" width="390" height="250" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject id="t4_o1" label="&lt;b style='font-size:12px;'&gt;Bấm Dừng Ghi Âm&lt;/b&gt;&lt;br/&gt;&amp;bull; Nén .m4a + Gắn UUID chống trùng&lt;br/&gt;&lt;font color='#94a3b8' style='font-size:10px;'&gt;&lt;b&gt;Trên điện thoại&lt;/b&gt;&lt;/font&gt;" link="https://ngkhang302.github.io/system-design-roadmap/#lesson/c4_3">
+          <mxCell style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=14;spacingRight=14;spacingTop=10;spacingBottom=10;fillColor=#172e4a;strokeColor=#38bdf8;strokeWidth=1.8;fontColor=#f1f5f9;fontSize=11;fontFamily=Helvetica;shadow=0;" vertex="1" parent="1">
+            <mxGeometry x="70" y="595" width="310" height="125" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject id="t4_d1" label="Giảng đường&lt;br/&gt;có 4G/Wi-Fi?" link="https://ngkhang302.github.io/system-design-roadmap/#lesson/c4_3">
+          <mxCell style="rhombus;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#3b2312;strokeColor=#f97316;strokeWidth=2;fontColor=#ffedd5;fontSize=11;fontStyle=1;fontFamily=Helvetica;shadow=0;" vertex="1" parent="1">
+            <mxGeometry x="480" y="590" width="190" height="135" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject id="t4_o2" label="&lt;b style='font-size:12px;'&gt;KHÔNG CÓ MẠNG → Lưu SQLite Máy&lt;/b&gt;&lt;br/&gt;&amp;bull; Cất an toàn trong điện thoại.&lt;br/&gt;&amp;bull; Tự lắng nghe mạng — vừa có Wi-Fi là đẩy bù!&lt;br/&gt;&lt;font color='#94a3b8' style='font-size:10px;'&gt;&lt;b&gt;Không bao giờ mất bài!&lt;/b&gt;&lt;/font&gt;" link="https://ngkhang302.github.io/system-design-roadmap/#lesson/c4_3">
+          <mxCell style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=14;spacingRight=14;spacingTop=10;spacingBottom=10;fillColor=#2b2314;strokeColor=#eab308;strokeWidth=1.8;fontColor=#fefce8;fontSize=11;fontFamily=Helvetica;shadow=0;" vertex="1" parent="1">
+            <mxGeometry x="780" y="575" width="440" height="165" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject id="t4_o3" label="&lt;b style='font-size:12px;'&gt;CÓ MẠNG → Đẩy Lên Server (HTTP 202)&lt;/b&gt;&lt;br/&gt;&amp;bull; Xác nhận Server đã nhận → mới dọn bản tạm trên máy.&lt;br/&gt;&lt;font color='#94a3b8' style='font-size:10px;'&gt;&lt;b&gt;Idempotent: đẩy lại không tạo bài trùng&lt;/b&gt;&lt;/font&gt;" link="https://ngkhang302.github.io/system-design-roadmap/#lesson/c4_3">
+          <mxCell style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=14;spacingRight=14;spacingTop=10;spacingBottom=10;fillColor=#133326;strokeColor=#22c55e;strokeWidth=2;fontColor=#f0fdf4;fontSize=11;fontFamily=Helvetica;shadow=0;" vertex="1" parent="1">
+            <mxGeometry x="1340" y="575" width="470" height="165" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject id="t4_tip" label="&lt;b style='font-size:12px;'&gt;💡 CÂU HỎI PHỎNG VẤN HAY RỚT NHẤT CỦA CHƯƠNG 4&lt;/b&gt;&lt;br/&gt;&amp;bull; Luôn phân biệt: JWT trả lời 'Bạn là ai?' (401) · Chống IDOR trả lời 'Bài này có phải của bạn không?' (403) · HMAC + WHERE pending bảo vệ Webhook tiền!&lt;br/&gt;&amp;bull; Bài tập Ch.4: Tự vẽ Tab 03b (Auth &amp; Thanh toán VIP) và Tab 07 (Luồng A: Offline SQLite &amp; Luồng B: Chống IDOR + Link Chia Sẻ Web không lộ file âm thanh gốc)!&lt;br/&gt;&lt;font color='#94a3b8' style='font-size:10px;'&gt;&lt;b&gt;Mẹo học &amp; tự vẽ lại&lt;/b&gt;&lt;/font&gt;" link="https://ngkhang302.github.io/system-design-roadmap/#lesson/c4_lab">
+          <mxCell style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=14;spacingRight=14;spacingTop=10;spacingBottom=10;fillColor=#2b2314;strokeColor=#eab308;strokeWidth=1.8;fontColor=#fefce8;fontSize=11;fontFamily=Helvetica;shadow=0;" vertex="1" parent="1">
+            <mxGeometry x="40" y="815" width="1800" height="128" as="geometry" />
+          </mxCell>
+        </UserObject>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="study_ch5" name="Ch.5 — 4 Trạm AI &amp; 8GB VRAM">
+    <mxGraphModel dx="1900" dy="960" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1900" pageHeight="960" background="#181818" gridColor="#262626" adaptiveColors="none" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="t5_z1" value="DÂY CHUYỀN AI WORKFLOW CỐ ĐỊNH 4 TRẠM (NHANH, RẺ, ỔN ĐỊNH HƠN AI AGENT — BÀI 5.1, 5.2, 5.3)" style="rounded=1;arcSize=4;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=16;spacingTop=10;fillColor=#1e222a;strokeColor=#475569;strokeWidth=1.5;dashed=1;dashPattern=6 4;fontColor=#94a3b8;fontSize=12;fontStyle=1;fontFamily=Helvetica;shadow=0;" vertex="1" parent="1">
+          <mxGeometry x="40" y="108" width="1820" height="420" as="geometry" />
+        </mxCell>
+        <mxCell id="t5_z2" value="MỞ RỘNG GĐ 3: TÌM KIẾM NGỮ NGHĨA RAG + VECTOR DB (BÀI 5.3)" style="rounded=1;arcSize=4;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=16;spacingTop=10;fillColor=#1e222a;strokeColor=#475569;strokeWidth=1.5;dashed=1;dashPattern=6 4;fontColor=#94a3b8;fontSize=12;fontStyle=1;fontFamily=Helvetica;shadow=0;" vertex="1" parent="1">
+          <mxGeometry x="40" y="565" width="1820" height="180" as="geometry" />
+        </mxCell>
+        <mxCell id="t5_e1" value="Khúc ≤20s" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#22d3ee;strokeWidth=1.8;endArrow=classic;endFill=1;fontColor=#f8fafc;fontSize=10;fontStyle=1;fontFamily=Helvetica;labelBackgroundColor=#181818;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="t5_1" target="t5_2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="t5_e2" value="Xả 2GB!" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#c084fc;strokeWidth=1.8;endArrow=classic;endFill=1;fontColor=#f8fafc;fontSize=10;fontStyle=1;fontFamily=Helvetica;labelBackgroundColor=#181818;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="t5_2" target="t5_3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="t5_e3" value="Chữ sạch" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#22c55e;strokeWidth=1.8;endArrow=classic;endFill=1;fontColor=#f8fafc;fontSize=10;fontStyle=1;fontFamily=Helvetica;labelBackgroundColor=#181818;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="t5_3" target="t5_4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="t5_re1" value="Nạp Vector" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#06b6d4;strokeWidth=1.8;endArrow=classic;endFill=1;fontColor=#f8fafc;fontSize=10;fontStyle=1;fontFamily=Helvetica;labelBackgroundColor=#181818;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="t5_r1" target="t5_r2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="t5_re2" value="25 đoạn chuẩn" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#22c55e;strokeWidth=1.8;endArrow=classic;endFill=1;fontColor=#f8fafc;fontSize=10;fontStyle=1;fontFamily=Helvetica;labelBackgroundColor=#181818;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="t5_r2" target="t5_r3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="study_ch5_ban" value="&lt;b style='font-size:15px;'&gt;CHƯƠNG 5 (BẢN GIẢNG) — NHÉT 2 MODEL AI NẶNG VÀO 8GB VRAM + CHẶN AI BỊA ĐẶT + ĐO EVAL &amp; CHI PHÍ&lt;/b&gt;&lt;br/&gt;&lt;font color='#94a3b8' style='font-size:11px;'&gt;Đọc từ Trạm 1 → Trạm 4: Thấy rõ vì sao phải chạy tuần tự, xả VRAM bằng Subprocess và ép khuôn Pydantic trước khi ghi DB!&lt;/font&gt;" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacingLeft=18;spacingRight=18;fillColor=#1e293b;strokeColor=#38bdf8;strokeWidth=2;fontColor=#f8fafc;fontSize=14;fontFamily=Helvetica;shadow=0;" vertex="1" parent="1">
+          <mxGeometry x="40" y="20" width="1820" height="62" as="geometry" />
+        </mxCell>
+        <UserObject id="t5_1" label="&lt;b style='font-size:12px;'&gt;Trạm 1: Silero VAD (CPU · 0GB VRAM)&lt;/b&gt;&lt;br/&gt;&amp;bull; Cắt sạch khoảng im lặng, chia khúc ≤ 20 giây.&lt;br/&gt;&amp;bull; Ghi lại Bảng Offset Map (DECIMAL) để tua giây âm thanh KHÔNG bị lệch!&lt;br/&gt;&lt;font color='#94a3b8' style='font-size:10px;'&gt;&lt;b&gt;Đầu ra: Các khúc audio sạch · Bài 5.1&lt;/b&gt;&lt;/font&gt;" link="https://ngkhang302.github.io/system-design-roadmap/#lesson/c5_1">
+          <mxCell style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=14;spacingRight=14;spacingTop=10;spacingBottom=10;fillColor=#123338;strokeColor=#06b6d4;strokeWidth=1.8;fontColor=#ecfeff;fontSize=11;fontFamily=Helvetica;shadow=0;" vertex="1" parent="1">
+            <mxGeometry x="70" y="158" width="390" height="215" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject id="t5_2" label="&lt;b style='font-size:12px;'&gt;Trạm 2: PhoWhisper (2.0GB VRAM)&lt;/b&gt;&lt;br/&gt;&amp;bull; Bóc giọng nói ra chữ + mớm từ điển môn (subject_keywords).&lt;br/&gt;&amp;bull; ⚡ BÍ QUYẾT: Chạy trong SUBPROCESS RIÊNG → xong đóng tiến trình = XẢ SẠCH 100% 2.0GB VRAM!&lt;br/&gt;&lt;font color='#94a3b8' style='font-size:10px;'&gt;&lt;b&gt;Nếu chạy chung tiến trình → CUDA OOM! · Bài 5.1&lt;/b&gt;&lt;/font&gt;" link="https://ngkhang302.github.io/system-design-roadmap/#lesson/c5_1">
+          <mxCell style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=14;spacingRight=14;spacingTop=10;spacingBottom=10;fillColor=#2c1842;strokeColor=#c084fc;strokeWidth=2;fontColor=#faf5ff;fontSize=11;fontFamily=Helvetica;shadow=0;" vertex="1" parent="1">
+            <mxGeometry x="525" y="158" width="415" height="215" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject id="t5_3" label="&lt;b style='font-size:12px;'&gt;Trạm 3: Qwen2.5-7B (5.7GB VRAM)&lt;/b&gt;&lt;br/&gt;&amp;bull; Nhận 8GB trống sạch từ Trạm 2 → nạp bản 4-bit (5.7GB) chạy cực mượt!&lt;br/&gt;&amp;bull; Dọn từ đệm 'à ừm', sửa chính tả tiếng Việt xen Anh, giữ nguyên mốc giây.&lt;br/&gt;&lt;font color='#94a3b8' style='font-size:10px;'&gt;&lt;b&gt;temp = 0.1 (chống bịa chữ) · Bài 5.1&lt;/b&gt;&lt;/font&gt;" link="https://ngkhang302.github.io/system-design-roadmap/#lesson/c5_1">
+          <mxCell style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=14;spacingRight=14;spacingTop=10;spacingBottom=10;fillColor=#2c1842;strokeColor=#c084fc;strokeWidth=2;fontColor=#faf5ff;fontSize=11;fontFamily=Helvetica;shadow=0;" vertex="1" parent="1">
+            <mxGeometry x="1005" y="158" width="395" height="215" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject id="t5_4" label="&lt;b style='font-size:12px;'&gt;Trạm 4: LLM V5 + Chốt Pydantic&lt;/b&gt;&lt;br/&gt;&amp;bull; Cắt khúc ≤ 15p · Chống Prompt Injection · Lọc đoạn ồn (Mức B/C → flagged_segments thay vì bịa!).&lt;br/&gt;&amp;bull; 🛡️ Pydantic kiểm tra đủ 4 đầu ra JSON → mới mở ACID ghi DB + dọn /tmp!&lt;br/&gt;&lt;font color='#94a3b8' style='font-size:10px;'&gt;&lt;b&gt;Đo bằng AI Eval &amp; Cost Budget · Bài 5.2&lt;/b&gt;&lt;/font&gt;" link="https://ngkhang302.github.io/system-design-roadmap/#lesson/c5_2">
+          <mxCell style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=14;spacingRight=14;spacingTop=10;spacingBottom=10;fillColor=#133326;strokeColor=#22c55e;strokeWidth=2;fontColor=#f0fdf4;fontSize=11;fontFamily=Helvetica;shadow=0;" vertex="1" parent="1">
+            <mxGeometry x="1465" y="158" width="365" height="215" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject id="t5_vram" label="&lt;b style='font-size:12px;'&gt;📊 BÀI TOÁN 8GB VRAM:  0GB (VAD) ──► 2.0GB (PhoWhisper) ──[XẢ SẠCH 0GB!]──► 5.7GB (Qwen-7B) ──► API LLM Main  ==&gt;  ĐỈNH CAO NHẤT CHỈ 5.7GB / 8.0GB (KHÔNG BAO GIỜ TRÀN!)&lt;/b&gt;&lt;br/&gt;&amp;bull; Ngân sách thời gian (SLA ≤ 10p): 15s + 2p + 2p + 1p ≈ 5–6 phút (dư 4 phút an toàn!).&lt;br/&gt;&lt;font color='#94a3b8' style='font-size:10px;'&gt;&lt;b&gt;Kiến thức thực chiến ăn điểm tuyệt đối khi phỏng vấn Applied AI Engineer!&lt;/b&gt;&lt;/font&gt;" link="https://ngkhang302.github.io/system-design-roadmap/#lesson/c5_1">
+          <mxCell style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=14;spacingRight=14;spacingTop=10;spacingBottom=10;fillColor=#2b2314;strokeColor=#eab308;strokeWidth=1.8;fontColor=#fefce8;fontSize=11;fontFamily=Helvetica;shadow=0;" vertex="1" parent="1">
+            <mxGeometry x="70" y="415" width="1760" height="88" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject id="t5_r1" label="&lt;b style='font-size:12px;'&gt;15 Buổi Giảng (~150k chữ)&lt;/b&gt;&lt;br/&gt;&amp;bull; Quá dài không nhét hết vào 1 Prompt!&lt;br/&gt;&lt;font color='#94a3b8' style='font-size:10px;'&gt;&lt;b&gt;Nỗi đau ôn thi cuối kỳ&lt;/b&gt;&lt;/font&gt;" link="https://ngkhang302.github.io/system-design-roadmap/#lesson/c5_3">
+          <mxCell style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=14;spacingRight=14;spacingTop=10;spacingBottom=10;fillColor=#172e4a;strokeColor=#38bdf8;strokeWidth=1.8;fontColor=#f1f5f9;fontSize=11;fontFamily=Helvetica;shadow=0;" vertex="1" parent="1">
+            <mxGeometry x="70" y="610" width="470" height="108" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject id="t5_r2" label="&lt;b style='font-size:12px;'&gt;Qdrant Vector DB (Tìm Theo Ý Nghĩa)&lt;/b&gt;&lt;br/&gt;&amp;bull; Đổi đoạn chữ thành Vector số → bốc đúng 25 đoạn trọng tâm!&lt;br/&gt;&lt;font color='#94a3b8' style='font-size:10px;'&gt;&lt;b&gt;Embedding + Semantic Search&lt;/b&gt;&lt;/font&gt;" link="https://ngkhang302.github.io/system-design-roadmap/#lesson/c5_3">
+          <mxCell style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=14;spacingRight=14;spacingTop=10;spacingBottom=10;fillColor=#123338;strokeColor=#06b6d4;strokeWidth=1.8;fontColor=#ecfeff;fontSize=11;fontFamily=Helvetica;shadow=0;" vertex="1" parent="1">
+            <mxGeometry x="670" y="610" width="520" height="108" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject id="t5_r3" label="&lt;b style='font-size:12px;'&gt;LLM Sinh Đề Thi Thử (RAG)&lt;/b&gt;&lt;br/&gt;&amp;bull; Ra 40–60 câu bám sát lời thầy giảng + ghi rõ nguồn buổi học!&lt;br/&gt;&lt;font color='#94a3b8' style='font-size:10px;'&gt;&lt;b&gt;Chống bịa đặt tuyệt đối&lt;/b&gt;&lt;/font&gt;" link="https://ngkhang302.github.io/system-design-roadmap/#lesson/c5_3">
+          <mxCell style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=14;spacingRight=14;spacingTop=10;spacingBottom=10;fillColor=#133326;strokeColor=#22c55e;strokeWidth=2;fontColor=#f0fdf4;fontSize=11;fontFamily=Helvetica;shadow=0;" vertex="1" parent="1">
+            <mxGeometry x="1320" y="610" width="510" height="108" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject id="t5_tip" label="&lt;b style='font-size:12px;'&gt;💡 PHÂN BIỆT WORKFLOW VS AI AGENT (ĐỂ KHÔNG LẠM DỤNG AGENT)&lt;/b&gt;&lt;br/&gt;&amp;bull; Việc đã rõ từng bước (như 4 Trạm trên) → DÙNG WORKFLOW CỐ ĐỊNH (nhanh, rẻ, không chạy lạc). Chỉ dùng AI Agent khi câu hỏi mở AI phải tự chọn công cụ!&lt;br/&gt;&amp;bull; Bài tập Ch.5: Tự vẽ lại Tab 05 (Data Flow 4 Trạm AI) có đủ Offset Map, Subprocess xả 2GB, Pydantic và dọn /tmp!&lt;br/&gt;&lt;font color='#94a3b8' style='font-size:10px;'&gt;&lt;b&gt;Mẹo học &amp; tự vẽ lại&lt;/b&gt;&lt;/font&gt;" link="https://ngkhang302.github.io/system-design-roadmap/#lesson/c5_lab">
+          <mxCell style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=14;spacingRight=14;spacingTop=10;spacingBottom=10;fillColor=#2b2314;strokeColor=#eab308;strokeWidth=1.8;fontColor=#fefce8;fontSize=11;fontFamily=Helvetica;shadow=0;" vertex="1" parent="1">
+            <mxGeometry x="40" y="780" width="1820" height="128" as="geometry" />
+          </mxCell>
+        </UserObject>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="study_ch6" name="Ch.6 — 2 Máy VPS+GPU &amp; Tốt Nghiệp">
+    <mxGraphModel dx="1880" dy="960" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1880" pageHeight="960" background="#181818" gridColor="#262626" adaptiveColors="none" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="t6_z1" value="MÁY 1: VPS CPU THUÊ (~150K/THÁNG — 6 CONTAINER DOCKER COMPOSE 24/7)" style="rounded=1;arcSize=4;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=16;spacingTop=10;fillColor=#1e222a;strokeColor=#475569;strokeWidth=1.5;dashed=1;dashPattern=6 4;fontColor=#94a3b8;fontSize=12;fontStyle=1;fontFamily=Helvetica;shadow=0;" vertex="1" parent="1">
+          <mxGeometry x="40" y="108" width="770" height="610" as="geometry" />
+        </mxCell>
+        <mxCell id="t6_z2" value="MÁY 2: PC CÓ CARD GPU 8GB TẠI NHÀ (CHI PHÍ AI ~0Đ)" style="rounded=1;arcSize=4;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=16;spacingTop=10;fillColor=#1e222a;strokeColor=#475569;strokeWidth=1.5;dashed=1;dashPattern=6 4;fontColor=#94a3b8;fontSize=12;fontStyle=1;fontFamily=Helvetica;shadow=0;" vertex="1" parent="1">
+          <mxGeometry x="1070" y="108" width="770" height="610" as="geometry" />
+        </mxCell>
+        <mxCell id="t6_e1" value="Proxy :8000" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#f59e0b;strokeWidth=1.8;endArrow=classic;endFill=1;fontColor=#f8fafc;fontSize=10;fontStyle=1;fontFamily=Helvetica;labelBackgroundColor=#181818;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="t6_ng" target="t6_api">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="t6_e2" value="Docker Network kín" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#22c55e;strokeWidth=1.8;endArrow=classic;endFill=1;fontColor=#f8fafc;fontSize=10;fontStyle=1;fontFamily=Helvetica;labelBackgroundColor=#181818;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="t6_api" target="t6_vols">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="t6_e3" value="Chủ động kéo việc (BRPOP)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#c084fc;strokeWidth=1.8;endArrow=classic;endFill=1;fontColor=#f8fafc;fontSize=10;fontStyle=1;fontFamily=Helvetica;labelBackgroundColor=#181818;dashed=1;dashPattern=6 4;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="t6_vpn" target="t6_vols">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="940" y="220" />
+              <mxPoint x="940" y="587" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="t6_e4" value="Chui qua VPN" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#c084fc;strokeWidth=1.8;endArrow=classic;endFill=1;fontColor=#f8fafc;fontSize=10;fontStyle=1;fontFamily=Helvetica;labelBackgroundColor=#181818;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="t6_gpu" target="t6_vpn">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="study_ch6_ban" value="&lt;b style='font-size:15px;'&gt;CHƯƠNG 6 (BẢN GIẢNG — TỐT NGHIỆP) — ĐẶT PHẦN MỀM LÊN 2 MÁY VẬT LÝ CHI PHÍ ~0Đ &amp; ĐÓNG GÓI DOCKER&lt;/b&gt;&lt;br/&gt;&lt;font color='#94a3b8' style='font-size:11px;'&gt;Hiểu trọn bí quyết tách Máy 1 (VPS CPU rẻ chạy 24/7) nối Đường Hầm WireGuard VPN với Máy 2 (GPU 8GB tại nhà) → Chốt Tốt Nghiệp!&lt;/font&gt;" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacingLeft=18;spacingRight=18;fillColor=#1e293b;strokeColor=#38bdf8;strokeWidth=2;fontColor=#f8fafc;fontSize=14;fontFamily=Helvetica;shadow=0;" vertex="1" parent="1">
+          <mxGeometry x="40" y="20" width="1800" height="62" as="geometry" />
+        </mxCell>
+        <UserObject id="t6_ng" label="&lt;b style='font-size:12px;'&gt;Container 1: Nginx :443 (Cửa công khai duy nhất)&lt;/b&gt;&lt;br/&gt;&amp;bull; HTTPS Let's Encrypt · Rate Limit · Upload ≤ 100MB.&lt;br/&gt;&lt;font color='#94a3b8' style='font-size:10px;'&gt;&lt;b&gt;Public IP · Bài 6.2&lt;/b&gt;&lt;/font&gt;" link="https://ngkhang302.github.io/system-design-roadmap/#lesson/c6_2">
+          <mxCell style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=14;spacingRight=14;spacingTop=10;spacingBottom=10;fillColor=#382610;strokeColor=#f59e0b;strokeWidth=1.8;fontColor=#fef3c7;fontSize=11;fontFamily=Helvetica;shadow=0;" vertex="1" parent="1">
+            <mxGeometry x="70" y="155" width="710" height="115" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject id="t6_api" label="&lt;b style='font-size:12px;'&gt;Container 2 &amp; 3: FastAPI (:8000) + Scheduler/Cron Rescue (24/7)&lt;/b&gt;&lt;br/&gt;&amp;bull; FastAPI: Nộp bài trả 202 · Đọc 4 Tab · GET /api/v1/health ping cả 3 kho!&lt;br/&gt;&amp;bull; ghiam_scheduler (CHẠY TRÊN VPS!): Quét kẹt &gt;15p, nhắc ôn 6AM, Backup pg_dump 2AM!&lt;br/&gt;&lt;font color='#94a3b8' style='font-size:10px;'&gt;&lt;b&gt;.env nằm trong .gitignore! · Bài 6.2&lt;/b&gt;&lt;/font&gt;" link="https://ngkhang302.github.io/system-design-roadmap/#lesson/c6_2">
+          <mxCell style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=14;spacingRight=14;spacingTop=10;spacingBottom=10;fillColor=#133326;strokeColor=#22c55e;strokeWidth=2;fontColor=#f0fdf4;fontSize=11;fontFamily=Helvetica;shadow=0;" vertex="1" parent="1">
+            <mxGeometry x="70" y="305" width="710" height="145" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject id="t6_vols" label="&lt;b style='font-size:12px;'&gt;Container 4, 5, 6: 3 Kho Kèm Docker Volume (Tắt/bật KHÔNG mất dữ liệu!)&lt;/b&gt;&lt;br/&gt;&amp;bull; 1) ghiam_postgres (:5432) + Backup hằng đêm cất NGOÀI VPS&lt;br/&gt;&amp;bull; 2) ghiam_minio (:9000) — Bucket ghiam-audio&lt;br/&gt;&amp;bull; 3) ghiam_redis (:6379) — Hàng đợi AOF (--appendonly yes)&lt;br/&gt;&lt;font color='#94a3b8' style='font-size:10px;'&gt;&lt;b&gt;Bài 6.2 (Docker, Volume, .env &amp; /health)&lt;/b&gt;&lt;/font&gt;" link="https://ngkhang302.github.io/system-design-roadmap/#lesson/c6_2">
+          <mxCell style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=12;align=left;verticalAlign=top;spacingLeft=14;spacingRight=14;spacingTop=12;spacingBottom=10;fillColor=#162c3d;strokeColor=#0ea5e9;strokeWidth=1.8;fontColor=#e0f2fe;fontSize=11;fontFamily=Helvetica;shadow=0;" vertex="1" parent="1">
+            <mxGeometry x="70" y="490" width="710" height="195" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject id="t6_vpn" label="&lt;b style='font-size:12px;'&gt;🔒 Đường Hầm WireGuard VPN (Không mở cổng mạng nhà ra Internet!)&lt;/b&gt;&lt;br/&gt;&amp;bull; Máy GPU ở nhà CHỦ ĐỘNG chui qua ống mã hóa vào lấy việc từ Redis trên VPS.&lt;br/&gt;&lt;font color='#94a3b8' style='font-size:10px;'&gt;&lt;b&gt;Bài 6.1&lt;/b&gt;&lt;/font&gt;" link="https://ngkhang302.github.io/system-design-roadmap/#lesson/c6_1">
+          <mxCell style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=14;spacingRight=14;spacingTop=10;spacingBottom=10;fillColor=#382610;strokeColor=#f59e0b;strokeWidth=1.8;fontColor=#fef3c7;fontSize=11;fontFamily=Helvetica;shadow=0;" vertex="1" parent="1">
+            <mxGeometry x="1100" y="155" width="710" height="130" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject id="t6_gpu" label="&lt;b style='font-size:12px;'&gt;GPU Worker (Python) — Chạy 4 Trạm AI Nặng (Đỉnh 5.7GB / 8GB VRAM)&lt;/b&gt;&lt;br/&gt;&amp;bull; 1. BRPOP phiếu việc từ Redis VPS → Tải audio về /tmp.&lt;br/&gt;&amp;bull; 2. Chạy tuần tự 4 Trạm AI (VAD → PhoWhisper Subprocess → Qwen-7B → LLM V5).&lt;br/&gt;&amp;bull; 3. Ghi ACID 4 bảng về Postgres VPS → Bắn FCM → Dọn sạch /tmp!&lt;br/&gt;&amp;bull; 💡 Lỡ máy nhà cúp điện: VPS vẫn online 24/7 &amp; Cron trên VPS tự kéo bài kẹt về failed!&lt;br/&gt;&lt;font color='#94a3b8' style='font-size:10px;'&gt;&lt;b&gt;Sau này đông khách chỉ cần cắm thêm Máy GPU #2! · Bài 6.1&lt;/b&gt;&lt;/font&gt;" link="https://ngkhang302.github.io/system-design-roadmap/#lesson/c6_1">
+          <mxCell style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=14;spacingRight=14;spacingTop=10;spacingBottom=10;fillColor=#2c1842;strokeColor=#c084fc;strokeWidth=2;fontColor=#faf5ff;fontSize=11;fontFamily=Helvetica;shadow=0;" vertex="1" parent="1">
+            <mxGeometry x="1100" y="340" width="710" height="215" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject id="t6_grad" label="&lt;b style='font-size:12px;'&gt;🎓 CHỐT TỐT NGHIỆP: TỰ VẼ TAB 08 (DEPLOYMENT) &amp; TAB 00 (MASTER MAP)&lt;/b&gt;&lt;br/&gt;&amp;bull; Hết 7 Chương này là bạn đã đủ 100% nội lực tự vẽ lại trọn bộ 12 Tab System Design + 19 Bảng DB!&lt;br/&gt;&lt;font color='#94a3b8' style='font-size:10px;'&gt;&lt;b&gt;Click → Mở Bài Tốt Nghiệp (c6_grad)&lt;/b&gt;&lt;/font&gt;" link="https://ngkhang302.github.io/system-design-roadmap/#lesson/c6_grad">
+          <mxCell style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=14;spacingRight=14;spacingTop=10;spacingBottom=10;fillColor=#133326;strokeColor=#22c55e;strokeWidth=2;fontColor=#f0fdf4;fontSize=11;fontFamily=Helvetica;shadow=0;" vertex="1" parent="1">
+            <mxGeometry x="1100" y="595" width="710" height="95" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject id="t6_tip" label="&lt;b style='font-size:12px;'&gt;💡 SO SÁNH NHANH: BẢN GIẢNG HỌC TẬP (8 TAB) VS BẢN CHỐT BÁO CÁO (12 TAB)&lt;/b&gt;&lt;br/&gt;&amp;bull; 1) File này (AppGhiAm_Study_Guide.drawio — 8 Tab): Dễ hiểu, có Tab Vẽ Tiến Hóa 4 Vòng + đánh số ①→②→③ giải thích TẠI SAO — dùng để HỌC &amp; NHỚ BẢN CHẤT!&lt;br/&gt;&amp;bull; 2) File bản chốt (AppGhiAmBaiGiang_SystemDesign_v3.0.drawio — 12 Tab): Chi tiết từng thông số kỹ thuật — dùng để ĐỐI CHIẾU &amp; CODE TASK 1–8!&lt;br/&gt;&lt;font color='#94a3b8' style='font-size:10px;'&gt;&lt;b&gt;Mẹo học &amp; tự vẽ lại&lt;/b&gt;&lt;/font&gt;" link="https://ngkhang302.github.io/system-design-roadmap/#lesson/c6_grad">
+          <mxCell style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=14;spacingRight=14;spacingTop=10;spacingBottom=10;fillColor=#2b2314;strokeColor=#eab308;strokeWidth=1.8;fontColor=#fefce8;fontSize=11;fontFamily=Helvetica;shadow=0;" vertex="1" parent="1">
+            <mxGeometry x="40" y="760" width="1800" height="130" as="geometry" />
+          </mxCell>
+        </UserObject>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
