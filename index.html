@@ -93,76 +93,60 @@
       <header class="lesson-hero">
         <div id="lBreadcrumb" class="l-breadcrumb"></div>
         <h2 id="lTitle"></h2>
-        <p id="lSubtitle" class="l-subtitle"></p>
-        <div id="lWhatBox" class="l-what-box"></div>
+        <div id="lFocusBox" class="l-focus-box"></div>
+        <div id="lBridgeCard" class="l-bridge-strip hidden">
+          <div id="lBridge"></div>
+        </div>
       </header>
 
-      <!-- Quick in-lesson jump bar -->
-      <nav id="lessonJumpBar" class="lesson-jump-bar" aria-label="Nhảy nhanh tới từng bước trong bài">
-        <button type="button" class="jump-pill hidden" id="jumpPrimerPill" data-target="secItPrimer">📖 0. Từ IT trong bài</button>
-        <button type="button" class="jump-pill" data-target="secStory">💥 1. Nỗi đau &amp; Ví dụ</button>
-        <button type="button" class="jump-pill" data-target="secGlossary">🔑 2. Đào sâu Từ khóa</button>
-        <button type="button" class="jump-pill" data-target="secDeepDive">🧠 3. Ghép mạch &amp; Sơ đồ</button>
-        <button type="button" class="jump-pill" data-target="secChoicesAnchor">⚖️ Chọn A hay B</button>
-        <button type="button" class="jump-pill" data-target="practiceRow">🃏 4. Lật thẻ kiểm tra</button>
+      <!-- Streamlined 4-section jump bar -->
+      <nav id="lessonJumpBar" class="lesson-jump-bar" aria-label="Nhảy nhanh tới từng phần trong bài">
+        <button type="button" class="jump-pill" data-target="secStory">1. Vì sao cần học</button>
+        <button type="button" class="jump-pill" data-target="secCore">2. Kiến thức chính &amp; Sơ đồ</button>
+        <button type="button" class="jump-pill" data-target="practiceRow">3. Tự kiểm tra 1 phút</button>
         <button type="button" class="jump-pill hidden" id="jumpAssignPill" data-target="lAssignmentCard">🎯 Đề bài vẽ</button>
-        <button type="button" class="jump-pill" data-target="secGate">✅ 5. Chốt kiến thức</button>
-        <button type="button" class="jump-pill" data-target="secNotes">📝 Ghi chú &amp; AI kèm</button>
+        <button type="button" class="jump-pill" data-target="secGate">4. Chốt bài &amp; Ghi chú</button>
       </nav>
 
-      <!-- Cầu nối mạch kiến thức (Bổ trợ từ bài trước → Mở đường cho bài sau) -->
-      <section id="lBridgeCard" class="l-card bridge-card hidden">
-        <div id="lBridge" class="bridge-grid"></div>
-      </section>
-
-      <!-- BƯỚC 0: GIẢI NGHĨA TẤT CẢ TỪ IT & TÊN CÔNG NGHỆ XUẤT HIỆN TRONG BÀI TRƯỚC KHI HỌC -->
-      <section id="secItPrimer" class="l-card primer-card hidden">
-        <div class="nhip-kicker">BƯỚC 0 · LÀM QUEN TỪ VỰNG IT TRƯỚC KHI ĐỌC BÀI (ĐỌC LƯỚT 30 GIÂY ĐỂ KHÔNG BỊ NGỢP TÊN CÔNG NGHỆ)</div>
-        <div class="primer-head">
-          <h3 class="sec-title c-gold" style="margin:0;">📖 Giải Nghĩa Nhanh Các Từ IT &amp; Tên Công Nghệ Nhắc Tới Trong Bài Này</h3>
-          <div class="primer-head-right">
-            <span id="lPrimerCount" class="primer-count-badge"></span>
-            <button id="togglePrimerBtn" class="btn-primer-toggle" type="button" aria-expanded="true">Thu gọn</button>
-          </div>
+      <!-- Thanh tra nhanh từ IT (GẬP GỌN MẶC ĐỊNH — không chắn ngang đầu bài!) -->
+      <details id="secItPrimer" class="primer-drawer hidden">
+        <summary class="primer-drawer-sum">
+          <span>📖 <strong id="lPrimerSummaryText">Tra nhanh thuật ngữ IT có nhắc trong bài</strong> <span class="primer-sum-hint">(Bấm để mở — hoặc bấm thẳng vào chữ gạch chân khi đang đọc)</span></span>
+          <span id="lPrimerCount" class="primer-count-badge"></span>
+        </summary>
+        <div class="primer-drawer-body">
+          <div id="lItPrimer" class="primer-grid"></div>
         </div>
-        <p class="primer-hint">Chưa cần học thuộc ngay! Chỉ cần biết mặt mũi các cái tên bên dưới bản chất là gì để khi đọc ví dụ ở Bước 1–3 bạn hiểu ngay lập tức. Khi đang đọc bài, bạn cũng có thể <strong>bấm trực tiếp vào bất kỳ từ IT nào có gạch chân nét đứt</strong> để xem lại giải thích ngay tại chỗ.</p>
-        <div id="lItPrimer" class="primer-grid"></div>
-      </section>
+      </details>
 
-      <!-- BƯỚC 1: TAI NẠN THỰC TẾ + VÍ DỤ ĐỜI THƯỜNG -->
+      <!-- PHẦN 1: TẠI SAO PHẢI HỌC BÀI NÀY? -->
       <section id="secStory" class="l-card story-card hidden">
-        <div class="nhip-kicker">BƯỚC 1 · ĐỌC 30 GIÂY ĐỂ HIỂU VÌ SAO CẦN BÀI NÀY</div>
+        <div class="nhip-kicker">PHẦN 1 · TẠI SAO PHẢI HỌC BÀI NÀY? (ĐỌC 20 GIÂY)</div>
         <div class="story-grid">
           <div class="story-box story-problem">
-            <div class="story-label c-rose">💥 Tai nạn thật nếu KHÔNG có kiến thức này</div>
+            <div class="story-label c-rose">💥 Không biết điều này thì hỏng chỗ nào?</div>
             <p id="lStoryProblem" class="story-text"></p>
           </div>
           <div class="story-box story-analogy">
-            <div class="story-label c-gold">💡 Ví dụ đời thường siêu dễ nhớ</div>
+            <div class="story-label c-gold">💡 Ví dụ đời thường dễ nhớ</div>
             <p id="lStoryAnalogy" class="story-text"></p>
           </div>
         </div>
       </section>
 
-      <!-- BƯỚC 2: ĐÀO SÂU TỪNG TỪ KHÓA (BẢN CHẤT + VÍ DỤ THẬT + LIÊN HỆ BỔ TRỢ) -->
-      <section id="secGlossary" class="l-card glossary-card">
-        <div class="nhip-kicker">BƯỚC 2 · ĐÀO SÂU TỪNG TỪ KHÓA (BẢN CHẤT · VÍ DỤ THẬT · LIÊN HỆ BỔ TRỢ)</div>
-        <h3 class="sec-title c-cyan">🔑 Các Từ Khóa Cốt Lõi Trong Bài — Hiểu Tới Gốc Không Học Vẹt</h3>
-        <div id="lGlossary" class="glossary-deep-list"></div>
-      </section>
-
-      <!-- BƯỚC 3: GHÉP MẠCH VẬN HÀNH · SƠ ĐỒ TRỰC QUAN · CHỌN A HAY B (1 KHỐI LIỀN MẠCH) -->
-      <section id="secDeepDive" class="l-card deepdive-card">
-        <div class="nhip-kicker">BƯỚC 3 · GHÉP CÁC TỪ KHÓA VÀO BÀI TOÁN THẬT &amp; TƯ DUY ĐÁNH ĐỔI</div>
+      <!-- PHẦN 2: KIẾN THỨC TRỌNG TÂM & SƠ ĐỒ (1 KHỐI LIỀN MẠCH) -->
+      <section id="secCore" class="l-card deepdive-card">
+        <div class="nhip-kicker">PHẦN 2 · KIẾN THỨC CHÍNH CỦA BÀI (TẬP TRUNG ĐÚNG TRỌNG TÂM)</div>
 
         <div class="dd-block">
-          <h3 class="sec-title c-blue">🧠 3.1 Cách Các Mảnh Ghép Kết Nối Với Nhau</h3>
-          <div id="lEssence" class="essence-blocks"></div>
+          <h3 class="sec-title c-cyan">🔑 2.1 Các Khái Niệm Cốt Lõi Cần Nắm Trong Bài</h3>
+          <div id="lGlossary" class="glossary-deep-list"></div>
         </div>
 
         <div class="dd-block dd-divider">
-          <h3 class="sec-title c-cyan">📐 3.2 Sơ Đồ Trực Quan &amp; Đối Chiếu Bản Vẽ Thật</h3>
-          <div id="lDiagram" class="diagram-stage"></div>
+          <h3 class="sec-title c-blue">🧠 2.2 Ghép Lại Thành Bức Tranh &amp; Sơ Đồ Trực Quan</h3>
+          <div id="lEssence" class="essence-blocks"></div>
+          <div id="lDiagram" class="diagram-stage" style="margin-top:16px;"></div>
           <div id="lessonDiagramCite" class="diagram-cite-box">
             <div id="lCiteQuote" class="diagram-cite-quote"></div>
             <div id="lessonLinkBar" class="lesson-link-bar"></div>
@@ -170,13 +154,13 @@
         </div>
 
         <div id="secChoicesAnchor" class="dd-block dd-divider">
-          <h3 class="sec-title c-amber">⚖️ 3.3 Lưu Ý Thực Chiến &amp; Tại Sao Chọn Cách Này (Không Chọn Cách Khác)?</h3>
+          <h3 class="sec-title c-amber">⚖️ 2.3 Lưu Ý Thực Chiến &amp; So Sánh Chọn Cách Làm</h3>
           <ul id="lMechanics" class="l-list"></ul>
           <div id="lChoicesWrap" class="choices-wrap"></div>
         </div>
       </section>
 
-      <!-- BƯỚC 4: TỰ KIỂM TRA KIỂU LẬT THẺ (+ MẪU KHUNG / DBML NẾU CẦN) -->
+      <!-- PHẦN 3: TỰ KIỂM TRA 1 PHÚT (+ MẪU KHUNG / ĐỀ BÀI VẼ NẾU CÓ) -->
       <div id="practiceRow" class="two-col-grid">
         <section id="cmdCard" class="l-card">
           <div class="cmd-head">
@@ -186,8 +170,8 @@
           <pre id="lCmd" class="code-box"></pre>
         </section>
         <section class="l-card quiz-card">
-          <div class="nhip-kicker">BƯỚC 4 · TỰ NHẨM 10 GIÂY RỒI LẬT XEM ĐÁP ÁN</div>
-          <h3 class="sec-title c-rose">🃏 Câu Hỏi Tự Kiểm Tra ("Nếu gãy thì sao?")</h3>
+          <div class="nhip-kicker">PHẦN 3 · TỰ KIỂM TRA 1 PHÚT (NHẨM TRƯỚC RỒI LẬT ĐÁP ÁN)</div>
+          <h3 class="sec-title c-rose">🃏 Câu Hỏi Tự Kiểm Tra</h3>
           <p id="lQuiz" class="l-prose"></p>
           <div class="quiz-actions">
             <button id="toggleQuizAnsBtn" class="btn-flip-ans" type="button" aria-expanded="false">👁️ Lật xem đáp án &amp; giải thích</button>
@@ -207,11 +191,11 @@
         <p class="assign-tip">👉 Mẹo: Vẽ nháp 10–20 phút trước → Bấm nút <strong>📋 Copy Mẫu Nộp Bài</strong> ở góc trên → Dán vào khung chat kèm ảnh chụp bản vẽ (hoặc code DBML) để AI Tech Lead chấm lỗi &amp; hỏi xoáy 2 câu!</p>
       </section>
 
-      <!-- BƯỚC 5: CHỐT KIẾN THỨC CẦN NẮM & GHI CHÚ FEYNMAN + AI KÈM 1-1 -->
+      <!-- PHẦN 4: CHỐT KIẾN THỨC & GHI CHÚ NGẮN -->
       <section id="secGate" class="l-card gate-card">
-        <div class="nhip-kicker">BƯỚC 5 · CHỐT KIẾN THỨC &amp; TỰ DIỄN ĐẠT LẠI BẰNG LỜI CỦA BẠN</div>
+        <div class="nhip-kicker">PHẦN 4 · CHỐT BÀI (TICK ĐỦ Ý CHÍNH LÀ QUA BÀI TIẾP)</div>
         <div class="gate-head">
-          <h3 class="sec-title c-green" style="margin:0;">✅ Kiến Thức Cần Nắm Trọn Vẹn Sau Bài Này (Tick đủ mới qua bài tiếp)</h3>
+          <h3 class="sec-title c-green" style="margin:0;">✅ Kiểm Tra Đã Nắm Chắc Bài Này Chưa?</h3>
           <span id="lGateBadge" class="gate-badge">0 / 0</span>
         </div>
         <div id="lChecklist" class="checklist-wrap"></div>
@@ -219,14 +203,13 @@
 
       <section id="secNotes" class="l-card note-card">
         <div class="note-head">
-          <h3 class="sec-title c-gold" style="margin:0;">📝 Ghi Chú Kiểu Feynman (Tự nói lại theo ý hiểu của bạn)</h3>
+          <h3 class="sec-title c-gold" style="margin:0;">📝 Ghi Chú Của Bạn (Tự tóm tắt 2–3 câu bằng lời của mình)</h3>
           <div class="note-head-actions">
             <span id="lSaveBadge" class="save-badge">Đã lưu tự động ✓</span>
             <button id="btnAskAiTutor" class="btn-tutor" type="button" title="Copy sẵn bối cảnh bài + ghi chú để dán vào chat nhờ AI giảng lại hoặc chấm ý hiểu">💬 Nhờ AI kèm bài này</button>
           </div>
         </div>
-        <p class="note-tip">Mẹo nhớ siêu lâu: Thử gõ 2–3 câu giải thích bài này cho 1 người không học IT nghe. Chỗ nào thấy cấn → bấm <strong>💬 Nhờ AI kèm bài này</strong> rồi dán qua chat!</p>
-        <textarea id="lNoteArea" class="note-area" aria-label="Ghi chú cá nhân cho bài học" placeholder="Tự tóm tắt lại theo lời của bạn, hoặc ghi câu hỏi còn vướng tại đây..."></textarea>
+        <textarea id="lNoteArea" class="note-area" aria-label="Ghi chú cá nhân cho bài học" placeholder="Tự viết lại 2–3 câu theo ý hiểu của bạn, hoặc ghi chỗ còn vướng rồi bấm 'Nhờ AI kèm bài này'..."></textarea>
       </section>
 
       <!-- Đối chiếu đáp án & Tải file Draw.io (Luôn gập gọn để không lộ đáp án trước khi học/vẽ!) -->

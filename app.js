@@ -670,63 +670,40 @@
 
     document.getElementById("lBreadcrumb").textContent = `${lesson.chBadge}  ·  ${lesson.tag}`;
     document.getElementById("lTitle").textContent = lesson.isLab ? lesson.title : `Bài ${lesson.code}: ${lesson.title}`;
-    document.getElementById("lSubtitle").innerHTML = formatRichMd(lesson.sub || "");
 
-    // Clear, concrete Lesson Scope Box (zero vagueness!)
-    const whatBox = document.getElementById("lWhatBox");
-    if (whatBox) {
-      const refTabIds = Array.isArray(lesson.refTabs) && lesson.refTabs.length
-        ? lesson.refTabs
-        : (lesson.refTab ? [lesson.refTab] : []);
-      const tabNames = refTabIds.map(tid => getTabShortLabel(tid)).join(" · ");
-      const coreTerms = (lesson.glossary || []).map(g => String(g.term || "").split("(")[0].trim()).filter(Boolean);
-      const kindLabel = lesson.isLab
-        ? "🎨 Bài Thực Hành Tự Vẽ (tự vẽ nháp từ giấy trắng → chấm chéo với Bản Chốt ở cuối trang)"
-        : `📘 Bài Lý Thuyết Nền Tảng — Thuộc chủ đề: ${lesson.chTitle}`;
-      whatBox.innerHTML = `
-        <div class="l-what-row"><strong>🎯 Loại bài:</strong> <span>${escapeHtml(kindLabel)}</span></div>
-        ${coreTerms.length ? `<div class="l-what-row"><strong>🔑 Trọng tâm sẽ đào sâu (${coreTerms.length} khái niệm):</strong> <span>${coreTerms.map(t => `<span class="what-chip">${escapeHtml(t)}</span>`).join(" ")}</span></div>` : ""}
-        ${tabNames ? `<div class="l-what-row"><strong>📋 Ứng dụng vào bản vẽ thật:</strong> <span>${escapeHtml(tabNames)}${(lesson.refTables && lesson.refTables.length) ? ` (+ ${lesson.refTables.length} bảng SQL)` : ""}</span></div>` : ""}
-      `;
+    // 1-Sentence Crystal-Clear Focus Goal (ZERO vagueness!)
+    const focusBox = document.getElementById("lFocusBox");
+    if (focusBox) {
+      const focusText = lesson.focus || lesson.sub || "";
+      focusBox.innerHTML = `<span class="focus-badge">🎯 BÀI NÀY DẠY ĐÚNG 1 VIỆC</span><p class="focus-text">${formatRichMd(focusText)}</p>`;
     }
 
-    // Knowledge Bridge (Bổ trợ từ bài trước → Dẫn sang bài sau)
+    // Slim, quiet 1-line context strip inside Hero (replaces giant bridge box)
     const bridgeCard = document.getElementById("lBridgeCard");
     const bridgeEl = document.getElementById("lBridge");
     if (lesson.bridge && (lesson.bridge.from || lesson.bridge.next)) {
       bridgeCard.classList.remove("hidden");
-      bridgeEl.innerHTML = `
-        <div class="bridge-item">
-          <div class="bridge-tag prev">⬅️ Nối từ bài trước</div>
-          <div>${formatRichMd(lesson.bridge.from || "")}</div>
-        </div>
-        <div class="bridge-item">
-          <div class="bridge-tag next">➡️ Bổ trợ sang bài sau</div>
-          <div>${formatRichMd(lesson.bridge.next || "")}</div>
-        </div>
-      `;
+      const parts = [];
+      if (lesson.bridge.from) parts.push(`<span class="b-strip-item"><strong>⬅️ Trước đó:</strong> ${formatRichMd(lesson.bridge.from)}</span>`);
+      if (lesson.bridge.next) parts.push(`<span class="b-strip-item"><strong>➡️ Tiếp theo:</strong> ${formatRichMd(lesson.bridge.next)}</span>`);
+      bridgeEl.innerHTML = parts.join('<span class="b-strip-sep">·</span>');
     } else {
       bridgeCard.classList.add("hidden");
       bridgeEl.innerHTML = "";
     }
 
-    // Bước 0: Tự động liệt kê & giải nghĩa các tên công nghệ / từ IT xuất hiện trong bài TRƯỚC KHI HỌC
-    const primerCard = document.getElementById("secItPrimer");
+    // Collapsible 1-line IT Glossary Bar (CLOSED by default so it never blocks reading!)
+    const primerDrawer = document.getElementById("secItPrimer");
     const primerGrid = document.getElementById("lItPrimer");
     const primerCount = document.getElementById("lPrimerCount");
-    const primerToggle = document.getElementById("togglePrimerBtn");
-    const jumpPrimerPill = document.getElementById("jumpPrimerPill");
-    if (primerCard && primerGrid) {
+    const primerSumText = document.getElementById("lPrimerSummaryText");
+    if (primerDrawer && primerGrid) {
+      primerDrawer.open = false;
       const itTerms = extractLessonItTerms(lesson);
       if (itTerms.length > 0) {
-        primerCard.classList.remove("hidden");
-        if (jumpPrimerPill) jumpPrimerPill.classList.remove("hidden");
-        if (primerCount) primerCount.textContent = `${itTerms.length} thuật ngữ IT`;
-        primerGrid.classList.remove("hidden");
-        if (primerToggle) {
-          primerToggle.textContent = "Thu gọn";
-          primerToggle.setAttribute("aria-expanded", "true");
-        }
+        primerDrawer.classList.remove("hidden");
+        if (primerCount) primerCount.textContent = `${itTerms.length} từ IT`;
+        if (primerSumText) primerSumText.textContent = `Cần giải nghĩa nhanh ${itTerms.length} thuật ngữ IT có nhắc trong bài?`;
         primerGrid.innerHTML = itTerms.map(t => {
           const jumpHtml = t.learnAt && t.learnAt.id && t.learnAt.id !== lesson.id
             ? `<div class="primer-learn"><button type="button" class="primer-jump-btn" data-jump-lesson="${t.learnAt.id}">→ Học kỹ ở ${escapeHtml(t.learnAt.label)}</button></div>`
@@ -743,8 +720,7 @@
           `;
         }).join("");
       } else {
-        primerCard.classList.add("hidden");
-        if (jumpPrimerPill) jumpPrimerPill.classList.add("hidden");
+        primerDrawer.classList.add("hidden");
         primerGrid.innerHTML = "";
       }
     }
@@ -1471,7 +1447,7 @@
       if (citeBox) citeBox.classList.add("is-lab-warn");
       if (citeQuote) {
         citeQuote.innerHTML =
-          "<strong>🎨 Bài thực hành tự vẽ — ĐỪNG mở đáp án vội!</strong> Hãy đọc đề bài ở <strong>Bước 4</strong>, tự vẽ nháp từ giấy trắng 15–20 phút trước rồi mới kéo xuống mở khung <strong>🔍 Đối chiếu Đáp Án Bản Chốt</strong> ở cuối trang để tự chấm nhé.";
+          "<strong>🎨 Bài thực hành tự vẽ — ĐỪNG mở đáp án vội!</strong> Hãy đọc đề bài ở <strong>Phần 3</strong>, tự vẽ nháp từ giấy trắng 15–20 phút trước rồi mới kéo xuống mở khung <strong>🔍 Đối chiếu Đáp Án Bản Chốt</strong> ở cuối trang để tự chấm nhé.";
       }
       if (bar) {
         bar.innerHTML = "";
@@ -1492,7 +1468,7 @@
     } else {
       if (citeBox) citeBox.classList.remove("is-lab-warn");
       if (citeQuote) {
-        citeQuote.innerHTML = `<strong>📌 Trích dẫn đối chiếu (học xong 3.1 &amp; nhìn sơ đồ trên rồi mới bấm mở xem):</strong> ${formatInlineMd(lesson.lookAt || "Mở Bản Giảng & Bản Chốt để xem khối kiến thức này nằm ở đâu trong sơ đồ thật của dự án.")}`;
+        citeQuote.innerHTML = `<strong>📌 Trích dẫn đối chiếu (học xong 2.1 &amp; nhìn sơ đồ trên rồi mới bấm mở xem):</strong> ${formatInlineMd(lesson.lookAt || "Mở Bản Giảng & Bản Chốt để xem khối kiến thức này nằm ở đâu trong sơ đồ thật của dự án.")}`;
       }
       if (bar) {
         bar.classList.remove("hidden");
@@ -1657,17 +1633,6 @@
   const openDictBtn = document.getElementById("openDictBtn");
   if (openDictBtn) {
     openDictBtn.addEventListener("click", () => openInspector("dict", null, []));
-  }
-
-  const togglePrimerBtn = document.getElementById("togglePrimerBtn");
-  if (togglePrimerBtn) {
-    togglePrimerBtn.addEventListener("click", () => {
-      const grid = document.getElementById("lItPrimer");
-      if (!grid) return;
-      const hidden = grid.classList.toggle("hidden");
-      togglePrimerBtn.textContent = hidden ? "Mở xem lại" : "Thu gọn";
-      togglePrimerBtn.setAttribute("aria-expanded", String(!hidden));
-    });
   }
 
   // Delegated inline IT term click + popover actions + jump-to-lesson buttons

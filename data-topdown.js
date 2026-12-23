@@ -13,54 +13,54 @@ window.TOPDOWN_ROADMAP = [
         "code": "0.1",
         "tag": "Toàn cảnh",
         "title": "Nhìn Tòa Chung Cư: Hệ Thống Gồm Đúng 6 Mảnh Gì?",
-        "sub": "Bài mở đầu cho người từ con số 0: nắm rõ System Design là gì, phân biệt Client–Server · Frontend–Backend · phần cứng (CPU/GPU/RAM/SSD) · API/JSON · Sync/Async và nhìn trọn 6 mảnh ghép của App Ghi Âm AI.",
+        "sub": "Đứng từ xa nhìn toàn cảnh 1 phần mềm chạy thật gồm những bộ phận gì và 6 mảnh ghép của App Ghi Âm AI — giải thích bằng tiếng Việt đời thường, không dùng từ khó.",
         "glossary": [
           {
             "term": "System Design (Thiết kế hệ thống)",
-            "mean": "Bản vẽ kiến trúc sư trưởng mô tả hệ thống gồm những bộ phận nào, đặt ở máy nào, giao tiếp qua đường nào và chịu lỗi ra sao TRƯỚC khi viết dòng code đầu tiên.",
-            "example": "Trước khi code App Ghi Âm, bạn vẽ sẵn: điện thoại gửi file qua Nginx → FastAPI → cất file vào MinIO → đẩy việc cho GPU chạy AI. Nhờ vậy lúc code không bị đập đi xây lại.",
-            "link": "Là khung sườn tổng chứa toàn bộ 7 Chương bạn sắp học."
+            "mean": "Bản vẽ kiến trúc sư trưởng mô tả phần mềm gồm những bộ phận nào, đặt ở máy nào, nối với nhau ra sao và chịu lỗi thế nào TRƯỚC khi viết dòng code đầu tiên.",
+            "example": "Trước khi code App Ghi Âm, bạn vẽ sẵn: điện thoại gửi file ghi âm qua cổng bảo vệ → vào máy chủ xử lý → cất file vào kho chứa file → chuyển cho máy chạy AI tóm tắt rồi báo kết quả về điện thoại.",
+            "link": "Là bức tranh khung tổng dẫn dắt toàn bộ 7 Chương bạn sắp học."
           },
           {
-            "term": "Client (Phía khách)",
-            "mean": "Phần mềm chạy trực tiếp trên thiết bị người dùng cầm trên tay (App điện thoại, trình duyệt Web). Mọi dữ liệu gửi từ Client đều có thể bị kẻ xấu sửa, nên KHÔNG BAO GIỜ được tin 100%.",
-            "example": "App Mobile React Native trên điện thoại sinh viên (để bấm ghi âm, xem 4 Tab) và trang Web Chia Sẻ mở trên Chrome.",
-            "link": "Client luôn gửi yêu cầu tới Server bên dưới — sẽ học cách dựng cổng bảo vệ ở **Chương 1 (Mạng, HTTP & Nginx)** và khóa danh tính đăng nhập ở **Chương 4 (Bảo mật JWT & Chống xem trộm IDOR)**."
+            "term": "Client (Phía người dùng)",
+            "mean": "Phần mềm chạy trực tiếp trên thiết bị người dùng cầm trên tay (ứng dụng điện thoại, trình duyệt web). Vì nằm trên máy người khác nên kẻ xấu có thể chỉnh sửa được — máy chủ KHÔNG BAO GIỜ được tin mù quáng dữ liệu gửi lên.",
+            "example": "App Ghi Âm cài trên điện thoại sinh viên (để bấm ghi âm, đọc bài tóm tắt) và trang Web xem bài chia sẻ mở trên trình duyệt.",
+            "link": "Mọi yêu cầu từ Client đi tới Máy chủ đều sẽ được học cách bảo vệ ở Chương 1 (Cổng mạng) và Chương 4 (Đăng nhập & Phân quyền)."
           },
           {
             "term": "Server (Máy chủ)",
-            "mean": "Máy tính bật 24/7 trên mạng, là nơi duy nhất giữ luật chơi thật (giá VIP 149k, quyền chủ bài), chạy xử lý và quản lý các kho dữ liệu.",
-            "example": "Máy 1 VPS chạy FastAPI + PostgreSQL + MinIO + Redis 24/7, và Máy 2 PC GPU chuyên chạy 4 Trạm AI.",
-            "link": "Client gọi Server qua đường mạng Internet ở **Chương 1 (Mạng & Kiến trúc tổng)** và lưu dữ liệu dài lâu vào **Chương 2 (Thiết kế Database 5 Cụm · 19 Bảng)**."
+            "mean": "Máy tính bật 24/7 trên mạng Internet, là nơi duy nhất giữ luật chơi thật (giá gói VIP, quyền chủ sở hữu bài giảng), xử lý nghiệp vụ và quản lý các kho dữ liệu.",
+            "example": "Trong dự án có 2 máy chủ: Máy 1 bật 24/7 lo nhận yêu cầu và giữ dữ liệu; Máy 2 có card đồ họa mạnh chuyên chạy AI tóm tắt bài giảng.",
+            "link": "Client gọi tới Server qua đường mạng (Chương 1) và Server cất dữ liệu lâu dài vào Database (Chương 2)."
           },
           {
             "term": "Frontend vs Backend",
-            "mean": "**Frontend** là phần giao diện bạn nhìn thấy & bấm được trên màn hình (App Mobile, Web). **Backend** là phần code chạy ngầm trên máy chủ (Server) để kiểm tra quyền, tính tiền, lưu Database và gọi AI.",
-            "example": "Trong App Ghi Âm: màn hình bấm nút Ghi âm & 4 Tab đọc bài là **Frontend**; FastAPI kiểm tra thẻ đăng nhập, cất file vào MinIO và giao việc cho GPU là **Backend**.",
-            "link": "Nối trực tiếp với Client–Server ở trên và là 2 đầu của bản hợp đồng API Contract ở Bài 1.4."
+            "mean": "**Frontend** là toàn bộ phần giao diện người dùng nhìn thấy và bấm được trên màn hình (nút Ghi âm, danh sách môn học, màn hình đọc bài). **Backend** là phần code chạy ngầm trên máy chủ để kiểm tra quyền, tính tiền, lưu dữ liệu và giao việc cho AI.",
+            "example": "Khi sinh viên bấm nút Lưu bài trên màn hình (**Frontend**), yêu cầu được gửi lên phần xử lý ngầm trên máy chủ (**Backend**) để kiểm tra tài khoản rồi cất vào kho.",
+            "link": "Hai đầu này giao tiếp với nhau qua cầu nối API ở mục số 6 ngay bên dưới."
           },
           {
-            "term": "CPU · GPU · RAM vs Ổ cứng (Disk / SSD)",
-            "mean": "**CPU** là bộ não đa năng xử lý logic & API; **GPU** là dàn hàng nghìn nhân tính song song chuyên chạy AI (dùng bộ nhớ riêng **VRAM**); **RAM** là bàn làm việc siêu nhanh (`<1ms`) nhưng **tắt điện là mất sạch**; **Ổ cứng (SSD)** là tủ hồ sơ chậm hơn RAM nhưng **tắt điện vẫn còn nguyên**.",
-            "example": "Redis chạy trên **RAM** nên siêu nhanh (phải bật AOF ghi ra ổ cứng chống cúp điện); PostgreSQL & MinIO cất trên **Ổ cứng (Volume)** để bền vững; AI chạy trên **8GB VRAM của GPU**.",
-            "link": "Phải nắm rõ 4 linh kiện này ngay từ Bài 0.1 thì mới hiểu trọn vẹn Con số vàng độ trễ (0.2), Redis Cache (2.4), Redis AOF (3.1), 8GB VRAM (5.1) và Docker Volume (6.2)!"
+            "term": "CPU · GPU · RAM vs Ổ cứng (SSD)",
+            "mean": "**CPU** là bộ não đa năng xử lý logic thông thường; **GPU** là chip có hàng nghìn nhân tính song song chuyên chạy AI cực nhanh; **RAM** là bàn làm việc siêu tốc (`< 1 mili-giây`) nhưng **tắt điện là mất sạch**; **Ổ cứng (SSD)** chậm hơn RAM một chút nhưng **tắt điện dữ liệu vẫn còn nguyên**.",
+            "example": "Những việc cần cực nhanh như hàng đợi tạm sẽ đặt trên **RAM** (kèm cơ chế chép dự phòng ra ổ cứng); còn tài khoản, bài ghi âm, lịch sử thanh toán bắt buộc cất trên **Ổ cứng**; còn AI chạy trên **GPU**.",
+            "link": "Hiểu 4 linh kiện này là nền móng cho tốc độ hệ thống (Bài 0.2), kho dữ liệu (Chương 2–3) và chạy AI (Chương 5)."
           },
           {
             "term": "API & JSON",
-            "mean": "**API** là 'người bồi bàn' đứng giữa để Frontend gửi yêu cầu và Backend trả kết quả theo đúng quy ước. **JSON** là hộp đựng dữ liệu dạng cặp `\"tên\": giá trị` (VD: `{\"title\": \"Giải tích 1\", \"duration\": 5400}`) nhẹ, gọn mà mọi ngôn ngữ lập trình đều đọc được.",
-            "example": "App Mobile muốn lấy danh sách môn học → gọi **API** `GET /api/v1/subjects` → FastAPI trả về chuỗi **JSON** chứa danh sách tên các môn.",
-            "link": "Là tiền đề bắt buộc trước khi học sâu REST API (Bài 1.3), API Contract (Bài 1.4) và cột JSONB (Bài 2.1)."
+            "mean": "**API** là người bồi bàn đứng giữa để Frontend gửi yêu cầu và Backend trả kết quả theo đúng quy ước. **JSON** là hộp đựng dữ liệu dạng chữ cực gọn theo cặp `\"tên\": giá trị` (VD: `{\"mon\": \"Giải tích 1\", \"so_phut\": 90}`) mà mọi App và Server đều đọc hiểu được.",
+            "example": "App điện thoại muốn lấy danh sách môn học → gọi **API** lên máy chủ → máy chủ trả về một hộp chữ **JSON** chứa tên các môn để App hiện lên màn hình.",
+            "link": "Sẽ học cách thiết kế đường dẫn API và bản hợp đồng dữ liệu cực kỹ ở Chương 1 (Bài 1.3 & 1.4)."
           },
           {
             "term": "Đồng bộ (Sync) vs Bất đồng bộ (Async)",
-            "mean": "**Đồng bộ (Sync):** Gửi yêu cầu xong phải đứng yên chờ làm xong mới được đi tiếp (hợp việc nhanh `< 0.5 giây`). **Bất đồng bộ (Async):** Gửi phiếu yêu cầu xong đi làm việc khác ngay, lát nữa làm xong hệ thống tự báo ngược lại (bắt buộc cho việc lâu `> 2–3 giây`).",
-            "example": "Đăng nhập mất `0.1s` → chạy **Đồng bộ**. Chạy AI tóm tắt 90 phút mất `6 phút` → bắt buộc chạy **Bất đồng bộ** (trả `HTTP 202` + Redis Queue + Push FCM)!",
-            "link": "Tư duy xương sống giải thích toàn bộ Bài 0.2, HTTP 202 (1.2), 5 Kiểu Cập Nhật (1.3) và trọn bộ Chương 3!"
+            "mean": "**Đồng bộ (Sync):** Gửi yêu cầu xong phải đứng yên chờ làm xong mới đi tiếp (chỉ hợp việc nhanh dưới 0.5 giây). **Bất đồng bộ (Async):** Gửi phiếu yêu cầu xong nhận giấy hẹn đi làm việc khác ngay, lát làm xong hệ thống tự báo ngược lại (bắt buộc cho việc lâu vài phút).",
+            "example": "Đăng nhập mất `0.1 giây` → chạy **Đồng bộ** (chờ xong luôn). Chạy AI tóm tắt bài giảng 90 phút mất `6 phút` → bắt buộc chạy **Bất đồng bộ** (máy chủ nhận phiếu xong báo đã nhận trong 1 giây, làm ngầm xong sẽ gửi chuông thông báo về máy!).",
+            "link": "Đây là tư duy xương sống giúp bạn hiểu toàn bộ Chương 3 (Hàng đợi việc & Xử lý nặng)."
           }
         ],
         "essence": [
-          "Mọi hệ thống phần mềm chạy thật đều chỉ ghép từ 6 mảnh rõ ràng: (1) Phạm vi tính năng (MVP vs Sau MVP) → (2) Kiến trúc tổng & Mạng → (3) Database 19 bảng (5 cụm) → (4) Xử lý nặng & Tự cứu hộ → (5) An ninh & Thanh toán → (6) Phòng máy AI & Triển khai 2 máy VPS + GPU.",
-          "Khóa học này chia đúng thành 7 Chương (Ch.0 → Ch.6) khớp 1-1 với trọn bộ 12 Tab Draw.io của dự án: học xong Chương nào, bạn vẽ xong ngay đúng Tab của Chương đó — hết Chương 6 là bạn tự tay xây lại được 100% bản chốt!"
+          "Mọi hệ thống phần mềm chạy thật đều chỉ ghép từ đúng **6 mảnh rõ ràng**:\n• **Mảnh 1 (Phạm vi):** Chọn tính năng nào làm trước cho bản đầu tiên (MVP), tính năng nào để sau.\n• **Mảnh 2 (Mạng & Kiến trúc tổng):** Điện thoại nói chuyện với máy chủ qua cổng nào, chia mấy kho dữ liệu.\n• **Mảnh 3 (Database):** Thiết kế các bảng lưu tài khoản, bài học, tiền bạc sao cho không rối và không mất.\n• **Mảnh 4 (Xử lý nặng & Tự cứu):** Cách xử lý việc lâu (AI 6 phút) và tự cứu khi cúp điện/rớt mạng.\n• **Mảnh 5 (An ninh & Thanh toán):** Đăng nhập, chống xem trộm, xác thực chuyển khoản và ghi âm khi mất sóng.\n• **Mảnh 6 (Phòng máy AI & Triển khai):** Tối ưu chạy AI trên máy thật và đưa cả hệ thống lên chạy 24/7.",
+          "Khóa học này đi đúng thứ tự **7 Chương (Chương 0 → Chương 6)** tương ứng 1-1 với 12 tờ bản vẽ trên Draw.io: học xong Chương nào, bạn tự tay vẽ xong đúng phần bản vẽ của Chương đó — hết Chương 6 là bạn đủ sức tự thiết kế lại toàn bộ hệ thống từ giấy trắng!"
         ],
         "diagram": {
           "chain": [
@@ -128,10 +128,11 @@ window.TOPDOWN_ROADMAP = [
           }
         ],
         "story": {
-          "problem": "Nhảy thẳng vào mở VS Code code chức năng khi chưa có bản vẽ tổng thể → code tới tuần thứ 3 mới phát hiện lưu file ghi âm vào Database làm sập ổ cứng, sửa 1 chỗ kéo sập 5 chỗ khác, phải đập đi viết lại từ đầu!",
-          "analogy": "Giống xây tòa chung cư: kiến trúc sư PHẢI vẽ bản vẽ tầng hầm, ống nước, cầu thang, cổng bảo vệ trước khi thợ xây đặt viên gạch đầu tiên. Học System Design kiểu Top-Down là đứng nhìn mô hình cả tòa chung cư trước rồi mới đi soi từng phòng."
+          "problem": "Vội mở máy viết code ngay khi chưa có bản vẽ tổng thể → làm tới tuần thứ 3 mới phát hiện lưu file ghi âm sai chỗ làm sập ổ cứng, sửa 1 chỗ kéo hỏng 5 chỗ khác, phải đập đi viết lại từ đầu!",
+          "analogy": "Giống xây tòa chung cư: kiến trúc sư PHẢI vẽ bản vẽ cổng bảo vệ, thang máy, đường ống nước, kho chứa trước khi thợ xây đặt viên gạch đầu tiên. Bài 0.1 giúp bạn nhìn rõ mô hình tổng thể tòa nhà đó trước khi soi từng tầng."
         },
-        "quizAnswer": "Vì khi thấy trước toàn cảnh tòa nhà (6 mảnh ghép và cách chúng nối nhau), mỗi khái niệm mới bạn học sau này đều có ngay 'cái móc' để treo đúng vị trí (biết nó nằm ở tầng nào, cứu lỗi gì). Ngược lại, học rời rạc từng định nghĩa sẽ không biết lúc đụng dự án thật phải ghép mảnh nào với mảnh nào."
+        "quizAnswer": "Vì khi thấy trước toàn cảnh tòa nhà (6 mảnh ghép và cách chúng nối nhau), mỗi khái niệm mới bạn học sau này đều có ngay 'cái móc' để treo đúng vị trí (biết nó nằm ở tầng nào, cứu lỗi gì). Ngược lại, học rời rạc từng định nghĩa sẽ không biết lúc đụng dự án thật phải ghép mảnh nào với mảnh nào.",
+        "focus": "Nắm 6 khái niệm vỡ lòng của mọi phần mềm (System Design · Client–Server · Frontend–Backend · Phần cứng CPU/GPU/RAM/Ổ cứng · API/JSON · Đồng bộ/Bất đồng bộ) và bức tranh 6 mảnh của App Ghi Âm."
       },
       {
         "id": "c0_2",
@@ -281,7 +282,8 @@ window.TOPDOWN_ROADMAP = [
           "problem": "Người mới cầm tờ giấy trắng Draw.io thường đứng hình: hoặc không biết đặt ô nào đầu tiên, hoặc bắt chước vẽ bừa 15 ô phức tạp (Kafka, Load Balancer, Microservices) mà chính mình không giải thích nổi vì sao cần nó!",
           "analogy": "Giống mở quán ăn: ngày đầu chỉ cần 1 quầy + 1 bếp (Vòng 1). Khi khách đông mới thuê thêm bảo vệ + tủ lạnh riêng (Vòng 2), rồi mới làm phiếu order dán bếp (Vòng 3), cuối cùng lắp camera an ninh & sổ kế toán (Vòng 4). Đau tới đâu, thêm đúng bộ phận chữa chỗ đau đó!"
         },
-        "quizAnswer": "Xuất PDF mất 25 giây (> 2–3 giây — vượt xa ngưỡng chờ mạng 50–200ms). Theo Bản đồ Phản xạ, bạn bắt buộc tách sang **Message Queue (Redis) + Worker chạy nền**, API trả ngay mã **`HTTP 202 Accepted`** trong `< 1 giây`, rồi khi Worker xuất xong PDF thì báo ngược (Push / SSE / Polling nhẹ) kèm link tải từ Object Storage (MinIO/S3)."
+        "quizAnswer": "Xuất PDF mất 25 giây (> 2–3 giây — vượt xa ngưỡng chờ mạng 50–200ms). Theo Bản đồ Phản xạ, bạn bắt buộc tách sang **Message Queue (Redis) + Worker chạy nền**, API trả ngay mã **`HTTP 202 Accepted`** trong `< 1 giây`, rồi khi Worker xuất xong PDF thì báo ngược (Push / SSE / Polling nhẹ) kèm link tải từ Object Storage (MinIO/S3).",
+        "focus": "Hiểu cách vẽ một hệ thống lớn dần qua 4 vòng từ 2 ô trắng (thấy điểm gãy nào mới thêm đúng 1 khối để chữa) và thuộc bảng con số tốc độ Latency/QPS."
       },
       {
         "id": "c0_3",
@@ -411,7 +413,8 @@ window.TOPDOWN_ROADMAP = [
           "problem": "Thấy công nghệ nào 'xịn' như Big Tech là bê hết vào đồ án cá nhân (500 sinh viên mà cài 6 Microservices + Kafka + Kubernetes) → tốn 10 triệu/tháng tiền server, cài mãi không chạy nổi, 1 lỗi nhỏ debug cả tuần!",
           "analogy": "Đi chợ đầu ngõ mua bó rau mà lấy xe container 18 bánh chạy vừa tốn xăng vừa không có chỗ đậu. Kỹ sư giỏi không chọn thứ 'xịn nhất', mà chọn thứ **vừa vặn nhất với quy mô hiện tại** và biết rõ mình đang đánh đổi điều gì (Trade-off)."
         },
-        "quizAnswer": "Vì đó là **Over-engineering (thiết kế quá đà)**: kiến trúc trăm server của Netflix sinh ra để giải quyết bài toán hàng trăm triệu người xem video đồng thời, đổi lại chi phí vận hành và độ phức tạp cực khủng. Với 500 sinh viên, 1 VPS + 1 Máy GPU nhà vừa rẻ (~150k/tháng), dễ code, ít lỗi vặt mà vẫn dư sức gánh tải."
+        "quizAnswer": "Vì đó là **Over-engineering (thiết kế quá đà)**: kiến trúc trăm server của Netflix sinh ra để giải quyết bài toán hàng trăm triệu người xem video đồng thời, đổi lại chi phí vận hành và độ phức tạp cực khủng. Với 500 sinh viên, 1 VPS + 1 Máy GPU nhà vừa rẻ (~150k/tháng), dễ code, ít lỗi vặt mà vẫn dư sức gánh tải.",
+        "focus": "Rèn tư duy đánh đổi (Trade-off — chọn giải pháp vừa sức, không vẽ thừa) và thuộc 7 câu hỏi tự soi điểm chết của bất kỳ hệ thống nào."
       },
       {
         "id": "c0_4",
@@ -585,7 +588,8 @@ window.TOPDOWN_ROADMAP = [
           "problem": "Học thuộc 30 khái niệm nhưng khi sếp giao 'Thiết kế hệ thống đặt lịch khám bệnh' hoặc mở tờ Draw.io trắng ra thì vẫn mù tịt: không biết làm bước nào trước, vẽ mấy tờ sơ đồ, hình vuông hay hình tròn!",
           "analogy": "Giống bác sĩ khám bệnh có quy trình 7 bước chuẩn (Hỏi triệu chứng → Đo chỉ số → Chẩn đoán → Kê đơn). Có sẵn **Khung 7 Bước + 6 Loại Sơ Đồ Chuẩn**, gặp bất kỳ dự án nào bạn chỉ cần đi đúng tuần tự 1→7 là tự vẽ ra được bản thiết kế chuyên nghiệp."
         },
-        "quizAnswer": "`20GB/ngày × 30 ngày = 600GB/tháng` ảnh nặng! Phép nhân này ép ngay 3 khối bắt buộc trong Kiến trúc: (1) **Object Storage (S3/R2/MinIO)** để chứa file ảnh (cấm nhét vào DB), (2) **Presigned URL** để client tải thẳng không nghẽn Backend, và (3) **CDN (Cloudflare)** đứng ngoài cùng cache ảnh để đỡ tốn băng thông & tải siêu nhanh."
+        "quizAnswer": "`20GB/ngày × 30 ngày = 600GB/tháng` ảnh nặng! Phép nhân này ép ngay 3 khối bắt buộc trong Kiến trúc: (1) **Object Storage (S3/R2/MinIO)** để chứa file ảnh (cấm nhét vào DB), (2) **Presigned URL** để client tải thẳng không nghẽn Backend, và (3) **CDN (Cloudflare)** đứng ngoài cùng cache ảnh để đỡ tốn băng thông & tải siêu nhanh.",
+        "focus": "Nắm trọn Khung 7 Bước làm 1 bản System Design từ giấy trắng, cách ước lượng nhanh dung lượng/lượt truy cập và luật dùng hình khối chuẩn trên Draw.io."
       },
       {
         "id": "c0_lab",
@@ -663,7 +667,8 @@ window.TOPDOWN_ROADMAP = [
           "problem": "Ai tự làm dự án cũng mắc bệnh 'thêm tý nữa cho xịn': đang làm app ghi âm lại tiện tay làm luôn mạng xã hội, thanh toán, thi thử, chat realtime... kết quả là 6 tháng trôi qua không có lấy 1 bản hoàn chỉnh chạy được!",
           "analogy": "Story Map giống bản thực đơn khai trương quán: kẻ 1 đường gạch ngang dứt khoát — phần TRÊN là 3 món đinh bán ngay tuần này (MVP), phần DƯỚI là món mở rộng để tháng sau mới làm (Out-of-Scope)."
         },
-        "quizAnswer": "Sẽ rơi vào bẫy **Scope Creep (phình phạm vi vô tận)**: cứ đẻ thêm tính năng mới liên tục, hệ thống phình to quá sức gánh, dự án bị treo dở dang mãi không bao giờ ra mắt được bản chạy thật đầu tiên."
+        "quizAnswer": "Sẽ rơi vào bẫy **Scope Creep (phình phạm vi vô tận)**: cứ đẻ thêm tính năng mới liên tục, hệ thống phình to quá sức gánh, dự án bị treo dở dang mãi không bao giờ ra mắt được bản chạy thật đầu tiên.",
+        "focus": "Tự tay vẽ Tab 06 (Story Map) trên Draw.io để kẻ đường cắt rõ tính năng nào làm ngay cho MVP và tính năng nào đẩy sang giai đoạn sau."
       }
     ],
     "summary": {
@@ -802,7 +807,8 @@ window.TOPDOWN_ROADMAP = [
           "problem": "Vừa thuê xong VPS, bật PostgreSQL lên và để cổng `:5432` mở toang ra Public IP cho tiện kết nối từ máy nhà → chỉ 15 phút sau bot hacker tự động quét ra, dò mật khẩu và xóa sạch toàn bộ dữ liệu!",
           "analogy": "Public IP giống **địa chỉ mặt tiền tòa nhà**, DNS là **danh bạ Google Maps** đổi tên tòa nhà ra số nhà, còn Port là **số từng căn phòng** bên trong. Kho bạc (Database `:5432`) phải khóa kín trong tầng hầm (Private IP), chỉ mở DUY NHẤT sảnh lễ tân mặt tiền (`:443`) cho khách vào!"
         },
-        "quizAnswer": "Bot tự động ngoài Internet liên tục quét cổng `:5432` khắp toàn cầu. Nếu mở công khai, hacker có thể tấn công dò mật khẩu (Brute-force), khai thác lỗ hổng phiên bản DB, đánh cắp toàn bộ thông tin sinh viên/hóa đơn hoặc cài mã độc tống tiền (Ransomware) xóa sạch Database."
+        "quizAnswer": "Bot tự động ngoài Internet liên tục quét cổng `:5432` khắp toàn cầu. Nếu mở công khai, hacker có thể tấn công dò mật khẩu (Brute-force), khai thác lỗ hổng phiên bản DB, đánh cắp toàn bộ thông tin sinh viên/hóa đơn hoặc cài mã độc tống tiền (Ransomware) xóa sạch Database.",
+        "focus": "Hiểu cách điện thoại tìm đúng máy chủ trên mạng Internet qua 4 mắt xích: Tên miền (DNS), Địa chỉ IP (Public vs Private), Cổng (Port) và localhost."
       },
       {
         "id": "c1_2",
@@ -896,7 +902,8 @@ window.TOPDOWN_ROADMAP = [
           "problem": "Gửi file ghi âm 90 phút qua mạng Wi-Fi quán cà phê chập chờn mà dùng giao thức bắn đại không kiểm tra (UDP), hoặc truyền HTTP trần không mã hóa → file tới nơi bị rách tiếng, còn mật khẩu đăng nhập bị kẻ ngồi chung Wi-Fi đọc trộm rõ mồn một!",
           "analogy": "**TCP** giống gửi hàng chuyển phát nhanh có ký nhận từng kiện (thiếu kiện nào gửi bù kiện đó); **UDP** giống nói chuyện qua bộ đàm (nhanh nhưng lỡ rè câu nào là mất luôn). Còn **HTTPS** là bỏ hàng vào két sắt khóa mã hóa trước khi giao shipper."
         },
-        "quizAnswer": "Phải dùng **TCP** vì file ghi âm 90 phút cần toàn vẹn 100% từng byte (rớt gói như UDP sẽ hỏng file `.opus` không giải mã được). Phải trả **`202 Accepted`** thay vì `200 OK` vì AI cần 5–10 phút mới xử lý xong — `202` báo cho điện thoại biết *'đã nhận đơn an toàn, cứ đóng app đi, xong Server báo lại'*."
+        "quizAnswer": "Phải dùng **TCP** vì file ghi âm 90 phút cần toàn vẹn 100% từng byte (rớt gói như UDP sẽ hỏng file `.opus` không giải mã được). Phải trả **`202 Accepted`** thay vì `200 OK` vì AI cần 5–10 phút mới xử lý xong — `202` báo cho điện thoại biết *'đã nhận đơn an toàn, cứ đóng app đi, xong Server báo lại'*.",
+        "focus": "Hiểu cách dữ liệu được đóng gói và gửi đi qua mạng (TCP vs UDP), 4 phần của 1 yêu cầu HTTP/HTTPS và ý nghĩa các mã trạng thái (200 · 202 · 401 · 403 · 500)."
       },
       {
         "id": "c1_3",
@@ -1029,7 +1036,8 @@ window.TOPDOWN_ROADMAP = [
           "problem": "Hai tai nạn rất hay gặp ở Backend mới: (1) Lưu 'ai đang đăng nhập' trong RAM Máy 1 → lúc mở rộng thêm Máy 2 chạy song song thì khách bị đá văng đăng nhập liên tục! (2) Sinh viên bấm nộp bài ghi âm chờ AI 6 phút mà App dùng vòng lặp hỏi liên tục mỗi 2s (Polling) hoặc giữ WebSocket mở suốt 6 phút → hao pin, tắt màn hình là đứt kết nối, Server nghẽn hàng nghìn kết nối rỗng!",
           "analogy": "1) **REST Stateless** giống vào siêu thị dùng thẻ thành viên: ra quầy thu ngân nào quét thẻ cũng nhận ra bạn ngay mà thu ngân không cần nhớ mặt. 2) **5 Kiểu Cập Nhật** giống đặt đồ ăn: **REST** = hỏi 1 câu đáp 1 câu · **Polling** = 2 phút gọi hỏi 'tới chưa?' 1 lần · **SSE** = loa phát thanh 1 chiều báo từng công đoạn · **WebSocket** = gọi điện giữ máy 2 chiều suốt 30 phút · **Push FCM** = tắt máy đi chơi, shipper tới cửa tự bấm chuông!"
         },
-        "quizAnswer": "Chọn **SSE (Server-Sent Events)**! Vì khi chat hỏi AI, chữ chỉ cần chảy **1 chiều từ Server về trình duyệt/App**, SSE chạy ngay trên HTTP chuẩn, siêu nhẹ, tự nối lại khi rớt mạng — không cần dựng WebSocket 2 chiều phức tạp."
+        "quizAnswer": "Chọn **SSE (Server-Sent Events)**! Vì khi chat hỏi AI, chữ chỉ cần chảy **1 chiều từ Server về trình duyệt/App**, SSE chạy ngay trên HTTP chuẩn, siêu nhẹ, tự nối lại khi rớt mạng — không cần dựng WebSocket 2 chiều phức tạp.",
+        "focus": "Biết thiết kế đường dẫn REST API gọn gàng (Stateless) và phân biệt 5 cách Server báo kết quả ngược về App (Polling · SSE · WebSocket · Push)."
       },
       {
         "id": "c1_4",
@@ -1125,7 +1133,8 @@ window.TOPDOWN_ROADMAP = [
           "problem": "Backend code trường tên `audio_duration`, Mobile lại tưởng tên là `durationSec`; API danh sách trả thẳng 5.000 bài ghi âm 1 lần làm treo luôn RAM điện thoại sinh viên → 2 bên cãi nhau sửa qua sửa lại mất cả tuần!",
           "analogy": "**API Contract** giống bản vẽ ổ cắm điện 3 chấu chốt trước giữa thợ điện và hãng sản xuất quạt: chốt chính xác tên ổ cắm (URL), hình dáng chân cắm (JSON Request/Response), và mỗi lần lấy hàng chỉ bốc 20 món kèm thẻ đánh dấu trang (Cursor Pagination)."
         },
-        "quizAnswer": "Vì quá trình AI (VAD → PhoWhisper → Qwen → LLM) mất **5–6 phút**. Không thể bắt kết nối HTTP treo chờ 6 phút để trả `200 OK` kèm bản tóm tắt (sẽ bị Nginx/điện thoại cắt Timeout sau 30–60s). Trả `202 Accepted` + `status: \"queued\"` giải phóng App trong `< 1 giây`."
+        "quizAnswer": "Vì quá trình AI (VAD → PhoWhisper → Qwen → LLM) mất **5–6 phút**. Không thể bắt kết nối HTTP treo chờ 6 phút để trả `200 OK` kèm bản tóm tắt (sẽ bị Nginx/điện thoại cắt Timeout sau 30–60s). Trả `202 Accepted` + `status: \"queued\"` giải phóng App trong `< 1 giây`.",
+        "focus": "Tự viết được một bản Hợp đồng giao tiếp (API Contract) quy ước rõ đầu gửi/nhận giữa App và Server để 2 bên code khớp nhau 100%."
       },
       {
         "id": "c1_5",
@@ -1281,7 +1290,8 @@ window.TOPDOWN_ROADMAP = [
           "problem": "Dev mới tống thẳng file ghi âm `.opus` 15MB vào một cột trong PostgreSQL và mở thẳng FastAPI `:8000` ra Internet → 1 tháng sau DB phình lên 100GB, backup treo cứng, 200 sinh viên cùng bấm nghe bài giảng là FastAPI sập vì nghẽn băng thông!",
           "analogy": "Một tòa nhà thông minh không bao giờ nhét xe máy vào tủ hồ sơ kế toán! **Nginx** là cổng bảo vệ mặt tiền kiểm tra thẻ & chặn hàng quá khổ; **MinIO** là bãi giữ đồ nặng (file âm thanh/PDF); **PostgreSQL** là tủ hồ sơ kế toán (chữ/tiền); **Redis** là tờ giấy nhớ dán ngay bàn làm việc (siêu nhanh)."
         },
-        "quizAnswer": "Vì **Presigned URL** cho phép 200 điện thoại kết nối **tải luồng âm thanh trực tiếp từ MinIO** (Object Storage chuyên phát file nặng). FastAPI chỉ tốn 5 mili-giây kiểm tra quyền + ký ra đường link tạm 60 phút, không phải gánh 1 MB băng thông âm thanh nào!"
+        "quizAnswer": "Vì **Presigned URL** cho phép 200 điện thoại kết nối **tải luồng âm thanh trực tiếp từ MinIO** (Object Storage chuyên phát file nặng). FastAPI chỉ tốn 5 mili-giây kiểm tra quyền + ký ra đường link tạm 60 phút, không phải gánh 1 MB băng thông âm thanh nào!",
+        "focus": "Hiểu vai trò cổng bảo vệ Nginx (HTTPS), mạng tăng tốc CDN và lý do bắt buộc phải tách 3 kho dữ liệu riêng (PostgreSQL · MinIO · Redis) + Presigned URL."
       },
       {
         "id": "c1_lab",
@@ -1360,7 +1370,8 @@ window.TOPDOWN_ROADMAP = [
           "problem": "Hiểu từng mảnh Nginx, FastAPI, 3 Kho riêng lẻ nhưng khi tự vẽ Tab 01 Architecture vẫn hay vẽ nhầm mũi tên từ Mobile đâm thẳng vào PostgreSQL hoặc quên đường WireGuard VPN nối Máy 2 GPU!",
           "analogy": "Giống vẽ sơ đồ điện trong nhà: học xong từng công tắc rồi thì phải tự tay vẽ lại cả mạch tổng để chắc chắn mọi dòng điện đều đi qua cầu dao chính (Nginx :443), không có dây nào đấu tắt nguy hiểm."
         },
-        "quizAnswer": "2 mũi tên người mới hay vẽ thiếu nhất là: (1) Mũi tên **Presigned URL** đi thẳng từ Mobile ↔ MinIO (để nghe lại âm thanh không nghẽn FastAPI), và (2) Chiều mũi tên **Máy 2 GPU chủ động gọi ra VPS qua WireGuard VPN** (chứ không phải VPS gọi ngược vào nhà)."
+        "quizAnswer": "2 mũi tên người mới hay vẽ thiếu nhất là: (1) Mũi tên **Presigned URL** đi thẳng từ Mobile ↔ MinIO (để nghe lại âm thanh không nghẽn FastAPI), và (2) Chiều mũi tên **Máy 2 GPU chủ động gọi ra VPS qua WireGuard VPN** (chứ không phải VPS gọi ngược vào nhà).",
+        "focus": "Tự tay vẽ từ giấy trắng Tab 01 (Kiến trúc tổng 9 khối) chia đúng 3 vùng Public → Private → Kho dữ liệu và nối đủ nhãn cổng."
       }
     ],
     "summary": {
@@ -1524,7 +1535,8 @@ window.TOPDOWN_ROADMAP = [
           "problem": "Dùng kiểu số thập phân `float` để lưu tiền VIP (149.000đ) dẫn tới lỗi làm tròn `148999.999998`; lại lưu thẳng tên môn 'Giải tích 1' lặp đi lặp lại trong 500 dòng ghi âm → lúc sinh viên đổi tên môn thì 499 dòng cũ bị sai tên!",
           "analogy": "**Chuẩn hóa 1NF–3NF** giống sổ liên lạc trường học: tên & số điện thoại phụ huynh chỉ ghi ĐÚNG 1 CHỖ trong sổ gốc (`subjects`), các phiếu điểm chỉ ghi 'Mã số học sinh' (`subject_id`). Đổi tên 1 chỗ là cập nhật sạch cả hệ thống!"
         },
-        "quizAnswer": "Vì `float` trong máy tính lưu theo hệ nhị phân nên luôn có sai số làm tròn (VD: `0.1 + 0.2 = 0.30000000000000004`). Với tiền VND không có xu lẻ, dùng số nguyên **`integer`** (VD: `149000`) đảm bảo cộng trừ đối soát kế toán chính xác tuyệt đối 100%, không bao giờ lệch 1 đồng."
+        "quizAnswer": "Vì `float` trong máy tính lưu theo hệ nhị phân nên luôn có sai số làm tròn (VD: `0.1 + 0.2 = 0.30000000000000004`). Với tiền VND không có xu lẻ, dùng số nguyên **`integer`** (VD: `149000`) đảm bảo cộng trừ đối soát kế toán chính xác tuyệt đối 100%, không bao giờ lệch 1 đồng.",
+        "focus": "Biết chọn SQL vs NoSQL, chọn đúng kiểu dữ liệu cho từng cột (UUID, integer, decimal, JSONB, Enum) và áp dụng 3 luật chuẩn hóa (1NF–3NF) để bảng không rác."
       },
       {
         "id": "c2_2",
@@ -1705,7 +1717,8 @@ window.TOPDOWN_ROADMAP = [
           "problem": "Nhét tất cả 40 cột (tên môn, file ghi âm, 500 câu transcript, mindmap JSON, hóa đơn VIP) vào chung 2–3 bảng khổng lồ, hoặc vẽ 19 bảng vứt lộn xộn trên 1 tờ giấy dây nối chằng chịt như mạng nhện → nhìn 5 giây đã hoa mắt!",
           "analogy": "Thiết kế tủ đồ 5 ngăn (5 Cụm): Ngăn 1 Hồ sơ & Môn · Ngăn 2 Ghi âm & AI · Ngăn 3 Slide · Ngăn 4 Thi thử · Ngăn 5 Két sắt Tiền bạc (khóa `RESTRICT` cấm xóa). Muốn tìm bảng nào mở đúng ngăn đó, nhìn sơ đồ sạch tinh tươm!"
         },
-        "quizAnswer": "Vì `ai_outputs` chứa văn bản tóm tắt, Mindmap JSON và Flashcards rất nặng (hàng chục KB/bài). Tách riêng `1-1` giúp màn hình **Danh sách 50 buổi ghi âm** chỉ đọc bảng `recordings` siêu nhẹ (<5ms); chỉ khi sinh viên bấm mở chi tiết 1 bài mới đọc thêm `ai_outputs`!"
+        "quizAnswer": "Vì `ai_outputs` chứa văn bản tóm tắt, Mindmap JSON và Flashcards rất nặng (hàng chục KB/bài). Tách riêng `1-1` giúp màn hình **Danh sách 50 buổi ghi âm** chỉ đọc bảng `recordings` siêu nhẹ (<5ms); chỉ khi sinh viên bấm mở chi tiết 1 bài mới đọc thêm `ai_outputs`!",
+        "focus": "Nắm cách tách bảng, nối quan hệ (1-1 · 1-N · N-N), đặt luật xóa an toàn (CASCADE vs RESTRICT · Soft Delete) và gom 19 bảng thành 5 Cụm nghiệp vụ gọn gàng."
       },
       {
         "id": "c2_3",
@@ -1835,7 +1848,8 @@ window.TOPDOWN_ROADMAP = [
           "problem": "Lúc đang thiết kế bảng mà ngồi gõ tay 400 dòng `CREATE TABLE ... CONSTRAINT FOREIGN KEY ...` bằng SQL thuần thì cực lâu, sửa 1 cột đau đầu, lại không nhìn thấy bức tranh sơ đồ 5 cụm trông ra sao!",
           "analogy": "**DBML trên `dbdiagram.io`** giống bản tốc ký cho kiến trúc sư DB: gõ đúng 5 từ khóa (`Enum`, `Table`, `indexes`, `Ref`, `TableGroup`) mất 5 phút là máy tự vẽ ngay sơ đồ Chân Quạ đẹp long lanh và bấm 1 nút xuất ngược ra SQL PostgreSQL chạy thật!"
         },
-        "quizAnswer": "Dòng **`Ref: recordings.subject_id > subjects.id`** là ĐÚNG! Mẹo nhớ như dấu toán học: `>` nghĩa là **Nhiều → 1** (nhiều bài ghi âm `recordings` thuộc về 1 môn học `subjects`, đầu nhọn chỉ vào bảng Cha giữ khóa chính `id`)."
+        "quizAnswer": "Dòng **`Ref: recordings.subject_id > subjects.id`** là ĐÚNG! Mẹo nhớ như dấu toán học: `>` nghĩa là **Nhiều → 1** (nhiều bài ghi âm `recordings` thuộc về 1 môn học `subjects`, đầu nhọn chỉ vào bảng Cha giữ khóa chính `id`).",
+        "focus": "Thuộc trọn bộ cú pháp DBML trên dbdiagram.io (Table · Enum · Ref · Indexes · TableGroup) để gõ chữ xuất ra sơ đồ Database chuyên nghiệp."
       },
       {
         "id": "c2_4",
@@ -1967,7 +1981,8 @@ window.TOPDOWN_ROADMAP = [
           "problem": "App chạy ngon lúc có 50 bài, tới mùa thi có 500.000 dòng transcript thì bấm mở bài quay 5 giây (vì quên đánh Index lên cột FK); hoặc AI ghi xong 2 bảng rồi cúp điện giữa chừng để lại 1 bài ghi âm 'nửa nạc nửa mỡ' có transcript nhưng trắng tinh tóm tắt!",
           "analogy": "**Index** là mục lục cuối sách (tìm trang mất 1 giây, nhưng viết thêm trang mới phải sửa mục lục → đừng đánh bừa cả 15 cột!). **ACID Transaction** là quy tắc chuyển khoản ngân hàng: trừ tiền + cộng tiền phải **cùng thành công hoặc cùng hủy sạch**, không bao giờ có chuyện trừ xong mà mất điện!"
         },
-        "quizAnswer": "1) Đánh Index lên cả 15 cột sẽ làm **mọi lệnh ghi (`INSERT/UPDATE/DELETE`) chậm đi rõ rệt** (mỗi lần sửa 1 dòng DB phải cập nhật lại cả 15 cây B-Tree) và tốn gấp đôi dung lượng ổ cứng. 2) Không bọc **ACID Transaction**, bài ghi âm sẽ rơi vào trạng thái lỗi dữ liệu dở dang (có transcript nhưng thiếu tóm tắt hoặc `status` vẫn kẹt `processing`), gây crash App Mobile."
+        "quizAnswer": "1) Đánh Index lên cả 15 cột sẽ làm **mọi lệnh ghi (`INSERT/UPDATE/DELETE`) chậm đi rõ rệt** (mỗi lần sửa 1 dòng DB phải cập nhật lại cả 15 cây B-Tree) và tốn gấp đôi dung lượng ổ cứng. 2) Không bọc **ACID Transaction**, bài ghi âm sẽ rơi vào trạng thái lỗi dữ liệu dở dang (có transcript nhưng thiếu tóm tắt hoặc `status` vẫn kẹt `processing`), gây crash App Mobile.",
+        "focus": "Hiểu cách tăng tốc đọc DB (Index · Redis Cache), bảo vệ giao dịch ghi không lỗi (ACID · Locking) và quản lý vận hành DB (Migration · Backup)."
       },
       {
         "id": "c2_lab",
@@ -2071,7 +2086,8 @@ window.TOPDOWN_ROADMAP = [
           "problem": "Đọc hiểu hết 1NF–3NF, Index, DBML nhưng nếu chưa tự tay gõ `TableGroup` và nối từng dây `Ref:` cho đủ 19 bảng thì bước sang code Migration chắc chắn sẽ quên cột FK hoặc đặt nhầm `CASCADE` vào bảng tiền!",
           "analogy": "Học luật giao thông xong phải tự cầm vô-lăng chạy 1 vòng sa hình. Tự gõ lại sơ đồ 5 Cụm · 19 Bảng trên `dbdiagram.io` / Draw.io chính là bài thi sa hình để khóa cứng tư duy Database!"
         },
-        "quizAnswer": "Hai chỗ dễ sót nhất là: (1) Bảng trung gian `N-N` (`subscription_members` cho gói nhóm ≤4 bạn), và (2) Đặt nhầm `[delete: cascade]` thay vì **`[delete: restrict]`** cho Cụm 5 Tiền bạc (`orders`, `subscriptions`) cùng việc quên khai báo `indexes` cho các cột FK."
+        "quizAnswer": "Hai chỗ dễ sót nhất là: (1) Bảng trung gian `N-N` (`subscription_members` cho gói nhóm ≤4 bạn), và (2) Đặt nhầm `[delete: cascade]` thay vì **`[delete: restrict]`** cho Cụm 5 Tiền bạc (`orders`, `subscriptions`) cùng việc quên khai báo `indexes` cho các cột FK.",
+        "focus": "Tự tay viết DBML & dựng trọn vẹn Tab 02 (Database 5 Cụm · 19 Bảng) rồi đối chiếu 1-1 với bản chốt."
       }
     ],
     "summary": {
@@ -2209,7 +2225,8 @@ window.TOPDOWN_ROADMAP = [
           "problem": "11h30 chuông hết tiết reo, 100 sinh viên cùng rút điện thoại bấm Nộp file ghi âm 90 phút. Nếu FastAPI đứng chờ GPU chạy AI 6 phút mới trả kết quả → điện thoại quay vòng rồi báo lỗi Timeout, còn VPS 2GB RAM treo cứng ngắc!",
           "analogy": "Giống **quán trà sữa giờ cao điểm**: thu ngân (FastAPI) nhận tiền, **in phiếu bill nhỏ dán lên bảng kẹp (`LPUSH` Redis Queue)** rồi nói khách ra ghế chờ (`HTTP 202` trong `< 1 giây`). Bếp (`GPU Worker`) rảnh lúc nào rút từng phiếu (`BRPOP`) làm tuần tự — quán không bao giờ vỡ trận!"
         },
-        "quizAnswer": "**VPS (FastAPI)** vẫn siêu nhẹ nhàng: lần lượt lưu 100 file lên MinIO, đẩy 100 phiếu JSON nhỏ vào Redis Queue và trả ngay `HTTP 202` cho cả 100 điện thoại trong `< 1 giây`. **Máy GPU 8GB** không hề bị quá tải vì chỉ rút (`BRPOP`) và xử lý đều đặn **từng đơn một** theo thứ tự xếp hàng, có Redis AOF giữ đơn an toàn kể cả lỡ mất điện."
+        "quizAnswer": "**VPS (FastAPI)** vẫn siêu nhẹ nhàng: lần lượt lưu 100 file lên MinIO, đẩy 100 phiếu JSON nhỏ vào Redis Queue và trả ngay `HTTP 202` cho cả 100 điện thoại trong `< 1 giây`. **Máy GPU 8GB** không hề bị quá tải vì chỉ rút (`BRPOP`) và xử lý đều đặn **từng đơn một** theo thứ tự xếp hàng, có Redis AOF giữ đơn an toàn kể cả lỡ mất điện.",
+        "focus": "Hiểu vì sao việc chạy lâu (AI 6 phút) bắt buộc phải tách qua Hàng đợi (Message Queue · Redis AOF) + trả HTTP 202 ngay + cho Worker xử lý nền."
       },
       {
         "id": "c3_2",
@@ -2302,7 +2319,8 @@ window.TOPDOWN_ROADMAP = [
           "problem": "AI chạy xong sau 6 phút nhưng sinh viên đã khóa màn hình bỏ điện thoại vào cặp → không biết bài đã xong. Đến lúc mở nghe lại đoạn thầy giảng ở phút thứ 50, App bắt phải tải sạch từ phút 0 tới phút 50 mất 20 giây mới chịu phát!",
           "analogy": "**FCM Push** giống tin nhắn SMS ngân hàng báo biến động số dư (khóa màn hình vẫn rung chuông). Còn **HTTP Range trên Presigned URL** giống xem YouTube tua thẳng tới phút 50 là phát ngay khúc đó mà không phải chờ tải 50 phút đầu!"
         },
-        "quizAnswer": "Điện thoại sẽ buộc phải **tải từ đầu (byte 0) cho tới hết phút thứ 50** (tốn gần hết dung lượng 15MB và phải chờ nhiều giây đơ loa) mới phát được câu chữ ở phút 50 — trải nghiệm bấm chữ nhảy tới đúng đoạn ghi âm sẽ bị lag thảm họa."
+        "quizAnswer": "Điện thoại sẽ buộc phải **tải từ đầu (byte 0) cho tới hết phút thứ 50** (tốn gần hết dung lượng 15MB và phải chờ nhiều giây đơ loa) mới phát được câu chữ ở phút 50 — trải nghiệm bấm chữ nhảy tới đúng đoạn ghi âm sẽ bị lag thảm họa.",
+        "focus": "Nắm 3 cơ chế kết nối thực chiến: báo ngược kết quả khi AI xong (Push FCM), tua nghe file ghi âm mượt (Range Request + Presigned URL) và nhận tin từ đối tác (Webhook)."
       },
       {
         "id": "c3_3",
@@ -2394,7 +2412,8 @@ window.TOPDOWN_ROADMAP = [
           "problem": "Máy GPU ở nhà đang chạy AI tới phút thứ 3 thì bất ngờ cúp điện! Bài ghi âm trong Database bị kẹt mãi ở chữ 'Đang xử lý...' (`processing`) suốt 3 ngày không ai cứu, sinh viên tưởng app hỏng nên xóa app!",
           "analogy": "**State Machine** giống đường ray xe lửa chỉ cho chạy đúng chiều hợp lệ (`chờ → đang chạy → xong / lỗi`). Còn **Cron Rescue trên VPS** giống đội xe cứu hộ đi tuần 5 phút/lần: thấy chuyến nào kẹt trong hầm quá 15 phút là kéo ra bãi `failed` để bấm **[Thử lại]** chạy tiếp!"
         },
-        "quizAnswer": "Vì file ghi âm gốc `.opus` 15MB đã được FastAPI cất an toàn trên **MinIO** từ bước `queued` trước khi giao cho GPU Worker! Khi bấm **[Thử lại]**, Backend chỉ cần đổi `status: failed → queued` và đẩy lại 1 phiếu JSON nhỏ vào Redis Queue là xong trong 0.1 giây."
+        "quizAnswer": "Vì file ghi âm gốc `.opus` 15MB đã được FastAPI cất an toàn trên **MinIO** từ bước `queued` trước khi giao cho GPU Worker! Khi bấm **[Thử lại]**, Backend chỉ cần đổi `status: failed → queued` và đẩy lại 1 phiếu JSON nhỏ vào Redis Queue là xong trong 0.1 giây.",
+        "focus": "Kiểm soát trọn vòng đời 1 bài ghi âm bằng Máy trạng thái (State Machine), đặt Timeout/Retry và dựng đồng hồ Cron Rescue tự cứu bài treo khi cúp điện."
       },
       {
         "id": "c3_lab",
@@ -2474,7 +2493,8 @@ window.TOPDOWN_ROADMAP = [
           "problem": "Sơ đồ Architecture (Tab 01) chỉ cho thấy hệ thống CÓ những hộp nào, nhưng không cho thấy **thứ tự thời gian bước 1→12 ai gọi ai trước** và khi có lỗi giữa chừng thì luồng rẽ đi đâu!",
           "analogy": "Architecture là bản đồ thành phố; còn **Sequence Diagram (Tab 03a)** là kịch bản phim ghi từng lời thoại theo giây, và **State Machine (Tab 04)** là bảng đèn giao thông vòng đời của 1 bài ghi âm."
         },
-        "quizAnswer": "Chính là bước **FastAPI đẩy phiếu JSON vào Redis Queue (`LPUSH`) rồi lập tức trả về `HTTP 202 Accepted`** ngay sau khi cất file lên MinIO — cắt đứt hoàn toàn việc điện thoại phải chờ 6 phút AI chạy."
+        "quizAnswer": "Chính là bước **FastAPI đẩy phiếu JSON vào Redis Queue (`LPUSH`) rồi lập tức trả về `HTTP 202 Accepted`** ngay sau khi cất file lên MinIO — cắt đứt hoàn toàn việc điện thoại phải chờ 6 phút AI chạy.",
+        "focus": "Tự vẽ Tab 03a (Sequence luồng Upload → AI 6 phút) và Tab 04 (State Machine vòng đời bài ghi âm)."
       }
     ],
     "summary": {
@@ -2621,7 +2641,8 @@ window.TOPDOWN_ROADMAP = [
           "problem": "Dev lưu thẳng mật khẩu `'123456'` dạng chữ thường vào bảng `users`, hoặc tưởng JWT là két sắt bí mật nên nhét luôn mật khẩu vào Payload → hacker lấy trộm được DB hoặc giải mã Base64 cái thẻ JWT là đọc sạch thông tin người dùng!",
           "analogy": "**Argon2** giống máy xay thịt 1 chiều (xay xong không thể ghép lại miếng thịt cũ, nhưng bỏ đúng miếng cũ vào xay lại sẽ ra y hệt để đối chiếu). **JWT** giống **thẻ căn cước bọc nhựa trong suốt có đóng dấu mộc đỏ của Công an (`Signature`)**: ai cũng nhìn thấy tên tuổi in trên thẻ (Payload), nhưng chỉ cần cạo sửa 1 số ID là dấu mộc bị sai ngay lập tức!"
         },
-        "quizAnswer": "Khi hacker tự sửa `user_id: 42 → 1` trong Payload, phần chữ ký **`Signature` sẽ không còn khớp** với `Header + Payload` khi FastAPI dùng `SECRET_KEY` bí mật kiểm tra lại → FastAPI lập tức đá văng bằng lỗi **`401 Unauthorized`**!"
+        "quizAnswer": "Khi hacker tự sửa `user_id: 42 → 1` trong Payload, phần chữ ký **`Signature` sẽ không còn khớp** với `Header + Payload` khi FastAPI dùng `SECRET_KEY` bí mật kiểm tra lại → FastAPI lập tức đá văng bằng lỗi **`401 Unauthorized`**!",
+        "focus": "Hiểu toàn bộ luồng Đăng nhập an toàn: phân biệt Encoding/Encryption/Hashing, băm mật khẩu bằng Argon2 + Salt, cấp thẻ JWT (Access/Refresh Token) và OAuth 2.0."
       },
       {
         "id": "c4_2",
@@ -2727,7 +2748,8 @@ window.TOPDOWN_ROADMAP = [
           "problem": "Sinh viên A đã đăng nhập đàng hoàng (JWT hợp lệ 100%), nhưng chỉ cần tò mò đổi số ID trên URL từ `/recordings/101` thành `/recordings/102` là tải luôn được file ghi âm bí mật của sinh viên B!",
           "analogy": "**AuthN (Authentication)** là bác bảo vệ kiểm tra thẻ cư dân ở cổng chung cư (*'Anh đúng là cư dân tòa này'*). **AuthZ (Authorization)** là chìa khóa riêng từng căn hộ (*'Anh chỉ được mở cửa phòng 501 của anh, không được sang mở phòng 502 hàng xóm'*). Quên khóa phòng chính là lỗ hổng **IDOR**!"
         },
-        "quizAnswer": "Lỗ hổng tên là **IDOR (Insecure Direct Object Reference)** — thiếu kiểm tra quyền sở hữu (AuthZ). Cách sửa đúng 1 dòng SQL: luôn kẹp thêm điều kiện chủ sở hữu **`WHERE id = $1 AND user_id = $jwt_user_id`** (lấy `user_id` từ thẻ JWT đã xác thực ở Server, tuyệt đối không tin `user_id` do Client gửi lên)."
+        "quizAnswer": "Lỗ hổng tên là **IDOR (Insecure Direct Object Reference)** — thiếu kiểm tra quyền sở hữu (AuthZ). Cách sửa đúng 1 dòng SQL: luôn kẹp thêm điều kiện chủ sở hữu **`WHERE id = $1 AND user_id = $jwt_user_id`** (lấy `user_id` từ thẻ JWT đã xác thực ở Server, tuyệt đối không tin `user_id` do Client gửi lên).",
+        "focus": "Chặn lỗ hổng xem trộm dữ liệu người khác (IDOR) bằng kiểm tra chủ sở hữu và nắm cách phòng thủ 4 lỗ hổng Web/API kinh điển (SQLi · XSS · CORS · CSRF)."
       },
       {
         "id": "c4_3",
@@ -2836,7 +2858,8 @@ window.TOPDOWN_ROADMAP = [
           "problem": "1) Mạng lag, MoMo bắn cùng 1 Webhook báo 'đã trả 149k' tới 3 lần → hệ thống cộng nhầm cho sinh viên hẳn 3 tháng VIP! 2) Sinh viên ngồi giảng đường tầng hầm mất sóng 4G, vừa bấm Dừng ghi âm thì app báo lỗi mạng và làm bay màu cả 90 phút bài giảng!",
           "analogy": "**HMAC-SHA256** là chữ ký niêm phong thật của ngân hàng; **Idempotency (`WHERE status='pending'`)** giống đóng dấu **'ĐÃ THANH TOÁN'** lên tờ hóa đơn (đưa lại tờ cũ 3 lần thu ngân thấy dấu đỏ là bỏ qua ngay). Còn **Offline SQLite** giống ghi nháp vào sổ tay giấy khi mất sóng, ra khỏi hầm có 4G thì tự chép lên hệ thống!"
         },
-        "quizAnswer": "Câu lệnh Optimistic Lock có tính lũy đẳng (Idempotency): **`UPDATE orders SET status = 'paid' WHERE id = $1 AND status = 'pending' RETURNING id`**. Lần 1 khớp `pending` sẽ cập nhật 1 dòng và mở VIP; lần 2 và lần 3 thấy `status` đã là `'paid'` nên cập nhật `0 dòng` → tự động bỏ qua, tuyệt đối không cộng đúp VIP!"
+        "quizAnswer": "Câu lệnh Optimistic Lock có tính lũy đẳng (Idempotency): **`UPDATE orders SET status = 'paid' WHERE id = $1 AND status = 'pending' RETURNING id`**. Lần 1 khớp `pending` sẽ cập nhật 1 dòng và mở VIP; lần 2 và lần 3 thấy `status` đã là `'paid'` nên cập nhật `0 dòng` → tự động bỏ qua, tuyệt đối không cộng đúp VIP!",
+        "focus": "Chặn spam (Rate Limit), chống bấm đúp trừ tiền (Idempotency), xác thực Webhook MoMo bằng chữ ký HMAC và lưu tạm Offline bằng SQLite khi rớt 4G."
       },
       {
         "id": "c4_lab",
@@ -2918,7 +2941,8 @@ window.TOPDOWN_ROADMAP = [
           "problem": "Các luồng rẽ nhánh CÓ/KHÔNG như *'Có mạng 4G không? Có đúng chủ bài không? Đã hết hạn mức Free chưa?'* mà viết bằng văn xuôi dài dằng dặc sẽ cực dễ quên 1 nhánh (ví dụ quên nhánh lỗi hoặc quên nhánh mất mạng)!",
           "analogy": "**Flowchart hình thoi** giống bản đồ ngã tư có biển chỉ dẫn rõ ràng: cứ tới mỗi ngã tư (hình thoi) BẮT BUỘC phải có đủ 2 mũi tên **`CÓ`** và **`KHÔNG`** — thiếu 1 nhánh là nhìn phát hiện ngay!"
         },
-        "quizAnswer": "Vì Tab `07` mô tả các **logic ra quyết định có điều kiện (rẽ nhánh CÓ / KHÔNG)** như kiểm tra có mạng Internet hay không, kiểm tra đúng chủ sở hữu hay không. Hình thoi là quy ước chuẩn quốc tế giúp nhìn lướt 1 giây biết ngay hệ thống có mấy điểm rẽ nhánh và đã chặn đủ nhánh lỗi chưa."
+        "quizAnswer": "Vì Tab `07` mô tả các **logic ra quyết định có điều kiện (rẽ nhánh CÓ / KHÔNG)** như kiểm tra có mạng Internet hay không, kiểm tra đúng chủ sở hữu hay không. Hình thoi là quy ước chuẩn quốc tế giúp nhìn lướt 1 giây biết ngay hệ thống có mấy điểm rẽ nhánh và đã chặn đủ nhánh lỗi chưa.",
+        "focus": "Tự vẽ Tab 03b (Sequence Đăng nhập & Thanh toán VIP) và Tab 07 (Flowchart Offline & Kiểm tra quyền)."
       }
     ],
     "summary": {
@@ -3061,7 +3085,8 @@ window.TOPDOWN_ROADMAP = [
           "problem": "Nạp cùng lúc PhoWhisper (2GB) và Qwen-7B (5.7GB) chung 1 tiến trình Python trên card RTX 8GB VRAM → nổ ngay lỗi `CUDA Out Of Memory` sập Worker! Còn cắt bỏ khoảng im lặng bằng VAD mà không lưu bảng đối chiếu giờ → bấm vào dòng chữ phút 40 lại nhảy tiếng sang phút 28!",
           "analogy": "Card 8GB VRAM giống **bàn bếp nhỏ chỉ đặt vừa 1 cái nồi lớn**. Nấu xong món 1 (PhoWhisper) phải **bê hẳn nồi ra ngoài rửa sạch bàn (tắt Subprocess)** rồi mới đặt nồi 2 (Qwen-7B) lên! Còn **Offset Map** giống bảng quy đổi số trang giữa bản sách tóm tắt và bản sách gốc."
         },
-        "quizAnswer": "Tính năng **chạm vào dòng chữ transcript để tua loa tới đúng giây thầy đang giảng (Audio–Text Sync)** sẽ bị hỏng hoàn toàn — vì mốc giây sau khi cắt bỏ khoảng im lặng bị ngắn hơn thời gian thật của file ghi âm gốc."
+        "quizAnswer": "Tính năng **chạm vào dòng chữ transcript để tua loa tới đúng giây thầy đang giảng (Audio–Text Sync)** sẽ bị hỏng hoàn toàn — vì mốc giây sau khi cắt bỏ khoảng im lặng bị ngắn hơn thời gian thật của file ghi âm gốc.",
+        "focus": "Hiểu cách nhét trọn dây chuyền 4 Trạm AI vào card 8GB VRAM mà không bị tràn bộ nhớ (cô lập Subprocess, nén 4-bit, cắt đoạn VAD + ghép Offset Map)."
       },
       {
         "id": "c5_2",
@@ -3161,7 +3186,8 @@ window.TOPDOWN_ROADMAP = [
           "problem": "Gọi LLM sinh Mindmap & Flashcards nhưng hôm nay nó trả JSON đẹp, ngày mai nó lại mở đầu bằng `'Dạ đây là kết quả của bạn: ```json...'` làm crash bước lưu Database! Hoặc đoạn ghi âm bị ồn xe tải, AI không nghe rõ bèn tự bịa kiến thức sai cho sinh viên học thi!",
           "analogy": "**Pydantic** là khuôn đúc bánh bằng thép (bánh méo là trả về làm lại ngay, không cho ra đĩa). **Flagged Segments** giống bác sĩ thấy phim chụp X-quang bị mờ sẽ đánh dấu 'cần chụp lại' chứ tuyệt đối không đoán bừa bệnh án! **AI Eval** là bộ đề thi chuẩn cố định để chấm xem sửa Prompt mới có thật sự giỏi hơn bản cũ không."
         },
-        "quizAnswer": "Bạn bắt buộc phải tính lại ngay 2 chỉ số: (1) **Chi phí tiền token (`Cost Budget`)** — input token tăng gấp 3 lần có thể làm chi phí/bài giảng vượt biên lợi nhuận gói 149k; và (2) **Độ trễ (`Latency Budget / SLA ≤ 10 phút`)** — Prompt quá dài làm tăng thời gian chờ TTFT & sinh chữ của LLM."
+        "quizAnswer": "Bạn bắt buộc phải tính lại ngay 2 chỉ số: (1) **Chi phí tiền token (`Cost Budget`)** — input token tăng gấp 3 lần có thể làm chi phí/bài giảng vượt biên lợi nhuận gói 149k; và (2) **Độ trễ (`Latency Budget / SLA ≤ 10 phút`)** — Prompt quá dài làm tăng thời gian chờ TTFT & sinh chữ của LLM.",
+        "focus": "Biết ép AI trả đúng khuôn JSON chuẩn (Pydantic), chống kẻ xấu lừa AI (Prompt Injection), lọc độ tin cậy và đo chất lượng/chi phí AI (Eval)."
       },
       {
         "id": "c5_3",
@@ -3259,7 +3285,8 @@ window.TOPDOWN_ROADMAP = [
           "problem": "Thấy từ khóa 'AI Agent' đang hot nên thả cho LLM tự do quyết định gọi tool cho quy trình xử lý ghi âm cố định → chạy vòng lặp tốn gấp 5 lần tiền, thi thoảng đi lạc hướng! Đến GĐ 3 muốn tạo đề thi từ 15 buổi học (150.000 chữ), nhét hết vào 1 Prompt thì vừa đắt vừa bị AI quên sạch kiến thức ở giữa!",
           "analogy": "**AI Workflow** giống dây chuyền lắp ráp ô tô cố định 4 trạm (nhanh, rẻ, chắc chắn). **AI Agent** giống thám tử tự suy luận bước đi khi chưa biết trước đáp án. Còn **RAG + Qdrant** giống **thi mở sách có đánh dấu mục lục**: chỉ rút đúng 5 trang liên quan câu hỏi ra đọc thay vì đọc thuộc lòng cả thư viện 1.000 trang!"
         },
-        "quizAnswer": "Nhét hết 15 buổi (~150.000 chữ) vào 1 Prompt sẽ dính 3 lỗi chí mạng: (1) **Tốn tiền token cực khủng**, (2) **Chậm / vượt giới hạn ngữ cảnh**, và (3) **Lost-in-the-Middle** (AI dễ quên thông tin nằm ở giữa bài giảng). **RAG + Qdrant** chỉ truy tìm đúng các đoạn trọng tâm theo ngữ nghĩa rồi mới đưa vào LLM tạo đề chuẩn và có dẫn nguồn buổi học."
+        "quizAnswer": "Nhét hết 15 buổi (~150.000 chữ) vào 1 Prompt sẽ dính 3 lỗi chí mạng: (1) **Tốn tiền token cực khủng**, (2) **Chậm / vượt giới hạn ngữ cảnh**, và (3) **Lost-in-the-Middle** (AI dễ quên thông tin nằm ở giữa bài giảng). **RAG + Qdrant** chỉ truy tìm đúng các đoạn trọng tâm theo ngữ nghĩa rồi mới đưa vào LLM tạo đề chuẩn và có dẫn nguồn buổi học.",
+        "focus": "Phân biệt rõ khi nào dùng AI Workflow cố định vs AI Agent tự gọi công cụ, và nắm kiến trúc hỏi-đáp bám sát bài giảng bằng RAG + Vector DB."
       },
       {
         "id": "c5_lab",
@@ -3335,7 +3362,8 @@ window.TOPDOWN_ROADMAP = [
           "problem": "Vẽ Data Flow AI mà chỉ vẽ 4 ô chữ nhật nối nhau kiểu `Audio → AI → Tóm tắt` thì chẳng khác gì hộp đen — đồng nghiệp nhìn vào không biết card 8GB chạy nổi không, dữ liệu hỏng JSON xử lý sao, file tạm có làm tràn ổ cứng không!",
           "analogy": "Sơ đồ **Tab 05 Data Flow** giống bản vẽ dây chuyền nhà máy thực phẩm: ghi rõ từng trạm tiêu tốn bao nhiêu điện (VRAM), trạm nào có máy dò kim loại (Pydantic, Flagged Segments), và cuối dây chuyền có khâu dọn rác (`/tmp`)."
         },
-        "quizAnswer": "Bước **cô lập Trạm 2 (PhoWhisper) chạy trong một Subprocess độc lập rồi tắt hẳn tiến trình đó để xả sạch `2.0GB` VRAM về `0GB`** TRƯỚC khi nạp Trạm 3 (Qwen-7B 4-bit tốn `5.7GB`) — đảm bảo đỉnh VRAM không bao giờ vượt quá `5.7GB / 8GB`."
+        "quizAnswer": "Bước **cô lập Trạm 2 (PhoWhisper) chạy trong một Subprocess độc lập rồi tắt hẳn tiến trình đó để xả sạch `2.0GB` VRAM về `0GB`** TRƯỚC khi nạp Trạm 3 (Qwen-7B 4-bit tốn `5.7GB`) — đảm bảo đỉnh VRAM không bao giờ vượt quá `5.7GB / 8GB`.",
+        "focus": "Tự vẽ Tab 05 (Data Flow 4 Trạm AI kèm thước đo đỉnh 5.7GB / 8GB VRAM và bước chốt ACID Transaction)."
       }
     ],
     "summary": {
@@ -3459,7 +3487,8 @@ window.TOPDOWN_ROADMAP = [
           "problem": "Thuê VPS có card GPU trên Cloud thì tốn 3–6 triệu/tháng (vỡ nợ ngay lúc chưa có khách); còn mang cả Web/DB về chạy trên máy tính nhà rồi mở cổng Router ra Internet thì vừa lộ mạng nhà cho hacker vừa mất web mỗi khi nhà cúp điện!",
           "analogy": "**Kiến trúc 2 Máy + WireGuard VPN** giống cửa hàng mặt tiền + xưởng sản xuất ở nhà: thuê ki-ốt mặt tiền siêu nhỏ giá rẻ (**VPS ~150k/tháng**) mở cửa 24/7 nhận đơn của khách; còn máy móc nặng đặt ở xưởng nhà (**PC GPU 0đ thuê**) tự lái xe qua **đường hầm bí mật (WireGuard)** tới ki-ốt nhận hàng về làm!"
         },
-        "quizAnswer": "**CÓ — sinh viên vẫn mở App, đăng nhập, xem bài cũ và upload bài ghi âm mới bình thường 100%!** Vì toàn bộ mặt tiền (Nginx, FastAPI, PostgreSQL, MinIO, Redis AOF) nằm trên **Máy 1 VPS chạy 24/7**. Các bài mới nộp chỉ tạm xếp hàng an toàn trong Redis AOF; 30 phút sau Máy GPU bật lại sẽ tự động nối WireGuard vào rút xử lý sạch sẽ."
+        "quizAnswer": "**CÓ — sinh viên vẫn mở App, đăng nhập, xem bài cũ và upload bài ghi âm mới bình thường 100%!** Vì toàn bộ mặt tiền (Nginx, FastAPI, PostgreSQL, MinIO, Redis AOF) nằm trên **Máy 1 VPS chạy 24/7**. Các bài mới nộp chỉ tạm xếp hàng an toàn trong Redis AOF; 30 phút sau Máy GPU bật lại sẽ tự động nối WireGuard vào rút xử lý sạch sẽ.",
+        "focus": "Hiểu kiến trúc tách 2 máy thật (VPS chạy 24/7 + PC GPU ở nhà) nối an toàn qua đường hầm WireGuard VPN và cách nhận diện điểm chết SPOF."
       },
       {
         "id": "c6_2",
@@ -3563,7 +3592,8 @@ window.TOPDOWN_ROADMAP = [
           "problem": "Cài tay Postgres, Redis, Nginx lên Linux mất 2 ngày, chạy được trên máy mình nhưng lên VPS lại lỗi phiên bản; quên gắn Volume nên vừa cập nhật code chạy `docker compose down` là bay sạch dữ liệu sinh viên; 2h sáng app báo lỗi mà không có Log/Metrics để biết chết ở đâu!",
           "analogy": "**Docker Container** là thùng hàng chuẩn hóa đóng sẵn mọi thứ bên trong; **Docker Volume** là ổ cứng gắn ngoài cắm rời (đập thùng hàng đi thay thùng mới thì dữ liệu trong ổ cứng vẫn còn nguyên!); còn **3 Trụ cột Observability** giống bảng đồng hồ xe hơi: **Metrics** báo đèn đỏ hết xăng/nóng máy, **Logs** kể chi tiết sự cố gì vừa xảy ra, **Tracing** lần theo camera hành trình từ đầu tới cuối!"
         },
-        "quizAnswer": "**Toàn bộ dữ liệu trong Database (tài khoản, môn học, bài ghi âm, hóa đơn) sẽ bị XÓA SẠCH VĨNH VIỄN** ngay khi container cũ bị hủy! Vì dữ liệu nằm bên trong container là dữ liệu tạm; chỉ dữ liệu gắn ra **Docker Volume** (nằm trên ổ cứng thật của VPS) mới sống sót qua các lần cập nhật/khởi động lại."
+        "quizAnswer": "**Toàn bộ dữ liệu trong Database (tài khoản, môn học, bài ghi âm, hóa đơn) sẽ bị XÓA SẠCH VĨNH VIỄN** ngay khi container cũ bị hủy! Vì dữ liệu nằm bên trong container là dữ liệu tạm; chỉ dữ liệu gắn ra **Docker Volume** (nằm trên ổ cứng thật của VPS) mới sống sót qua các lần cập nhật/khởi động lại.",
+        "focus": "Biết đóng gói hệ thống bằng Docker / Docker Compose, giữ an toàn dữ liệu bằng Volume, giấu bí mật trong .env, gắn Healthcheck và ghi Log chuẩn."
       },
       {
         "id": "c6_grad",
@@ -3653,7 +3683,8 @@ window.TOPDOWN_ROADMAP = [
           "problem": "Nhiều người học xong từng mảnh lẻ nhưng khi đi phỏng vấn hoặc ghép lại toàn dự án lại không kể được câu chuyện tổng thể từ nghiệp vụ → kiến trúc → DB → triển khai, và hay đặt nhầm Cron Rescue lên Máy GPU nhà!",
           "analogy": "**Tab 00 Master Map** giống trang mục lục + bản đồ tổng của cả cuốn sách kiến trúc 12 chương; còn **Tab 08 Deployment** là sơ đồ đặt máy thật ngoài đời. Tự tay vẽ khớp 2 Tab cuối này là bạn chính thức làm chủ 100% dự án!"
         },
-        "quizAnswer": "Trả lời theo công thức **3 bước Senior (Bài toán → Quyết định → Đánh đổi)**: VD: *'Em tâm đắc nhất là tách Kiến trúc 2 Máy (VPS CPU ~150k + PC GPU nhà qua WireGuard VPN) kết hợp Redis Queue + Cron Rescue. Nó giúp giảm chi phí từ 5 triệu/tháng xuống 150k và điện thoại nộp bài dưới 1s. Đánh đổi là xử lý bất đồng bộ (chờ 5–6p + Push FCM) và phải thêm cơ chế Cron Rescue trên VPS đề phòng máy nhà cúp điện.'*"
+        "quizAnswer": "Trả lời theo công thức **3 bước Senior (Bài toán → Quyết định → Đánh đổi)**: VD: *'Em tâm đắc nhất là tách Kiến trúc 2 Máy (VPS CPU ~150k + PC GPU nhà qua WireGuard VPN) kết hợp Redis Queue + Cron Rescue. Nó giúp giảm chi phí từ 5 triệu/tháng xuống 150k và điện thoại nộp bài dưới 1s. Đánh đổi là xử lý bất đồng bộ (chờ 5–6p + Push FCM) và phải thêm cơ chế Cron Rescue trên VPS đề phòng máy nhà cúp điện.'*",
+        "focus": "Tự tay hoàn thiện 2 tờ bản vẽ cuối cùng: Tab 08 (Deployment 2 Máy) và Tab 00 (Master Map tổng) để tốt nghiệp đủ 12/12 Tab bản chốt!"
       }
     ],
     "summary": {
@@ -3747,7 +3778,8 @@ window.TOPDOWN_ROADMAP = [
           "problem": "Mùa thi 10.000 sinh viên vào cùng lúc, nâng RAM/CPU cho 1 máy chủ duy nhất lên kịch trần vẫn quá tải và giá thuê đắt gấp 10 lần — hơn nữa máy đó hỏng 1 cái là sập sạch cả hệ thống!",
           "analogy": "**Scale Up** là nuôi 1 con trâu thật béo để kéo xe (tới giới hạn sinh học là hết cỡ); **Scale Out** là mắc thêm 5 con trâu cùng kéo — nhưng điều kiện là không con nào được giữ riêng đồ đạc cá nhân của khách trong túi (**Stateless**)!"
         },
-        "quizAnswer": "Vì khi có 3 máy Backend đứng sau Load Balancer, lần gọi 1 của sinh viên rơi vào Máy 1 (đăng nhập lưu trong RAM Máy 1), lần gọi 2 bị chia sang Máy 2 — Máy 2 không thấy session trong RAM mình nên đá văng sinh viên bắt đăng nhập lại liên tục!"
+        "quizAnswer": "Vì khi có 3 máy Backend đứng sau Load Balancer, lần gọi 1 của sinh viên rơi vào Máy 1 (đăng nhập lưu trong RAM Máy 1), lần gọi 2 bị chia sang Máy 2 — Máy 2 không thấy session trong RAM mình nên đá văng sinh viên bắt đăng nhập lại liên tục!",
+        "focus": "Phân biệt nâng cấp phần cứng 1 máy (Vertical Scaling) vs nhân bản nhiều máy chạy song song (Horizontal Scaling) và biết lúc nào cần chuyển đổi."
       },
       {
         "id": "s02",
@@ -3811,7 +3843,8 @@ window.TOPDOWN_ROADMAP = [
           "problem": "Đã nhân bản thành 3 máy FastAPI chạy song song nhưng điện thoại chỉ biết gọi 1 địa chỉ IP duy nhất → Máy 1 sập vì quá tải trong khi Máy 2 và Máy 3 ngồi chơi không!",
           "analogy": "**Load Balancer** giống anh điều phối ở sảnh siêu thị đông khách: đứng một cửa duy nhất đón mọi người rồi chỉ tay chia đều vào 3 quầy thu ngân đang rảnh — thấy quầy nào hỏng máy tính tiền là lập tức khóa làn đó lại!"
         },
-        "quizAnswer": "Load Balancer định kỳ gửi gói tin **Health Check** (VD: gọi `GET /health` mỗi 5–10 giây) tới từng máy. Thấy Máy 2 không phản hồi hoặc trả lỗi quá 3 lần liên tiếp, nó tự gạch Máy 2 khỏi danh sách chia tải cho tới khi Máy 2 khỏe lại."
+        "quizAnswer": "Load Balancer định kỳ gửi gói tin **Health Check** (VD: gọi `GET /health` mỗi 5–10 giây) tới từng máy. Thấy Máy 2 không phản hồi hoặc trả lỗi quá 3 lần liên tiếp, nó tự gạch Máy 2 khỏi danh sách chia tải cho tới khi Máy 2 khỏe lại.",
+        "focus": "Hiểu cách Bộ cân bằng tải (Load Balancer) chia đều khách vào nhiều máy chủ và tự động bỏ qua máy bị chết."
       },
       {
         "id": "s03",
@@ -3877,7 +3910,8 @@ window.TOPDOWN_ROADMAP = [
           "problem": "Hệ thống có tỷ lệ 90% người chỉ mở vào ĐỌC bài giảng và chỉ 10% người GHI mới → 1 máy PostgreSQL duy nhất bị nghẽn CPU vì hàng nghìn lệnh `SELECT` đọc cùng lúc làm treo luôn cả lệnh ghi hóa đơn!",
           "analogy": "Giống quán trà sữa có 1 cuốn sổ công thức gốc (**Primary** — chỉ chủ quán được sửa) và photo ra 3 bản sao (**Replica**) đặt khắp bếp cho nhân viên tra cứu đọc thoải mái!"
         },
-        "quizAnswer": "Áp dụng kỹ thuật **Read-Your-Own-Writes**: ngay sau khi user vừa ghi xong (trong khoảng 2–5 giây đầu, hoặc với chính màn hình chi tiết cá nhân), định tuyến tạm lệnh đọc của user đó vào **Primary** (hoặc trả luôn dữ liệu mới từ phản hồi `PUT/POST` để Frontend cập nhật UI ngay)."
+        "quizAnswer": "Áp dụng kỹ thuật **Read-Your-Own-Writes**: ngay sau khi user vừa ghi xong (trong khoảng 2–5 giây đầu, hoặc với chính màn hình chi tiết cá nhân), định tuyến tạm lệnh đọc của user đó vào **Primary** (hoặc trả luôn dữ liệu mới từ phản hồi `PUT/POST` để Frontend cập nhật UI ngay).",
+        "focus": "Hiểu cách nhân bản Database (Primary ghi · Replica đọc) để gánh lưu lượng đọc gấp nhiều lần và có bản dự phòng nóng."
       },
       {
         "id": "s04",
@@ -3941,7 +3975,8 @@ window.TOPDOWN_ROADMAP = [
           "problem": "Bảng `transcript_lines` phình lên 500 triệu dòng (vài trăm GB), dù đã có Index nhưng tìm kiếm vẫn chậm và 1 ổ cứng DB sắp không chứa nổi nữa!",
           "analogy": "**Partitioning** giống chia 1 cuốn sổ dày 10.000 trang thành 12 cuốn mỏng theo từng tháng đặt trên cùng 1 giá sách. **Sharding** giống chia sổ ra đặt ở 4 thư viện khác quận (ví dụ quận A giữ họ A–G, quận B giữ H–N) — mạnh nhưng cực kỳ phức tạp khi cần tra chéo!"
         },
-        "quizAnswer": "Vì Sharding phá vỡ sự đơn giản của SQL: mất **`JOIN` xuyên máy**, mất **ACID Transaction đơn giản**, truy vấn tìm kiếm phải gọi khắp các shard, và sau này đổi số máy phải di chuyển dữ liệu (*Resharding*) cực kỳ rủi ro. Luôn tối ưu **Index → Cache → Read Replica → Partitioning** trước!"
+        "quizAnswer": "Vì Sharding phá vỡ sự đơn giản của SQL: mất **`JOIN` xuyên máy**, mất **ACID Transaction đơn giản**, truy vấn tìm kiếm phải gọi khắp các shard, và sau này đổi số máy phải di chuyển dữ liệu (*Resharding*) cực kỳ rủi ro. Luôn tối ưu **Index → Cache → Read Replica → Partitioning** trước!",
+        "focus": "Hiểu khi nào 1 máy Database chứa không nổi nữa và cách xẻ bảng tỷ dòng ra nhiều máy (Sharding & Partitioning)."
       },
       {
         "id": "s05",
@@ -4005,7 +4040,8 @@ window.TOPDOWN_ROADMAP = [
           "problem": "Hệ thống đặt trên 2 trung tâm dữ liệu (Hà Nội & TP.HCM), đột nhiên đứt cáp quang giữa 2 miền → nếu cho phép cả 2 bên tự ý trừ tiền ví điện tử thì khách rút 1 triệu ở cả 2 nơi thành 2 triệu; còn khóa cứng lại thì khách kêu app lỗi!",
           "analogy": "2 thủ quỹ giữ 2 cuốn sổ của cùng 1 tài khoản nhưng mất sóng điện thoại không gọi kiểm tra nhau được: chọn **CP** là thà dừng giao dịch còn hơn lệch sổ tiền; chọn **AP** là cứ bán hàng tiếp rồi tối về ghép sổ lại (lệch nhẹ chút không sao)."
         },
-        "quizAnswer": "Ngân hàng bắt buộc chọn **CP (Consistency + Partition Tolerance)**! Thà tạm báo lỗi *'Hệ thống đang bảo trì, vui lòng thử lại'* ở nhánh bị cô lập còn hơn cho rút trùng tiền hoặc làm sai số dư tài khoản khách hàng."
+        "quizAnswer": "Ngân hàng bắt buộc chọn **CP (Consistency + Partition Tolerance)**! Thà tạm báo lỗi *'Hệ thống đang bảo trì, vui lòng thử lại'* ở nhánh bị cô lập còn hơn cho rút trùng tiền hoặc làm sai số dư tài khoản khách hàng.",
+        "focus": "Nắm định lý CAP để biết khi mạng giữa các máy chủ bị đứt, hệ thống buộc phải ưu tiên Nhất quán (CP) hay Sẵn sàng (AP)."
       },
       {
         "id": "s06",
@@ -4074,7 +4110,8 @@ window.TOPDOWN_ROADMAP = [
           "problem": "Hệ thống lớn lên hàng trăm nghìn sự kiện/giây (log, thanh toán, email, AI), có 1 đơn hàng bị dữ liệu lỗi làm Worker cứ rút ra là crash → crash xong lại quay về đầu hàng đợi gây tắc nghẽn vô hạn cả hệ thống!",
           "analogy": "**ACK** giống ký biên nhận sau khi giao hàng xong mới gạch sổ. Còn **Dead-Letter Queue (DLQ)** giống **khu cách ly kiện hàng lỗi địa chỉ**: thử giao 3 lần không được thì ném sang kho riêng để shipper tiếp tục giao nghìn đơn khác, cuối ngày kỹ sư mở kho DLQ ra sửa!"
         },
-        "quizAnswer": "**Dead-Letter Queue (DLQ)** giải quyết nỗi đau **'Poison Pill' (đơn lỗi độc hại làm kẹt cả hàng đợi)**: thay vì để 1 job lỗi thử lại vô tận gây tắc nghẽn hoặc xóa mất dấu vết lỗi, sau N lần retry thất bại job đó được đẩy vào DLQ để hệ thống chạy tiếp mượt mà và kỹ sư có thể kiểm tra/chạy bù sau."
+        "quizAnswer": "**Dead-Letter Queue (DLQ)** giải quyết nỗi đau **'Poison Pill' (đơn lỗi độc hại làm kẹt cả hàng đợi)**: thay vì để 1 job lỗi thử lại vô tận gây tắc nghẽn hoặc xóa mất dấu vết lỗi, sau N lần retry thất bại job đó được đẩy vào DLQ để hệ thống chạy tiếp mượt mà và kỹ sư có thể kiểm tra/chạy bù sau.",
+        "focus": "Phân biệt hàng đợi nhẹ (Redis Queue) với hệ thống truyền sự kiện khổng lồ (RabbitMQ · Kafka) cho doanh nghiệp lớn."
       },
       {
         "id": "s07",
@@ -4132,7 +4169,8 @@ window.TOPDOWN_ROADMAP = [
           "problem": "API của bên thứ 3 (như OpenAI/Gemini hoặc cổng thanh toán) đột nhiên bị chậm treo 60 giây mới báo lỗi → hàng trăm request trên FastAPI đứng kẹt chờ theo, cạn sạch luồng xử lý và kéo sập luôn cả tính năng đăng nhập không liên quan!",
           "analogy": "**Circuit Breaker** chính là **cầu dao điện chống giật trong nhà**: thấy ổ cắm phòng bếp chập cháy là cầu dao tự nhảy ngắt mạch (`Open`) ngay lập tức để cứu cả ngôi nhà không cháy lan, lát sau mới bật thử (`Half-Open`) xem hết chập chưa!"
         },
-        "quizAnswer": "Các luồng xử lý (worker threads/connections) của Server sẽ bị giữ chặt 60 giây cho mỗi khách hàng → chỉ vài chục khách gọi cùng lúc là cạn sạch tài nguyên, gây ra **hiệu ứng domino (Cascading Failure)** làm sập toàn bộ Server kể cả các API khác."
+        "quizAnswer": "Các luồng xử lý (worker threads/connections) của Server sẽ bị giữ chặt 60 giây cho mỗi khách hàng → chỉ vài chục khách gọi cùng lúc là cạn sạch tài nguyên, gây ra **hiệu ứng domino (Cascading Failure)** làm sập toàn bộ Server kể cả các API khác.",
+        "focus": "Hiểu cơ chế Cầu dao tự ngắt (Circuit Breaker) giúp 1 dịch vụ hỏng không kéo sập dây chuyền cả hệ thống lớn."
       },
       {
         "id": "s08",
@@ -4194,7 +4232,8 @@ window.TOPDOWN_ROADMAP = [
           "problem": "Team có đúng 1–2 người nhưng lại tách app thành 6 Microservices riêng biệt (Auth Service, Audio Service, Payment Service...) → sửa 1 tính năng nhỏ phải deploy 4 repo, gọi nhau qua mạng bị lỗi khó debug, tốn gấp 4 lần RAM server!",
           "analogy": "**Modular Monolith** giống 1 nhà hàng có 1 tòa nhà nhưng chia rõ khu Bếp – Quầy Bar – Thu Ngân (1 chủ quản lý siêu gọn). **Microservices** giống tách thành 6 công ty con ở 6 tòa nhà khác nhau — chỉ hợp khi bạn đã có 50+ nhân viên chia nhiều team độc lập!"
         },
-        "quizAnswer": "Vì Microservices đẻ ra chi phí vận hành khổng lồ (mạng chậm giữa các service, mất ACID Transaction đơn giản, phải quản lý nhiều DB, deploy/logging phân tán phức tạp). Dự án solo/team nhỏ dùng **Modular Monolith** (chia module code sạch trong 1 repo + 1 DB) sẽ chạy nhanh, rẻ và dễ bảo trì gấp nhiều lần."
+        "quizAnswer": "Vì Microservices đẻ ra chi phí vận hành khổng lồ (mạng chậm giữa các service, mất ACID Transaction đơn giản, phải quản lý nhiều DB, deploy/logging phân tán phức tạp). Dự án solo/team nhỏ dùng **Modular Monolith** (chia module code sạch trong 1 repo + 1 DB) sẽ chạy nhanh, rẻ và dễ bảo trì gấp nhiều lần.",
+        "focus": "Biết khi nào nên giữ 1 ứng dụng gọn sạch (Modular Monolith) và khi nào đội ngũ đủ lớn mới tách thành Microservices."
       },
       {
         "id": "s09",
@@ -4259,7 +4298,8 @@ window.TOPDOWN_ROADMAP = [
           "problem": "Bạn có 3 máy Redis Cache chia dữ liệu bằng công thức `hash(key) % 3`. Khi đông khách quá bạn thêm máy thứ 4 (`% 4`) → đột nhiên ~75% dữ liệu bị tính ra số máy khác, Cache hụt đồng loạt dội thẳng xuống đánh sập Database!",
           "analogy": "**Consistent Hashing** giống xếp các máy Cache ngồi quanh 1 chiếc bàn tròn: thêm 1 người mới chen vào bàn thì chỉ người ngồi ngay cạnh chia lại 1 phần bát đĩa, tất cả những người còn lại trên bàn giữ nguyên chỗ không bị xáo trộn!"
         },
-        "quizAnswer": "Vì khi đổi mẫu số từ `% 3` sang `% 4`, kết quả phép chia dư của phần lớn key đều thay đổi → gần như toàn bộ yêu cầu đều đi tìm sai máy Cache (**Cache Miss hàng loạt**), dồn toàn bộ tải đọc thẳng xuống đánh sập Database chính."
+        "quizAnswer": "Vì khi đổi mẫu số từ `% 3` sang `% 4`, kết quả phép chia dư của phần lớn key đều thay đổi → gần như toàn bộ yêu cầu đều đi tìm sai máy Cache (**Cache Miss hàng loạt**), dồn toàn bộ tải đọc thẳng xuống đánh sập Database chính.",
+        "focus": "Hiểu thuật toán Consistent Hashing giúp thêm/bớt máy Cache không bị mất sạch dữ liệu và cách CDN phủ toàn cầu."
       },
       {
         "id": "s10",
@@ -4335,7 +4375,8 @@ window.TOPDOWN_ROADMAP = [
           "problem": "1) Dùng `UUIDv4` ngẫu nhiên hoàn toàn làm khóa chính bảng trăm triệu dòng khiến B-Tree Index bị chèn nhảy cóc khắp nơi làm chậm tốc độ ghi. 2) Rate Limiter đếm theo phút cố định bị hacker lách: gửi 100 request ở giây thứ 59 + 100 request ở giây thứ 01 = 200 request trong 2 giây!",
           "analogy": "**UUIDv7 / Snowflake ID** giống đánh số hồ sơ có **kèm ngày giờ ở đầu** (`20261222-...`) nên hồ sơ mới luôn xếp gọn vào cuối tủ (không phải lật tung tủ nhét chen vào giữa như UUIDv4). Còn **Token Bucket** giống cái xô tích xu theo giây: cho phép khách dùng dồn vài lượt ngắn mà vẫn giữ tốc độ trung bình an toàn!"
         },
-        "quizAnswer": "Vì `UUIDv7` và `Snowflake ID` có **mốc thời gian tăng dần ở phần đầu**, nên dòng mới luôn được nối thẳng vào **cuối cây B-Tree Index** (ghi tuần tự siêu nhanh, ít phân mảnh trang nhớ). Ngược lại, `UUIDv4` ngẫu nhiên buộc DB chèn nhảy cóc vào giữa cây gây xé trang nhớ (*Page Split*) làm chậm ghi và phình Index."
+        "quizAnswer": "Vì `UUIDv7` và `Snowflake ID` có **mốc thời gian tăng dần ở phần đầu**, nên dòng mới luôn được nối thẳng vào **cuối cây B-Tree Index** (ghi tuần tự siêu nhanh, ít phân mảnh trang nhớ). Ngược lại, `UUIDv4` ngẫu nhiên buộc DB chèn nhảy cóc vào giữa cây gây xé trang nhớ (*Page Split*) làm chậm ghi và phình Index.",
+        "focus": "Hiểu cách sinh mã ID không trùng trên nhiều máy (UUID vs Snowflake) và 4 thuật toán giới hạn tốc độ (Rate Limiter)."
       }
     ],
     "summary": {
