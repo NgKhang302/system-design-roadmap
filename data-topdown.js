@@ -154,7 +154,7 @@ window.TOPDOWN_ROADMAP = [
           },
           {
             "term": "Throughput (Lưu lượng)",
-            "mean": "Tổng số yêu cầu (hoặc MB dữ liệu) mà hệ thống gánh nổi trong 1 giây. Latency là 'chạy nhanh cỡ nào', còn Throughput là 'chở được bao nhiêu người cùng lúc'.",
+            "mean": "Tổng số yêu cầu (hoặc MB dữ liệu) mà hệ thống gánh nổi trong 1 giây. Latency là 'chạy nhanh cỡ nào', còn Throughput là 'chở được bao nhiêu người cùng lúc'. Đi cùng là **Bandwidth (Băng thông — đo bằng MB/s hoặc Mbps)**: độ rộng của đường ống mạng cho phép truyền tối đa bao nhiêu dữ liệu mỗi giây.",
             "example": "1 làn thu phí nhanh 2 giây/xe (Latency thấp), nhưng giờ tan tầm 1.000 xe đổ về vẫn kẹt vì Throughput của 1 làn chỉ gánh được 30 xe/phút.",
             "link": "Đi đôi với QPS bên dưới để ước lượng cần 1 máy hay nhiều máy."
           },
@@ -726,7 +726,7 @@ window.TOPDOWN_ROADMAP = [
           },
           {
             "term": "DNS (Domain Name System)",
-            "mean": "Cuốn danh bạ khổng lồ của Internet, tự động dịch tên miền dễ nhớ thành dãy số Public IP máy tính hiểu được, kèm bộ nhớ tạm DNS TTL để lần sau mở nhanh hơn.",
+            "mean": "Cuốn danh bạ khổng lồ của Internet, tự động dịch tên miền dễ nhớ thành dãy số Public IP máy tính hiểu được, kèm bộ nhớ tạm DNS TTL để lần sau mở nhanh hơn. Từ 1 **Domain gốc** (`ghiam.vn`), bạn tách được nhiều **Subdomain** trỏ vào từng khu riêng (`api.ghiam.vn` cho Backend, `app.ghiam.vn` cho Web).",
             "example": "Sinh viên mở App gọi `api.ghiam.vn` → DNS dịch ra `103.82.xx.xx` → đổi sang VPS mới chỉ cần sửa 1 dòng trong DNS mà không cần bắt sinh viên cài lại App!",
             "link": "Là bước đầu tiên mỗi khi Client gửi gói tin HTTP/HTTPS (Bài 1.2)."
           },
@@ -814,7 +814,7 @@ window.TOPDOWN_ROADMAP = [
           {
             "term": "TCP (Transmission Control Protocol)",
             "mean": "Giao thức truyền dữ liệu CHẮC CHẮN: bắt tay 3 bước trước khi gửi, đánh số từng gói nhỏ, mất gói nào gửi lại gói đó cho tới khi đủ 100% đúng thứ tự.",
-            "example": "Upload file ghi âm 90 phút `.opus` (15MB), gọi REST API đăng nhập, hay gửi Webhook thanh toán 149k — sai 1 byte là hỏng file hoặc sai tiền nên BẮT BUỘC dùng TCP.",
+            "example": "Upload file ghi âm 90 phút `.opus` (15MB), gọi REST API đăng nhập, hay gửi Webhook thanh toán (sẽ học kỹ ở Bài 3.2 & 4.3) 149k — sai 1 byte là hỏng file hoặc sai tiền nên BẮT BUỘC dùng TCP.",
             "link": "Là nền tảng chạy bên dưới HTTP/HTTPS và kết nối Database."
           },
           {
@@ -825,7 +825,7 @@ window.TOPDOWN_ROADMAP = [
           },
           {
             "term": "HTTP & HTTPS (TLS)",
-            "mean": "HTTP là quy tắc hỏi–đáp (Method `GET/POST/PUT/DELETE` + URL + Header + Body) giữa Client và Server. HTTPS là HTTP được bọc lớp mã hóa TLS (`:443`) để kẻ nghe lén Wi-Fi công cộng chỉ thấy ký tự rác.",
+            "mean": "**HTTP** là quy tắc hỏi–đáp gồm **4 phần**: (1) **Method** (`GET/POST/PATCH/DELETE`), (2) **URL** gồm **Path Param** (`/subjects/{id}`) + **Query Param** (`?limit=20`), (3) **Headers** (thông tin phụ như `Authorization: Bearer <jwt>`, `Content-Type: application/json` cho chữ hay `multipart/form-data` khi gửi file), và (4) **Body** (ruột dữ liệu gửi đi). **HTTPS/TLS (`:443`)** (tên cũ là SSL) bọc mã hóa qua **TLS Handshake**: máy chủ trình **Chứng chỉ SSL/TLS** (do tổ chức CA như Let's Encrypt cấp để chứng minh không phải web giả), dùng khóa bất đối xứng trao đổi 1 khóa phiên đối xứng siêu nhanh để mã hóa toàn bộ nội dung trên Wi-Fi công cộng!",
             "example": "Sinh viên ngồi Wi-Fi giảng đường bấm đăng nhập: nhờ Nginx bật HTTPS `:443`, mật khẩu & thẻ JWT đi qua mạng được mã hóa kín bưng.",
             "link": "Lớp giao tiếp chuẩn để xây REST API ở Bài 1.3 và API Contract ở Bài 1.4."
           },
@@ -875,7 +875,8 @@ window.TOPDOWN_ROADMAP = [
           "Giải thích được vì sao upload file ghi âm 90 phút bắt buộc chạy trên **TCP** chứ không phải UDP.",
           "Hiểu cấu trúc gói tin **HTTP/HTTPS** (Method + URL + Header + Body) và vì sao bắt buộc mã hóa **HTTPS/TLS (:443)** thay vì HTTP trần (:80) khi dùng Wi-Fi công cộng.",
           "Thuộc **4 động từ HTTP chuẩn**: `GET` (đọc), `POST` (tạo mới/upload), `PUT/PATCH` (cập nhật), `DELETE` (xóa).",
-          "Thuộc lòng các nhóm **HTTP Status Code cốt lõi**: `200 OK`, **`202 Accepted`** (đã nhận đơn chạy nền), `400 Bad Request`, **`401 Unauthorized`** (chưa đăng nhập/sai thẻ), **`403 Forbidden`** (đã đăng nhập nhưng không phải chủ bài), `404 Not Found`, `429 Too Many Requests`, `500/502/503` (lỗi Server)."
+          "Thuộc lòng các nhóm **HTTP Status Code cốt lõi**: `200 OK`, **`202 Accepted`** (đã nhận đơn chạy nền), `400 Bad Request`, **`401 Unauthorized`** (chưa đăng nhập/sai thẻ), **`403 Forbidden`** (đã đăng nhập nhưng không phải chủ bài), `404 Not Found`, `429 Too Many Requests`, `500/502/503` (lỗi Server).",
+          "Nắm đủ 4 phần gói tin HTTP (**Method · URL [Path/Query] · Headers [`Content-Type`: JSON vs `multipart/form-data`] · Body**) và cơ chế **Chứng chỉ SSL/TLS (Let's Encrypt) + TLS Handshake**."
         ],
         "refTab": "p01_arch",
         "refTables": [],
@@ -1136,7 +1137,7 @@ window.TOPDOWN_ROADMAP = [
           {
             "term": "Reverse Proxy (Nginx :443)",
             "mean": "Người gác cổng duy nhất đứng mặt tiền VPS nhận mọi request từ Internet rồi chuyển tiếp vào bên trong mạng nội bộ. Khách ngoài Internet KHÔNG BAO GIỜ nói chuyện trực tiếp với FastAPI hay DB.",
-            "example": "Nginx làm 4 việc ở cổng `:443`: mở khóa HTTPS/TLS, chặn file quá 50MB (`client_max_body_size`), chặn IP spam (Rate Limit), và chuyển tiếp sạch vào FastAPI `:8000`.",
+            "example": "Nginx làm 4 việc ở cổng `:443`: mở khóa HTTPS/TLS, chặn file quá 100MB (`client_max_body_size`), chặn IP spam (Rate Limit), và chuyển tiếp sạch vào FastAPI `:8000`.",
             "link": "Là khối cửa ngõ bắt buộc mọi mũi tên phải đi qua trên Tab 01 Architecture."
           },
           {
@@ -1384,7 +1385,9 @@ window.TOPDOWN_ROADMAP = [
         "Reverse Proxy (Nginx)",
         "CDN (Cloudflare)",
         "Object Storage (MinIO)",
-        "Presigned URL"
+        "Presigned URL",
+        "HTTP Headers & Body (JSON vs multipart)",
+        "SSL/TLS Certificate & Handshake"
       ],
       "takeaways": [
         "Nắm trọn đường đi 1 gói tin từ điện thoại qua DNS → HTTPS :443 → Nginx → FastAPI, biết giấu kín DB/Backend trong Private IP.",
@@ -1411,6 +1414,12 @@ window.TOPDOWN_ROADMAP = [
         "sub": "Biết khi nào chọn PostgreSQL + JSONB, chọn đúng kiểu cột (cấm float cho tiền!) và tránh lỗi trùng lặp dữ liệu.",
         "glossary": [
           {
+            "term": "Cấu trúc DB gốc (Schema · Table · Row · Column · NULL · Constraints)",
+            "mean": "**Database / Schema** là 1 ngăn hồ sơ (`public`); **Table (Bảng)** giống 1 trang Excel (VD: `users`); **Column (Cột)** là từng thuộc tính (`email`, `created_at`); **Row (Dòng / Record)** là 1 sinh viên cụ thể. **`NULL`** nghĩa là *chưa có giá trị / không biết* (khác hẳn số `0` và khác chuỗi rỗng `\"\"`!). **Constraints** là luật khóa cứng trên cột: `NOT NULL` (cấm bỏ trống), `UNIQUE` (cấm trùng), `DEFAULT` (giá trị mặc định).",
+            "example": "Cột `users.email` gắn `NOT NULL` + `UNIQUE` để không ai đăng ký trùng email; cột `users.deactivated_at` để `NULL` khi tài khoản còn đang hoạt động bình thường!",
+            "link": "Là bộ từ vựng vỡ lòng bắt buộc phải chắc trước khi gõ cú pháp DBML `[not null]`, `[unique]`, `[default]` ở Bài 2.3."
+          },
+          {
             "term": "SQL / Relational DB (PostgreSQL)",
             "mean": "Hệ quản trị cơ sở dữ liệu dạng bảng có hàng & cột chặt chẽ, khóa ngoại nối bảng với nhau và đảm bảo giao dịch ACID tuyệt đối không mất/lệch dữ liệu.",
             "example": "App Ghi Âm dùng PostgreSQL làm kho sự thật duy nhất (Source of Truth) cho toàn bộ 19 bảng: tài khoản, môn học, bài ghi âm, kết quả AI, và hóa đơn VIP 149k.",
@@ -1430,7 +1439,7 @@ window.TOPDOWN_ROADMAP = [
           },
           {
             "term": "Kiểu dữ liệu chuẩn sản xuất",
-            "mean": "Chọn đúng kiểu cột ngay từ lúc vẽ để tránh lỗi ngầm chết người: `uuid` cho ID (khó đoán), `integer` cho tiền VND (cấm `float` vì sai số làm tròn!), `decimal(10,3)` cho mốc giây tua loa, `enum` khóa trạng thái, `timestamptz` cho ngày giờ có múi giờ.",
+            "mean": "Chọn đúng kiểu cột ngay từ lúc vẽ để tránh lỗi ngầm chết người: `uuid` cho ID (khó đoán), **`integer`** cho tiền VND (cấm `float` vì sai số làm tròn!), **`decimal(10,3)`** cho mốc giây tua loa, `varchar(N)` cho chữ ngắn giới hạn độ dài (email, tên môn) vs `text` cho chữ dài không giới hạn (transcript, ghi chú), `enum` khóa trạng thái, `timestamptz` cho ngày giờ có múi giờ.",
             "example": "Giá gói VIP lưu `149000` (`integer`) thay vì `149000.0` (`float`); mốc giây câu chữ lưu `3012.450` (`decimal(10,3)`) để bấm tua loa chuẩn từng mili-giây.",
             "link": "Ghi thẳng các kiểu dữ liệu này vào cú pháp DBML ở Bài 2.3."
           }
@@ -1485,7 +1494,8 @@ window.TOPDOWN_ROADMAP = [
           "Hiểu vì sao App Ghi Âm chọn **PostgreSQL + cột `JSONB`** (kết hợp sức mạnh bảng quan hệ chặt chẽ với dữ liệu bán cấu trúc như Mindmap/Flashcards) thay vì cài song song cả MySQL lẫn MongoDB.",
           "Thuộc lòng **5 kiểu dữ liệu chuẩn sản xuất** trong PostgreSQL: `uuid` (khóa chính chống đoán ID), **`integer`** (tiền VND — cấm tuyệt đối dùng `float`!), **`decimal(10,3)`** (mốc giây tua loa chính xác tới mili-giây), `enum` (khóa tập trạng thái), `timestamptz` (mốc thời gian có múi giờ).",
           "Hiểu sâu **3 luật Chuẩn hóa (1NF · 2NF · 3NF)**: 1 ô 1 giá trị (1NF), không phụ thuộc khóa bộ phận (2NF), không lặp dữ liệu bắc cầu (3NF — ví dụ tên môn học chỉ lưu đúng 1 chỗ trong bảng `subjects`).",
-          "Biết khi nào cố tình **phá chuẩn có chủ đích (Denormalization)** để đọc nhanh hơn (ví dụ lưu sẵn `duration_sec` trên `recordings` thay vì mỗi lần hiển thị lại cộng tay hàng trăm dòng `transcript_lines`)."
+          "Biết khi nào cố tình **phá chuẩn có chủ đích (Denormalization)** để đọc nhanh hơn (ví dụ lưu sẵn `duration_sec` trên `recordings` thay vì mỗi lần hiển thị lại cộng tay hàng trăm dòng `transcript_lines`).",
+          "Nắm vững từ vựng DB gốc (**Schema · Table · Row · Column · `NULL` khác `0`/rỗng · Constraints `NOT NULL`/`UNIQUE`/`DEFAULT`**) và phân biệt `varchar(N)` vs `text`."
         ],
         "refTab": "p02_db_5c",
         "refTables": [
@@ -1546,6 +1556,12 @@ window.TOPDOWN_ROADMAP = [
             "mean": "Quy tắc khi xóa 1 dòng ở bảng cha thì bảng con xử lý sao: `CASCADE` = tự động xóa sạch con theo (hợp dữ liệu học tập); `RESTRICT` = CẤM XÓA cha nếu vẫn còn con (bắt buộc cho sổ sách tiền bạc!).",
             "example": "Sinh viên xóa môn 'Lịch sử' → `CASCADE` dọn sạch bài ghi âm & transcript con. Nhưng nếu User đã mua gói VIP trong `orders` → `RESTRICT` chặn lệnh xóa cứng để không mất sổ kế toán!",
             "link": "Ghi thẳng `[delete: cascade]` / `[delete: restrict]` lên đường nối DBML ở Bài 2.3."
+          },
+          {
+            "term": "Hard Delete vs Soft Delete (deleted_at / deactivated_at)",
+            "mean": "**Hard Delete (`DELETE FROM ...`)** xóa bay vĩnh viễn dòng dữ liệu khỏi ổ cứng. **Soft Delete** không xóa dòng thật mà chỉ đánh dấu thời điểm hủy vào cột `deactivated_at` hoặc `deleted_at` (khi đọc luôn lọc `WHERE deactivated_at IS NULL`).",
+            "example": "Khi sinh viên bấm 'Xóa tài khoản' nhưng đã từng mua gói VIP 149k (Cụm 5 khóa `ON DELETE RESTRICT` cấm xóa cứng `users` để giữ sổ kế toán) → Backend chạy **Soft Delete** (`SET deactivated_at = NOW()`): tài khoản không đăng nhập được nữa (Bài 4.1) nhưng hóa đơn vẫn còn nguyên!",
+            "link": "Giải đáp trọn vẹn câu hỏi 'khóa `RESTRICT` rồi thì cho user xóa tài khoản kiểu gì?' và nối thẳng tới `deactivated_at IS NULL` ở Bài 4.1!"
           }
         ],
         "essence": [
@@ -1643,7 +1659,8 @@ window.TOPDOWN_ROADMAP = [
           "Giải thích được vì sao **`ai_outputs` có quan hệ 1-1** với `recordings` mà vẫn tách thành bảng riêng (tránh kéo hàng chục KB văn bản tóm tắt mỗi lần liệt kê danh sách ghi âm).",
           "Hiểu **3 tiêu chí gom 19 bảng vào đúng 5 Cụm không gian (Domain Grouping)**: cùng miền nghiệp vụ · tách theo giai đoạn ra mắt (MVP vs Mở rộng) · cô lập riêng Cụm Tiền bạc.",
           "Đọc & vẽ chuẩn ký hiệu **Chân Quạ (Crow's Foot)**: `||` (đúng 1), `|<` (1 hoặc nhiều), `0<` (0 hoặc nhiều).",
-          "Phân biệt rạch ròi **`ON DELETE CASCADE`** (xóa môn/bài → dọn sạch dữ liệu học tập con) vs **`ON DELETE RESTRICT`** (cấm xóa User nếu còn hóa đơn trong Cụm 5 Tiền bạc để giữ sổ kế toán)."
+          "Phân biệt rạch ròi **`ON DELETE CASCADE`** (xóa môn/bài → dọn sạch dữ liệu học tập con) vs **`ON DELETE RESTRICT`** (cấm xóa User nếu còn hóa đơn trong Cụm 5 Tiền bạc để giữ sổ kế toán).",
+          "Phân biệt **Hard Delete** (xóa vĩnh viễn) vs **Soft Delete** (`deactivated_at IS NULL`) và biết vì sao tài khoản có hóa đơn (`RESTRICT`) bắt buộc dùng Soft Delete."
         ],
         "refTab": "p02_db_5c",
         "refTables": [
@@ -1841,7 +1858,7 @@ window.TOPDOWN_ROADMAP = [
           },
           {
             "term": "ACID Transaction (Giao dịch trọn gói)",
-            "mean": "Bọc nhiều lệnh ghi SQL thành 1 gói 'hoặc thành công sạch 100% (`COMMIT`), hoặc hủy sạch không để lại rác (`ROLLBACK`)' — đảm bảo không bao giờ sinh dữ liệu nửa nạc nửa mỡ khi cúp điện giữa chừng.",
+            "mean": "4 tính chất vàng bảo vệ giao dịch SQL: **A (Atomicity — Trọn gói):** 4 lệnh ghi hoặc cùng thành công (`COMMIT`) hoặc hủy sạch (`ROLLBACK`); **C (Consistency — Nhất quán):** sau giao dịch, dữ liệu luôn thỏa mọi luật `PK/FK/NOT NULL/CHECK`; **I (Isolation — Cô lập):** 2 giao dịch chạy cùng 1 mili-giây không giẫm chân làm lệch số của nhau; **D (Durability — Bền vững):** đã `COMMIT` là ghi xuống ổ cứng thật, cúp điện ngay lập tức cũng không mất!",
             "example": "GPU Worker ghi cùng lúc 4 bảng AI (`transcript_lines`, `ai_outputs`, `recording_questions`, `flagged_segments`) + đổi `recordings.status = 'done'` trong ĐÚNG 1 Transaction!",
             "link": "Xuất hiện rõ ở khung `alt` nhánh 8a (COMMIT) vs 8b (ROLLBACK) trên Tab 03a Sequence (Ch.3)."
           },
@@ -1853,7 +1870,7 @@ window.TOPDOWN_ROADMAP = [
           },
           {
             "term": "Connection Pool · Migration · Backup",
-            "mean": "**Connection Pool** giữ sẵn nhóm kết nối tới DB để tái sử dụng thay vì mở mới liên tục gây tràn RAM Postgres; **Migration** quản lý thay đổi bảng theo số phiên bản (`001 → 002`); **Backup** sao lưu DB tự động ra ngoài VPS.",
+            "mean": "**Connection Pool** giữ sẵn nhóm kết nối tới DB để tái sử dụng thay vì mở mới liên tục gây tràn RAM Postgres; **Migration** quản lý sửa bảng theo số thứ tự (`001 → 002`); **Backup** sao lưu DB ra ngoài VPS theo 2 chỉ số: **RPO** (mất tối đa bao nhiêu dữ liệu — VD backup 2h sáng mỗi đêm → RPO = 24h) và **RTO** (phục hồi xong trong bao lâu) — và BẮT BUỘC phải diễn tập Restore thử định kỳ!",
             "example": "FastAPI dùng `asyncpg` Pool giới hạn 20 kết nối; `ghiam_scheduler` chạy Backup lúc 2h sáng cất sang kho lưu trữ riêng ngoài VPS.",
             "link": "Gắn thẳng vào phần triển khai Docker & Scheduler ở Chương 6."
           }
@@ -1918,7 +1935,8 @@ window.TOPDOWN_ROADMAP = [
           "Nhận diện và biết cách chặn **3 Lỗi Cache Chết Người**: **Cache Stampede** (1.000 người cùng hụt cache 1 lúc → random jitter TTL / khóa Mutex), **Cache Penetration** (hỏi ID rác không tồn tại → cache giá trị rỗng ngắn hạn), **Cache Avalanche** (hàng loạt key hết hạn cùng 1 giây).",
           "Hiểu **4 tính chất ACID Transaction** và giải thích vì sao **4 bảng kết quả AI** (`transcript_lines`, `ai_outputs`, `recording_questions`, `flagged_segments` + cập nhật `recordings.status='done'`) bắt buộc bọc trong **1 Transaction duy nhất** (để lỗi giữa chừng là `ROLLBACK` sạch, không sinh bài nửa nạc nửa mỡ).",
           "Phân biệt **Locking chống Race Condition** (Optimistic Lock `WHERE status = 'pending'` cho Webhook thanh toán vs Pessimistic Lock `SELECT ... FOR UPDATE`).",
-          "Hiểu vai trò của **Connection Pool** (tái sử dụng kết nối DB chống tràn RAM Postgres), **DB Migration có số thứ tự (`001 → 002`)**, và quy tắc **Backup tự động cất ngoài VPS** (chống mất sạch dữ liệu khi VPS hỏng ổ cứng)."
+          "Hiểu vai trò của **Connection Pool** (tái sử dụng kết nối DB chống tràn RAM Postgres), **DB Migration có số thứ tự (`001 → 002`)**, và quy tắc **Backup tự động cất ngoài VPS** (chống mất sạch dữ liệu khi VPS hỏng ổ cứng).",
+          "Hiểu rõ **4 chữ cái của ACID** (Atomicity · Consistency · Isolation · Durability) và 2 chỉ số Backup **RPO** (mất dữ liệu tối đa) vs **RTO** (thời gian khôi phục)."
         ],
         "refTab": "p02_db_5c",
         "refTables": [
@@ -2077,7 +2095,11 @@ window.TOPDOWN_ROADMAP = [
         "Optimistic / Pessimistic Locking",
         "Connection Pool",
         "Migration",
-        "Backup"
+        "Backup",
+        "4 chữ A-C-I-D",
+        "RPO vs RTO (Backup)",
+        "Soft Delete vs Hard Delete",
+        "Table · Row · Column · NULL · Constraints"
       ],
       "takeaways": [
         "Biết chọn PostgreSQL + JSONB, chọn đúng kiểu cột (`integer` cho tiền VND, `decimal(10,3)` cho giây tua loa) và chuẩn hóa 1NF–3NF.",
@@ -2503,7 +2525,7 @@ window.TOPDOWN_ROADMAP = [
           },
           {
             "term": "Password Hashing (Argon2)",
-            "mean": "Băm mật khẩu 1 chiều kèm chuỗi muối ngẫu nhiên (Salt) — KHÔNG thể dịch ngược ra mật khẩu gốc. Khi đăng nhập, Server băm mật khẩu khách nhập rồi so khớp với chuỗi băm trong DB.",
+            "mean": "Băm mật khẩu 1 chiều kèm chuỗi muối ngẫu nhiên (**Salt** — giúp 2 sinh viên đặt trùng mật khẩu `'123456'` vẫn ra 2 chuỗi băm hoàn toàn khác nhau, vô hiệu hóa bảng tra cứu sẵn *Rainbow Table*). KHÔNG thể dịch ngược ra mật khẩu gốc; lúc đăng nhập Server băm lại để đối chiếu.",
             "example": "Mật khẩu `'123456'` biến thành `'$argon2id$v=19$...'` trong bảng `users`. Lỡ hacker chôm được cả file backup DB cũng bó tay không biết mật khẩu thật của sinh viên!",
             "link": "Là lớp bảo vệ đầu tiên khi đăng nhập để cấp phát thẻ JWT bên dưới."
           },
@@ -2518,6 +2540,18 @@ window.TOPDOWN_ROADMAP = [
             "mean": "Giao thức ủy quyền đăng nhập qua bên thứ 3 uy tín: sinh viên bấm 'Tiếp tục với Google', Google xác nhận xong trả mã cho App — App KHÔNG bao giờ chạm vào mật khẩu Gmail của sinh viên.",
             "example": "Sinh viên vào App Ghi Âm bằng 1 chạm Gmail trường học mà không cần nhớ thêm 1 mật khẩu mới.",
             "link": "Song song với đăng nhập Email + Argon2; đăng nhập xong đều cấp thẻ JWT + gọi `POST /api/v1/devices` lưu `push_token`."
+          },
+          {
+            "term": "Access Token vs Refresh Token (SecureStore)",
+            "mean": "Vì JWT là Stateless nên Server **không thể thu hồi giữa chừng** trước khi hết hạn (`exp`). Giải pháp chuẩn: tách làm 2 thẻ — **Access Token** sống ngắn (15–30 phút, gửi kèm mọi API) để lỡ lộ chỉ thiệt hại rất ngắn; **Refresh Token** sống dài (7–30 ngày, cất kín trong **SecureStore / Keychain** mã hóa của điện thoại và có thể xóa trong DB để đá văng thiết bị khi cần) dùng để xin cấp Access Token mới!",
+            "example": "Sinh viên mất điện thoại → bấm 'Đăng xuất mọi thiết bị' → Server hủy Refresh Token trong DB, tối đa 15 phút sau kẻ trộm bị đá văng khỏi App!",
+            "link": "Giải quyết triệt để điểm yếu 'không thu hồi được JWT' của kiến trúc Stateless (Bài 1.3)."
+          },
+          {
+            "term": "Upsert (INSERT ... ON CONFLICT DO UPDATE)",
+            "mean": "Lệnh SQL thông minh 2-trong-1: thử chèn dòng mới (`INSERT`); nếu đã trùng khóa duy nhất (`ON CONFLICT`) thì tự động cập nhật lại dòng cũ (`DO UPDATE`) thay vì báo lỗi trùng hoặc tạo rác nhân đôi.",
+            "example": "Mỗi lần sinh viên đăng nhập lại trên cùng 1 máy điện thoại, App gọi `POST /api/v1/devices` chạy `ON CONFLICT (push_token) DO UPDATE` để cập nhật `user_id` mới nhất mà không sinh 2 dòng trùng `push_token`!",
+            "link": "Giúp bảng `user_devices` luôn sạch để bắn thông báo FCM đúng máy (Bài 3.2)."
           }
         ],
         "essence": [
@@ -2628,7 +2662,7 @@ window.TOPDOWN_ROADMAP = [
           },
           {
             "term": "CORS & CSRF",
-            "mean": "**CORS** là luật trình duyệt chỉ cho phép các domain nằm trong danh sách trắng (whitelist) của mình gọi API; **CSRF** là chiêu trang web độc lợi dụng cookie đăng nhập sẵn để gửi lệnh giả mạo.",
+            "mean": "**Cookie** là mẩu dữ liệu trình duyệt **tự động đính kèm ngầm** vào mọi request gửi tới đúng domain đó (nên nếu làm Web dùng Cookie bắt buộc bật cờ `HttpOnly` chống JS đọc trộm + `SameSite=Lax/Strict` chống **CSRF** — chiêu trang web độc lợi dụng cookie gửi lệnh giả). Ngược lại, App Mobile/API gắn thẻ thủ công vào Header **`Authorization: Bearer <jwt>`** sẽ không bao giờ bị trình duyệt tự gửi ngầm → miễn nhiễm CSRF! Còn **CORS** là luật trình duyệt chỉ cho phép các domain nằm trong danh sách trắng (whitelist) của mình gọi API.",
             "example": "Cấu hình CORS trên FastAPI chỉ mở đúng domain `app.ghiam.vn`, và dùng `Authorization: Bearer <jwt>` (không tự gửi ngầm như cookie) để miễn nhiễm CSRF!",
             "link": "Bổ trợ cho Nginx Reverse Proxy (Bài 1.5) & JWT (Bài 4.1)."
           }
@@ -2669,7 +2703,8 @@ window.TOPDOWN_ROADMAP = [
           "Hiểu sâu lỗ hổng **IDOR (Insecure Direct Object Reference)** — hacker đăng nhập hợp lệ rồi đổi `recording_id` để nghe trộm bài của người khác — và thuộc quy tắc diệt IDOR: **MỌI câu SQL đụng tài nguyên cá nhân phải kẹp `AND user_id = $jwt_user_id`**.",
           "Hiểu bản chất và cách chặn **SQL Injection**: luôn dùng **Parameterized Query (`$1, $2`)**, cấm tuyệt đối nối chuỗi input người dùng vào câu SQL.",
           "Hiểu bản chất và cách chặn **XSS (Cross-Site Scripting)**: luôn escape/sanitize HTML trước khi hiển thị chữ AI sinh ra trên Web Chia Sẻ để không bị chạy mã JS độc.",
-          "Hiểu bản chất **CORS** (trình duyệt chặn domain lạ gọi API của mình — phải cấu hình đúng whitelist domain cho phép, tránh để `*` bừa bãi kèm cookie) và **CSRF** (chống trang web độc lợi dụng cookie đăng nhập gửi lệnh giả mạo)."
+          "Hiểu bản chất **CORS** (trình duyệt chặn domain lạ gọi API của mình — phải cấu hình đúng whitelist domain cho phép, tránh để `*` bừa bãi kèm cookie) và **CSRF** (chống trang web độc lợi dụng cookie đăng nhập gửi lệnh giả mạo).",
+          "Phân biệt **Cookie** (trình duyệt tự gửi ngầm → cần `HttpOnly` + `SameSite` chống CSRF) vs **Header `Authorization: Bearer <jwt>`** (chủ động gửi → miễn nhiễm CSRF)."
         ],
         "refTab": "p07_flow",
         "refTables": [
@@ -2703,13 +2738,13 @@ window.TOPDOWN_ROADMAP = [
         "glossary": [
           {
             "term": "Rate Limiting (2 Tầng Giới Hạn Tần Suất)",
-            "mean": "Chặn spam/DDoS và ép hạn mức gói cước bằng 2 lớp: Tầng 1 **Nginx** chặn IP bắn quá nhanh (nhưng đủ rộng để không chặn nhầm cả trăm sinh viên dùng chung Wi-Fi giảng đường!); Tầng 2 **Redis** đếm số bài/tháng theo `user_id` (Free vs VIP).",
+            "mean": "Chặn spam & DDoS (hàng nghìn request giả mạo dội ngập server) và ép hạn mức gói cước bằng 2 lớp: Tầng 1 **Nginx** chặn IP bắn quá nhanh (nhưng đủ rộng để không chặn nhầm cả trăm sinh viên dùng chung Wi-Fi giảng đường!); Tầng 2 **Redis** đếm số bài/tháng theo `user_id` (Free vs VIP).",
             "example": "Kẻ xấu bắn 500 request/giây bị Nginx đá `429 Too Many Requests`; sinh viên Free nộp quá hạn mức tháng bị Redis chặn nhẹ nhàng mời nâng VIP.",
             "link": "Ở Cấp 2 (S10) sẽ học sâu 3 thuật toán Token Bucket, Sliding Window, Fixed Window đằng sau nó."
           },
           {
             "term": "Idempotency (Tính lũy đẳng chống trùng)",
-            "mean": "Cùng 1 yêu cầu gửi lặp lại 2, 3, hay 10 lần (do mạng lag bấm đúp hoặc MoMo gửi lại Webhook) thì kết quả trong hệ thống vẫn y hệt như chỉ chạy ĐÚNG 1 LẦN.",
+            "mean": "Cùng 1 yêu cầu gửi lặp lại 2, 3, hay 10 lần (do mạng lag bấm đúp hoặc MoMo gửi lại Webhook) thì kết quả trong hệ thống vẫn y hệt như chỉ chạy ĐÚNG 1 LẦN. Chuẩn công nghiệp cho API thanh toán/tạo đơn là gắn thêm Header **`Idempotency-Key: <uuid>`** để Server nhận diện request gửi lặp.",
             "example": "Upload offline gắn `client_uuid` (trùng UUID thì bỏ qua không tạo 2 bài giống nhau); Webhook MoMo khóa `WHERE status='pending'` để gửi 3 lần chỉ cộng VIP đúng 1 kỳ!",
             "link": "Nối trực tiếp với Optimistic Locking đã học ở Bài 2.4."
           },
@@ -2905,7 +2940,9 @@ window.TOPDOWN_ROADMAP = [
         "HMAC-SHA256",
         "Offline-First SQLite",
         "Zero Raw Audio (Web Share)",
-        "Flowchart Hình Thoi"
+        "Flowchart Hình Thoi",
+        "Upsert (ON CONFLICT)",
+        "Cookie (HttpOnly/SameSite) vs Bearer Header"
       ],
       "takeaways": [
         "Hiểu cách bảo vệ tài khoản bằng Argon2 + JWT (cấm nhét bí mật vào Payload) và phân biệt rạch ròi AuthN (401) vs AuthZ (403).",
@@ -2933,13 +2970,13 @@ window.TOPDOWN_ROADMAP = [
         "glossary": [
           {
             "term": "Giới hạn 8GB VRAM (Bộ nhớ Card đồ họa)",
-            "mean": "RAM riêng của GPU nơi các mô hình AI phải nạp vào mới chạy được. Vượt quá 8GB dù chỉ 100MB là tiến trình nổ ngay lỗi **CUDA Out-Of-Memory (OOM)** chết cứng!",
+            "mean": "RAM riêng của GPU nơi các mô hình AI phải nạp vào mới chạy được. Vượt quá 8GB dù chỉ 100MB là tiến trình nổ ngay lỗi **CUDA Out-Of-Memory (OOM)** chết cứng! Để nhét lọt model 7 tỷ tham số (gốc 16-bit nặng ~14GB) vào 8GB VRAM, ta dùng kỹ thuật **Quantization (Lượng tử hóa 4-bit)** nén trọng số xuống còn ~5.7GB mà chất lượng hầu như giữ nguyên.",
             "example": "PhoWhisper tốn ~2.0GB + Qwen-7B 4-bit tốn ~5.7GB + khung PyTorch ~0.8GB = 8.5GB > 8GB → CẤM nạp song song 2 model cùng lúc!",
             "link": "Chính giới hạn vật lý này buộc ta phải dùng kỹ thuật Subprocess ngay bên dưới."
           },
           {
             "term": "Cô lập Subprocess (Xả sạch VRAM)",
-            "mean": "Chạy model AI nặng (Trạm 2 PhoWhisper) trong một tiến trình con (Subprocess) riêng biệt; chạy xong thì tắt hẳn tiến trình đó để Hệ điều hành thu hồi sạch 100% 2.0GB VRAM về `0GB`.",
+            "mean": "Phân biệt rõ: **Process (Tiến trình)** có vùng nhớ RAM/VRAM tách biệt hoàn toàn — khi Process tắt, Hệ điều hành thu hồi sạch 100% bộ nhớ; **Thread (Luồng)** chạy bên trong Process và dùng chung RAM (nên dễ kẹt rác/phân mảnh bộ nhớ); **Subprocess** là một tiến trình con độc lập. Chạy Trạm 2 (PhoWhisper) trong Subprocess rồi tắt hẳn giúp xả sạch 100% `2.0GB` VRAM về `0GB`!",
             "example": "Thay vì tin `torch.cuda.empty_cache()` (vẫn hay bị phân mảnh/rò rỉ RAM trên PyTorch), đóng hẳn Subprocess đảm bảo Trạm 3 Qwen-7B luôn có trọn vẹn 8GB trống sạch!",
             "link": "Là bước quyết định trên Tab `05. Data Flow` giúp đỉnh VRAM luôn ≤ 5.7GB / 8GB."
           },
@@ -3000,7 +3037,8 @@ window.TOPDOWN_ROADMAP = [
           "Giải thích được vì sao phải chạy tuần tự và **cô lập Trạm 2 (PhoWhisper) trong Subprocess riêng**: khi Subprocess tắt, hệ điều hành giải phóng sạch `2.0GB` VRAM triệt để hơn nhiều so với `torch.cuda.empty_cache()`.",
           "Hiểu vai trò của **Silero VAD (Trạm 1)**: cắt bỏ khoảng im lặng, chia nhỏ âm thanh (**Chunking**) giúp giảm thời gian chạy AI và tránh PhoWhisper bị ảo giác lặp chữ lúc im lặng.",
           "Hiểu bản chất bảng **Offset Map (kiểu `DECIMAL`)**: ánh xạ mốc giây trên file đã cắt khoảng lặng ngược về đúng mốc giây trên file ghi âm gốc — thiếu bảng này thì bấm vào dòng chữ để tua loa sẽ lệch hoàn toàn!",
-          "Hiểu mẹo nâng độ chính xác thuật ngữ chuyên ngành: mớm danh sách từ khóa môn học (`subject_keywords`) vào `initial_prompt` của PhoWhisper."
+          "Hiểu mẹo nâng độ chính xác thuật ngữ chuyên ngành: mớm danh sách từ khóa môn học (`subject_keywords`) vào `initial_prompt` của PhoWhisper.",
+          "Phân biệt **Process** (vùng nhớ tách biệt) vs **Thread** (dùng chung nhớ) vs **Subprocess**, và hiểu **Quantization (4-bit)** giúp nén Qwen-7B từ ~14GB xuống ~5.7GB."
         ],
         "refTab": "p05_dflow",
         "refTables": [
@@ -3052,7 +3090,7 @@ window.TOPDOWN_ROADMAP = [
           },
           {
             "term": "AI Eval (Golden Dataset) & Cost/Latency Budget",
-            "mean": "**AI Eval** là bộ 10–20 bài giảng mẫu chuẩn dùng để chấm điểm tự động mỗi khi sửa Prompt (chấm dứt sửa theo cảm tính). **Budget** là bảng tính trần tiền token & trần thời gian (`SLA ≤ 10p`).",
+            "mean": "**LLM Token** là đơn vị tính chữ của AI (1 từ tiếng Việt ≈ 1.5–2 token — tính tiền trực tiếp theo số token đầu vào & đầu ra); **TTFT (Time To First Token)** là độ trễ tới khi AI nhả chữ đầu tiên. **AI Eval** là bộ 10–20 bài giảng mẫu chuẩn dùng để chấm tự động mỗi khi sửa Prompt (chấm dứt sửa theo cảm tính). **Budget** là bảng tính trần tiền token & trần thời gian (`SLA ≤ 10p`).",
             "example": "Cộng từng trạm: VAD `15s` + PhoWhisper `2p` + Qwen-7B `2p` + LLM API `1p` = `~5.5 phút` (đạt chuẩn `≤ 10p`) và biết ngay nếu kéo dài Prompt gấp 3 lần sẽ đội chi phí bao nhiêu đồng/bài!",
             "link": "Áp dụng thẳng tư duy SLA & con số thực tế từ Bài 0.2 & 0.4 vào hệ thống AI."
           }
@@ -3146,7 +3184,7 @@ window.TOPDOWN_ROADMAP = [
           },
           {
             "term": "RAG & Vector DB (Qdrant)",
-            "mean": "**RAG** (Retrieval-Augmented Generation) gồm 2 bước: (1) Đổi câu hỏi thành vector ý nghĩa để tìm đúng 5–10 đoạn bài giảng liên quan nhất trong **Vector DB (Qdrant)** → (2) Chỉ đưa đúng các đoạn đó cho LLM trả lời kèm dẫn nguồn buổi học!",
+            "mean": "**RAG** (Retrieval-Augmented Generation) gồm 2 bước: (1) Đổi câu hỏi thành vector ý nghĩa để tìm đúng 5–10 đoạn bài giảng liên quan nhất trong **Vector DB (Qdrant)** → (2) Chỉ đưa đúng các đoạn đó cho LLM trả lời kèm dẫn nguồn buổi học! Nhờ đó không bao giờ chạm trần **Context Window** (sức chứa trí nhớ tối đa trong 1 lần hỏi của LLM) và tránh lỗi quên thông tin khúc giữa!",
             "example": "GĐ 3 tạo đề thi thử tổng hợp cả 15 buổi học (~150.000 chữ): tìm SQL `LIKE` chỉ khớp đúng mặt chữ, còn Qdrant tìm theo Ý NGHĨA và tránh nhét 150k chữ vào 1 Prompt gây đắt + quên kiến thức giữa bài!",
             "link": "Phục vụ trực tiếp cho Cụm 4 Database (`exams`, `exam_questions`) ở GĐ 3."
           }
@@ -3314,7 +3352,9 @@ window.TOPDOWN_ROADMAP = [
         "Cost & Latency Budget (SLA ≤ 10p)",
         "AI Workflow vs AI Agent",
         "RAG & Vector DB (Qdrant)",
-        "Dọn file tạm /tmp"
+        "Dọn file tạm /tmp",
+        "Process vs Thread vs Subprocess",
+        "Quantization (4-bit)"
       ],
       "takeaways": [
         "Giải được bài toán phần cứng khó nhất: ép chạy mượt 4 Trạm AI trong trần **8GB VRAM** bằng chạy tuần tự + cô lập PhoWhisper trong Subprocess (đỉnh `≤ 5.7GB`).",
@@ -3351,6 +3391,12 @@ window.TOPDOWN_ROADMAP = [
             "mean": "Đường hầm mạng ảo mã hóa siêu nhanh (chạy trên UDP) nối Máy 2 GPU ở nhà với Máy 1 VPS thành 1 mạng nội bộ riêng (`10.8.0.x`), trong đó **Máy GPU CHỦ ĐỘNG gọi ra VPS** — KHÔNG mở cổng router nhà ra Internet!",
             "example": "GPU Worker ở nhà kết nối tới `10.8.0.1:6379` (Redis) và `10.8.0.1:5432` (Postgres) trên VPS an toàn tuyệt đối như đang cắm chung 1 dây LAN!",
             "link": "Bảo vệ tuyệt đối mạng nhà và cho phép mùa thi cắm thêm Máy GPU #2, #3 cực dễ (Scale Out)."
+          },
+          {
+            "term": "SPOF (Single Point of Failure) & Availability (99.9% SLA)",
+            "mean": "**SPOF (Điểm chết đơn lẻ)** là 1 bộ phận mà chỉ cần mình nó sập là cả hệ thống ngưng hoạt động. **Availability (Độ sẵn sàng)** đo tỷ lệ thời gian sống trong năm — VD **`99.9%`** nghĩa là chấp nhận tối đa `~8.7 giờ` chết/năm. Đánh đổi thực tế của MVP: Máy 1 VPS là 1 SPOF có chủ đích (để tiết kiệm 150k/tháng, cứu bằng Backup ngoài VPS), còn **Máy 2 GPU KHÔNG phải SPOF** cho việc đăng nhập & nộp bài vì đơn vẫn xếp hàng an toàn trên VPS!",
+            "example": "Khi lên quy mô lớn (Cấp 2), người ta xóa SPOF bằng cách chạy 2+ máy Backend sau Load Balancer và Primary–Replica DB.",
+            "link": "Nối trực tiếp tư duy Trade-off (Bài 0.3) sang Cấp 2 Scale (S1, S2, S3)."
           }
         ],
         "essence": [
@@ -3392,7 +3438,8 @@ window.TOPDOWN_ROADMAP = [
           "Giải thích được **tính bền bỉ khi tách 2 máy**: nếu Máy 2 GPU ở nhà tắt/mất điện 30 phút, sinh viên trên giảng đường VẪN mở App đăng nhập, xem bài cũ và upload bài mới bình thường (đơn nằm đợi an toàn trong Redis AOF trên VPS).",
           "Hiểu bản chất đường hầm mã hóa **WireGuard VPN**: nối 2 máy thành mạng nội bộ ảo (`10.8.0.x`) để Worker giao tiếp an toàn với Redis/Postgres/MinIO trên VPS.",
           "Hiểu **chiều kết nối chuẩn bảo mật**: **Máy 2 GPU ở nhà CHỦ ĐỘNG kết nối ra Máy 1 VPS** — tuyệt đối KHÔNG mở cổng (Port Forwarding) trên router mạng nhà ra Internet.",
-          "Hiểu khả năng mở rộng ngang (Scale Out) mùa thi: chỉ cần cắm thêm Máy GPU #2 hoặc thuê GPU Cloud theo giờ nối vào cùng mạng WireGuard & Redis Queue là tăng gấp đôi tốc độ xử lý."
+          "Hiểu khả năng mở rộng ngang (Scale Out) mùa thi: chỉ cần cắm thêm Máy GPU #2 hoặc thuê GPU Cloud theo giờ nối vào cùng mạng WireGuard & Redis Queue là tăng gấp đôi tốc độ xử lý.",
+          "Hiểu khái niệm **SPOF (Điểm chết đơn lẻ)** & **Availability (99.9%)**: giải thích được vì sao Máy 2 GPU KHÔNG phải SPOF cho việc upload, còn Máy 1 VPS là đánh đổi SPOF có chủ đích của MVP."
         ],
         "refTab": "p08_deploy",
         "refTables": [],
@@ -3447,7 +3494,7 @@ window.TOPDOWN_ROADMAP = [
           },
           {
             "term": "Observability (3 Trụ Cột Quan Sát: Logs · Metrics · Tracing)",
-            "mean": "Bộ 3 công cụ soi lỗi lúc 2h sáng: **Metrics** (biểu đồ số liệu báo cháy: hàng đợi Redis > 20, RAM/VRAM > 85%), **Logs** (nhật ký sự kiện chi tiết — CẤM in mật khẩu/JWT!), **Tracing** (`request_id` lần theo 1 yêu cầu xuyên qua mọi dịch vụ).",
+            "mean": "Bộ 3 công cụ soi lỗi lúc 2h sáng: **Metrics** (biểu đồ số liệu báo cháy: hàng đợi Redis > 20, RAM/VRAM > 85%), **Structured JSON Logs** (nhật ký dạng JSON có sẵn 4 cấp **Log Level**: `DEBUG` · `INFO` · `WARN` · `ERROR` để lọc tìm theo trường cực nhanh, VD `{\"level\":\"ERROR\",\"request_id\":\"req_9a\",\"recording_id\":\"42\"}` — CẤM in mật khẩu/JWT!), và **Tracing** (dùng `request_id` lần theo 1 yêu cầu xuyên qua mọi dịch vụ).",
             "example": "Thấy cảnh báo Metrics hàng đợi tăng vọt → mở Logs lọc đúng `request_id` → tìm ra đúng Trạm 3 AI bị lỗi trong 2 phút thay vì mò kim đáy bể!",
             "link": "Mảnh ghép cuối cùng hoàn thiện tư duy Kỹ sư Hệ thống Production."
           }
@@ -3495,7 +3542,8 @@ window.TOPDOWN_ROADMAP = [
           "Hiểu vai trò sống còn của **Docker Volume**: tách dữ liệu bền (`PostgreSQL`, `MinIO`, `Redis AOF`) ra khỏi vòng đời Container — giải thích được thảm họa mất sạch dữ liệu nếu quên gắn Volume lúc chạy `docker compose down`.",
           "Thuộc nguyên tắc quản lý bí mật bằng **file `.env`**: tách mật khẩu DB, `JWT_SECRET`, API key ra khỏi mã nguồn và luôn khóa chặt trong `.gitignore` (kiểm chứng bằng `git check-ignore -v .env`).",
           "Hiểu vai trò **Health Check (`/api/v1/health`)**: phải chủ động ping sống cả 3 kho (PostgreSQL · Redis · MinIO) chứ không chỉ trả `200 OK` suông, để phát hiện chết ngầm ngay lập tức.",
-          "Thuộc **3 Trụ cột Quan sát (Observability)** để soi lỗi lúc 2h sáng: **Logs** (nhật ký sự kiện có cấu trúc — cấm tuyệt đối in mật khẩu/JWT vào Log!), **Metrics** (biểu đồ số liệu báo cháy như độ dài hàng đợi Redis > 20, RAM/VRAM > 85%), và **Tracing** (`request_id` lần theo 1 yêu cầu xuyên qua mọi dịch vụ)."
+          "Thuộc **3 Trụ cột Quan sát (Observability)** để soi lỗi lúc 2h sáng: **Logs** (nhật ký sự kiện có cấu trúc — cấm tuyệt đối in mật khẩu/JWT vào Log!), **Metrics** (biểu đồ số liệu báo cháy như độ dài hàng đợi Redis > 20, RAM/VRAM > 85%), và **Tracing** (`request_id` lần theo 1 yêu cầu xuyên qua mọi dịch vụ).",
+          "Biết định dạng **Structured JSON Logs** (khác text trơn khó lọc) và phân biệt 4 cấp **Log Level (`DEBUG · INFO · WARN · ERROR`)**."
         ],
         "refTab": "p08_deploy",
         "refTables": [],
@@ -3618,7 +3666,9 @@ window.TOPDOWN_ROADMAP = [
         "Health Check (/api/v1/health ping 3 kho)",
         "Observability (Logs · Metrics · Tracing)",
         "ghiam_scheduler (Cron trên VPS)",
-        "Master Map 4 Tầng (Tab 00)"
+        "Master Map 4 Tầng (Tab 00)",
+        "SPOF & Availability (99.9%)",
+        "Structured JSON Logs & Log Levels"
       ],
       "takeaways": [
         "Làm chủ kiến trúc **2 Máy tiết kiệm 95% chi phí** (~150k/tháng) kết hợp hầm mã hóa **WireGuard VPN** (máy nhà chủ động nối ra VPS, cấm mở Port nhà).",
