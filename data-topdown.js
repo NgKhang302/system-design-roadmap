@@ -429,46 +429,46 @@ window.TOPDOWN_ROADMAP = [
         },
         "glossary": [
           {
-            "term": "Trục 1 · Monolithic & Modular Monolith (1 Khối — Hợp MVP ✅)",
-            "mean": "**Monolithic** là gom toàn bộ Backend vào 1 ứng dụng duy nhất + 1 Database chung (dễ code, dễ debug, tốn ít tiền máy). **Modular Monolith** là bản nâng cấp chuẩn mực: vẫn chạy 1 cục nhưng bên trong **ngăn vách rõ theo từng module nghiệp vụ**, mỗi bảng chỉ 1 module làm chủ — muốn tách sau này cực dễ!",
-            "example": "App Ghi Âm chạy 1 Backend `FastAPI` + 1 `PostgreSQL`, chia ranh giới 5 Cụm (`auth`, `subjects`, `recordings`, `ai`, `payments`). Module khác cần dữ liệu phải gọi qua hàm `service`, cấm chọc thẳng vào bảng của nhau.",
-            "link": "Đây chính là tên kiến trúc cốt lõi bạn đang học & xây từ Chương 1 đến Chương 6!"
+            "term": "1. Monolithic & Modular Monolith (1 Khối Chung — Hợp MVP ✅)",
+            "mean": "**Là cái gì?** Là cách gom toàn bộ code xử lý phía máy chủ vào **1 ứng dụng duy nhất** và dùng chung **1 kho dữ liệu (Database)**. Riêng **Modular Monolith** là bản làm sạch sẽ hơn: vẫn 1 ứng dụng chung, nhưng bên trong **chia ngăn rõ ràng từng phòng ban** (Tài khoản riêng, Ghi âm riêng, Thanh toán riêng) không viết trộn lộn vào nhau.",
+            "example": "**Tại sao dùng? (Chứng cứ):** Dự án mới có 1 người làm, lượng người dùng chưa tới 5 lượt/giây nên chạy chung 1 chỗ giúp code nhanh gấp 2–3 lần, ít lỗi, tốn ít tiền thuê máy. Thực tế hãng bán hàng khổng lồ **Shopify** xử lý hàng trăm nghìn đơn mỗi phút vẫn chạy cực mượt bằng Modular Monolith!",
+            "link": "✅ **APP GHI ÂM DÙNG CÁI NÀY!** Toàn bộ API chạy trong 1 app Backend (`FastAPI`) + 1 kho `PostgreSQL` chia 5 cụm rõ vách ngăn."
           },
           {
-            "term": "Trục 1 · Microservices (Nhiều Khối & Nhiều DB Riêng)",
-            "mean": "Xé hệ thống thành hàng chục dịch vụ nhỏ chạy độc lập, mỗi dịch vụ có Database riêng và giao tiếp qua mạng. Giúp công ty có **hàng trăm lập trình viên** chia nhiều team code song song và mở rộng riêng từng phần.",
-            "example": "Shopee, Grab, Netflix dùng Microservices vì có cả trăm team. Nếu 1–5 người làm MVP mà tách 10 Microservices sẽ tự làm chậm tiến độ gấp 3 lần và debug lỗi mạng rất cực.",
-            "link": "Sẽ học sâu cách mở rộng và khi nào đủ điều kiện tách Microservices ở Cấp 2 (Bài S8)."
+            "term": "2. Microservices (Xé Nhỏ Thành Nhiều Ứng Dụng Riêng)",
+            "mean": "**Là cái gì?** Là cách xé 1 hệ thống thành **10–50 ứng dụng nhỏ chạy riêng biệt**, mỗi ứng dụng có 1 máy và 1 kho dữ liệu riêng, muốn nói chuyện với nhau phải gửi tin qua mạng.",
+            "example": "**Tại sao dùng & Khi nào KHÔNG dùng?** Chỉ dùng khi công ty có hàng trăm lập trình viên cần chia hàng chục nhóm làm độc lập (như Shopee, Grab). Nếu chỉ có 1–5 người làm mà tách Microservices sẽ phải nuôi nhiều máy (tốn tiền gấp 3–5 lần) và tìm 1 lỗi phải dò qua nhiều máy rất cực. Năm 2023, chính **Amazon Prime Video** đã gộp ngược từ Microservices về Monolith và giảm được **90% chi phí máy chủ**.",
+            "link": "❌ **APP GHI ÂM KHÔNG DÙNG Ở MVP.** (Sau này đông trăm nghìn người muốn tách thì vì đã chia ngăn Modular Monolith sẵn nên tách vẫn cực dễ — học thêm ở Cấp 2 Bài S8)."
           },
           {
-            "term": "Trục 2 · Event-Driven (Hướng Sự Kiện / Hàng Đợi)",
-            "mean": "Thay vì bộ phận A gọi trực tiếp rồi đứng đợi bộ phận B làm xong, A chỉ phát ra 1 sự kiện/phiếu việc vào hàng đợi (như `Redis Queue` hay `Kafka`), rồi các bộ phận cần thiết tự lắng nghe và xử lý ngầm.",
-            "example": "App Ghi Âm dùng **Event-Driven nhẹ** ở luồng AI: khi sinh viên tải xong file ghi âm, `FastAPI` thả 1 phiếu việc vào `Redis Queue` rồi báo xong ngay, còn `GPU Worker` tự nhặt phiếu chạy AI 6 phút ở hậu trường.",
-            "link": "Học kỹ cơ chế Hàng đợi, Worker nền và Tự cứu lỗi ở trọn bộ Chương 3."
+            "term": "3. Event-Driven (Kiến Trúc Hướng Sự Kiện / Hàng Đợi)",
+            "mean": "**Là cái gì?** Thay vì bộ phận A gọi thẳng bộ phận B rồi **đứng yên chờ B làm xong**, A chỉ thả 1 tờ phiếu thông báo (sự kiện) vào **hàng đợi** rồi đi làm việc khác ngay; bộ phận B rảnh sẽ tự nhặt phiếu đó ra xử lý ngầm.",
+            "example": "**Tại sao dùng? (Chứng cứ):** Một bài giảng 90 phút cần AI chạy mất **5–6 phút**, trong khi kết nối mạng điện thoại sẽ tự ngắt báo lỗi sau **30–60 giây** nếu bắt đứng chờ! Nhờ thả phiếu vào hàng đợi (`Redis Queue`), máy chủ báo \"đã nhận\" trong **1 giây**, còn máy AI cứ thong thả làm ngầm.",
+            "link": "✅ **APP GHI ÂM DÙNG KIỂU NHẸ CHO LUỒNG AI!** (Chỉ dùng `Redis Queue` tốn ~50MB RAM cho vài trăm bài/ngày, không dựng Kafka nặng 2–4GB RAM — học sâu ở Chương 3)."
           },
           {
-            "term": "Trục 3 · Serverless vs Máy chủ VPS / Docker",
-            "mean": "**Serverless** (AWS Lambda, Cloud Functions...) là chỉ đẩy từng hàm nhỏ lên Cloud — có người gọi thì Cloud mới bật máy chạy rồi tắt, trả tiền theo lượt (nhưng dễ bị khựng lần đầu *Cold Start* và giới hạn thời gian/GPU). **VPS + Docker** là thuê máy bật sẵn 24/7, kiểm soát toàn bộ phần cứng.",
-            "example": "Serverless hợp xử lý Webhook nhỏ lẻ hoặc chạy hẹn giờ nhẹ; còn App Ghi Âm chạy AI 4 Trạm mất 6 phút trên 8GB VRAM nên bắt buộc chọn **VPS 24/7 + PC GPU chạy Docker**.",
-            "link": "Sẽ thiết kế chi tiết hạ tầng 2 máy VPS + GPU nối qua VPN ở Chương 6."
+            "term": "4. Serverless vs Máy Chủ Bật 24/7 (VPS + Docker)",
+            "mean": "**Là cái gì?** **Serverless** là không thuê máy chủ bật suốt ngày, mà chỉ gửi từng đoạn code nhỏ lên Cloud — có người bấm thì Cloud mới tự bật máy lên chạy vài giây rồi tắt, tính tiền theo số lần bấm. Ngược lại, **VPS + Docker** là thuê sẵn máy bật 24/7, mình toàn quyền kiểm soát.",
+            "example": "**Khi nào dùng & Chứng cứ bỏ Serverless:** Serverless rất hợp việc nhỏ thất thường (như nhận tin báo thanh toán). Nhưng AI của App Ghi Âm cần **card đồ họa 8GB VRAM** chạy liên tục **5–6 phút**: dịch vụ Serverless thường không có card AI, còn thuê Serverless GPU lại bị **chờ khởi động 15–40 giây** (Cold Start) mỗi lần gọi và tốn tiền theo từng giây. Dùng **1 VPS rẻ + máy tính có card GPU sẵn ở nhà** = tốn 0 đồng phí gọi AI, chạy tức thì!",
+            "link": "❌ **KHÔNG DÙNG SERVERLESS** → App Ghi Âm chọn **VPS 24/7 + PC GPU nhà đóng gói Docker** (học ở Chương 6)."
           },
           {
-            "term": "Trục 4 · Layered Architecture (Phân 3 Tầng — Hợp MVP ✅)",
-            "mean": "Cách xếp code bên trong từng module theo đúng 3 tầng thẳng từ trên xuống: **Tầng 1: Giao diện API (`router`)** nhận yêu cầu → **Tầng 2: Logic nghiệp vụ (`service`)** xử lý & kiểm quyền → **Tầng 3: Truy cập dữ liệu (`repository`)** đọc/ghi Database.",
-            "example": "Trong module `recordings` của App Ghi Âm: `router.py` nhận file ghi âm → `service.py` kiểm tra chủ sở hữu & đẩy việc AI → `repository.py` lưu vào bảng `recordings`. Gọn, mới học nhìn phát hiểu ngay!",
-            "link": "Áp dụng thẳng cấu trúc 3 tầng này bên trong từng module của Modular Monolith khi bắt đầu code Task 1."
+            "term": "5. Layered Architecture (Kiến Trúc 3 Tầng — Hợp MVP ✅)",
+            "mean": "**Là cái gì?** Là cách sắp xếp file code bên trong từng chức năng theo **3 tầng thẳng từ trên xuống dưới**: Tầng 1 nhận yêu cầu từ điện thoại (`Router`) → Tầng 2 xử lý luật nghiệp vụ (`Service`) → Tầng 3 đọc/ghi dữ liệu xuống kho (`Repository`).",
+            "example": "**Tại sao dùng? (Chứng cứ):** Mỗi chức năng chỉ gọn trong đúng **3 file** rõ vai trò. Người mới hay AI đọc 10 giây là biết chỗ nào nhận dữ liệu, chỗ nào tính toán, chỗ nào lưu kho — sửa cực nhanh, ít bị rối.",
+            "link": "✅ **APP GHI ÂM DÙNG CÁI NÀY!** Bên trong mỗi module của Modular Monolith đều xếp gọn đúng 3 tầng `Router → Service → Repository`."
           },
           {
-            "term": "Trục 4 · Hexagonal Architecture (Kiến Trúc Lục Giác)",
-            "mean": "Nhốt phần **Lõi nghiệp vụ** ở chính giữa, còn mọi thứ bên ngoài (Web API, Database, Email, API thanh toán) đều gắn qua các lớp Cổng (`Port`) và Bộ chuyển đổi (`Adapter`) để sau này thay Database hay Framework không phải sửa lõi.",
-            "example": "Rất tốt cho hệ thống ngân hàng/lõi tài chính sống 5–10 năm với logic cực phức tạp. Nhưng với MVP hay app nhỏ, Hexagonal đẻ quá nhiều file interface trung gian làm code nặng nề, chậm tiến độ.",
-            "link": "Nhớ tư duy đánh đổi ở Bài 0.3: chọn Layered cho gọn ở MVP, chỉ nâng lên Hexagonal khi lõi nghiệp vụ phình quá lớn."
+            "term": "6. Hexagonal Architecture (Kiến Trúc Lục Giác)",
+            "mean": "**Là cái gì?** Là cách nhốt phần **luật nghiệp vụ cốt lõi** vào giữa, rồi bọc quanh nó nhiều lớp \"ổ cắm trung gian\" (`Port / Adapter`) để tách rời khỏi Web hay Database — mục đích là sau này có muốn đổi hẳn từ Database này sang Database khác thì không phải sửa code lõi.",
+            "example": "**Khi nào dùng & Chứng cứ bỏ ở MVP:** Rất đáng dùng cho phần mềm ngân hàng, tài chính phức tạp sống 5–10 năm. Nhưng App Ghi Âm chỉ dùng cố định 1 Database là `PostgreSQL` (khả năng đổi Database gần như 0%), dùng Hexagonal sẽ đẻ gấp đôi số lượng file rườm rà làm chậm tiến độ MVP.",
+            "link": "❌ **CHƯA CẦN Ở MVP** → Giữ **Layered 3 tầng** cho gọn, khi nào nghiệp vụ phình cực phức tạp mới cân nhắc nâng cấp."
           }
         ],
         "essence": [
-          "**ĐỪNG BAO GIỜ NHẦM 6 KIẾN TRÚC NÀY LÀ ĐỐI THỦ CỦA NHAU — CHÚNG NẰM TRÊN 4 TRỤC ĐỘC LẬP:**\n• **Trục 1 (Chia mấy khối chạy?):** `Monolithic / Modular Monolith` vs `Microservices`.\n• **Trục 2 (Giao tiếp việc nối tiếp kiểu gì?):** Gọi trực tiếp (Sync) vs `Event-Driven` (Hàng đợi / Sự kiện).\n• **Trục 3 (Đặt code chạy ở đâu?):** `VPS / Docker 24/7` vs `Serverless`.\n• **Trục 4 (Xếp code bên trong mỗi module?):** `Layered (3 tầng)` vs `Hexagonal (Lục giác)`.",
-          "**CHỨNG CỨ SỐ LIỆU & THỰC TẾ NGÀNH: VÌ SAO APP GHI ÂM CHỌN ĐÚNG COMBO 4 TRỤC NÀY?**\n• **Trục 1 → Chọn `Modular Monolith` (bỏ `Microservices`):** Tải MVP của bạn chỉ **`< 5 Peak QPS`**, **1 lập trình viên**, chỉ **19 bảng** cần chốt **1 ACID Transaction** chung (ghi 4 bảng AI hoặc trừ Quota + mở VIP). Tách Microservices sẽ mất ACID đơn giản, tăng chi phí server **3–5 lần**, chậm tiến độ **2–3 lần**. *Bằng chứng thực tế:* **Amazon Prime Video (2023)** gộp từ Microservices/Serverless về lại **Monolith giảm tới 90% chi phí hạ tầng**; **Shopify** xử lý hàng trăm nghìn đơn/phút vẫn dùng **Modular Monolith**!\n• **Trục 2 → Chọn `Event-Driven nhẹ (Redis Queue)` (bỏ gọi đồng bộ & bỏ Kafka):** 1 bài giảng **90 phút** chạy 4 Trạm AI mất **5–6 phút (~360 giây)**, trong khi kết nối HTTP qua Nginx/App mặc định timeout sau **30–60 giây** → gọi đồng bộ **chắc chắn 100% chết**. Không dùng **Kafka** vì Kafka ngốn tối thiểu **2–4 GB RAM** chỉ để chạy không tải (dành cho trăm nghìn sự kiện/giây), còn `Redis Queue + AOF` chỉ tốn **~50 MB RAM** cho vài trăm job/ngày!\n• **Trục 3 → Chọn `VPS 24/7 + PC GPU (Docker)` (bỏ `Serverless`):** Chạy `PhoWhisper (2.0 GB)` + `Qwen-7B 4-bit (5.7 GB)` bắt buộc có **8GB VRAM** liên tục 5–6 phút. **AWS Lambda / Cloud Functions** không có GPU; thuê **Serverless GPU** lại dính **Cold Start 15–40 giây** mỗi lần nạp lại 5.7 GB model + tính tiền theo giây. Dùng **1 VPS (~150–300k/tháng) + PC GPU sẵn ở nhà qua WireGuard VPN** = **0 đồng phí API AI, 0 giây Cold Start**!\n• **Trục 4 → Chọn `Layered 3 tầng` (bỏ `Hexagonal`):** MVP chỉ dùng **duy nhất 1 Database (`PostgreSQL`)**, luồng CRUD rõ ràng → chia **`router.py → service.py → repository.py`** (3 file/module) là dễ đọc, AI code ít lỗi nhất. Dùng **Hexagonal** sẽ đẻ gấp đôi số file (`Port`, `Adapter`, `Mapper`, `DI`) chỉ để đổi Database — việc gần như **0% xảy ra** ở giai đoạn MVP!",
-          "**3 LUẬT VÀNG ĐỂ GIỮ CHUẨN MODULAR MONOLITH KHI CODE CÙNG AI (KHÔNG BỊ RỐI NHƯ MẠNG NHỆN):**\n• **Luật 1 (Sở hữu bảng):** Mỗi bảng Database chỉ **đúng 1 module làm chủ** (module khác muốn đọc/sửa phải gọi qua `service`, cấm chọc thẳng xuống bảng).\n• **Luật 2 (Đồ chung gom 1 chỗ):** Kết nối DB, Redis, MinIO, cấu hình, ghi Log đặt chung ở 1 thư mục nền (`platform/` hoặc `core/`), không copy rải rác.\n• **Luật 3 (Frontend không import chéo):** Mỗi tính năng màn hình nằm 1 thư mục `features/<tên>/` riêng; tính năng A không import thẳng tính năng B."
+          "**CÁCH NHỚ DỄ NHẤT (4 CÂU HỎI = 4 TRỤC):** Đừng học thuộc vẹt 6 tên tiếng Anh! Chỉ cần nhớ khi thiết kế bất kỳ hệ thống nào, bạn trả lời đúng **4 câu hỏi độc lập** sau:\n• **Câu 1 — Chia mấy khối chạy?** → Chọn **Modular Monolith** (1 khối chia ngăn sạch) thay vì Microservices.\n• **Câu 2 — Việc nặng chạy lâu có chờ trực tiếp không?** → Không! Dùng **Event-Driven nhẹ (`Redis Queue`)** cho AI chạy ngầm.\n• **Câu 3 — Đặt code chạy ở đâu?** → Chọn **VPS 24/7 + PC GPU nhà (`Docker`)** thay vì Serverless.\n• **Câu 4 — Code bên trong mỗi ngăn xếp kiểu gì?** → Chọn **Layered 3 tầng** (`Router → Service → Repository`) thay vì Hexagonal.",
+          "**CHỐT 1 CÂU TÊN KIẾN TRÚC CỦA APP GHI ÂM (NHỚ ĐỂ KHÔNG HỌC MÙ QUÁNG):**\nApp Ghi Âm đang áp dụng kiến trúc **`Modular Monolith` + `Layered 3 tầng` + `Event-Driven nhẹ (Queue & Worker AI)` chạy trên `VPS + PC GPU`** — hoàn toàn có chứng cứ phù hợp cho đội nhỏ 1–5 người, tải dưới 5 lượt/giây, cần chạy AI 6 phút trên 8GB VRAM với chi phí tối ưu nhất!",
+          "**3 LUẬT VÀNG GIỮ CODE KHÔNG RỐI KHI LÀM THEO MODULAR MONOLITH:**\n• **Luật 1:** Mỗi bảng dữ liệu chỉ **đúng 1 module làm chủ** (module khác cần lấy dữ liệu thì gọi qua tầng `Service`, cấm chọc thẳng xuống bảng nhau).\n• **Luật 2:** Mọi thứ dùng chung (kết nối Database, Redis, MinIO, cấu hình, ghi Log) đặt gom vào **1 thư mục nền duy nhất** (`platform/` hoặc `core/`).\n• **Luật 3:** Ở phía giao diện (Frontend), mỗi màn hình/tính năng nằm trong 1 thư mục riêng, **không import chéo nhau** để sửa chỗ này không làm hỏng chỗ khác."
         ],
         "diagram": {
           "w": 780,
