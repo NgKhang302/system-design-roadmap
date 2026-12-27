@@ -4,7 +4,7 @@
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
-        <mxCell id="t0_z1" value="BƯỚC 1: QUY TRÌNH 5 BƯỚC TỰ VẼ TỪ GIẤY TRẮNG (BÀI 0.2)" style="rounded=1;arcSize=4;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=16;spacingTop=10;fillColor=#1e222a;strokeColor=#475569;strokeWidth=1.5;dashed=1;dashPattern=6 4;fontColor=#94a3b8;fontSize=12;fontStyle=1;fontFamily=Helvetica;shadow=0;" vertex="1" parent="1">
+        <mxCell id="t0_z1" value="BƯỚC 1: LỘ TRÌNH CHƯƠNG 0 — TỔNG QUAN → TIẾN HÓA → ĐÁNH ĐỔI → 6 KIẾN TRÚC (4 TRỤC) → KHUNG 7 BƯỚC (BÀI 0.1 – 0.5)" style="rounded=1;arcSize=4;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=16;spacingTop=10;fillColor=#1e222a;strokeColor=#475569;strokeWidth=1.5;dashed=1;dashPattern=6 4;fontColor=#94a3b8;fontSize=12;fontStyle=1;fontFamily=Helvetica;shadow=0;" vertex="1" parent="1">
           <mxGeometry x="40" y="108" width="1760" height="235" as="geometry" />
         </mxCell>
         <mxCell id="t0_z2" value="BƯỚC 2: CÁCH CẮT PHẠM VI (STORY MAP — TỰ VẼ TAB 06)" style="rounded=1;arcSize=4;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=16;spacingTop=10;fillColor=#1e222a;strokeColor=#475569;strokeWidth=1.5;dashed=1;dashPattern=6 4;fontColor=#94a3b8;fontSize=12;fontStyle=1;fontFamily=Helvetica;shadow=0;" vertex="1" parent="1">
@@ -37,27 +37,27 @@
         <mxCell id="study_ch0_ban" value="&lt;b style='font-size:15px;'&gt;CHƯƠNG 0 (BẢN GIẢNG) — NHÌN TÒA CHUNG CƯ TRƯỚC KHI ĐÀO MÓNG &amp; CÁCH CẮT PHẠM VI MVP&lt;/b&gt;&lt;br/&gt;&lt;font color='#94a3b8' style='font-size:11px;'&gt;Đọc từ trái sang phải: Hiểu 5 bước tư duy → Kẻ 1 đường cắt ngang tách cái gì LÀM NGAY (MVP) vs cái gì LÀM SAU (GĐ 2–4).&lt;/font&gt;" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacingLeft=18;spacingRight=18;fillColor=#1e293b;strokeColor=#38bdf8;strokeWidth=2;fontColor=#f8fafc;fontSize=14;fontFamily=Helvetica;shadow=0;" vertex="1" parent="1">
           <mxGeometry x="40" y="20" width="1760" height="62" as="geometry" />
         </mxCell>
-        <UserObject id="t0_s1" label="&lt;b style='font-size:12px;'&gt;① Chốt Yêu Cầu (Khung 7 Bước)&lt;/b&gt;&lt;br/&gt;&amp;bull; App làm gì? Không làm gì?&lt;br/&gt;&amp;bull; Viết ra giấy trước khi vẽ.&lt;br/&gt;&lt;font color='#94a3b8' style='font-size:10px;'&gt;&lt;b&gt;Click → Bài 0.4&lt;/b&gt;&lt;/font&gt;" link="https://ngkhang302.github.io/system-design-roadmap/#lesson/c0_4">
+        <UserObject id="t0_s1" label="&lt;b style='font-size:12px;'&gt;① 6 Mảnh &amp;amp; Nền Tảng (Bài 0.1)&lt;/b&gt;&lt;br/&gt;&amp;bull; Client–Server · Frontend–Backend.&lt;br/&gt;&amp;bull; CPU/GPU/RAM/SSD · API/JSON · Sync/Async.&lt;br/&gt;&lt;font color='#94a3b8' style='font-size:10px;'&gt;&lt;b&gt;👉 Bấm mở Bài 0.1&lt;/b&gt;&lt;/font&gt;" link="https://ngkhang302.github.io/system-design-roadmap/#lesson/c0_1">
           <mxCell style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=14;spacingRight=14;spacingTop=10;spacingBottom=10;fillColor=#172e4a;strokeColor=#38bdf8;strokeWidth=1.8;fontColor=#f1f5f9;fontSize=11;fontFamily=Helvetica;shadow=0;" vertex="1" parent="1">
             <mxGeometry x="70" y="152" width="310" height="165" as="geometry" />
           </mxCell>
         </UserObject>
-        <UserObject id="t0_s2" label="&lt;b style='font-size:12px;'&gt;② Ước Lượng Số &amp; Khung 7 Bước&lt;/b&gt;&lt;br/&gt;&amp;bull; 100 SV × 15MB = 45GB/tháng.&lt;br/&gt;&amp;bull; Số nhỏ → Chọn công nghệ gọn!&lt;br/&gt;&lt;font color='#94a3b8' style='font-size:10px;'&gt;&lt;b&gt;Click → Bài 0.4&lt;/b&gt;&lt;/font&gt;" link="https://ngkhang302.github.io/system-design-roadmap/#lesson/c0_4">
+        <UserObject id="t0_s2" label="&lt;b style='font-size:12px;'&gt;② Vẽ Tiến Hóa &amp;amp; Latency (Bài 0.2)&lt;/b&gt;&lt;br/&gt;&amp;bull; Lớn dần 4 Vòng từ 2 ô giấy trắng.&lt;br/&gt;&amp;bull; Con số vàng Latency &amp;amp; Peak QPS.&lt;br/&gt;&lt;font color='#94a3b8' style='font-size:10px;'&gt;&lt;b&gt;👉 Bấm mở Bài 0.2&lt;/b&gt;&lt;/font&gt;" link="https://ngkhang302.github.io/system-design-roadmap/#lesson/c0_2">
           <mxCell style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=14;spacingRight=14;spacingTop=10;spacingBottom=10;fillColor=#123338;strokeColor=#06b6d4;strokeWidth=1.8;fontColor=#ecfeff;fontSize=11;fontFamily=Helvetica;shadow=0;" vertex="1" parent="1">
             <mxGeometry x="416" y="152" width="310" height="165" as="geometry" />
           </mxCell>
         </UserObject>
-        <UserObject id="t0_s3" label="&lt;b style='font-size:12px;'&gt;③ Vẽ Tổng Thể&lt;/b&gt;&lt;br/&gt;&amp;bull; Chỉ vẽ 5–9 khối lớn nhất.&lt;br/&gt;&amp;bull; Đọc từ trái sang phải.&lt;br/&gt;&lt;font color='#94a3b8' style='font-size:10px;'&gt;&lt;b&gt;Click → Bài 0.1&lt;/b&gt;&lt;/font&gt;" link="https://ngkhang302.github.io/system-design-roadmap/#lesson/c0_1">
+        <UserObject id="t0_s3" label="&lt;b style='font-size:12px;'&gt;③ Tư Duy Đánh Đổi (Bài 0.3)&lt;/b&gt;&lt;br/&gt;&amp;bull; Trade-off: tránh vẽ thừa (Over-eng).&lt;br/&gt;&amp;bull; 7 Câu hỏi tự soi điểm chết hệ thống.&lt;br/&gt;&lt;font color='#94a3b8' style='font-size:10px;'&gt;&lt;b&gt;👉 Bấm mở Bài 0.3&lt;/b&gt;&lt;/font&gt;" link="https://ngkhang302.github.io/system-design-roadmap/#lesson/c0_3">
           <mxCell style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=14;spacingRight=14;spacingTop=10;spacingBottom=10;fillColor=#133326;strokeColor=#22c55e;strokeWidth=2;fontColor=#f0fdf4;fontSize=11;fontFamily=Helvetica;shadow=0;" vertex="1" parent="1">
             <mxGeometry x="762" y="152" width="310" height="165" as="geometry" />
           </mxCell>
         </UserObject>
-        <UserObject id="t0_s4" label="&lt;b style='font-size:12px;'&gt;④ Luật Vẽ 6 Loại Sơ Đồ&lt;/b&gt;&lt;br/&gt;&amp;bull; Hình trụ = Kho · Hình thoi = If/Else.&lt;br/&gt;&amp;bull; Sequence có đường đời &amp; khung alt.&lt;br/&gt;&lt;font color='#94a3b8' style='font-size:10px;'&gt;&lt;b&gt;Click → Bài 0.4&lt;/b&gt;&lt;/font&gt;" link="https://ngkhang302.github.io/system-design-roadmap/#lesson/c0_4">
+        <UserObject id="t0_s4" label="&lt;b style='font-size:12px;'&gt;④ 6 Kiến Trúc Backend (Bài 0.4 ★)&lt;/b&gt;&lt;br/&gt;&amp;bull; 4 Trục: Modular Monolith · Layered.&lt;br/&gt;&amp;bull; Event-Driven nhẹ (Queue) · VPS+GPU.&lt;br/&gt;&lt;font color='#94a3b8' style='font-size:10px;'&gt;&lt;b&gt;👉 Bấm mở Bài 0.4 (Mới)&lt;/b&gt;&lt;/font&gt;" link="https://ngkhang302.github.io/system-design-roadmap/#lesson/c0_arch">
           <mxCell style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=14;spacingRight=14;spacingTop=10;spacingBottom=10;fillColor=#2c1842;strokeColor=#c084fc;strokeWidth=2;fontColor=#faf5ff;fontSize=11;fontFamily=Helvetica;shadow=0;" vertex="1" parent="1">
             <mxGeometry x="1108" y="152" width="310" height="165" as="geometry" />
           </mxCell>
         </UserObject>
-        <UserObject id="t0_s5" label="&lt;b style='font-size:12px;'&gt;⑤ Soi 7 Điểm Chết&lt;/b&gt;&lt;br/&gt;&amp;bull; Rớt 4G? Cúp điện? Hacker?&lt;br/&gt;&amp;bull; Vẽ thêm đường tự cứu!&lt;br/&gt;&lt;font color='#94a3b8' style='font-size:10px;'&gt;&lt;b&gt;Click → Bài 0.3&lt;/b&gt;&lt;/font&gt;" link="https://ngkhang302.github.io/system-design-roadmap/#lesson/c0_3">
+        <UserObject id="t0_s5" label="&lt;b style='font-size:12px;'&gt;⑤ Khung 7 Bước &amp;amp; Luật Vẽ (Bài 0.5)&lt;/b&gt;&lt;br/&gt;&amp;bull; Ước lượng 45GB/tháng · Cắt MVP.&lt;br/&gt;&amp;bull; Luật vẽ 6 loại sơ đồ trên Draw.io.&lt;br/&gt;&lt;font color='#94a3b8' style='font-size:10px;'&gt;&lt;b&gt;👉 Bấm mở Bài 0.5&lt;/b&gt;&lt;/font&gt;" link="https://ngkhang302.github.io/system-design-roadmap/#lesson/c0_4">
           <mxCell style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=14;spacingRight=14;spacingTop=10;spacingBottom=10;fillColor=#382610;strokeColor=#f59e0b;strokeWidth=1.8;fontColor=#fef3c7;fontSize=11;fontFamily=Helvetica;shadow=0;" vertex="1" parent="1">
             <mxGeometry x="1454" y="152" width="310" height="165" as="geometry" />
           </mxCell>

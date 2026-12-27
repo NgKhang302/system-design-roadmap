@@ -166,7 +166,7 @@ window.REAL_PROJECT_REFS = {
           ]
         },
         {
-          "title": "4. FastAPI Backend (Trung tâm điều phối) [Task 1-5]",
+          "title": "4. FastAPI Backend (Modular Monolith · Layered 3 Tầng) & Cron VPS [Task 1-5]",
           "bullets": [
             "• Đăng ký/Đăng nhập băm mật khẩu Argon2, kiểm tra thẻ JWT & quyền chủ môn học (chống đọc trộm IDOR).",
             "• Nhận file upload, cất vào MinIO, đẩy phiếu việc JSON vào Redis rồi trả ngay HTTP 202 (< 1 giây).",
@@ -183,11 +183,11 @@ window.REAL_PROJECT_REFS = {
           ]
         },
         {
-          "title": "6. Cụm GPU Worker (4 Trạm AI) & Cron Cứu Hộ [Task 4, 6]",
+          "title": "6. Cụm GPU Worker (4 Trạm AI Nền — Event-Driven) [Task 4, 6]",
           "bullets": [
             "• Kéo việc bằng BRPOP, tải audio về /tmp rồi chạy tuần tự: Silero VAD (lọc im lặng) → PhoWhisper int8 (xong tự xả sạch 2GB VRAM) → Qwen2.5-7B 4-bit (dọn từ đệm) → LLM Prompt V5 (sinh JSON 4 đầu ra).",
             "• Cronjob chạy mỗi 5 phút: tự gỡ đơn kẹt processing > 15 phút (khi cúp điện/tắt ngang) về failed để sinh viên bấm thử lại, đồng thời xoá file âm thanh Free quá 30 ngày.",
-            "CUDA 8GB+ VRAM · Pydantic Schema · APScheduler 5m"
+            "Event-Driven Worker · CUDA 8GB VRAM · Pydantic Schema"
           ]
         },
         {
