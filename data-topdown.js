@@ -3,9 +3,9 @@ window.TOPDOWN_ROADMAP = [
   {
     "id": "ch0",
     "level": "core",
-    "badge": "🏢 CHƯƠNG 0 · TỔNG QUAN & CÁCH BUILD SYSTEM DESIGN (4 BÀI + VẼ TAB 06)",
-    "title": "Nhìn Tòa Chung Cư, Cầm Tay Build Từ Giấy Trắng & Cắt Phạm Vi MVP",
-    "desc": "Học khung cấu trúc 7 phần chuẩn đi làm, ước lượng con số, luật vẽ từng nét 6 loại sơ đồ Draw.io và tự tay vẽ Tab 06 (Story Map).",
+    "badge": "🏢 CHƯƠNG 0 · TỔNG QUAN, 6 KIẾN TRÚC & CÁCH BUILD SYSTEM DESIGN (5 BÀI + VẼ TAB 06)",
+    "title": "Nhìn Tòa Chung Cư, Chọn Đúng Kiến Trúc (4 Trục) & Cắt Phạm Vi MVP",
+    "desc": "Nắm nền tảng, vẽ tiến hóa 4 vòng, bản đồ 6 kiến trúc Backend theo 4 trục (Modular Monolith · Layered · Event-Driven · Serverless · Hexagonal · Microservices), khung 7 bước và tự tay vẽ Tab 06 (Story Map).",
     "accent": "var(--cyan)",
     "nodes": [
       {
@@ -163,7 +163,7 @@ window.TOPDOWN_ROADMAP = [
             "term": "QPS & Peak QPS",
             "mean": "QPS = số yêu cầu/giây trung bình (`lượt/ngày ÷ 86.400`). Peak QPS = giờ cao điểm (nhân `5x–10x`). Luôn thiết kế theo Peak QPS chứ không thiết kế theo trung bình.",
             "example": "100 sinh viên nộp bài lúc 11h30 hết tiết = Peak cao đột biến trong 2 phút, trong khi 3h sáng = 0 QPS. Tính ra `< 5 Peak QPS` → 1 VPS FastAPI gánh dư sức!",
-            "link": "Là công thức cốt lõi ở Bước 2 của Khung 7 Bước (Bài 0.4)."
+            "link": "Là công thức cốt lõi ở Bước 2 của Khung 7 Bước (Bài 0.5)."
           }
         ],
         "essence": [
@@ -400,7 +400,7 @@ window.TOPDOWN_ROADMAP = [
         "lookAt": "7 lớp phòng thủ này được vẽ rải đều ở Tab 01, 03b, 04, 05, 07 và 08.",
         "bridge": {
           "from": "Đã hiểu vì sao từng khối mọc ra ở Bài 0.2 — giờ nắm quy tắc chọn khối đúng túi tiền và cách tra tấn bản vẽ tìm lỗi.",
-          "next": "Bài 0.4 đưa bộ Khung 7 Bước + Luật vẽ từng nét 6 loại sơ đồ Draw.io để bạn bắt đầu cầm bút vẽ ngay!"
+          "next": "Bài 0.4 áp dụng ngay tư duy Đánh đổi để gọi đúng tên 6 Kiến trúc Backend theo 4 Trục (Modular Monolith, Microservices, Event-Driven, Serverless, Layered, Hexagonal)!"
         },
         "choices": [
           {
@@ -417,8 +417,142 @@ window.TOPDOWN_ROADMAP = [
         "focus": "Rèn tư duy đánh đổi (Trade-off — chọn giải pháp vừa sức, không vẽ thừa) và thuộc 7 câu hỏi tự soi điểm chết của bất kỳ hệ thống nào."
       },
       {
-        "id": "c0_4",
+        "id": "c0_arch",
         "code": "0.4",
+        "tag": "Bản đồ 6 Kiến trúc",
+        "title": "Bản Đồ 6 Kiến Trúc Backend (4 Trục) — Gọi Đúng Tên Kiến Trúc Bạn Đang Xây!",
+        "sub": "Phân biệt 6 kiểu kiến trúc hay nghe nhất (Monolithic · Modular Monolith · Microservices · Event-Driven · Serverless · Layered · Hexagonal) để biết chính xác App Ghi Âm đang dùng gì và TẠI SAO.",
+        "focus": "Gọi đúng tên 6 kiểu kiến trúc Backend chia theo 4 trục, hiểu bản chất từng kiểu và biết chính xác vì sao App Ghi Âm chọn Modular Monolith + Layered 3 tầng + Event-Driven nhẹ (Queue) trên VPS — không học mù quáng, không chạy theo trend.",
+        "story": {
+          "problem": "Học vẽ sơ đồ xong nhưng không biết hệ thống mình xây thuộc tên kiến trúc gì → đi làm hoặc phỏng vấn bị hỏi \"Hệ thống em theo kiến trúc gì? Sao không làm Microservices hay Hexagonal?\" thì cứng họng; hoặc chạy theo trend nhét Microservices/Serverless vào MVP khiến 3 tháng chưa chạy nổi màn hình đầu tiên!",
+          "analogy": "6 tên kiến trúc này KHÔNG phải chọn 1 bỏ 5 — mà giống xây 1 công ty cần chốt 4 câu hỏi độc lập: (1) Xây 1 tòa nhà chung hay 5 tòa riêng? (2) Giao việc trực tiếp hay bỏ vào khay phiếu? (3) Thuê mặt bằng cố định 24/7 hay thuê phòng theo giờ? (4) Bên trong mỗi phòng chia 3 bàn đơn giản hay qua nhiều lớp cửa trung gian?"
+        },
+        "glossary": [
+          {
+            "term": "Trục 1 · Monolithic & Modular Monolith (1 Khối — Hợp MVP ✅)",
+            "mean": "**Monolithic** là gom toàn bộ Backend vào 1 ứng dụng duy nhất + 1 Database chung (dễ code, dễ debug, tốn ít tiền máy). **Modular Monolith** là bản nâng cấp chuẩn mực: vẫn chạy 1 cục nhưng bên trong **ngăn vách rõ theo từng module nghiệp vụ**, mỗi bảng chỉ 1 module làm chủ — muốn tách sau này cực dễ!",
+            "example": "App Ghi Âm chạy 1 Backend `FastAPI` + 1 `PostgreSQL`, chia ranh giới 5 Cụm (`auth`, `subjects`, `recordings`, `ai`, `payments`). Module khác cần dữ liệu phải gọi qua hàm `service`, cấm chọc thẳng vào bảng của nhau.",
+            "link": "Đây chính là tên kiến trúc cốt lõi bạn đang học & xây từ Chương 1 đến Chương 6!"
+          },
+          {
+            "term": "Trục 1 · Microservices (Nhiều Khối & Nhiều DB Riêng)",
+            "mean": "Xé hệ thống thành hàng chục dịch vụ nhỏ chạy độc lập, mỗi dịch vụ có Database riêng và giao tiếp qua mạng. Giúp công ty có **hàng trăm lập trình viên** chia nhiều team code song song và mở rộng riêng từng phần.",
+            "example": "Shopee, Grab, Netflix dùng Microservices vì có cả trăm team. Nếu 1–5 người làm MVP mà tách 10 Microservices sẽ tự làm chậm tiến độ gấp 3 lần và debug lỗi mạng rất cực.",
+            "link": "Sẽ học sâu cách mở rộng và khi nào đủ điều kiện tách Microservices ở Cấp 2 (Bài S8)."
+          },
+          {
+            "term": "Trục 2 · Event-Driven (Hướng Sự Kiện / Hàng Đợi)",
+            "mean": "Thay vì bộ phận A gọi trực tiếp rồi đứng đợi bộ phận B làm xong, A chỉ phát ra 1 sự kiện/phiếu việc vào hàng đợi (như `Redis Queue` hay `Kafka`), rồi các bộ phận cần thiết tự lắng nghe và xử lý ngầm.",
+            "example": "App Ghi Âm dùng **Event-Driven nhẹ** ở luồng AI: khi sinh viên tải xong file ghi âm, `FastAPI` thả 1 phiếu việc vào `Redis Queue` rồi báo xong ngay, còn `GPU Worker` tự nhặt phiếu chạy AI 6 phút ở hậu trường.",
+            "link": "Học kỹ cơ chế Hàng đợi, Worker nền và Tự cứu lỗi ở trọn bộ Chương 3."
+          },
+          {
+            "term": "Trục 3 · Serverless vs Máy chủ VPS / Docker",
+            "mean": "**Serverless** (AWS Lambda, Cloud Functions...) là chỉ đẩy từng hàm nhỏ lên Cloud — có người gọi thì Cloud mới bật máy chạy rồi tắt, trả tiền theo lượt (nhưng dễ bị khựng lần đầu *Cold Start* và giới hạn thời gian/GPU). **VPS + Docker** là thuê máy bật sẵn 24/7, kiểm soát toàn bộ phần cứng.",
+            "example": "Serverless hợp xử lý Webhook nhỏ lẻ hoặc chạy hẹn giờ nhẹ; còn App Ghi Âm chạy AI 4 Trạm mất 6 phút trên 8GB VRAM nên bắt buộc chọn **VPS 24/7 + PC GPU chạy Docker**.",
+            "link": "Sẽ thiết kế chi tiết hạ tầng 2 máy VPS + GPU nối qua VPN ở Chương 6."
+          },
+          {
+            "term": "Trục 4 · Layered Architecture (Phân 3 Tầng — Hợp MVP ✅)",
+            "mean": "Cách xếp code bên trong từng module theo đúng 3 tầng thẳng từ trên xuống: **Tầng 1: Giao diện API (`router`)** nhận yêu cầu → **Tầng 2: Logic nghiệp vụ (`service`)** xử lý & kiểm quyền → **Tầng 3: Truy cập dữ liệu (`repository`)** đọc/ghi Database.",
+            "example": "Trong module `recordings` của App Ghi Âm: `router.py` nhận file ghi âm → `service.py` kiểm tra chủ sở hữu & đẩy việc AI → `repository.py` lưu vào bảng `recordings`. Gọn, mới học nhìn phát hiểu ngay!",
+            "link": "Áp dụng thẳng cấu trúc 3 tầng này bên trong từng module của Modular Monolith khi bắt đầu code Task 1."
+          },
+          {
+            "term": "Trục 4 · Hexagonal Architecture (Kiến Trúc Lục Giác)",
+            "mean": "Nhốt phần **Lõi nghiệp vụ** ở chính giữa, còn mọi thứ bên ngoài (Web API, Database, Email, API thanh toán) đều gắn qua các lớp Cổng (`Port`) và Bộ chuyển đổi (`Adapter`) để sau này thay Database hay Framework không phải sửa lõi.",
+            "example": "Rất tốt cho hệ thống ngân hàng/lõi tài chính sống 5–10 năm với logic cực phức tạp. Nhưng với MVP hay app nhỏ, Hexagonal đẻ quá nhiều file interface trung gian làm code nặng nề, chậm tiến độ.",
+            "link": "Nhớ tư duy đánh đổi ở Bài 0.3: chọn Layered cho gọn ở MVP, chỉ nâng lên Hexagonal khi lõi nghiệp vụ phình quá lớn."
+          }
+        ],
+        "essence": [
+          "**ĐỪNG BAO GIỜ NHẦM 6 KIẾN TRÚC NÀY LÀ ĐỐI THỦ CỦA NHAU — CHÚNG NẰM TRÊN 4 TRỤC ĐỘC LẬP:**\n• **Trục 1 (Chia mấy khối chạy?):** `Monolithic / Modular Monolith` vs `Microservices`.\n• **Trục 2 (Giao tiếp việc nối tiếp kiểu gì?):** Gọi trực tiếp (Sync) vs `Event-Driven` (Hàng đợi / Sự kiện).\n• **Trục 3 (Đặt code chạy ở đâu?):** `VPS / Docker 24/7` vs `Serverless`.\n• **Trục 4 (Xếp code bên trong mỗi module?):** `Layered (3 tầng)` vs `Hexagonal (Lục giác)`.",
+          "**CÔNG THỨC KIẾN TRÚC CHÍNH THỨC CỦA APP GHI ÂM (GỌI TÊN CHO RÕ, KHÔNG HỌC MÙ QUÁNG):**\n• **Trục 1:** **`Modular Monolith`** (1 Backend FastAPI + 1 PostgreSQL chia ranh giới 5 Cụm) + tách riêng 1 máy **`GPU Worker`** cho AI nặng.\n• **Trục 2:** Kết hợp **`Event-Driven nhẹ`** bằng `Redis Queue` để AI chạy ngầm 6 phút không làm đơ App.\n• **Trục 3:** Chạy trên **2 máy `VPS 24/7 + PC GPU` đóng gói `Docker`** (không dùng Serverless vì cần 8GB VRAM và chạy lâu).\n• **Trục 4:** Code bên trong mỗi module chia **`Layered 3 tầng`** (`router → service → repository`).",
+          "**3 LUẬT VÀNG ĐỂ GIỮ CHUẨN MODULAR MONOLITH KHI CODE CÙNG AI (KHÔNG BỊ RỐI NHƯ MẠNG NHỆN):**\n• **Luật 1 (Sở hữu bảng):** Mỗi bảng Database chỉ **đúng 1 module làm chủ** (module khác muốn đọc/sửa phải gọi qua `service`, cấm chọc thẳng xuống bảng).\n• **Luật 2 (Đồ chung gom 1 chỗ):** Kết nối DB, Redis, MinIO, cấu hình, ghi Log đặt chung ở 1 thư mục nền (`platform/` hoặc `core/`), không copy rải rác.\n• **Luật 3 (Frontend không import chéo):** Mỗi tính năng màn hình nằm 1 thư mục `features/<tên>/` riêng; tính năng A không import thẳng tính năng B."
+        ],
+        "diagram": {
+          "w": 780,
+          "h": 215,
+          "columns": [
+            {
+              "badge": "TRỤC 1 · CHIA KHỐI",
+              "title": "Modular Monolith ✅",
+              "sub": "1 Backend + 1 DB 5 Cụm",
+              "sub2": "vs Microservices (nhiều team)",
+              "color": "blue"
+            },
+            {
+              "badge": "TRỤC 2 · GIAO TIẾP",
+              "title": "Event-Driven Nhẹ ✅",
+              "sub": "Redis Queue → GPU Worker",
+              "sub2": "Chạy AI 6p ngầm, không đơ App",
+              "color": "amber"
+            },
+            {
+              "badge": "TRỤC 3 · NƠI CHẠY",
+              "title": "VPS + PC GPU ✅",
+              "sub": "Docker 24/7 · 8GB VRAM",
+              "sub2": "vs Serverless (hàm nhỏ lẻ)",
+              "color": "purple"
+            },
+            {
+              "badge": "TRỤC 4 · CODE TRONG",
+              "title": "Layered 3 Tầng ✅",
+              "sub": "Router → Service → Repo",
+              "sub2": "vs Hexagonal (hệ thống lớn)",
+              "color": "green"
+            }
+          ],
+          "caption": "4 Trục Kiến Trúc ghép lại thành công thức chuẩn thực chiến của App Ghi Âm (chọn đúng bài toán, không chọn theo trend)!"
+        },
+        "mechanics": [
+          "Khi thiết kế bất kỳ dự án nào từ đầu, hãy tự trả lời đủ **4 Trục** trên ngay trước khi vẽ chi tiết: chia mấy khối → việc nặng có cần Event/Queue không → chạy VPS hay Serverless → code bên trong Layered hay Hexagonal.",
+          "Đừng ngại dùng **Modular Monolith + Layered** cho sản phẩm mới: ngay cả các hãng lớn (Shopify, Amazon Prime Video) vẫn ưu tiên Modular Monolith vì tốc độ ra sản phẩm nhanh, dễ debug và khi cần tách 1 module thành Microservice sau này cũng đã có sẵn ranh giới sạch!"
+        ],
+        "choices": [
+          {
+            "pick": "Trục 1: Modular Monolith (+ 1 Worker AI)",
+            "skip": "Microservices ngay từ MVP (10 service + 10 DB)",
+            "why": "Team 1–5 người làm MVP cần tốc độ và dễ sửa lỗi; Modular Monolith đã chia sẵn vách ngăn 5 Cụm nên sau này lớn lên tách Microservice vẫn cực gọn."
+          },
+          {
+            "pick": "Trục 2: Event-Driven nhẹ (Redis Queue) cho AI",
+            "skip": "Gọi AI trực tiếp đồng bộ (chờ 6 phút) hoặc dựng Kafka ngay",
+            "why": "Chặn treo App khi AI chạy 6 phút mà không phải gánh chi phí vận hành cụm Kafka quá khổ cho quy mô MVP."
+          },
+          {
+            "pick": "Trục 3: VPS 24/7 + PC GPU (Docker)",
+            "skip": "Serverless (AWS Lambda / Cloud Functions)",
+            "why": "Serverless bị giới hạn thời gian chạy, có độ trễ khởi động (Cold Start) và không gắn card 8GB VRAM giá rẻ như PC nhà nối VPN."
+          },
+          {
+            "pick": "Trục 4: Layered 3 tầng (Router → Service → Repo)",
+            "skip": "Hexagonal Architecture (nhiều lớp Port/Adapter)",
+            "why": "App Ghi Âm MVP cần cấu trúc trực quan dễ đọc, dễ viết nhanh cùng AI; Hexagonal đẻ quá nhiều file trừu tượng không cần thiết ở giai đoạn đầu."
+          }
+        ],
+        "cmd": "=== 5 CÂU TỰ KIỂM TRA KIẾN TRÚC TRƯỚC & SAU KHI CODE ===\n1. [Trục 1] Đã chốt đúng Modular Monolith (hay cần tách Worker riêng) chưa?\n2. [Sở hữu DB] Mỗi bảng PostgreSQL đã có ĐÚNG 1 module làm chủ chưa?\n3. [Ranh giới] Module gọi nhau qua mặt tiền service.py hay đang chọc thẳng vào bảng nhau?\n4. [Frontend] Các thư mục feature/ có đang import chéo nhau không? Đồ chung đã gom về shared/ chưa?\n5. [Đồng bộ] Sơ đồ kiến trúc Draw.io có khớp đúng 100% với code đang chạy không?",
+        "quiz": "Trong buổi review dự án hoặc phỏng vấn, nếu Tech Lead hỏi: \"App Ghi Âm của bạn đang dùng kiến trúc gì? Tại sao không dùng Microservices, Serverless hay Hexagonal cho hiện đại?\" — bạn trả lời ngắn gọn trong 30 giây thế nào?",
+        "quizAnswer": "Trả lời thẳng theo đúng 4 Trục: \"Hệ thống dùng **Modular Monolith** (1 Backend FastAPI + 1 PostgreSQL chia ranh giới 5 Cụm) kết hợp **Event-Driven nhẹ** qua Redis Queue tách riêng **GPU Worker**, chạy bằng **Docker trên VPS + PC GPU** và chia code **Layered 3 tầng** (`router → service → repository`). Mình không chọn Microservices hay Hexagonal ở MVP vì team nhỏ cần tốc độ, tránh phình file và phức tạp mạng/transaction; không chọn Serverless vì AI cần 8GB VRAM chạy liên tục 5–6 phút. Quan trọng là ranh giới 5 module đã tách sạch từ đầu nên sau này scale lớn có thể tách riêng bất kỳ module nào mà không phải đập đi xây lại!\"",
+        "checklist": [
+          "Hiểu rõ 6 kiểu kiến trúc Backend nằm trên **4 Trục độc lập** (Chia khối · Giao tiếp · Nơi chạy · Code bên trong), KHÔNG phải chọn 1 bỏ 5.",
+          "Phân biệt rạch ròi **Monolithic / Modular Monolith** (1 cục chia phòng rõ — hợp MVP) vs **Microservices** (nhiều service + nhiều DB cho công ty nhiều team).",
+          "Hiểu bản chất **Event-Driven** (phát phiếu việc/sự kiện vào hàng đợi để chạy ngầm) và biết App Ghi Âm áp dụng nó cho luồng AI 6 phút.",
+          "Hiểu bản chất **Serverless** (chạy theo lượt, có Cold Start) và giải thích được vì sao App Ghi Âm chọn **VPS + PC GPU 24/7**.",
+          "Phân biệt **Layered 3 tầng** (`Router → Service → Repository` — gọn cho MVP) vs **Hexagonal** (nhiều lớp Port/Adapter cho hệ thống lớn sống lâu).",
+          "Gọi đúng tên công thức kiến trúc của App Ghi Âm (**Modular Monolith + Layered + Redis Queue/Worker trên VPS/GPU**) và nhớ 3 luật vàng chống rối code."
+        ],
+        "refTab": "p01_arch",
+        "refTables": [],
+        "lookAt": "Mở `📋 Bản Chốt: 01. Architecture` ngay bên dưới để thấy tận mắt công thức 4 Trục của App Ghi Âm hiện hình thành 1 khối FastAPI (Modular Monolith) + Redis Queue (Event-Driven nhẹ) + GPU Worker + 2 máy VPS/GPU!",
+        "bridge": {
+          "from": "Vừa học tư duy Đánh đổi (Trade-off) ở Bài 0.3 — giờ áp dụng ngay tư duy đó để gọi đúng tên và chọn đúng kiến trúc trên 4 Trục!",
+          "next": "Biết rõ mình đang xây kiến trúc tên gì rồi → Bài 0.5 sẽ trao bộ Khung 7 Bước + Luật vẽ Draw.io để bạn bắt đầu cầm bút vẽ bản đầu tiên!"
+        }
+      },
+      {
+        "id": "c0_4",
+        "code": "0.5",
         "tag": "Cầm tay Build SD",
         "title": "Cầm Tay Build System Design Từ Giấy Trắng (Khung 7 Phần · Ước Lượng Số · Luật Vẽ Draw.io)",
         "sub": "Mở trang trắng ra cho 1 dự án bất kỳ thì viết mục nào trước, nhân chia con số ra sao và vẽ từng nét Draw.io thế nào?",
@@ -574,7 +708,7 @@ window.TOPDOWN_ROADMAP = [
         "refTables": [],
         "lookAt": "Bấm `📋 Bản Chốt: 00. Master Map` để thấy chính xác 7 bước này đã biến thành 4 tầng · 12 Tab của dự án App Ghi Âm!",
         "bridge": {
-          "from": "Nắm tư duy Tiến hóa (0.2) + Đánh đổi (0.3) → giờ đóng gói thành Khung 7 Bước cầm tay & Luật hình khối Draw.io dùng cho mọi dự án.",
+          "from": "Nắm tư duy Tiến hóa (0.2) + Đánh đổi (0.3) + Bản đồ 6 Kiến trúc Backend (0.4) → giờ đóng gói thành Khung 7 Bước cầm tay & Luật hình khối Draw.io dùng cho mọi dự án.",
           "next": "Áp dụng ngay Bước 1 của Khung 7 Bước để tự tay vẽ tờ bản vẽ đầu tiên: `Tab 06 (Story Map)`!"
         },
         "choices": [
@@ -691,11 +825,18 @@ window.TOPDOWN_ROADMAP = [
         "Back-of-the-Envelope",
         "Khung 7 Bước SD",
         "6 Loại Sơ Đồ Draw.io",
-        "User Story Map"
+        "User Story Map",
+        "Modular Monolith",
+        "Microservices",
+        "Event-Driven",
+        "Serverless",
+        "Layered Architecture",
+        "Hexagonal Architecture"
       ],
       "takeaways": [
         "Biết nhìn toàn cảnh 1 hệ thống gồm đúng 6 mảnh ghép và cách **vẽ tiến hóa từ 2 ô giấy trắng → hoàn chỉnh** (đau đâu vẽ đúng khối chữa chỗ đó).",
         "Thuộc bảng Con số vàng độ trễ (RAM `<1ms` · DB Index `~10ms` · AI `5–6p`) & công thức tính QPS/dung lượng để chọn công nghệ bằng con số thay vì đoán mò.",
+        "Gọi đúng tên **6 Kiến trúc Backend theo 4 Trục** và giải thích rõ vì sao App Ghi Âm chọn **Modular Monolith + Layered 3 tầng + Event-Driven nhẹ (Queue) trên VPS/GPU** thay vì chạy theo trend Microservices/Serverless/Hexagonal.",
         "Nắm chắc **Khung 7 Bước build System Design** + tư duy **Trade-off** + 7 câu soi điểm chết + luật vẽ 6 loại sơ đồ chuẩn công nghiệp trên Draw.io."
       ],
       "deliverables": "Tự cắt phạm vi MVP vs Out-of-Scope (4 cột hành trình sinh viên) & ước lượng tải ~45GB/tháng.",

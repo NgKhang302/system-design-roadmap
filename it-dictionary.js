@@ -802,7 +802,7 @@ window.IT_DICTIONARY = [
     aliases: ["MVP"],
     cat: "Quản lý phạm vi dự án",
     essence: "Phiên bản đầu tiên gọn nhất nhưng chạy ngon lành trọn vẹn luồng giá trị cốt lõi để ra mắt sớm và kiểm chứng người dùng thật — cắt bỏ các tính năng 'râu ria' làm chậm tiến độ sang Giai đoạn 2.",
-    learnAt: { id: "c0_4", label: "Bài 0.4: Cắt Phạm Vi MVP (Story Map)" }
+    learnAt: { id: "c0_4", label: "Bài 0.5: Cắt Phạm Vi MVP (Story Map)" }
   },
   {
     key: "qps",
@@ -842,7 +842,7 @@ window.IT_DICTIONARY = [
     aliases: ["Sequence Diagram", "Sequence"],
     cat: "Loại sơ đồ kỹ thuật",
     essence: "Sơ đồ vẽ theo chiều thời gian từ trên xuống dưới, chỉ rõ từng bước `Bước 1 → Bước 2 → Bước 3` ai gọi ai và trả lại gì (rất dễ đọc cho luồng thanh toán và luồng chạy AI).",
-    learnAt: { id: "c0_4", label: "Bài 0.4: 6 Loại Sơ Đồ Chuẩn Trong System Design" }
+    learnAt: { id: "c0_4", label: "Bài 0.5: 6 Loại Sơ Đồ Chuẩn Trong System Design" }
   },
   {
     key: "flowchart",
@@ -850,7 +850,7 @@ window.IT_DICTIONARY = [
     aliases: ["Flowchart"],
     cat: "Loại sơ đồ kỹ thuật",
     essence: "Sơ đồ biểu diễn luồng đi kèm các câu hỏi rẽ nhánh Có/Không (hình thoi), giúp thấy rõ mọi tình huống bình thường lẫn tình huống lỗi.",
-    learnAt: { id: "c0_4", label: "Bài 0.4: 6 Loại Sơ Đồ Chuẩn Trong System Design" }
+    learnAt: { id: "c0_4", label: "Bài 0.5: 6 Loại Sơ Đồ Chuẩn Trong System Design" }
   },
   {
     key: "architecture",
@@ -922,7 +922,7 @@ window.IT_DICTIONARY = [
     aliases: ["Microservices", "Monolith"],
     cat: "Kiến trúc tổ chức code",
     essence: "**Monolith** gom toàn bộ tính năng vào 1 ứng dụng Backend gọn gàng (tối ưu cho đội nhỏ & MVP). **Microservices** xé nhỏ thành hàng chục dịch vụ chạy riêng biệt cho đội ngũ hàng trăm lập trình viên.",
-    learnAt: { id: "s08", label: "Bài S8 (Cấp 2): Khi Nào Dùng Monolith vs Microservices" }
+    learnAt: { id: "c0_arch", label: "Bài 0.4: Bản Đồ 6 Kiến Trúc Backend (4 Trục)" }
   },
   {
     key: "sync_async",
@@ -1034,7 +1034,7 @@ window.IT_DICTIONARY = [
     aliases: ["Story Map"],
     cat: "Lập kế hoạch sản phẩm",
     essence: "Bản đồ xếp các bước người dùng đi từ trái sang phải (Đăng nhập → Ghi âm → Xem AI → Chia sẻ), rồi kẻ 1 đường ngang tách rõ: phía trên là **làm ngay cho MVP**, phía dưới là **để Sau MVP**.",
-    learnAt: { id: "c0_4", label: "Bài 0.4 & Thực Hành Ch.0: Vẽ Tab 06 Story Map" }
+    learnAt: { id: "c0_4", label: "Bài 0.5 & Thực Hành Ch.0: Vẽ Tab 06 Story Map" }
   },
   {
     key: "top_down",
@@ -1051,6 +1051,45 @@ window.IT_DICTIONARY = [
     cat: "Kết nối & Mạng máy chủ",
     essence: "**SSH** là đường điều khiển từ xa có mã hóa giúp bạn mở cửa sổ dòng lệnh để quản trị máy chủ VPS. **NAT** là cơ chế cục phát Wi-Fi ở nhà giấu máy tính cá nhân sau 1 IP chung khiến ngoài Internet không gọi thẳng vào được (lý do cần WireGuard VPN).",
     learnAt: { id: "c6_1", label: "Bài 6.1: Vượt NAT Nhà Bằng WireGuard VPN" }
+  },
+  {
+    key: "modular_monolith",
+    term: "Modular Monolith",
+    aliases: ["Modular Monolith", "Monolithic"],
+    cat: "Kiến trúc Backend (Trục 1)",
+    essence: "Vẫn chạy gọn trong 1 ứng dụng Backend + 1 Database chung (dễ code, rẻ server), nhưng bên trong ngăn vách rõ theo từng module nghiệp vụ — mỗi bảng chỉ 1 module làm chủ. Đây chính là kiến trúc App Ghi Âm đang dùng!",
+    learnAt: { id: "c0_arch", label: "Bài 0.4: Bản Đồ 6 Kiến Trúc Backend (4 Trục)" }
+  },
+  {
+    key: "event_driven",
+    term: "Event-Driven (Hướng sự kiện)",
+    aliases: ["Event-Driven"],
+    cat: "Kiến trúc giao tiếp (Trục 2)",
+    essence: "Thay vì gọi trực tiếp rồi đứng đợi nhau, bên A phát 1 sự kiện/phiếu việc vào hàng đợi (Redis Queue / Kafka) để các bên khác tự nghe và xử lý ngầm (App Ghi Âm dùng cho luồng chạy AI 6 phút).",
+    learnAt: { id: "c0_arch", label: "Bài 0.4 & Chương 3: Hàng Đợi & Event-Driven" }
+  },
+  {
+    key: "serverless",
+    term: "Serverless (AWS Lambda / Cloud Functions)",
+    aliases: ["Serverless", "Cold Start"],
+    cat: "Kiến trúc hạ tầng (Trục 3)",
+    essence: "Không thuê máy VPS chạy 24/7, chỉ đẩy từng hàm nhỏ lên Cloud — có người gọi thì Cloud mới bật máy chạy rồi tắt. Dễ bị khựng lần đầu (**Cold Start**) và không hợp chạy AI nặng 8GB VRAM dài 6 phút.",
+    learnAt: { id: "c0_arch", label: "Bài 0.4: Bản Đồ 6 Kiến Trúc Backend (4 Trục)" }
+  },
+  {
+    key: "layered_arch",
+    term: "Layered Architecture (Kiến trúc 3 tầng)",
+    aliases: ["Layered Architecture", "Layered"],
+    cat: "Tổ chức code bên trong (Trục 4)",
+    essence: "Chia code bên trong mỗi module thẳng 3 tầng từ trên xuống: **Giao diện API (router) → Logic nghiệp vụ (service) → Truy cập dữ liệu (repository)**. Gọn gàng, cực kỳ hợp MVP!",
+    learnAt: { id: "c0_arch", label: "Bài 0.4: Bản Đồ 6 Kiến Trúc Backend (4 Trục)" }
+  },
+  {
+    key: "hexagonal_arch",
+    term: "Hexagonal Architecture (Kiến trúc Lục giác)",
+    aliases: ["Hexagonal Architecture", "Hexagonal"],
+    cat: "Tổ chức code bên trong (Trục 4)",
+    essence: "Nhốt Lõi nghiệp vụ ở giữa, mọi thứ ngoài (Web, DB, Email, API) gắn qua các lớp Cổng & Bộ chuyển đổi (Port/Adapter) để dễ thay thế sau này. Mạnh cho hệ thống cực lớn sống lâu, nhưng đẻ nhiều file với MVP.",
+    learnAt: { id: "c0_arch", label: "Bài 0.4: Bản Đồ 6 Kiến Trúc Backend (4 Trục)" }
   }
 ];
-
