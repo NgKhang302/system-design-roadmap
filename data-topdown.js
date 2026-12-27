@@ -467,7 +467,7 @@ window.TOPDOWN_ROADMAP = [
         ],
         "essence": [
           "**ĐỪNG BAO GIỜ NHẦM 6 KIẾN TRÚC NÀY LÀ ĐỐI THỦ CỦA NHAU — CHÚNG NẰM TRÊN 4 TRỤC ĐỘC LẬP:**\n• **Trục 1 (Chia mấy khối chạy?):** `Monolithic / Modular Monolith` vs `Microservices`.\n• **Trục 2 (Giao tiếp việc nối tiếp kiểu gì?):** Gọi trực tiếp (Sync) vs `Event-Driven` (Hàng đợi / Sự kiện).\n• **Trục 3 (Đặt code chạy ở đâu?):** `VPS / Docker 24/7` vs `Serverless`.\n• **Trục 4 (Xếp code bên trong mỗi module?):** `Layered (3 tầng)` vs `Hexagonal (Lục giác)`.",
-          "**CÔNG THỨC KIẾN TRÚC CHÍNH THỨC CỦA APP GHI ÂM (GỌI TÊN CHO RÕ, KHÔNG HỌC MÙ QUÁNG):**\n• **Trục 1:** **`Modular Monolith`** (1 Backend FastAPI + 1 PostgreSQL chia ranh giới 5 Cụm) + tách riêng 1 máy **`GPU Worker`** cho AI nặng.\n• **Trục 2:** Kết hợp **`Event-Driven nhẹ`** bằng `Redis Queue` để AI chạy ngầm 6 phút không làm đơ App.\n• **Trục 3:** Chạy trên **2 máy `VPS 24/7 + PC GPU` đóng gói `Docker`** (không dùng Serverless vì cần 8GB VRAM và chạy lâu).\n• **Trục 4:** Code bên trong mỗi module chia **`Layered 3 tầng`** (`router → service → repository`).",
+          "**CHỨNG CỨ SỐ LIỆU & THỰC TẾ NGÀNH: VÌ SAO APP GHI ÂM CHỌN ĐÚNG COMBO 4 TRỤC NÀY?**\n• **Trục 1 → Chọn `Modular Monolith` (bỏ `Microservices`):** Tải MVP của bạn chỉ **`< 5 Peak QPS`**, **1 lập trình viên**, chỉ **19 bảng** cần chốt **1 ACID Transaction** chung (ghi 4 bảng AI hoặc trừ Quota + mở VIP). Tách Microservices sẽ mất ACID đơn giản, tăng chi phí server **3–5 lần**, chậm tiến độ **2–3 lần**. *Bằng chứng thực tế:* **Amazon Prime Video (2023)** gộp từ Microservices/Serverless về lại **Monolith giảm tới 90% chi phí hạ tầng**; **Shopify** xử lý hàng trăm nghìn đơn/phút vẫn dùng **Modular Monolith**!\n• **Trục 2 → Chọn `Event-Driven nhẹ (Redis Queue)` (bỏ gọi đồng bộ & bỏ Kafka):** 1 bài giảng **90 phút** chạy 4 Trạm AI mất **5–6 phút (~360 giây)**, trong khi kết nối HTTP qua Nginx/App mặc định timeout sau **30–60 giây** → gọi đồng bộ **chắc chắn 100% chết**. Không dùng **Kafka** vì Kafka ngốn tối thiểu **2–4 GB RAM** chỉ để chạy không tải (dành cho trăm nghìn sự kiện/giây), còn `Redis Queue + AOF` chỉ tốn **~50 MB RAM** cho vài trăm job/ngày!\n• **Trục 3 → Chọn `VPS 24/7 + PC GPU (Docker)` (bỏ `Serverless`):** Chạy `PhoWhisper (2.0 GB)` + `Qwen-7B 4-bit (5.7 GB)` bắt buộc có **8GB VRAM** liên tục 5–6 phút. **AWS Lambda / Cloud Functions** không có GPU; thuê **Serverless GPU** lại dính **Cold Start 15–40 giây** mỗi lần nạp lại 5.7 GB model + tính tiền theo giây. Dùng **1 VPS (~150–300k/tháng) + PC GPU sẵn ở nhà qua WireGuard VPN** = **0 đồng phí API AI, 0 giây Cold Start**!\n• **Trục 4 → Chọn `Layered 3 tầng` (bỏ `Hexagonal`):** MVP chỉ dùng **duy nhất 1 Database (`PostgreSQL`)**, luồng CRUD rõ ràng → chia **`router.py → service.py → repository.py`** (3 file/module) là dễ đọc, AI code ít lỗi nhất. Dùng **Hexagonal** sẽ đẻ gấp đôi số file (`Port`, `Adapter`, `Mapper`, `DI`) chỉ để đổi Database — việc gần như **0% xảy ra** ở giai đoạn MVP!",
           "**3 LUẬT VÀNG ĐỂ GIỮ CHUẨN MODULAR MONOLITH KHI CODE CÙNG AI (KHÔNG BỊ RỐI NHƯ MẠNG NHỆN):**\n• **Luật 1 (Sở hữu bảng):** Mỗi bảng Database chỉ **đúng 1 module làm chủ** (module khác muốn đọc/sửa phải gọi qua `service`, cấm chọc thẳng xuống bảng).\n• **Luật 2 (Đồ chung gom 1 chỗ):** Kết nối DB, Redis, MinIO, cấu hình, ghi Log đặt chung ở 1 thư mục nền (`platform/` hoặc `core/`), không copy rải rác.\n• **Luật 3 (Frontend không import chéo):** Mỗi tính năng màn hình nằm 1 thư mục `features/<tên>/` riêng; tính năng A không import thẳng tính năng B."
         ],
         "diagram": {
@@ -513,22 +513,22 @@ window.TOPDOWN_ROADMAP = [
           {
             "pick": "Trục 1: Modular Monolith (+ 1 Worker AI)",
             "skip": "Microservices ngay từ MVP (10 service + 10 DB)",
-            "why": "Team 1–5 người làm MVP cần tốc độ và dễ sửa lỗi; Modular Monolith đã chia sẵn vách ngăn 5 Cụm nên sau này lớn lên tách Microservice vẫn cực gọn."
+            "why": "Chứng cứ: tải MVP < 5 Peak QPS, 1 dev, 19 bảng cần 1 ACID Transaction chung. Microservices đội chi phí 3–5x & chậm 2–3x (Amazon Prime Video từng giảm 90% chi phí khi gom về Monolith; Shopify dùng Modular Monolith cho trăm nghìn đơn/phút)."
           },
           {
-            "pick": "Trục 2: Event-Driven nhẹ (Redis Queue) cho AI",
-            "skip": "Gọi AI trực tiếp đồng bộ (chờ 6 phút) hoặc dựng Kafka ngay",
-            "why": "Chặn treo App khi AI chạy 6 phút mà không phải gánh chi phí vận hành cụm Kafka quá khổ cho quy mô MVP."
+            "pick": "Trục 2: Event-Driven nhẹ (Redis Queue ~50MB RAM)",
+            "skip": "Gọi AI đồng bộ hoặc dựng cụm Kafka (2–4GB RAM)",
+            "why": "Chứng cứ: AI chạy 5–6 phút (~360s) vượt xa ngưỡng HTTP timeout (30–60s) nên bắt buộc tách Queue; nhưng tải chỉ vài trăm job/ngày nên Redis Queue ~50MB RAM dư sức gấp 10.000 lần thay vì nuôi Kafka tốn 2–4GB RAM."
           },
           {
-            "pick": "Trục 3: VPS 24/7 + PC GPU (Docker)",
-            "skip": "Serverless (AWS Lambda / Cloud Functions)",
-            "why": "Serverless bị giới hạn thời gian chạy, có độ trễ khởi động (Cold Start) và không gắn card 8GB VRAM giá rẻ như PC nhà nối VPN."
+            "pick": "Trục 3: VPS 24/7 + PC GPU nhà (Docker + VPN)",
+            "skip": "Serverless (AWS Lambda / Serverless GPU)",
+            "why": "Chứng cứ: Qwen-7B 4-bit cần 5.7GB / 8GB VRAM chạy liên tục 5–6 phút. Lambda không có GPU; Serverless GPU bị Cold Start 15–40s mỗi lần nạp model + tính tiền theo giây. VPS + PC nhà = 0đ phí AI theo lượt & 0s Cold Start."
           },
           {
             "pick": "Trục 4: Layered 3 tầng (Router → Service → Repo)",
             "skip": "Hexagonal Architecture (nhiều lớp Port/Adapter)",
-            "why": "App Ghi Âm MVP cần cấu trúc trực quan dễ đọc, dễ viết nhanh cùng AI; Hexagonal đẻ quá nhiều file trừu tượng không cần thiết ở giai đoạn đầu."
+            "why": "Chứng cứ: MVP chỉ dùng duy nhất PostgreSQL (xác suất đổi DB ~0%). Layered chỉ cần 3 file/module cực gọn cho bạn & AI code; Hexagonal đẻ gấp đôi số file trung gian làm chậm MVP mà không mang lại lợi ích ngay."
           }
         ],
         "cmd": "=== 5 CÂU TỰ KIỂM TRA KIẾN TRÚC TRƯỚC & SAU KHI CODE ===\n1. [Trục 1] Đã chốt đúng Modular Monolith (hay cần tách Worker riêng) chưa?\n2. [Sở hữu DB] Mỗi bảng PostgreSQL đã có ĐÚNG 1 module làm chủ chưa?\n3. [Ranh giới] Module gọi nhau qua mặt tiền service.py hay đang chọc thẳng vào bảng nhau?\n4. [Frontend] Các thư mục feature/ có đang import chéo nhau không? Đồ chung đã gom về shared/ chưa?\n5. [Đồng bộ] Sơ đồ kiến trúc Draw.io có khớp đúng 100% với code đang chạy không?",
