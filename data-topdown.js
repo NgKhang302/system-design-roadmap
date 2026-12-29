@@ -727,10 +727,10 @@ window.TOPDOWN_ROADMAP = [
       },
       {
         "id": "c0_lab",
-        "code": "🎨 VẼ TAB 06",
+        "code": "🔬 MỔ TAB 06",
         "tag": "Chốt Ch.0",
         "isLab": true,
-        "title": "THỰC HÀNH CH.0: Cầm Tay Tự Vẽ Tab 06 (Story Map — Cắt Phạm Vi MVP)",
+        "title": "GIẢI PHẪU CH.0: Học Trực Quan Nguyên Tab 06 (Story Map — Cắt Phạm Vi MVP)",
         "sub": "Mở Draw.io trắng và làm đúng từng bước 1→4 để vẽ xong tờ bản vẽ đầu tiên của đời mình!",
         "glossary": [
           {
@@ -1436,10 +1436,10 @@ window.TOPDOWN_ROADMAP = [
       },
       {
         "id": "c1_lab",
-        "code": "🎨 VẼ TAB 01",
+        "code": "🔬 MỔ TAB 01",
         "tag": "Chốt Ch.1",
         "isLab": true,
-        "title": "THỰC HÀNH CH.1: Cầm Tay Tự Vẽ Tab 01 (Architecture — 9 Khối Tổng Thể)",
+        "title": "GIẢI PHẪU CH.1: Học Trực Quan Nguyên Tab 01 (Architecture — 9 Khối Tổng Thể)",
         "sub": "Mở Draw.io trắng và làm đúng 4 bước để tự tay dựng trọn bức tranh 3 Vùng · 9 Khối!",
         "glossary": [
           {
@@ -2127,10 +2127,10 @@ window.TOPDOWN_ROADMAP = [
       },
       {
         "id": "c2_lab",
-        "code": "🎨 VẼ TAB 02",
+        "code": "🔬 MỔ TAB 02/02a/02b",
         "tag": "Chốt Ch.2",
         "isLab": true,
-        "title": "THỰC HÀNH CH.2: Cầm Tay Tự Dựng DB 5 Cụm · 19 Bảng (DBML + Draw.io)",
+        "title": "GIẢI PHẪU CH.2: Học Trực Quan Nguyên Tab 02, 02a & 02b (DB 5 Cụm · 19 Bảng)",
         "sub": "Tự tay chia 5 Cụm 19 Bảng bằng cú pháp DBML trên dbdiagram.io (hoặc 5 khung trên Draw.io) rồi đối chiếu 1-1 với Bản Chốt!",
         "glossary": [
           {
@@ -2558,10 +2558,10 @@ window.TOPDOWN_ROADMAP = [
       },
       {
         "id": "c3_lab",
-        "code": "🎨 VẼ TAB 03A & 04",
+        "code": "🔬 MỔ TAB 03a & 04",
         "tag": "Chốt Ch.3",
         "isLab": true,
-        "title": "THỰC HÀNH CH.3: Tự Vẽ Tab 03a (Sequence Upload) & Tab 04 (State Machine)",
+        "title": "GIẢI PHẪU CH.3: Học Trực Quan Nguyên Tab 03a (Upload 202) & Tab 04 (State Machine)",
         "sub": "Tự vẽ 2 tờ bản vẽ động xương sống của App Ghi Âm trên Draw.io rồi đối chiếu Tab 03a & Tab 04!",
         "glossary": [
           {
@@ -3004,10 +3004,10 @@ window.TOPDOWN_ROADMAP = [
       },
       {
         "id": "c4_lab",
-        "code": "🎨 VẼ TAB 03B & 07",
+        "code": "🔬 MỔ TAB 03b & 07",
         "tag": "Chốt Ch.4",
         "isLab": true,
-        "title": "THỰC HÀNH CH.4: Tự Vẽ Tab 03b (Auth & VIP) & Tab 07 (Flowchart Offline/Quyền)",
+        "title": "GIẢI PHẪU CH.4: Học Trực Quan Nguyên Tab 03b (Auth/VIP) & Tab 07 (Flowchart Offline)",
         "sub": "Tự vẽ luồng Đăng nhập JWT + Webhook MoMo và sơ đồ hình thoi rẽ nhánh Offline/Quyền trên Draw.io!",
         "glossary": [
           {
@@ -3431,10 +3431,10 @@ window.TOPDOWN_ROADMAP = [
       },
       {
         "id": "c5_lab",
-        "code": "🎨 VẼ TAB 05",
+        "code": "🔬 MỔ TAB 05",
         "tag": "Chốt Ch.5",
         "isLab": true,
-        "title": "THỰC HÀNH CH.5: Tự Vẽ Tab 05 (Data Flow — 4 Trạm AI & 8GB VRAM)",
+        "title": "GIẢI PHẪU CH.5: Học Trực Quan Nguyên Tab 05 (Data Flow — 4 Trạm AI & 8GB VRAM)",
         "sub": "Tự tay vẽ đường đi dữ liệu từ file .m4a qua đủ 4 Trạm AI (ghi rõ VRAM, Subprocess, Pydantic) rồi so với Tab 05!",
         "glossary": [
           {
@@ -3738,15 +3738,15 @@ window.TOPDOWN_ROADMAP = [
       },
       {
         "id": "c6_grad",
-        "code": "🎓 TỐT NGHIỆP",
+        "code": "🎓 MỔ TAB 08 & 00",
         "tag": "Đủ 12/12 Tab!",
         "isLab": true,
-        "title": "TỐT NGHIỆP: Vẽ Tab 08 (Deployment) & Tab 00 (Master Map) — KHỚP 100% BẢN CHỐT!",
+        "title": "TỔNG KẾT CH.6: Giải Phẫu Nguyên Tab 08 (Deployment) & Tab 00 (Master Map 12 Tab)",
         "sub": "Hoàn thành 2 Tab cuối cùng để nắm trong tay trọn bộ 12/12 Tab System Design + 5 Cụm 19 Bảng DB tự tay xây ra!",
         "glossary": [
           {
             "term": "Deployment Diagram (Tab 08) & Master Map (Tab 00)",
-            "mean": "Tab 08 vẽ rõ vị trí vật lý của 6 Container + Volume trên VPS và Máy GPU nối WireGuard VPN (đặt đúng `ghiam_scheduler` trên VPS 24/7); Tab 00 Master Map nối mạch lạc 4 tầng khóa trọn 12/12 Tab thiết kế sang 8 Task Code thật!",
+            "mean": "Tab 08 vẽ rõ vị trí vật lý của 6 Container + Volume trên VPS và Máy GPU nối WireGuard VPN (đặt đúng `ghiam_scheduler` trên VPS 24/7); Tab 00 Master Map nối mạch lạc 4 tầng khóa trọn 12/12 Tab thiết kế sang 12 Task MVP thật!",
             "example": "Hoàn thành 2 Tab cuối này = bạn đã tự tay xây lại được 100% bản thiết kế chuẩn đi làm của cả dự án App Ghi Âm AI!",
             "link": "🎓 Chính thức tốt nghiệp System Design & Database — sẵn sàng bước sang Giai đoạn Code (Task 1–8) hoặc mở rộng sang Cấp 2 Scale!"
           }
@@ -3845,7 +3845,7 @@ window.TOPDOWN_ROADMAP = [
       "takeaways": [
         "Làm chủ kiến trúc **2 Máy tiết kiệm 95% chi phí** (~150k/tháng) kết hợp hầm mã hóa **WireGuard VPN** (máy nhà chủ động nối ra VPS, cấm mở Port nhà).",
         "Biết đóng gói triển khai an toàn với **Docker Compose + Volume bền + `.env` kín** và giám sát hệ thống 24/7 bằng `/health` + 3 trụ cột **Logs / Metrics / Tracing**.",
-        "Ghép nối toàn bộ tư duy từ Nghiệp vụ → Kiến trúc → DB 19 bảng → Triển khai → 8 Task Code — sẵn sàng tự thiết kế mọi dự án mới!"
+        "Ghép nối toàn bộ tư duy từ Nghiệp vụ → Kiến trúc → DB 19 bảng → Triển khai → 12 Task MVP — sẵn sàng tự thiết kế mọi dự án mới!"
       ],
       "deliverables": "Tự vẽ sơ đồ triển khai 2 máy (6 container VPS + GPU VPN) & Master Map khóa trọn **12/12 Tab**!",
       "officialTabs": "Tab 08. Deployment (VPS & Máy GPU) · Tab 00. Master Map (Khóa đủ 12/12 Tab)"

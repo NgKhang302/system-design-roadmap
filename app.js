@@ -376,9 +376,26 @@
     const tip = document.createElement("div");
     tip.className = "mq-tip";
     tip.innerHTML = activeTab === "core"
-      ? `<strong>Nhịp học chuẩn:</strong> Học thẳng từ trên xuống trong 1 Chương → làm ô xanh <strong>Thực hành &amp; nộp AI chấm</strong> → qua Chương kế.`
+      ? `<strong>Nhịp học trực quan:</strong> Bấm thẳng link <strong>🌐 Mở Tab Drive ↗</strong> ngay đầu mỗi bài → đối chiếu đọc <strong>Cấu trúc · Luồng · Trade-off</strong> rồi tự thuyết trình lại!`
       : `<strong>Mẹo:</strong> Học sau khi xong 7 Chương chính để sẵn sàng phỏng vấn hệ thống lớn.`;
     nav.appendChild(tip);
+  }
+
+  const CHAPTER_TO_DRIVE_TAB = {
+    ch0: "p06_story",
+    ch1: "p01_arch",
+    ch2: "p02_db_5c",
+    ch3: "p03a_seq_up",
+    ch4: "p03b_seq_auth",
+    ch5: "p05_dflow",
+    ch6: "p08_deploy",
+    scale: "p00_master"
+  };
+
+  function getDriveTabUrl(pageId) {
+    if (typeof window.getGDriveTabUrl === "function") return window.getGDriveTabUrl(pageId);
+    const pid = pageId || "p00_master";
+    return `https://app.diagrams.net/#G1-3HvZJdlGnU8xmN8QwV3MDZMwWJt5fn3#%7B%22pageId%22%3A%22${encodeURIComponent(pid)}%22%7D`;
   }
 
   function renderMap() {
@@ -431,6 +448,7 @@
       const targetBadge = CHAPTER_TARGET_BADGE[ch.id] || "";
       const isScaleCh = ch.level === "scale";
       const studyTabId = getStudyTabForChapter(ch.id);
+      const driveTabId = CHAPTER_TO_DRIVE_TAB[ch.id] || "p00_master";
 
       const chCard = document.createElement("section");
       chCard.id = `chCard_${ch.id}`;
@@ -461,11 +479,20 @@
       const headActions = document.createElement("div");
       headActions.className = "rm-ch-actions";
 
+      const driveLink = document.createElement("a");
+      driveLink.href = getDriveTabUrl(driveTabId);
+      driveLink.target = "_blank";
+      driveLink.rel = "noopener noreferrer";
+      driveLink.className = "rm-ch-drive-link";
+      driveLink.title = `Mở thẳng ${getTabShortLabel(driveTabId)} trên Google Drive Draw.io`;
+      driveLink.textContent = `🌐 ${getTabShortLabel(driveTabId)} ↗`;
+      driveLink.addEventListener("click", (e) => e.stopPropagation());
+
       const drawioBtn = document.createElement("button");
       drawioBtn.type = "button";
       drawioBtn.className = "rm-ch-drawio-btn";
-      drawioBtn.title = isScaleCh ? "Mở Bản Chốt 12 Tab Draw.io" : "Mở ngay Bản Giảng Draw.io của chương này";
-      drawioBtn.textContent = isScaleCh ? "📋 Bản Chốt 12 Tab ↗" : "🎨 Bản Giảng ↗";
+      drawioBtn.title = isScaleCh ? "Mở Bản Chốt 12 Tab tại chỗ" : "Mở Bản Giảng Draw.io của chương này tại chỗ";
+      drawioBtn.textContent = isScaleCh ? "📋 Xem 12 Tab" : "🎨 Bản Giảng";
       drawioBtn.addEventListener("click", (e) => {
         e.stopPropagation();
         if (isScaleCh) openInspector("report", "p00_master", []);
@@ -484,6 +511,7 @@
         renderMap();
       });
 
+      headActions.appendChild(driveLink);
       headActions.appendChild(drawioBtn);
       headActions.appendChild(chevBtn);
       chHead.appendChild(headToggle);
@@ -545,12 +573,12 @@
             : "";
 
           labBtn.innerHTML = `
-            <span class="rm-step-dot is-lab-dot" aria-hidden="true">${s === "done" ? "✓" : (lab.id === "c6_grad" ? "🎓" : "🎨")}</span>
+            <span class="rm-step-dot is-lab-dot" aria-hidden="true">${s === "done" ? "✓" : (lab.id === "c6_grad" ? "🎓" : "🔬")}</span>
             <span class="rm-step-main">
-              <span class="rm-lab-kicker">${lab.id === "c6_grad" ? "🎓 BÀI TỐT NGHIỆP · GHÉP ĐỦ 12/12 TAB & NỘP AI CHẤM" : "🎨 BƯỚC CUỐI CHƯƠNG · TỰ VẼ DRAW.IO & NỘP AI CHẤM"}</span>
+              <span class="rm-lab-kicker">${lab.id === "c6_grad" ? "🎓 TỔNG KẾT · GIẢI PHẪU TAB 08 (DEPLOY) & TAB 00 (MASTER MAP)" : "🔬 GIẢI PHẪU TRỰC QUAN NGUYÊN TAB BẢN CHÍNH · MỞ LINK DRIVE ĐỐI CHIẾU"}</span>
               <span class="rm-step-top">
                 <span class="rm-step-title">${escapeHtml(formatLabButtonText(lab))}</span>
-                ${isNext ? `<span class="rm-next-pill">👉 LÀM TIẾP</span>` : ""}
+                ${isNext ? `<span class="rm-next-pill">👉 HỌC TIẾP</span>` : ""}
                 <span class="rm-step-status">${statusLabel(s)}</span>
               </span>
               ${subHtml}
@@ -854,32 +882,35 @@
     const tutorBtn = document.getElementById("btnAskAiTutor");
     if (tutorBtn) tutorBtn.textContent = "💬 Nhờ AI kèm bài này";
 
-    // 4B. Lab Assignment & 1-click Submit-for-AI-Grading prompt
+    // 4B. Oral Tab Dissection Mastery Check & 1-click AI Quiz Prompt
     const assignCard = document.getElementById("lAssignmentCard");
     const jumpAssignPill = document.getElementById("jumpAssignPill");
     if (assignCard) {
       if (lesson.assignment && lesson.assignment.prompt) {
         assignCard.classList.remove("hidden");
         if (jumpAssignPill) jumpAssignPill.classList.remove("hidden");
-        document.getElementById("lAssignBody").innerHTML = `<p><strong>📌 Đề bài:</strong> ${formatInlineMd(lesson.assignment.prompt)}</p>`;
+        const reportTabIdsForAssign = Array.isArray(lesson.refTabs) && lesson.refTabs.length
+          ? lesson.refTabs
+          : (lesson.refTab ? [lesson.refTab] : []);
+        const tabLabels = reportTabIdsForAssign.map(tid => getTabShortLabel(tid)).join(" + ");
+        document.getElementById("lAssignBody").innerHTML = `<p><strong>🎙️ Mục tiêu làm chủ nguyên trang (${escapeHtml(tabLabels || lesson.code)}):</strong> Mở thẳng link <strong>Draw.io Google Drive</strong> bên cạnh, nhìn vào sơ đồ thật và tự nói thành lời đủ 4 ý: <em>(1) Cấu trúc từng khối · (2) Luồng chạy từng mũi tên · (3) Lý do chọn &amp; Trade-off · (4) Xóa chốt chặn nào thì hệ thống chết ở đâu</em>!</p>`;
         document.getElementById("lAssignRubric").innerHTML = (lesson.assignment.rubric || [])
-          .map(r => `<li><strong>Tiêu chí chấm:</strong> ${formatInlineMd(r)}</li>`)
+          .map(r => `<li><strong>Ý phải tự giải thích được:</strong> ${formatInlineMd(r)}</li>`)
           .join("");
         const copyBtn = document.getElementById("btnCopySubmitPrompt");
         if (copyBtn) {
-          copyBtn.textContent = "📋 Copy Mẫu Nộp Bài Cho AI Chấm";
+          copyBtn.textContent = "💬 Copy Prompt Nhờ AI Hỏi Xoáy Nguyên Tab";
           copyBtn.onclick = () => {
             flushPendingNote();
             const userNote = (state.notes[id] || "").trim();
             const submitMsg = [
-              `Chấm bài thực hành giúp mình nhé — **${lesson.title}** (${lesson.code}):`,
-              `- Đề bài: ${lesson.assignment.prompt}`,
-              userNote ? `- Ghi chú tự diễn giải của mình:\n${userNote}` : `- (Mình đính kèm ảnh bản vẽ nháp Draw.io / code DBML ngay dưới tin nhắn này)`,
-              `- Nhờ bạn đóng vai Tech Lead: (1) Soi điểm đúng / thiếu / sai so với bản chốt; (2) Chấm điểm theo 3 tiêu chí; (3) Hỏi xoáy mình 2 câu thực chiến để khóa chắc kiến thức trước khi sang chương tiếp!`
+              `Mình vừa học trực quan xong **${lesson.title}** (${tabLabels || lesson.code}) trên bản vẽ gốc Draw.io Drive:`,
+              userNote ? `- Tự tóm tắt của mình:\n${userNote}` : `- (Mình đã xem trực tiếp sơ đồ + phần giải phẫu 5 tầng của Tab này)`,
+              `- Nhờ bạn đóng vai Tech Lead **hỏi xoáy mình từng câu một** phủ đủ 4 mảng: (1) Cấu trúc từng khối; (2) Luồng chạy / Workflow / Rẽ nhánh; (3) Tại sao chọn phương án này & Trade-off; (4) Thiếu khối này thì hệ thống chết ở đâu — chấm câu trả lời của mình tới khi làm chủ 100% Tab này!`
             ].join("\n");
             if (navigator.clipboard && navigator.clipboard.writeText) {
               navigator.clipboard.writeText(submitMsg).then(() => {
-                copyBtn.textContent = "✅ Đã Copy! Dán vào chat + gửi ảnh bản vẽ";
+                copyBtn.textContent = "✅ Đã Copy! Dán vào chat để AI hỏi xoáy";
               }).catch(() => {
                 window.prompt("Copy đoạn này dán vào khung chat:", submitMsg);
               });
@@ -898,7 +929,8 @@
     document.getElementById("lNoteArea").value = state.notes[id] || "";
     document.getElementById("lSaveBadge").textContent = "Đã lưu tự động ✓";
 
-    // Guided Diagram Citation (Step 3.2) + Spoiler-safe Bottom Reference Drawer
+    // Visual Tab Dissection Studio + Direct Google Drive Deep-Links (NO hidden spoilers!)
+    renderDissectionStudio(lesson);
     renderLessonLinks(lesson);
     const det = document.getElementById("extraDetails");
     if (det) det.open = false;
@@ -1290,10 +1322,12 @@
     if (needNewIframe) {
       drawioFrameReady = false;
       clearDrawioTimeout();
+      const activeDriveHref = getDriveTabUrl(chosenId === "ALL" ? "p00_master" : chosenId);
       body.innerHTML = `
         <div class="drawio-top-bar">
           <div id="drawioTabPills" class="ref-tab-pills">${pillsHtml}</div>
           <div class="drawio-toolbar-right">
+            ${kind === "report" ? `<a id="btnOpenActiveDrive" href="${activeDriveHref}" target="_blank" rel="noopener noreferrer" class="btn-ref btn-ref-drive" title="Mở thẳng đúng Tab này trên Google Drive Draw.io của bạn">🌐 Mở Tab này trên Drive ↗</a>` : ""}
             ${kind === "report" ? `<button id="btnToggleReportView" class="btn-ref btn-ref-ghost" title="Chuyển sang dạng thẻ chữ đọc nhanh (chạy được khi offline)">📄 Dạng thẻ chữ</button>` : ""}
             <button id="btnToggleEditMode" class="btn-ref ${drawioEditMode ? "btn-ref-gold" : "btn-ref-ghost"}" title="Bật/tắt thanh công cụ vẽ của Draw.io">${drawioEditMode ? "👁️ Chế độ xem gọn" : "✏️ Bật thanh vẽ"}</button>
             <a id="btnDownloadActiveDrawio" href="${meta.url}" download class="btn-ref btn-ref-blue">⬇️ Tải ${kind === "study" ? "Bản Giảng" : "Bản Chốt"}</a>
@@ -1303,7 +1337,7 @@
         <div class="drawio-stage-wrap">
           <div id="drawioLoadingOverlay" class="drawio-loading-overlay">
             <div>⏳ Đang nạp sơ đồ Draw.io trực tiếp...</div>
-            <small>Cần kết nối internet để tải khung Draw.io — hoặc bấm "⬇️ Tải" mở offline bằng VS Code / Draw.io Desktop.</small>
+            <small>Cần kết nối internet để tải khung Draw.io — hoặc bấm "🌐 Mở Tab này trên Drive ↗" để mở thẳng trên Google Drive.</small>
           </div>
           <iframe id="drawioEmbedFrame" class="drawio-iframe" data-edit-mode="${drawioEditMode}" src="${buildDrawioEmbedUrl()}" title="Interactive Draw.io Viewer"></iframe>
         </div>
@@ -1314,8 +1348,9 @@
         if (ov && !ov.classList.contains("hidden") && !drawioFrameReady) {
           ov.innerHTML = `
             <div>⚠️ Không kết nối được <code>embed.diagrams.net</code> (mạng yếu hoặc đang Offline)</div>
-            <small>Bạn có thể tải file <strong>${escapeHtml(meta.filename)}</strong> về mở trực tiếp trong VS Code / Draw.io Desktop${kind === "report" ? ", hoặc bấm nút Dạng thẻ chữ ở góc trên!" : "!"}</small>
+            <small>Bạn có thể bấm mở thẳng trên Google Drive hoặc tải file <strong>${escapeHtml(meta.filename)}</strong> về máy!</small>
             <div class="ref-actions" style="margin-top:8px;">
+              ${kind === "report" ? `<a href="${activeDriveHref}" target="_blank" rel="noopener noreferrer" class="btn-ref btn-ref-drive">🌐 Mở thẳng trên Drive ↗</a>` : ""}
               <a href="${meta.url}" download class="btn-ref btn-ref-blue">⬇️ Tải ${escapeHtml(meta.filename)}</a>
               ${kind === "report" ? `<button id="btnFallbackCards" class="btn-ref btn-ref-gold">📄 Mở Dạng thẻ chữ (Offline)</button>` : ""}
             </div>
@@ -1333,6 +1368,24 @@
         dlBtn.textContent = `⬇️ Tải ${kind === "study" ? "Bản Giảng" : "Bản Chốt"}`;
       }
       const toolbarRight = body.querySelector(".drawio-toolbar-right");
+      const activeDriveHref = getDriveTabUrl(chosenId === "ALL" ? "p00_master" : chosenId);
+      const existingDrive = document.getElementById("btnOpenActiveDrive");
+      if (kind === "report") {
+        if (existingDrive) {
+          existingDrive.href = activeDriveHref;
+        } else if (toolbarRight) {
+          const a = document.createElement("a");
+          a.id = "btnOpenActiveDrive";
+          a.href = activeDriveHref;
+          a.target = "_blank";
+          a.rel = "noopener noreferrer";
+          a.className = "btn-ref btn-ref-drive";
+          a.textContent = "🌐 Mở Tab này trên Drive ↗";
+          toolbarRight.prepend(a);
+        }
+      } else if (existingDrive) {
+        existingDrive.remove();
+      }
       const existingToggle = document.getElementById("btnToggleReportView");
       if (kind === "report" && !existingToggle && toolbarRight) {
         const b = document.createElement("button");
@@ -1378,7 +1431,161 @@
     return clipAtWord(raw, 28);
   }
 
+  function buildSingleDissectionHtml(pageId, tables) {
+    const map = window.TAB_DISSECTIONS || {};
+    const d = map[pageId];
+    if (!d) return "";
+    const driveUrl = getDriveTabUrl(d.pageId);
+    const structHtml = (d.structure || []).map(item => `
+      <div class="dissect-struct-item">
+        <div class="dissect-struct-name">🧩 ${formatRichMd(item.name)}</div>
+        <div class="dissect-struct-role">${formatRichMd(item.role)}</div>
+      </div>
+    `).join("");
+    const flowHtml = (d.flowSteps || []).map(s => `<li>${formatRichMd(s)}</li>`).join("");
+    const tradeRows = (d.tradeoffs || []).map(t => `
+      <tr>
+        <td class="cell-pick">✅ ${formatRichMd(t.pick)}</td>
+        <td class="cell-skip">❌ ${formatRichMd(t.skip)}</td>
+        <td class="cell-why">${formatRichMd(t.why)}</td>
+      </tr>
+    `).join("");
+    const dangerHtml = (d.ifMissing || []).map(s => `<li>${formatRichMd(s)}</li>`).join("");
+    const oralHtml = (d.oralCheck || []).map(s => `<li>${formatRichMd(s)}</li>`).join("");
+
+    return `
+      <div class="dissect-hero-strip">
+        <div style="flex:1; min-width:240px;">
+          <div class="dissect-meta-type">📐 ${escapeHtml(d.diagramType)}</div>
+          <div class="dissect-how"><strong>Cách đọc trang này:</strong> ${formatRichMd(d.howToRead)}</div>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:8px;">
+          <a href="${driveUrl}" target="_blank" rel="noopener noreferrer" class="btn-ref btn-ref-drive">🌐 Mở Thẳng ${escapeHtml(getTabShortLabel(d.pageId))} Trên Drive ↗</a>
+          <button type="button" class="btn-ref btn-ref-blue js-open-report-tab" data-tid="${escapeHtml(d.pageId)}">📋 Xem Nhanh Tại Đây</button>
+          ${tables && tables.length ? `<button type="button" class="btn-ref btn-ref-green js-open-sql-tab">🗄️ Soi ${tables.length} Bảng SQL</button>` : ""}
+        </div>
+      </div>
+
+      <div class="dissect-block">
+        <h4 class="c-cyan">① Cấu Trúc Khối &amp; Vai Trò Từng Vùng Trên Trang Này</h4>
+        <div class="dissect-struct-grid">${structHtml}</div>
+      </div>
+
+      <div class="dissect-block">
+        <h4 class="c-blue">② Luồng Chạy &amp; Workflow Từng Bước (Đọc Khớp Mũi Tên Trên Hình)</h4>
+        <ol class="dissect-flow-list">${flowHtml}</ol>
+      </div>
+
+      ${tradeRows ? `
+      <div class="dissect-block">
+        <h4 class="c-amber">③ Tại Sao Thiết Kế Như Vậy? (Quyết Định Kỹ Thuật &amp; Trade-off)</h4>
+        <table class="choice-table">
+          <thead>
+            <tr>
+              <th class="col-pick">Chọn Cách Này Trên Bản Vẽ</th>
+              <th class="col-skip">Không Chọn Cách Này</th>
+              <th class="col-why">Lý Do Thực Chiến &amp; Đánh Đổi</th>
+            </tr>
+          </thead>
+          <tbody>${tradeRows}</tbody>
+        </table>
+      </div>` : ""}
+
+      <div class="dissect-block">
+        <h4 class="c-rose">④ Nếu Xóa Hoặc Vẽ Sai Chỗ Này Thì Hệ Thống Chết Ở Đâu?</h4>
+        <ul class="dissect-danger-list">${dangerHtml}</ul>
+      </div>
+
+      <div class="dissect-block">
+        <h4 class="c-gold">⑤ Tự Nhìn Tab Gốc &amp; Thuyết Trình Lại Bằng Miệng (Không Cần Vẽ Mù)</h4>
+        <ol class="dissect-oral-list">${oralHtml}</ol>
+      </div>
+    `;
+  }
+
+  function wireDissectionButtons(rootEl, tables) {
+    if (!rootEl) return;
+    rootEl.querySelectorAll(".js-open-report-tab").forEach(btn => {
+      btn.addEventListener("click", () => openInspector("report", btn.dataset.tid, tables || []));
+    });
+    rootEl.querySelectorAll(".js-open-sql-tab").forEach(btn => {
+      btn.addEventListener("click", () => openInspector("db", "p02_db_5c", tables || []));
+    });
+  }
+
+  function renderDissectionStudio(lesson) {
+    const sec = document.getElementById("secDissection");
+    const jumpPill = document.getElementById("jumpDissectPill");
+    const inlineDrawer = document.getElementById("inlineDissectDrawer");
+    const inlineSum = document.getElementById("inlineDissectSummary");
+    const inlineBody = document.getElementById("inlineDissectBody");
+    const map = window.TAB_DISSECTIONS || {};
+
+    const reportTabIds = Array.isArray(lesson.refTabs) && lesson.refTabs.length
+      ? lesson.refTabs
+      : (lesson.refTab ? [lesson.refTab] : []);
+    const availableIds = reportTabIds.filter(tid => !!map[tid]);
+    const tables = lesson.refTables || [];
+
+    if (lesson.isLab && availableIds.length > 0 && sec) {
+      sec.classList.remove("hidden");
+      if (jumpPill) jumpPill.classList.remove("hidden");
+      if (inlineDrawer) {
+        inlineDrawer.classList.add("hidden");
+        inlineDrawer.open = false;
+      }
+
+      let currentDissectTab = availableIds[0];
+      const renderActiveTab = () => {
+        const tabsBar = availableIds.length > 1
+          ? `<div class="dissect-tabs">${availableIds.map(tid =>
+              `<button type="button" class="dissect-tab-pill ${tid === currentDissectTab ? "active" : ""}" data-tid="${escapeHtml(tid)}">📑 ${escapeHtml(map[tid].tabLabel)}</button>`
+            ).join("")}</div>`
+          : "";
+        sec.innerHTML = `
+          <div class="nhip-kicker">🔬 HỌC TRỰC QUAN TỪ BẢN MẪU CHÍNH — MỞ LINK DRIVE BÊN CẠNH RỒI ĐỐI CHIẾU TỪNG MỤC</div>
+          <div class="dissect-head">
+            <h3 class="sec-title c-cyan" style="margin:0;">Giải Phẫu Chi Tiết: ${escapeHtml(map[currentDissectTab].tabLabel)}</h3>
+          </div>
+          ${tabsBar}
+          <div id="dissectStage">${buildSingleDissectionHtml(currentDissectTab, tables)}</div>
+        `;
+        sec.querySelectorAll(".dissect-tab-pill").forEach(btn => {
+          btn.addEventListener("click", () => {
+            currentDissectTab = btn.dataset.tid;
+            renderActiveTab();
+          });
+        });
+        wireDissectionButtons(sec, tables);
+      };
+      renderActiveTab();
+    } else {
+      if (sec) {
+        sec.classList.add("hidden");
+        sec.innerHTML = "";
+      }
+      if (jumpPill) jumpPill.classList.add("hidden");
+
+      // On regular theory lessons with a matching Tab dissection, expose a 1-click expandable drawer!
+      if (inlineDrawer && inlineBody && availableIds.length > 0) {
+        const primaryId = availableIds[0];
+        inlineDrawer.classList.remove("hidden");
+        inlineDrawer.open = false;
+        if (inlineSum) {
+          inlineSum.textContent = `🔬 Bấm xem Giải Phẫu Nguyên ${map[primaryId].tabLabel} ngay tại đây (Cấu trúc · Luồng · Trade-off · Lỗi chết người)`;
+        }
+        inlineBody.innerHTML = buildSingleDissectionHtml(primaryId, tables);
+        wireDissectionButtons(inlineBody, tables);
+      } else if (inlineDrawer) {
+        inlineDrawer.classList.add("hidden");
+        inlineDrawer.open = false;
+        if (inlineBody) inlineBody.innerHTML = "";
+      }
+    }
+  }
+
   function renderLessonLinks(lesson) {
+    const quickBar = document.getElementById("lessonQuickDriveBar");
     const citeBox = document.getElementById("lessonDiagramCite");
     const citeQuote = document.getElementById("lCiteQuote");
     const bar = document.getElementById("lessonLinkBar");
@@ -1394,26 +1601,42 @@
     const shortCh = lesson.chBadge.split("·")[0].trim();
     const studyTabId = getStudyTabForLesson(lesson);
 
+    function appendDriveLinks(container) {
+      if (!container) return;
+      const ids = reportTabIds.length > 0 ? reportTabIds : (isCore ? [CHAPTER_TO_DRIVE_TAB[lesson.chId] || "p00_master"] : ["p00_master"]);
+      ids.forEach(tid => {
+        const aDrive = document.createElement("a");
+        aDrive.href = getDriveTabUrl(tid);
+        aDrive.target = "_blank";
+        aDrive.rel = "noopener noreferrer";
+        aDrive.className = "btn-ref btn-ref-drive";
+        aDrive.textContent = `🌐 Mở ${getTabShortLabel(tid)} Trên Drive ↗`;
+        aDrive.title = `Mở trực tiếp đúng Tab ${getTabShortLabel(tid)} trên Draw.io Google Drive của bạn`;
+        container.appendChild(aDrive);
+      });
+    }
+
     function appendRefButtons(container) {
       if (!container) return;
+      appendDriveLinks(container);
+      reportTabIds.forEach(tid => {
+        const bRep = document.createElement("button");
+        bRep.type = "button";
+        bRep.className = "btn-ref btn-ref-blue";
+        bRep.textContent = `📋 Xem Nhanh: ${getTabShortLabel(tid)}`;
+        bRep.title = "Xem nhanh đúng Tab này ngay trong cửa sổ web";
+        bRep.addEventListener("click", () => openInspector("report", tid, tables));
+        container.appendChild(bRep);
+      });
       if (isCore) {
         const bStudy = document.createElement("button");
         bStudy.type = "button";
         bStudy.className = "btn-ref btn-ref-gold";
         bStudy.textContent = lesson.id === "c0_2" ? "🎨 Bản Giảng (Vẽ Tiến Hóa 4 Vòng)" : `🎨 Bản Giảng (${shortCh})`;
-        bStudy.title = "Mở bảng giảng giải thích dễ hiểu của chương này trên Draw.io";
+        bStudy.title = "Mở bảng giảng giải thích dễ hiểu của chương này";
         bStudy.addEventListener("click", () => openInspector("study", studyTabId, tables));
         container.appendChild(bStudy);
       }
-      reportTabIds.forEach(tid => {
-        const bRep = document.createElement("button");
-        bRep.type = "button";
-        bRep.className = "btn-ref btn-ref-blue";
-        bRep.textContent = `📋 Bản Chốt: ${getTabShortLabel(tid)}`;
-        bRep.title = "Mở đúng Tab tương ứng trong Bản Chốt 12 Tab Draw.io";
-        bRep.addEventListener("click", () => openInspector("report", tid, tables));
-        container.appendChild(bRep);
-      });
       if (tables.length > 0) {
         const bDb = document.createElement("button");
         bDb.type = "button";
@@ -1427,6 +1650,7 @@
 
     function appendDownloadLinks(container) {
       if (!container) return;
+      appendDriveLinks(container);
       if (isCore) {
         const a1 = document.createElement("a");
         a1.href = DRAWIO_FILES.study.url;
@@ -1443,49 +1667,45 @@
       container.appendChild(a2);
     }
 
-    if (lesson.isLab) {
-      if (citeBox) citeBox.classList.add("is-lab-warn");
-      if (citeQuote) {
-        citeQuote.innerHTML =
-          "<strong>🎨 Bài thực hành tự vẽ — ĐỪNG mở đáp án vội!</strong> Hãy đọc đề bài ở <strong>Phần 3</strong>, tự vẽ nháp từ giấy trắng 15–20 phút trước rồi mới kéo xuống mở khung <strong>🔍 Đối chiếu Đáp Án Bản Chốt</strong> ở cuối trang để tự chấm nhé.";
+    // 1. TOP QUICK DRIVE BAR — Always visible right under lesson focus on EVERY lesson!
+    if (quickBar) {
+      quickBar.innerHTML = `<span class="quick-drive-label">📐 Bản vẽ chính tương ứng bài này (Mở xem trực quan ngay):</span>`;
+      appendDriveLinks(quickBar);
+      if (tables.length > 0) {
+        const bDbTop = document.createElement("button");
+        bDbTop.type = "button";
+        bDbTop.className = "btn-ref btn-ref-green";
+        bDbTop.textContent = `🗄️ Soi ${tables.length} Bảng SQL`;
+        bDbTop.addEventListener("click", () => openInspector("db", "p02_db_5c", tables));
+        quickBar.appendChild(bDbTop);
       }
-      if (bar) {
-        bar.innerHTML = "";
-        bar.classList.add("hidden");
-      }
-      if (extraSum) {
-        extraSum.textContent = "🔍 Tự vẽ nháp xong chưa? Bấm mở Đáp Án Bản Chốt để chấm chéo & tải file .drawio";
-      }
-      if (lookAtEl) {
-        lookAtEl.classList.remove("hidden");
-        lookAtEl.innerHTML = `<strong>👉 Tiêu chí đối chiếu Đáp Án Bản Chốt:</strong> ${formatInlineMd(lesson.lookAt || "Mở Bản Chốt để so sánh từng khối và mũi tên với bản nháp của bạn.")}`;
-      }
-      if (extra) {
-        extra.innerHTML = "";
-        appendRefButtons(extra);
-        appendDownloadLinks(extra);
-      }
-    } else {
-      if (citeBox) citeBox.classList.remove("is-lab-warn");
-      if (citeQuote) {
-        citeQuote.innerHTML = `<strong>📌 Trích dẫn đối chiếu (học xong 2.1 &amp; nhìn sơ đồ trên rồi mới bấm mở xem):</strong> ${formatInlineMd(lesson.lookAt || "Mở Bản Giảng & Bản Chốt để xem khối kiến thức này nằm ở đâu trong sơ đồ thật của dự án.")}`;
-      }
-      if (bar) {
-        bar.classList.remove("hidden");
-        bar.innerHTML = `<span class="lesson-link-label">👉 Mở đối chiếu ngay:</span>`;
-        appendRefButtons(bar);
-      }
-      if (extraSum) {
-        extraSum.textContent = "📎 Tải File .drawio Về Mở Trên VS Code / Draw.io Desktop";
-      }
-      if (lookAtEl) {
-        lookAtEl.classList.add("hidden");
-        lookAtEl.innerHTML = "";
-      }
-      if (extra) {
-        extra.innerHTML = "";
-        appendDownloadLinks(extra);
-      }
+      quickBar.classList.remove("hidden");
+    }
+
+    // 2. INLINE DIAGRAM CITATION BAR (Step 2.2) — Always direct & transparent, NEVER hidden!
+    if (citeBox) citeBox.classList.remove("is-lab-warn");
+    if (citeQuote) {
+      citeQuote.innerHTML = lesson.isLab
+        ? `<strong>🔬 Điểm cần soi kỹ trên Bản Vẽ Gốc:</strong> ${formatInlineMd(lesson.lookAt || "Mở thẳng link Drive bên dưới, đối chiếu từng khối, mũi tên luồng chạy và bảng Trade-off ở khung Giải Phẫu phía trên.")}`
+        : `<strong>📌 Đối chiếu trực tiếp trên Bản Vẽ Gốc:</strong> ${formatInlineMd(lesson.lookAt || "Bấm nút xanh bên dưới để mở thẳng đúng Tab của bài này trên Draw.io Google Drive và đối chiếu từng khối!")}`;
+    }
+    if (bar) {
+      bar.classList.remove("hidden");
+      bar.innerHTML = `<span class="lesson-link-label">👉 Mở đối chiếu ngay:</span>`;
+      appendRefButtons(bar);
+    }
+
+    // 3. BOTTOM DOWNLOAD / OFFLINE DRAWER
+    if (extraSum) {
+      extraSum.textContent = "📎 Mở trên Google Drive hoặc Tải File .drawio Về Mở Offline (VS Code / Draw.io Desktop)";
+    }
+    if (lookAtEl) {
+      lookAtEl.classList.add("hidden");
+      lookAtEl.innerHTML = "";
+    }
+    if (extra) {
+      extra.innerHTML = "";
+      appendDownloadLinks(extra);
     }
   }
 

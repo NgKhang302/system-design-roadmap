@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>System Design &amp; Database — Lộ Trình Học Từ Sản Phẩm Thật (Top-Down)</title>
-  <link rel="stylesheet" href="styles.css?v=20261227v8" />
+  <link rel="stylesheet" href="styles.css?v=20261229v9" />
 </head>
 <body>
   <header class="topbar">
@@ -94,17 +94,19 @@
         <div id="lBreadcrumb" class="l-breadcrumb"></div>
         <h2 id="lTitle"></h2>
         <div id="lFocusBox" class="l-focus-box"></div>
+        <div id="lessonQuickDriveBar" class="quick-drive-bar hidden"></div>
         <div id="lBridgeCard" class="l-bridge-strip hidden">
           <div id="lBridge"></div>
         </div>
       </header>
 
-      <!-- Streamlined 4-section jump bar -->
+      <!-- Streamlined jump bar -->
       <nav id="lessonJumpBar" class="lesson-jump-bar" aria-label="Nhảy nhanh tới từng phần trong bài">
+        <button type="button" class="jump-pill hidden" id="jumpDissectPill" data-target="secDissection">🔬 Giải phẫu nguyên Tab</button>
         <button type="button" class="jump-pill" data-target="secStory">1. Vì sao cần học</button>
         <button type="button" class="jump-pill" data-target="secCore">2. Kiến thức chính &amp; Sơ đồ</button>
         <button type="button" class="jump-pill" data-target="practiceRow">3. Tự kiểm tra 1 phút</button>
-        <button type="button" class="jump-pill hidden" id="jumpAssignPill" data-target="lAssignmentCard">🎯 Đề bài vẽ</button>
+        <button type="button" class="jump-pill hidden" id="jumpAssignPill" data-target="lAssignmentCard">🎙️ Thuyết trình &amp; Hỏi xoáy AI</button>
         <button type="button" class="jump-pill" data-target="secGate">4. Chốt bài &amp; Ghi chú</button>
       </nav>
 
@@ -118,6 +120,9 @@
           <div id="lItPrimer" class="primer-grid"></div>
         </div>
       </details>
+
+      <!-- GIẢI PHẪU TRỰC QUAN NGUYÊN TAB BẢN CHÍNH (HIỆN NGAY ĐẦU 7 BÀI GIẢI PHẪU TAB) -->
+      <section id="secDissection" class="l-card dissect-card hidden"></section>
 
       <!-- PHẦN 1: TẠI SAO PHẢI HỌC BÀI NÀY? -->
       <section id="secStory" class="l-card story-card hidden">
@@ -151,6 +156,10 @@
             <div id="lCiteQuote" class="diagram-cite-quote"></div>
             <div id="lessonLinkBar" class="lesson-link-bar"></div>
           </div>
+          <details id="inlineDissectDrawer" class="dissect-inline-drawer hidden">
+            <summary id="inlineDissectSummary">🔬 Xem nhanh Giải Phẫu Trọn Tab Bản Chính ngay tại đây (Cấu trúc · Luồng · Trade-off · Lỗi chết người)</summary>
+            <div id="inlineDissectBody" class="dissect-inline-body"></div>
+          </details>
         </div>
 
         <div id="secChoicesAnchor" class="dd-block dd-divider">
@@ -160,7 +169,7 @@
         </div>
       </section>
 
-      <!-- PHẦN 3: TỰ KIỂM TRA 1 PHÚT (+ MẪU KHUNG / ĐỀ BÀI VẼ NẾU CÓ) -->
+      <!-- PHẦN 3: TỰ KIỂM TRA 1 PHÚT (+ MẪU KHUNG / DBML NẾU CÓ) -->
       <div id="practiceRow" class="two-col-grid">
         <section id="cmdCard" class="l-card">
           <div class="cmd-head">
@@ -180,15 +189,15 @@
         </section>
       </div>
 
-      <!-- ĐỀ BÀI NỘP CHẤM (CHỈ HIỆN Ở 7 BÀI THỰC HÀNH VẼ / TỐT NGHIỆP) -->
+      <!-- KIỂM TRA TỰ THUYẾT TRÌNH NGUYÊN TAB CÙNG AI (HIỆN Ở 7 BÀI GIẢI PHẪU TAB) -->
       <section id="lAssignmentCard" class="l-card assign-card hidden">
         <div class="assign-head">
-          <h3 class="sec-title c-gold" style="margin:0;">🎯 Đề Bài Thực Hành &amp; Nộp AI Chấm Điểm (Tự Vẽ Không Nhìn Đáp Án!)</h3>
-          <button id="btnCopySubmitPrompt" class="btn-ref btn-ref-gold" type="button">📋 Copy Mẫu Nộp Bài Cho AI Chấm</button>
+          <h3 class="sec-title c-gold" style="margin:0;">🎙️ Tự Thuyết Trình Nguyên Tab &amp; Nhờ AI Hỏi Xoáy Kiểm Tra</h3>
+          <button id="btnCopySubmitPrompt" class="btn-ref btn-ref-gold" type="button">💬 Copy Prompt Nhờ AI Hỏi Xoáy Nguyên Tab</button>
         </div>
         <div id="lAssignBody" class="l-prose"></div>
         <ul id="lAssignRubric" class="l-list" style="margin-top:10px;"></ul>
-        <p class="assign-tip">👉 Mẹo: Vẽ nháp 10–20 phút trước → Bấm nút <strong>📋 Copy Mẫu Nộp Bài</strong> ở góc trên → Dán vào khung chat kèm ảnh chụp bản vẽ (hoặc code DBML) để AI Tech Lead chấm lỗi &amp; hỏi xoáy 2 câu!</p>
+        <p class="assign-tip">👉 Mẹo học nhanh gấp 3 lần: Mở thẳng Tab trên <strong>Draw.io Google Drive</strong> bên cạnh → vừa nhìn hình vừa tự nói thành lời theo các ý trên → bấm <strong>💬 Copy Prompt</strong> dán cho AI hỏi xoáy để khóa chắc 100% kiến thức!</p>
       </section>
 
       <!-- PHẦN 4: CHỐT KIẾN THỨC & GHI CHÚ NGẮN -->
@@ -212,7 +221,7 @@
         <textarea id="lNoteArea" class="note-area" aria-label="Ghi chú cá nhân cho bài học" placeholder="Tự viết lại 2–3 câu theo ý hiểu của bạn, hoặc ghi chỗ còn vướng rồi bấm 'Nhờ AI kèm bài này'..."></textarea>
       </section>
 
-      <!-- Đối chiếu đáp án & Tải file Draw.io (Luôn gập gọn để không lộ đáp án trước khi học/vẽ!) -->
+      <!-- Tải File .drawio về máy mở offline -->
       <details class="extra-details" id="extraDetails">
         <summary id="extraDetailsSummary">📎 Tải File .drawio Về Mở Trên VS Code / Draw.io Desktop</summary>
         <div class="extra-details-body">
@@ -251,10 +260,11 @@
   <!-- INLINE CLICKABLE IT TERM POPOVER -->
   <div id="itTermPopover" class="it-popover hidden" role="dialog" aria-label="Giải nghĩa nhanh thuật ngữ IT"></div>
 
-  <script src="diagrams.js?v=20261227v8"></script>
-  <script src="real-project-refs.js?v=20261227v8"></script>
-  <script src="it-dictionary.js?v=20261227v8"></script>
-  <script src="data-topdown.js?v=20261227v8"></script>
-  <script src="app.js?v=20261227v8"></script>
+  <script src="diagrams.js?v=20261229v9"></script>
+  <script src="real-project-refs.js?v=20261229v9"></script>
+  <script src="tab-dissections.js?v=20261229v9"></script>
+  <script src="it-dictionary.js?v=20261229v9"></script>
+  <script src="data-topdown.js?v=20261229v9"></script>
+  <script src="app.js?v=20261229v9"></script>
 </body>
 </html>
