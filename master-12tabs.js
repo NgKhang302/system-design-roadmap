@@ -218,9 +218,9 @@ window.MASTER_12TABS = [
     ],
     "foundations": [
       {
-        "term": "Client – Server & HTTPS :443",
-        "plain": "Client là máy người dùng (App điện thoại, trình duyệt). Server là máy chủ xử lý. HTTPS (:443) là đường truyền có mã hóa ổ khóa (TLS/SSL) để hacker trên Wi-Fi quán cà phê không nghe lén được mật khẩu hay file ghi âm.",
-        "whyHere": "Mọi mũi tên từ Vùng 1 đi vào Vùng 2 (A1, A2, A11) đều bắt buộc đi qua cổng `:443` duy nhất."
+        "term": "Client – Server & HTTPS :443 (Tại sao là số 443?)",
+        "plain": "Client là máy người dùng (App điện thoại, trình duyệt). Server là máy chủ xử lý. **HTTPS** là đường truyền web có khóa mã hóa (TLS/SSL) chống nghe lén trên Wi-Fi công cộng. Còn **`:443`** là **số cổng (Port) mặc định chuẩn quốc tế của HTTPS** (giống số phòng trên máy chủ: `:80` cho HTTP thường cũ, **`:443`** cho HTTPS bảo mật, còn `:8000` FastAPI · `:5432` Postgres · `:6379` Redis · `:9000` MinIO là các cổng nội bộ khóa kín!).",
+        "whyHere": "Mọi mũi tên từ Vùng 1 đi vào Vùng 2 (A1, A2, A11) đều bắt buộc đi qua đúng cổng `HTTPS :443` duy nhất."
       },
       {
         "term": "Reverse Proxy (Nginx) & Rate Limit",

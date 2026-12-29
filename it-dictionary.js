@@ -1,4 +1,4 @@
-// TỪ ĐIỂN 194 THUẬT NGỮ, CÔNG NGHỆ & 19 BẢNG DB CHO NGƯỜI MỚI TỪ CON SỐ 0 (v15)
+// TỪ ĐIỂN 214 THUẬT NGỮ, CỔNG MẠNG, CÔNG NGHỆ & 19 BẢNG DB (v16)
 // Mọi mục đều tách đủ 3 lớp siêu dễ hiểu: 🧠 Bản chất · 🏠 Đời thường · 🎯 Trong App Ghi Âm
 // và gắn nút nhảy thẳng tới đúng Tab (Tab 01 → Tab 12) học sâu về nó.
 
@@ -2592,17 +2592,22 @@ window.IT_DICTIONARY = [
       "HTTP 404",
       "HTTP 500",
       "400 Bad Request",
-      "200 OK"
+      "200 OK",
+      "504",
+      "Timeout 504",
+      "HTTP 504",
+      "400",
+      "200"
     ],
     "cat": "Mã trạng thái HTTP chuẩn",
-    "plain": "`200 OK` = thành công · `400` = dữ liệu gửi lên sai/giả mạo · `401` = chưa đăng nhập / JWT hết hạn · `403` = đã đăng nhập nhưng KHÔNG có quyền (chặn IDOR) · `404` = không tìm thấy · `500/5xx` = lỗi phía máy chủ.",
+    "plain": "`200 OK` = thành công · `202` = đã nhận vào hàng đợi · `400` = dữ liệu sai/giả mạo · `401` = chưa đăng nhập / JWT sai · `403` = sai quyền (chặn IDOR) · `404` = không tìm thấy · `500/5xx` = lỗi server · `504` = Gateway Timeout (chờ quá 60s bị cắt).",
     "analogy": "Biển báo ở cổng bảo vệ: `401` ('Quên mang thẻ!'), `403` ('Thẻ thật nhưng nhầm phòng người khác!'), `404` ('Không có phòng này!'), `5xx` ('Phòng đang mất điện, lát quay lại!').",
     "inApp": "Dùng khắp **Tab 06, 08, 09**: chặn IDOR trả `403`, sai chữ ký HMAC trả `400`, link share rác trả `404`, còn gặp `5xx` thì App Offline kích hoạt Backoff thử lại!",
     "learnAt": {
       "id": "c4_3",
       "label": "Tab 09"
     },
-    "essence": "`200 OK` = thành công · `400` = dữ liệu gửi lên sai/giả mạo · `401` = chưa đăng nhập / JWT hết hạn · `403` = đã đăng nhập nhưng KHÔNG có quyền (chặn IDOR) · `404` = không tìm thấy · `500/5xx` = lỗi phía máy chủ."
+    "essence": "`200 OK` = thành công · `202` = đã nhận vào hàng đợi · `400` = dữ liệu sai/giả mạo · `401` = chưa đăng nhập / JWT sai · `403` = sai quyền (chặn IDOR) · `404` = không tìm thấy · `500/5xx` = lỗi server · `504` = Gateway Timeout (chờ quá 60s bị cắt)."
   },
   {
     "key": "ttl",
@@ -3336,5 +3341,352 @@ window.IT_DICTIONARY = [
       "label": "Tab 05"
     },
     "essence": "Bảng trung gian tách quan hệ N-N cho Gói Nhóm 399k (tối đa 4 sinh viên), dùng Khóa chính kép `PRIMARY KEY (subscription_id, user_id)`."
+  },
+  {
+    "key": "https_443",
+    "term": "HTTPS :443 (Cổng Web Mã Hóa Chuẩn Quốc Tế)",
+    "aliases": [
+      "HTTPS :443",
+      "HTTPS (:443)",
+      ":443",
+      "0.0.0.0:80/443",
+      "0.0.0.0:443",
+      "80/443",
+      ":80/443",
+      ":80"
+    ],
+    "cat": "Cổng mạng chuẩn (Port)",
+    "plain": "**`443`** là số cổng (Port) mặc định chuẩn toàn cầu dành cho giao thức web mã hóa **HTTPS** (còn **`80`** là cổng HTTP chữ trần cũ — Nginx nhận `:80` rồi tự ép chuyển hướng sang `:443`). Nhờ dùng đúng chuẩn `:443`, điện thoại gọi `https://api.ghiam.vn` tự đi vào cổng `443` mà không cần gõ đuôi số!",
+    "analogy": "Cổng số **443** giống 'cổng chính VIP có máy quét an ninh' mặc định của mọi tòa nhà Internet; ai đi nhầm sang cổng **80** (cổng thường không khóa) sẽ được bảo vệ Nginx mời sang cổng **443** ngay.",
+    "inApp": "Là **cánh cổng DUY NHẤT** mà `nginx:1.27-alpine` mở ra Internet trên Cloud VPS (**Tab 02 Khối 3** & **Tab 11 Zone 2**) để đón App Mobile, Web Share và Webhook MoMo!",
+    "learnAt": {
+      "id": "c1_2",
+      "label": "Tab 02"
+    },
+    "essence": "**`443`** là số cổng (Port) mặc định chuẩn toàn cầu dành cho giao thức web mã hóa **HTTPS** (còn **`80`** là cổng HTTP chữ trần cũ — Nginx nhận `:80` rồi tự ép chuyển hướng sang `:443`). Nhờ dùng đúng chuẩn `:443`, điện thoại gọi `https://api.ghiam.vn` tự đi vào cổng `443` mà không cần gõ đuôi số!"
+  },
+  {
+    "key": "port_8000",
+    "term": "Cổng :8000 (Cổng nội bộ FastAPI / Uvicorn)",
+    "aliases": [
+      ":8000",
+      "Uvicorn :8000",
+      "FastAPI :8000",
+      "fastapi:8000"
+    ],
+    "cat": "Cổng nội bộ Backend",
+    "plain": "Số cổng nội bộ tiêu chuẩn nơi máy chủ Python **Uvicorn** lắng nghe để chạy code **FastAPI** — chỉ nhận yêu cầu do Nginx chuyển tiếp vào bên trong mạng Docker kín.",
+    "analogy": "Số phòng làm việc của bộ não FastAPI nằm sâu bên trong tòa nhà VPS: khách ngoài đường không được tự gõ cửa phòng `8000`, bắt buộc đi qua lễ tân Nginx ở cổng `443` trước.",
+    "inApp": "Nginx (`:443`) lọc spam & SSL xong sẽ chuyển tiếp (Proxy) request vào `ghiam_backend:8000` (**Tab 02**, **Tab 11**).",
+    "learnAt": {
+      "id": "c1_3",
+      "label": "Tab 02"
+    },
+    "essence": "Số cổng nội bộ tiêu chuẩn nơi máy chủ Python **Uvicorn** lắng nghe để chạy code **FastAPI** — chỉ nhận yêu cầu do Nginx chuyển tiếp vào bên trong mạng Docker kín."
+  },
+  {
+    "key": "port_5432",
+    "term": "Cổng :5432 (Cổng mặc định PostgreSQL)",
+    "aliases": [
+      ":5432",
+      "ghiam_postgres:5432"
+    ],
+    "cat": "Cổng nội bộ Database",
+    "plain": "**`5432`** là số cổng mặc định chuẩn quốc tế của hệ quản trị cơ sở dữ liệu **PostgreSQL**. Luôn phải khóa kín trong mạng nội bộ Docker/VPN, cấm mở ra Internet!",
+    "analogy": "Số phòng kho két sắt chứa cuốn sổ 19 bảng dữ liệu — chỉ nhân viên nội bộ (FastAPI, Scheduler, PC GPU qua VPN) mới có chìa khóa vào phòng `5432`.",
+    "inApp": "Container `ghiam_postgres` chạy trên cổng nội bộ `:5432` (**Tab 02 Khối 8**, **Tab 11 Zone 2**).",
+    "learnAt": {
+      "id": "c6_1",
+      "label": "Tab 11"
+    },
+    "essence": "**`5432`** là số cổng mặc định chuẩn quốc tế của hệ quản trị cơ sở dữ liệu **PostgreSQL**. Luôn phải khóa kín trong mạng nội bộ Docker/VPN, cấm mở ra Internet!"
+  },
+  {
+    "key": "port_6379",
+    "term": "Cổng :6379 (Cổng mặc định Redis)",
+    "aliases": [
+      ":6379",
+      "ghiam_redis:6379"
+    ],
+    "cat": "Cổng nội bộ Hàng đợi",
+    "plain": "**`6379`** là số cổng mặc định chuẩn toàn cầu của **Redis** (đặt theo phím điện thoại đánh vần tên nữ diễn viên MERZ). Cực kỳ nguy hiểm nếu mở ra `0.0.0.0` vì bot quét Internet sẽ chiếm quyền trong vài giờ!",
+    "analogy": "Ô cửa chuyền phiếu order giữa quầy FastAPI và bếp GPU — tuyệt đối khóa kín bên trong nhà, không trổ cửa ra ngoài đường.",
+    "inApp": "Container `ghiam_redis` chạy trên cổng nội bộ `:6379` để FastAPI `LPUSH` và PC GPU xuyên hầm VPN vào `BRPOP` (**Tab 02 Khối 5**, **Tab 11**).",
+    "learnAt": {
+      "id": "c6_1",
+      "label": "Tab 11"
+    },
+    "essence": "**`6379`** là số cổng mặc định chuẩn toàn cầu của **Redis** (đặt theo phím điện thoại đánh vần tên nữ diễn viên MERZ). Cực kỳ nguy hiểm nếu mở ra `0.0.0.0` vì bot quét Internet sẽ chiếm quyền trong vài giờ!"
+  },
+  {
+    "key": "port_9000",
+    "term": "Cổng :9000 (Cổng API Kho File MinIO)",
+    "aliases": [
+      ":9000",
+      "ghiam_minio:9000"
+    ],
+    "cat": "Cổng nội bộ Kho File",
+    "plain": "**`9000`** là số cổng chuẩn của **MinIO S3 API** dùng để tải lên (`PUT`) và phát lại (`GET` + HTTP Range) các file ghi âm `.m4a` và Slide PDF.",
+    "analogy": "Cửa kho gửi vali hành lý: nội bộ Backend đẩy file vào qua cổng `9000`, còn điện thoại nghe lại qua vé tạm Presigned URL.",
+    "inApp": "Container `ghiam_minio` (`chainguard/minio`) lắng nghe cổng nội bộ `:9000` giữ bucket `ghiam-audio` (**Tab 02 Khối 7**, **Tab 11**).",
+    "learnAt": {
+      "id": "c6_1",
+      "label": "Tab 11"
+    },
+    "essence": "**`9000`** là số cổng chuẩn của **MinIO S3 API** dùng để tải lên (`PUT`) và phát lại (`GET` + HTTP Range) các file ghi âm `.m4a` và Slide PDF."
+  },
+  {
+    "key": "port_6333",
+    "term": "Cổng :6333 (Cổng Qdrant Vector DB — GĐ 3)",
+    "aliases": [
+      ":6333"
+    ],
+    "cat": "Cổng nội bộ Vector DB",
+    "plain": "**`6333`** là số cổng REST API mặc định của kho tìm kiếm ngữ nghĩa **Qdrant Vector DB**.",
+    "analogy": "Cửa phòng tra cứu sách thông minh phục vụ riêng cho tính năng thi thử RAG ở Giai đoạn 3.",
+    "inApp": "Container `ghiam_qdrant` (`:6333`) chưa bật ở MVP — chỉ bật từ **GĐ 3** để sinh đề thi thử 50 câu (**Tab 02**, **Tab 11**).",
+    "learnAt": {
+      "id": "c6_1",
+      "label": "Tab 11"
+    },
+    "essence": "**`6333`** là số cổng REST API mặc định của kho tìm kiếm ngữ nghĩa **Qdrant Vector DB**."
+  },
+  {
+    "key": "udp_51820",
+    "term": "UDP :51820 (Cổng Đường Hầm WireGuard VPN)",
+    "aliases": [
+      "UDP :51820",
+      ":51820"
+    ],
+    "cat": "Cổng mạng VPN",
+    "plain": "**`51820`** là số cổng mặc định chuẩn của giao thức **WireGuard VPN** chạy trên giao thức **UDP** siêu tốc và mã hóa kín — không phản hồi bất kỳ gói tin nào không có đúng khóa bí mật (tàng hình trước hacker quét cổng!).",
+    "analogy": "Cửa hầm bí mật chỉ mở khi gõ đúng mật mã khóa cứng — kẻ lạ đứng gõ thử bên ngoài sẽ tưởng đó là bức tường đặc không hề tồn tại!",
+    "inApp": "VPS mở đúng cổng `UDP :51820` để PC GPU ở nhà (Zone 3) chủ động gọi lên nối mạng LAN ảo xuyên qua CGNAT nhà mạng (**Tab 11**).",
+    "learnAt": {
+      "id": "c6_1",
+      "label": "Tab 11"
+    },
+    "essence": "**`51820`** là số cổng mặc định chuẩn của giao thức **WireGuard VPN** chạy trên giao thức **UDP** siêu tốc và mã hóa kín — không phản hồi bất kỳ gói tin nào không có đúng khóa bí mật (tàng hình trước hacker quét cổng!)."
+  },
+  {
+    "key": "ip_0000",
+    "term": "0.0.0.0 (Mở lắng nghe toàn bộ card mạng / Internet)",
+    "aliases": [
+      "0.0.0.0"
+    ],
+    "cat": "Địa chỉ mạng Linux / Docker",
+    "plain": "Địa chỉ đặc biệt mang nghĩa 'nhận kết nối đến từ TẤT CẢ các địa chỉ mạng của máy chủ, bao gồm cả Internet công cộng' (trái ngược với `127.0.0.1` chỉ nội bộ máy).",
+    "analogy": "Mở toang cửa ra thẳng mặt đường lớn ai đi ngang cũng bước vào được — chỉ được áp dụng cho quầy bảo vệ Nginx, cấm tuyệt đối áp cho két sắt DB!",
+    "inApp": "Luật thép trên **Tab 11**: CHỈ `nginx` được lắng nghe `0.0.0.0:80/443`; CẤM mở `0.0.0.0` cho Postgres `:5432`, Redis `:6379`, MinIO `:9000`!",
+    "learnAt": {
+      "id": "c6_1",
+      "label": "Tab 11"
+    },
+    "essence": "Địa chỉ đặc biệt mang nghĩa 'nhận kết nối đến từ TẤT CẢ các địa chỉ mạng của máy chủ, bao gồm cả Internet công cộng' (trái ngược với `127.0.0.1` chỉ nội bộ máy)."
+  },
+  {
+    "key": "http_verbs",
+    "term": "Động từ HTTP: GET · POST · PUT · PATCH",
+    "aliases": [
+      "GET",
+      "POST",
+      "PUT",
+      "PATCH"
+    ],
+    "cat": "Giao tiếp REST API",
+    "plain": "Các hành động chuẩn của giao thức HTTP: **`GET`** = đọc/xem dữ liệu (không sửa DB) · **`POST`** = gửi/tạo mới tài nguyên · **`PUT`** = ghi đè/đẩy trọn file lên kho · **`PATCH`** = sửa 1 vài trường.",
+    "analogy": "Nhãn dán ngoài phong bì thư gửi lên Server để biết ngay người gửi muốn 'Xin xem' (`GET`), 'Nộp đơn mới' (`POST`), 'Cất file vào kho' (`PUT`) hay 'Sửa tên' (`PATCH`).",
+    "inApp": "Dùng khắp **Tab 06–09**: `POST /auth/login`, `POST /recordings/upload`, `PUT` đẩy `.m4a` vào MinIO, `GET /recordings/{id}` mở 4 Tab!",
+    "learnAt": {
+      "id": "c1_3",
+      "label": "Tab 02"
+    },
+    "essence": "Các hành động chuẩn của giao thức HTTP: **`GET`** = đọc/xem dữ liệu (không sửa DB) · **`POST`** = gửi/tạo mới tài nguyên · **`PUT`** = ghi đè/đẩy trọn file lên kho · **`PATCH`** = sửa 1 vài trường."
+  },
+  {
+    "key": "asgi",
+    "term": "ASGI (Asynchronous Server Gateway Interface)",
+    "aliases": [
+      "ASGI"
+    ],
+    "cat": "Chuẩn Backend Python",
+    "plain": "Chuẩn giao tiếp hiện đại cho Python Web cho phép xử lý hàng trăm kết nối đồng thời kiểu bất đồng bộ (`async/await`) thay vì chuẩn WSGI cũ chỉ xử lý từng cái một.",
+    "analogy": "Quy chuẩn 'ổ cắm điện cao tốc' giúp đầu máy Uvicorn và khung code FastAPI cắm khớp hoàn hảo và phục vụ nhiều khách song song.",
+    "inApp": "Chính nhờ chuẩn ASGI mà `Uvicorn + FastAPI + asyncpg` chạy cực mượt trên 1 VPS CPU nhỏ (**Tab 02**, **Tab 11**).",
+    "learnAt": {
+      "id": "c1_3",
+      "label": "Tab 02"
+    },
+    "essence": "Chuẩn giao tiếp hiện đại cho Python Web cho phép xử lý hàng trăm kết nối đồng thời kiểu bất đồng bộ (`async/await`) thay vì chuẩn WSGI cũ chỉ xử lý từng cái một."
+  },
+  {
+    "key": "utc_tz",
+    "term": "UTC (Giờ Chuẩn Quốc Tế · Việt Nam = UTC+7)",
+    "aliases": [
+      "UTC"
+    ],
+    "cat": "Thời gian hệ thống",
+    "plain": "Múi giờ gốc tiêu chuẩn toàn cầu (`UTC+0`) mà mọi máy chủ Linux/VPS mặc định sử dụng; giờ Việt Nam nhanh hơn 7 tiếng (`UTC+7`).",
+    "analogy": "Chiếc đồng hồ chuẩn chung đặt ở trung tâm thế giới để mọi máy chủ ở Mỹ, Singapore hay Việt Nam không bị cãi nhau 'bây giờ là mấy giờ'.",
+    "inApp": "Lý do 100% cột ngày giờ trong `001_schema.sql` dùng **`timestamptz`** (lưu chuẩn UTC) để Cron tính mốc kẹt `> 15 phút` không bị lệch 7 tiếng (**Tab 04**).",
+    "learnAt": {
+      "id": "c2_2",
+      "label": "Tab 04"
+    },
+    "essence": "Múi giờ gốc tiêu chuẩn toàn cầu (`UTC+0`) mà mọi máy chủ Linux/VPS mặc định sử dụng; giờ Việt Nam nhanh hơn 7 tiếng (`UTC+7`)."
+  },
+  {
+    "key": "alt_frame",
+    "term": "Khung ALT (Alternative — Rẽ nhánh trên Sequence Diagram)",
+    "aliases": [
+      "ALT",
+      "Khung ALT"
+    ],
+    "cat": "Ký hiệu Sơ đồ Sequence",
+    "plain": "Khung hình chữ nhật chia đôi bằng nét đứt trên Sequence Diagram để biểu diễn 2 kịch bản thay thế nhau: nửa trên là **Nhánh Thành công (`8a`)**, nửa dưới là **Nhánh Gặp lỗi (`8b`)**.",
+    "analogy": "Biển rẽ đôi kịch bản: 'NẾU nấu thành công thì bưng ra bàn (8a) · NGƯỢC LẠI bị cháy nồi thì hủy đơn báo khách (8b)'.",
+    "inApp": "Xuất hiện ở **Tab 06** (AI thành công `8a/9a` vs lỗi `ROLLBACK 8b/9b`) và **Tab 08** (Webhook khớp HMAC `11a` vs giả mạo chặn `400` `11b`).",
+    "learnAt": {
+      "id": "c3_1",
+      "label": "Tab 06"
+    },
+    "essence": "Khung hình chữ nhật chia đôi bằng nét đứt trên Sequence Diagram để biểu diễn 2 kịch bản thay thế nhau: nửa trên là **Nhánh Thành công (`8a`)**, nửa dưới là **Nhánh Gặp lỗi (`8b`)**."
+  },
+  {
+    "key": "max_plus_1",
+    "term": "buổi MAX+1 (Đánh số thứ tự buổi học tự tăng theo môn)",
+    "aliases": [
+      "MAX+1",
+      "buổi MAX+1"
+    ],
+    "cat": "Logic nghiệp vụ Database",
+    "plain": "Lấy số buổi lớn nhất hiện có trong cùng 1 môn rồi cộng thêm 1 (`MAX(recording_number) + 1`), kết hợp `UNIQUE(subject_id, recording_number)` để 2 lần nộp sát nhau không bao giờ trùng số buổi.",
+    "analogy": "Môn Giải Tích đã có Buổi 1, 2, 3 thì bài mới tự động đánh số Buổi 4 — sinh viên không cần tự nhớ hay gõ số thủ công.",
+    "inApp": "Bước 2 trên **Tab 06** & STATE 1 `uploading` trên **Tab 07** (`recordings.recording_number`).",
+    "learnAt": {
+      "id": "c3_1",
+      "label": "Tab 06"
+    },
+    "essence": "Lấy số buổi lớn nhất hiện có trong cùng 1 môn rồi cộng thêm 1 (`MAX(recording_number) + 1`), kết hợp `UNIQUE(subject_id, recording_number)` để 2 lần nộp sát nhau không bao giờ trùng số buổi."
+  },
+  {
+    "key": "http_header_payload",
+    "term": "Header & Payload (Phong bì & Ruột gói tin HTTP/JWT)",
+    "aliases": [
+      "Header",
+      "Authorization",
+      "Payload",
+      "payload"
+    ],
+    "cat": "Cấu trúc gói tin Web",
+    "plain": "**Header** là phần thông tin đính kèm ngoài phong bì của HTTP request (như `Authorization: Bearer <JWT>` để xác thực, `Range: bytes=...` để tua loa); **Payload** là phần ruột dữ liệu chính gửi bên trong.",
+    "analogy": "Header là mặt ngoài phong bì ghi tên người gửi và con dấu bảo mật; Payload là tờ thư ghi nội dung bên trong phong bì.",
+    "inApp": "App kẹp thẻ JWT vào **Header `Authorization`** ở mọi API riêng tư (**Tab 06**, **Tab 08**), còn payload của JWT chỉ là Base64 nên tuyệt đối KHÔNG nhét mật khẩu vào!",
+    "learnAt": {
+      "id": "c4_1",
+      "label": "Tab 08"
+    },
+    "essence": "**Header** là phần thông tin đính kèm ngoài phong bì của HTTP request (như `Authorization: Bearer <JWT>` để xác thực, `Range: bytes=...` để tua loa); **Payload** là phần ruột dữ liệu chính gửi bên trong."
+  },
+  {
+    "key": "timeout_concept",
+    "term": "Timeout (Quá thời gian chờ cho phép)",
+    "aliases": [
+      "Timeout",
+      "timeout"
+    ],
+    "cat": "Độ ổn định hệ thống",
+    "plain": "Ngưỡng thời gian tối đa một bên chịu đứng chờ phản hồi trước khi chủ động cắt kết nối để tránh treo cứng tài nguyên mãi mãi.",
+    "analogy": "Gọi điện thoại đổ chuông 60 giây không ai nghe máy thì tự động cúp máy thay vì đứng cầm điện thoại tới sáng mai.",
+    "inApp": "Nginx/4G cắt HTTP sau ~60s (nên Upload phải trả `HTTP 202 <1s` chứ không chờ AI 8p — **Tab 06**); và Cron cứu hộ đặt mốc timeout **`> 15 phút`** cho bài kẹt trên PC GPU (**Tab 07**)!",
+    "learnAt": {
+      "id": "c3_2",
+      "label": "Tab 07"
+    },
+    "essence": "Ngưỡng thời gian tối đa một bên chịu đứng chờ phản hồi trước khi chủ động cắt kết nối để tránh treo cứng tài nguyên mãi mãi."
+  },
+  {
+    "key": "bruteforce",
+    "term": "Brute-force (Tấn công thử dò vét cạn)",
+    "aliases": [
+      "brute-force",
+      "Brute-force"
+    ],
+    "cat": "Tấn công bảo mật",
+    "plain": "Kẻ xấu dùng chương trình tự động thử liên tục hàng nghìn mật khẩu hoặc hàng triệu đường link ngẫu nhiên mỗi giây cho tới khi đoán trúng.",
+    "analogy": "Tên trộm ngồi vặn thử lần lượt mọi tổ hợp từ `0000` đến `9999` để mở ổ khóa số.",
+    "inApp": "Ta chặn triệt để brute-force bằng **Nginx Rate Limit** (cấm bấm nhanh) + **Argon2id** (làm chậm cực mạnh việc dò mật khẩu) + **UUID / `share_token` ngẫu nhiên dài** (**Tab 08**, **Tab 09**).",
+    "learnAt": {
+      "id": "c4_3",
+      "label": "Tab 09"
+    },
+    "essence": "Kẻ xấu dùng chương trình tự động thử liên tục hàng nghìn mật khẩu hoặc hàng triệu đường link ngẫu nhiên mỗi giây cho tới khi đoán trúng."
+  },
+  {
+    "key": "kv_cache",
+    "term": "KV Cache & CUDA Overhead (Bộ nhớ đệm phát sinh khi chạy AI)",
+    "aliases": [
+      "KV Cache",
+      "overhead"
+    ],
+    "cat": "Quản lý VRAM GPU",
+    "plain": "Ngoài dung lượng file trọng số của model AI (VD: 5.7GB), khi model thực sự đọc văn bản và sinh chữ nó cần thêm ~1–1.5GB VRAM cho bộ nhớ đệm ngữ cảnh (**KV Cache**) và bộ cấp phát PyTorch CUDA.",
+    "analogy": "Mua cái tủ 5.7 mét nhưng muốn mở cánh cửa tủ ra lấy đồ thì cần thêm 1.5 mét khoảng trống phía trước — nếu chỉ đo kích thước cái tủ là đụng tường ngay!",
+    "inApp": "Chính là câu trả lời ăn điểm ở **Tab 10**: vì có KV Cache + overhead nên `2.0GB + 5.7GB = 7.7GB` vẫn NỔ `CUDA OOM` trên card 8GB nếu không tách `subprocess` xả Trạm 2!",
+    "learnAt": {
+      "id": "c5_1",
+      "label": "Tab 10"
+    },
+    "essence": "Ngoài dung lượng file trọng số của model AI (VD: 5.7GB), khi model thực sự đọc văn bản và sinh chữ nó cần thêm ~1–1.5GB VRAM cho bộ nhớ đệm ngữ cảnh (**KV Cache**) và bộ cấp phát PyTorch CUDA."
+  },
+  {
+    "key": "cve_sec",
+    "term": "CVE (Mã lỗ hổng bảo mật công khai)",
+    "aliases": [
+      "CVE"
+    ],
+    "cat": "An ninh phần mềm",
+    "plain": "Common Vulnerabilities and Exposures — danh mục chuẩn quốc tế đánh số các lỗ hổng bảo mật đã bị phát hiện trong phần mềm và Docker image.",
+    "analogy": "Danh sách cảnh báo các mẫu ổ khóa đã bị trộm tìm ra cách bẻ khóa — biết sớm để đổi sang mẫu khóa tối giản an toàn hơn.",
+    "inApp": "Lý do **Tab 11** chọn image **`chainguard/minio`** tối giản (cắt hết công cụ thừa bên trong container) để giảm gần như về 0 số lượng lỗ hổng CVE!",
+    "learnAt": {
+      "id": "c6_1",
+      "label": "Tab 11"
+    },
+    "essence": "Common Vulnerabilities and Exposures — danh mục chuẩn quốc tế đánh số các lỗ hổng bảo mật đã bị phát hiện trong phần mềm và Docker image."
+  },
+  {
+    "key": "pdf_format",
+    "term": "Slide PDF (Tài liệu trình chiếu bài giảng — GĐ 2)",
+    "aliases": [
+      "PDF",
+      "Slide PDF"
+    ],
+    "cat": "Định dạng tài liệu",
+    "plain": "Portable Document Format — định dạng tài liệu chuẩn giữ nguyên bố cục trang slide của giảng viên trên mọi thiết bị.",
+    "analogy": "Tập bài giảng in sẵn từng trang của thầy cô phát trước buổi học.",
+    "inApp": "Ở **GĐ 2** (**Tab 03**, **Tab 05**): lưu file PDF trên MinIO và tách từng trang vào bảng `slides` / `slide_pages` để bấm trang slide nào loa tua đúng đoạn thầy giảng trang đó!",
+    "learnAt": {
+      "id": "c2_4",
+      "label": "Tab 05"
+    },
+    "essence": "Portable Document Format — định dạng tài liệu chuẩn giữ nguyên bố cục trang slide của giảng viên trên mọi thiết bị."
+  },
+  {
+    "key": "bitrate_24_32",
+    "term": "24–32kbps (Tốc độ bit nén giọng nói siêu nhẹ)",
+    "aliases": [
+      "24–32kbps",
+      "16kHz"
+    ],
+    "cat": "Thông số âm thanh",
+    "plain": "Số kilobit dữ liệu cho mỗi giây âm thanh: nhạc lossless cần `320kbps+`, còn **giọng nói giảng bài** chỉ cần `24–32kbps` (tần số lấy mẫu `16kHz`) là AI nghe rõ từng chữ mà file nhẹ gấp 10–30 lần!",
+    "analogy": "Chụp ảnh tài liệu chữ trắng đen chỉ cần độ nét vừa đủ đọc rõ chữ — nhẹ hơn hàng chục lần so với chụp ảnh nghệ thuật 4K!",
+    "inApp": "Giúp 90 phút giảng đường chỉ còn **~15MB** (`.m4a`/`.opus`) — gửi qua mạng 4G giảng đường cực nhanh và tiết kiệm ổ cứng MinIO (**Tab 02**, **Tab 09**).",
+    "learnAt": {
+      "id": "c4_3",
+      "label": "Tab 09"
+    },
+    "essence": "Số kilobit dữ liệu cho mỗi giây âm thanh: nhạc lossless cần `320kbps+`, còn **giọng nói giảng bài** chỉ cần `24–32kbps` (tần số lấy mẫu `16kHz`) là AI nghe rõ từng chữ mà file nhẹ gấp 10–30 lần!"
   }
 ];
