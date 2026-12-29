@@ -1,13 +1,14 @@
-// TỪ ĐIỂN 135 THUẬT NGỮ & CÔNG NGHỆ IT CHO NGƯỜI MỚI TỪ CON SỐ 0 (v13)
-// Mỗi mục tách rõ 3 lớp siêu dễ nhớ: 🧠 Bản chất · 🏠 Đời thường · 🎯 Trong App Ghi Âm
-// và tự nối thẳng tới đúng Tab (Tab 01 → Tab 12) học sâu về nó.
+// TỪ ĐIỂN 194 THUẬT NGỮ, CÔNG NGHỆ & 19 BẢNG DB CHO NGƯỜI MỚI TỪ CON SỐ 0 (v15)
+// Mọi mục đều tách đủ 3 lớp siêu dễ hiểu: 🧠 Bản chất · 🏠 Đời thường · 🎯 Trong App Ghi Âm
+// và gắn nút nhảy thẳng tới đúng Tab (Tab 01 → Tab 12) học sâu về nó.
 
 window.IT_DICTIONARY = [
   {
     "key": "nginx",
     "term": "Nginx",
     "aliases": [
-      "Nginx"
+      "Nginx",
+      "nginx:1.27-alpine"
     ],
     "cat": "Phần mềm gác cổng",
     "plain": "Web server & Reverse Proxy mã nguồn mở đứng ở cổng ngoài cùng máy chủ để nhận request HTTPS, lọc spam và chuyển tiếp vào ứng dụng nội bộ.",
@@ -39,7 +40,9 @@ window.IT_DICTIONARY = [
     "key": "minio",
     "term": "MinIO",
     "aliases": [
-      "MinIO"
+      "MinIO",
+      "chainguard/minio",
+      "ghiam-audio"
     ],
     "cat": "Kho chứa file nặng (Object Storage)",
     "plain": "Phần mềm Object Storage mã nguồn mở tương thích chuẩn Amazon S3, chuyên lưu trữ file nhị phân dung lượng lớn (âm thanh, PDF, ảnh).",
@@ -56,7 +59,10 @@ window.IT_DICTIONARY = [
     "term": "PostgreSQL (Postgres)",
     "aliases": [
       "PostgreSQL",
-      "Postgres"
+      "Postgres",
+      "PostgreSQL 16",
+      "postgres:16",
+      "postgres:16-alpine"
     ],
     "cat": "Kho dữ liệu dạng bảng (SQL)",
     "plain": "Hệ quản trị cơ sở dữ liệu quan hệ (RDBMS/SQL) cực mạnh, chuẩn ACID, hỗ trợ mạnh khóa ngoại, Index, ENUM và cột `jsonb`.",
@@ -88,7 +94,10 @@ window.IT_DICTIONARY = [
     "key": "redis",
     "term": "Redis",
     "aliases": [
-      "Redis"
+      "Redis",
+      "Redis 7",
+      "redis:7",
+      "redis:7-alpine"
     ],
     "cat": "Kho nhớ siêu tốc trên RAM",
     "plain": "Kho dữ liệu Key-Value chạy trực tiếp trên RAM nên tốc độ đọc/ghi dưới 1 mili-giây, hỗ trợ TTL tự hết hạn và lưu nhật ký đĩa AOF.",
@@ -104,7 +113,10 @@ window.IT_DICTIONARY = [
     "key": "react_native",
     "term": "React Native",
     "aliases": [
-      "React Native"
+      "React Native",
+      "Expo",
+      "Expo TS",
+      "React Native / Expo"
     ],
     "cat": "Công cụ làm App điện thoại",
     "plain": "Framework JavaScript/TypeScript cho phép viết 1 bộ mã nguồn duy nhất để xuất ra App di động chạy thật trên cả Android và iOS.",
@@ -137,7 +149,11 @@ window.IT_DICTIONARY = [
     "term": "Docker Volume (Ổ lưu trữ gắn ngoài)",
     "aliases": [
       "Docker Volume",
-      "Volume"
+      "Volume",
+      "Named Volume",
+      "pg_data",
+      "redis_data",
+      "minio_data"
     ],
     "cat": "Ổ đĩa lưu trữ bền vững cho Docker",
     "plain": "Vùng lưu trữ bền vững nằm trên ổ cứng máy chủ thật được gắn xuyên vào trong Container để dữ liệu không mất khi xóa/tạo lại Container.",
@@ -203,7 +219,9 @@ window.IT_DICTIONARY = [
     "term": "Push FCM (Firebase Cloud Messaging)",
     "aliases": [
       "Push FCM",
-      "FCM"
+      "FCM",
+      "Firebase FCM",
+      "Firebase"
     ],
     "cat": "Dịch vụ gửi thông báo đẩy của Google",
     "plain": "Firebase Cloud Messaging — dịch vụ thông báo đẩy miễn phí của Google giúp gửi tin nhắn đánh thức App trên điện thoại Android/iOS từ xa.",
@@ -236,7 +254,9 @@ window.IT_DICTIONARY = [
     "term": "PhoWhisper / Whisper",
     "aliases": [
       "PhoWhisper",
-      "Whisper"
+      "Whisper",
+      "PhoWhisper CT2 int8",
+      "PhoWhisper int8"
     ],
     "cat": "Mô hình AI nghe giọng nói thành chữ",
     "plain": "Mô hình Speech-to-Text (nghe giọng nói ra chữ) do VinAI tinh chỉnh từ OpenAI Whisper chuyên sâu cho giọng Việt 3 miền & Việt xen Anh.",
@@ -253,7 +273,10 @@ window.IT_DICTIONARY = [
     "term": "Qwen-7B (LLM)",
     "aliases": [
       "Qwen-7B",
-      "Qwen"
+      "Qwen",
+      "Qwen2.5-7B",
+      "Qwen2.5-7B 4-bit",
+      "Qwen-7B 4-bit"
     ],
     "cat": "Mô hình ngôn ngữ lớn (AI tóm tắt)",
     "plain": "Mô hình ngôn ngữ lớn (LLM) mã nguồn mở của Alibaba (bản 7 tỷ tham số nén 4-bit chỉ ăn ~5.7GB VRAM), rất giỏi xử lý tiếng Việt.",
@@ -285,7 +308,10 @@ window.IT_DICTIONARY = [
     "key": "qdrant",
     "term": "Qdrant (Vector DB)",
     "aliases": [
-      "Qdrant"
+      "Qdrant",
+      "Qdrant Vector DB",
+      "Vector DB",
+      "ghiam_qdrant"
     ],
     "cat": "Kho tìm kiếm theo ý nghĩa cho AI",
     "plain": "Cơ sở dữ liệu Vector mã nguồn mở chuyên lưu văn bản dạng tọa độ số (embedding) để tìm kiếm theo ngữ nghĩa gần giống nhất siêu nhanh.",
@@ -301,7 +327,10 @@ window.IT_DICTIONARY = [
     "key": "momo",
     "term": "MoMo / Cổng thanh toán",
     "aliases": [
-      "MoMo"
+      "MoMo",
+      "VNPay",
+      "MoMo/VNPay",
+      "VietQR"
     ],
     "cat": "Cổng thanh toán điện tử",
     "plain": "Cổng thanh toán điện tử trung gian xử lý thu tiền qua Ví/VietQR và gửi thông báo kết quả tự động (IPN Webhook) có chữ ký bảo mật về Server.",
@@ -723,7 +752,9 @@ window.IT_DICTIONARY = [
     "key": "http_202",
     "term": "HTTP 202 (Accepted)",
     "aliases": [
-      "HTTP 202"
+      "HTTP 202",
+      "202 Accepted",
+      "202 OK"
     ],
     "cat": "Mã trạng thái Web",
     "plain": "Mã trạng thái HTTP `202 Accepted` mang nghĩa: Server đã nhận yêu cầu hợp lệ và đưa vào hàng đợi xử lý nền, chưa có kết quả cuối ngay lập tức.",
@@ -758,7 +789,9 @@ window.IT_DICTIONARY = [
     "aliases": [
       "SSL/TLS",
       "TLS",
-      "SSL"
+      "SSL",
+      "TLS 1.3",
+      "Let's Encrypt"
     ],
     "cat": "Công nghệ mã hóa đường truyền",
     "plain": "Giao thức mật mã (TLS 1.3 hiện đại, tên cũ là SSL) giúp xác thực danh tính máy chủ qua chứng chỉ số và mã hóa toàn bộ đường truyền Internet.",
@@ -856,7 +889,9 @@ window.IT_DICTIONARY = [
     "key": "webhook",
     "term": "Webhook (Gọi báo ngược tự động)",
     "aliases": [
-      "Webhook"
+      "Webhook",
+      "IPN Webhook",
+      "IPN"
     ],
     "cat": "Cơ chế thông báo giữa 2 hệ thống",
     "plain": "Cơ chế giao tiếp Server-to-Server theo kiểu đẩy ngược: khi có sự kiện hoàn tất, hệ thống đối tác chủ động gọi HTTP POST vào URL của bạn để báo tin.",
@@ -937,7 +972,8 @@ window.IT_DICTIONARY = [
     "term": "Database (Cơ sở dữ liệu — DB)",
     "aliases": [
       "Database",
-      "DB"
+      "DB",
+      "CSDL"
     ],
     "cat": "Lưu trữ dữ liệu",
     "plain": "Hệ thống lưu trữ dữ liệu có cấu trúc lâu dài trên ổ cứng, hỗ trợ truy vấn nhanh, ràng buộc toàn vẹn và cho phép nhiều người đọc/ghi an toàn cùng lúc.",
@@ -1036,7 +1072,11 @@ window.IT_DICTIONARY = [
     "key": "index",
     "term": "Index (Mục lục tra nhanh trong DB)",
     "aliases": [
-      "Index"
+      "Index",
+      "FK Index",
+      "Composite Index",
+      "UNIQUE INDEX",
+      "Full Table Scan"
     ],
     "cat": "Tối ưu tốc độ Database",
     "plain": "Cấu trúc chỉ mục (thường là B-Tree) tạo thêm trên cột bảng giúp Database nhảy thẳng tới dòng cần lọc thay vì quét từng dòng từ đầu tới cuối.",
@@ -1068,7 +1108,8 @@ window.IT_DICTIONARY = [
     "key": "aof",
     "term": "Redis AOF (Append-Only File)",
     "aliases": [
-      "AOF"
+      "AOF",
+      "--appendonly yes"
     ],
     "cat": "Chống mất dữ liệu trên Redis",
     "plain": "Append-Only File — cơ chế bền vững của Redis ghi nối tiếp từng lệnh thay đổi dữ liệu xuống file nhật ký trên ổ cứng SSD.",
@@ -1102,7 +1143,9 @@ window.IT_DICTIONARY = [
     "aliases": [
       "Transaction",
       "COMMIT",
-      "ROLLBACK"
+      "ROLLBACK",
+      "ACID Transaction",
+      "ACID Tx"
     ],
     "cat": "An toàn dữ liệu",
     "plain": "Khối lệnh nhóm nhiều thao tác ghi DB thành một đơn vị thống nhất: thành công toàn bộ mới `COMMIT` (chốt lưu), lỗi 1 bước thì `ROLLBACK` (hoàn tác sạch).",
@@ -1119,7 +1162,12 @@ window.IT_DICTIONARY = [
     "term": "ON DELETE CASCADE / RESTRICT",
     "aliases": [
       "CASCADE",
-      "RESTRICT"
+      "RESTRICT",
+      "ON DELETE CASCADE",
+      "ON DELETE RESTRICT",
+      "ON DELETE SET NULL",
+      "SET NULL",
+      "DEFERRABLE"
     ],
     "cat": "Luật xóa dữ liệu liên kết",
     "plain": "Luật ứng xử của Khóa ngoại khi xóa dòng cha: `CASCADE` tự xóa sạch con theo cha; `SET NULL` giữ con nhưng bỏ mối nối; `RESTRICT` cấm xóa cha nếu còn con.",
@@ -1167,7 +1215,8 @@ window.IT_DICTIONARY = [
     "key": "soft_delete",
     "term": "Soft Delete (Xóa mềm)",
     "aliases": [
-      "Soft Delete"
+      "Soft Delete",
+      "Xóa mềm"
     ],
     "cat": "An toàn dữ liệu",
     "plain": "Kỹ thuật đánh dấu bản ghi 'đã xóa' bằng một cột ngày giờ (như `deactivated_at`) thay vì chạy lệnh `DELETE` xóa vĩnh viễn khỏi ổ cứng.",
@@ -1183,7 +1232,9 @@ window.IT_DICTIONARY = [
     "key": "upsert",
     "term": "Upsert (Update + Insert)",
     "aliases": [
-      "Upsert"
+      "Upsert",
+      "ON CONFLICT",
+      "ON CONFLICT DO UPDATE"
     ],
     "cat": "Thao tác ghi dữ liệu",
     "plain": "Thao tác gộp `UPDATE` + `INSERT` (`INSERT ... ON CONFLICT DO UPDATE`): chưa có thì chèn dòng mới, đã trùng khóa thì cập nhật đè êm ái không báo lỗi.",
@@ -1199,7 +1250,8 @@ window.IT_DICTIONARY = [
     "key": "migration",
     "term": "Database Migration",
     "aliases": [
-      "Migration"
+      "Migration",
+      "Alembic"
     ],
     "cat": "Quản lý phiên bản Database",
     "plain": "Hệ thống file lịch sử (như Alembic) ghi lại từng bước thay đổi cấu trúc bảng theo thứ tự phiên bản để nâng cấp/lùi lại DB an toàn trên production.",
@@ -1217,7 +1269,8 @@ window.IT_DICTIONARY = [
     "aliases": [
       "RPO",
       "RTO",
-      "Backup"
+      "Backup",
+      "pg_dump"
     ],
     "cat": "Sao lưu & Khôi phục thảm họa",
     "plain": "**Backup** là sao lưu dữ liệu ra nơi khác; **RPO** là lượng dữ liệu tối đa chấp nhận mất khi gặp sự cố; **RTO** là thời gian tối đa phải khôi phục xong hệ thống.",
@@ -1234,7 +1287,9 @@ window.IT_DICTIONARY = [
     "term": "Message Queue (Hàng đợi công việc)",
     "aliases": [
       "Message Queue",
-      "Queue"
+      "Queue",
+      "FIFO",
+      "Priority Queue"
     ],
     "cat": "Kiến trúc xử lý bất đồng bộ",
     "plain": "Hàng đợi trung gian lưu các thông điệp/phiếu việc theo thứ tự (FIFO hoặc Ưu tiên) giúp tách rời bên gửi việc nhanh và bên xử lý nặng.",
@@ -1270,7 +1325,9 @@ window.IT_DICTIONARY = [
       "Cron Rescue",
       "Cron Job",
       "Cron",
-      "Scheduler"
+      "Scheduler",
+      "Cronjob",
+      "APScheduler"
     ],
     "cat": "Tự động hóa định kỳ",
     "plain": "Trình lập lịch tự động (Cronjob / APScheduler) chạy định kỳ theo mốc giờ cố định (mỗi 5 phút, 2h sáng, 6h sáng) mà không cần người bấm.",
@@ -1303,7 +1360,8 @@ window.IT_DICTIONARY = [
     "term": "Idempotency (Tính lũy đẳng — Bấm 10 lần như 1)",
     "aliases": [
       "Idempotency-Key",
-      "Idempotency"
+      "Idempotency",
+      "Idempotency Key"
     ],
     "cat": "Chống trùng lặp giao dịch",
     "plain": "Tính chất lũy đẳng: thực hiện cùng một yêu cầu 1 lần hay lặp lại 10 lần (do mạng lag/bấm đúp) đều chỉ tạo ra ĐÚNG 1 kết quả duy nhất, không nhân đôi dữ liệu.",
@@ -1355,7 +1413,9 @@ window.IT_DICTIONARY = [
     "key": "oom",
     "term": "OOM (Out Of Memory — Tràn bộ nhớ)",
     "aliases": [
-      "OOM"
+      "OOM",
+      "CUDA OOM",
+      "Out of Memory"
     ],
     "cat": "Lỗi sập phần cứng",
     "plain": "Out Of Memory — lỗi tràn bộ nhớ xảy ra khi chương trình đòi vượt quá dung lượng RAM hoặc VRAM phần cứng, khiến hệ điều hành/CUDA ép sập ngay lập tức.",
@@ -1387,7 +1447,9 @@ window.IT_DICTIONARY = [
     "key": "jwt",
     "term": "JWT (JSON Web Token — Thẻ ra vào có chữ ký)",
     "aliases": [
-      "JWT"
+      "JWT",
+      "Bearer JWT",
+      "Access JWT"
     ],
     "cat": "Bảo mật đăng nhập",
     "plain": "JSON Web Token — chuỗi thẻ xác thực gồm 3 phần (Header.Payload.Signature) được Server ký bằng khóa bí mật để nhận diện người dùng mà không cần tra DB mỗi lần.",
@@ -1405,7 +1467,8 @@ window.IT_DICTIONARY = [
     "aliases": [
       "Access Token",
       "Refresh Token",
-      "Token"
+      "Token",
+      "Bearer"
     ],
     "cat": "Bảo mật & AI",
     "plain": "Trong Bảo mật: thẻ đại diện phiên đăng nhập (**Access Token** sống ngắn + **Refresh Token** xin cấp lại thẻ). Trong AI: đơn vị cắt nhỏ chữ (~1 từ) để đo giới hạn đọc của LLM.",
@@ -1437,7 +1500,8 @@ window.IT_DICTIONARY = [
     "key": "hmac",
     "term": "HMAC (Chữ ký xác thực tin nhắn)",
     "aliases": [
-      "HMAC"
+      "HMAC",
+      "HMAC-SHA256"
     ],
     "cat": "Mật mã bảo mật",
     "plain": "Hash-based Message Authentication Code (`HMAC-SHA256`) — chữ ký mật mã sinh ra từ nội dung tin nhắn trộn với khóa bí mật chỉ 2 bên biết để chống giả mạo và sửa nội dung.",
@@ -1454,7 +1518,8 @@ window.IT_DICTIONARY = [
     "term": "Argon2 / Bcrypt (Băm mật khẩu một chiều)",
     "aliases": [
       "Argon2",
-      "Bcrypt"
+      "Bcrypt",
+      "Argon2id"
     ],
     "cat": "Bảo mật mật khẩu",
     "plain": "Thuật toán băm mật khẩu 1 chiều mạnh nhất hiện nay (`Argon2id`, chuẩn OWASP) — cố tình ép tốn cả CPU lẫn RAM (Memory-hard) để chống dò mật khẩu bằng dàn GPU.",
@@ -1535,7 +1600,8 @@ window.IT_DICTIONARY = [
     "key": "vad",
     "term": "VAD (Voice Activity Detection)",
     "aliases": [
-      "VAD"
+      "VAD",
+      "Silero VAD"
     ],
     "cat": "Xử lý âm thanh AI",
     "plain": "Voice Activity Detection — thuật toán nhận diện chính xác đoạn nào có tiếng người nói để cắt bỏ các khoảng im lặng kéo dài và tạp âm nền.",
@@ -1552,7 +1618,9 @@ window.IT_DICTIONARY = [
     "term": "Prompt (Câu lệnh giao việc cho AI)",
     "aliases": [
       "Prompt Injection",
-      "Prompt"
+      "Prompt",
+      "initial_prompt",
+      "Prompt V5"
     ],
     "cat": "Kỹ thuật điều khiển AI",
     "plain": "Bản chỉ thị hướng dẫn chi tiết gửi kèm dữ liệu cho LLM biết vai trò, quy tắc xử lý và khuôn JSON đầu ra; **Prompt Injection** là chiêu chèn lệnh lừa AI làm sai chỉ thị.",
@@ -1584,7 +1652,10 @@ window.IT_DICTIONARY = [
     "key": "quantization",
     "term": "Quantization (Nén nhẹ mô hình AI 4-bit)",
     "aliases": [
-      "Quantization"
+      "Quantization",
+      "int8",
+      "4-bit",
+      "FP16"
     ],
     "cat": "Tối ưu phần cứng AI",
     "plain": "Lượng tử hóa — kỹ thuật giảm độ chính xác số học của trọng số mô hình AI (từ 16-bit xuống 8-bit hoặc 4-bit) để thu nhỏ dung lượng VRAM 3–4 lần mà giữ gần trọn chất lượng.",
@@ -1715,7 +1786,8 @@ window.IT_DICTIONARY = [
     "key": "architecture",
     "term": "Architecture (Kiến trúc hệ thống)",
     "aliases": [
-      "Architecture"
+      "Architecture",
+      "C4"
     ],
     "cat": "Bản vẽ tổng thể",
     "plain": "Bản vẽ kiến trúc cấp cao (C4 Container) thể hiện toàn bộ các khối phần mềm/kho dữ liệu tồn tại trong hệ thống, ranh giới vùng và đường nối giữa chúng.",
@@ -1731,7 +1803,8 @@ window.IT_DICTIONARY = [
     "key": "deployment",
     "term": "Deployment (Triển khai chạy thật)",
     "aliases": [
-      "Deployment"
+      "Deployment",
+      "Deploy"
     ],
     "cat": "Vận hành hệ thống",
     "plain": "Quá trình và bản vẽ đưa phần mềm đã code lên chạy thực tế 24/7 trên các máy chủ vật lý/Cloud, kèm Container, mạng nội bộ, SSL và sao lưu.",
@@ -1747,7 +1820,8 @@ window.IT_DICTIONARY = [
     "key": "offline",
     "term": "Offline-first (Chạy được khi mất mạng)",
     "aliases": [
-      "Offline"
+      "Offline",
+      "Offline-First"
     ],
     "cat": "Trải nghiệm App di động",
     "plain": "Triết lý thiết kế App ưu tiên lưu dữ liệu an toàn ngay trên bộ nhớ máy người dùng trước, rồi mới đồng bộ lên Server khi có kết nối mạng ổn định.",
@@ -1878,7 +1952,8 @@ window.IT_DICTIONARY = [
     "term": "Enum (Danh sách giá trị cố định)",
     "aliases": [
       "Enum",
-      "ENUM"
+      "ENUM",
+      "PostgreSQL ENUM"
     ],
     "cat": "Kiểu dữ liệu Database",
     "plain": "Kiểu dữ liệu liệt kê đóng trong PostgreSQL chỉ chấp nhận đúng tập giá trị đã khai báo sẵn, từ chối mọi giá trị gõ sai chính tả ngay ở tầng DB.",
@@ -1911,7 +1986,8 @@ window.IT_DICTIONARY = [
     "key": "healthcheck",
     "term": "Healthcheck (Kiểm tra nhịp tim)",
     "aliases": [
-      "Healthcheck"
+      "Healthcheck",
+      "/api/v1/health"
     ],
     "cat": "Giám sát vận hành",
     "plain": "Endpoint kiểm tra sức khỏe tự động (như `GET /api/v1/health`) thử kết nối nhanh tới các kho phụ thuộc để xác nhận toàn dịch vụ còn sống khỏe.",
@@ -1947,7 +2023,10 @@ window.IT_DICTIONARY = [
       "Encryption",
       "Hashing",
       "Encoding",
-      "Hash"
+      "Hash",
+      "Base64",
+      "MD5",
+      "SHA-256"
     ],
     "cat": "3 Khái niệm mật mã dễ nhầm",
     "plain": "**Encoding** (Base64) chỉ đổi định dạng, ai cũng dịch ngược được; **Encryption** (HTTPS/AES) khóa bằng chìa để mở ngược lại; **Hashing** (Argon2) xay 1 chiều không dịch ngược được.",
@@ -2030,7 +2109,8 @@ window.IT_DICTIONARY = [
     "key": "multipart",
     "term": "multipart/form-data",
     "aliases": [
-      "multipart/form-data"
+      "multipart/form-data",
+      "Multipart"
     ],
     "cat": "Cách gửi file qua HTTP",
     "plain": "Chuẩn đóng gói HTTP `multipart/form-data` cho phép gửi file nhị phân dung lượng lớn song song với các trường chữ thông thường trong cùng 1 request `POST`.",
@@ -2079,7 +2159,8 @@ window.IT_DICTIONARY = [
     "key": "story_map",
     "term": "Story Map (Bản đồ hành trình & cắt phạm vi tính năng)",
     "aliases": [
-      "Story Map"
+      "Story Map",
+      "User Story Map"
     ],
     "cat": "Lập kế hoạch sản phẩm",
     "plain": "Kỹ thuật lập kế hoạch sản phẩm 2 chiều: trục ngang là hành trình thời gian người dùng đi qua, trục dọc là độ ưu tiên cắt phát hành (Release Cut).",
@@ -2112,7 +2193,8 @@ window.IT_DICTIONARY = [
     "term": "SSH & NAT",
     "aliases": [
       "SSH",
-      "NAT"
+      "NAT",
+      "CGNAT"
     ],
     "cat": "Kết nối & Mạng máy chủ",
     "plain": "**SSH** là giao thức điều khiển dòng lệnh máy chủ từ xa có mã hóa; **NAT/CGNAT** là cơ chế router/nhà mạng chia sẻ 1 Public IP cho nhiều máy khiến ngoài Internet không gọi ngược vào được.",
@@ -2179,7 +2261,8 @@ window.IT_DICTIONARY = [
     "term": "Layered Architecture (Kiến trúc 3 tầng)",
     "aliases": [
       "Layered Architecture",
-      "Layered"
+      "Layered",
+      "Layered 3 tầng"
     ],
     "cat": "Tổ chức code bên trong (Trục 4)",
     "plain": "Kiến trúc phân lớp 3 tầng gọn gàng bên trong mỗi module: **Router** (nhận/trả HTTP) → **Service** (xử lý luật nghiệp vụ) → **Repository** (chạy câu lệnh SQL).",
@@ -2207,5 +2290,1051 @@ window.IT_DICTIONARY = [
       "id": "c0_arch",
       "label": "Bài 0.4: Bản Đồ 6 Kiến Trúc Backend (4 Trục)"
     }
+  },
+  {
+    "key": "bookmark",
+    "term": "Bookmark (Đánh dấu mốc giây quan trọng)",
+    "aliases": [
+      "Bookmark",
+      "bookmarks"
+    ],
+    "cat": "Tính năng App Mobile",
+    "plain": "Nút đánh dấu tức thời mốc thời gian (giây thứ mấy) ngay khi đang thu âm mà không cần dừng ghi âm hay gõ chữ dài dòng.",
+    "analogy": "Cắm 1 mẩu giấy đánh dấu trang vào đúng chỗ thầy vừa nói 'Phần này thi cuối kỳ!' để tối về lật ra xem trước.",
+    "inApp": "Nằm ở Ô MVP 2 (**Tab 01** & `Task 10`): sinh viên bấm 1 chạm lúc ngồi giảng đường, App lưu danh sách giây `bookmarks` vào SQLite kèm bài ghi âm.",
+    "learnAt": {
+      "id": "c0_1",
+      "label": "Tab 01"
+    },
+    "essence": "Nút đánh dấu tức thời mốc thời gian (giây thứ mấy) ngay khi đang thu âm mà không cần dừng ghi âm hay gõ chữ dài dòng."
+  },
+  {
+    "key": "foreground_service",
+    "term": "Foreground Service (Dịch vụ chạy nền ưu tiên Android)",
+    "aliases": [
+      "Foreground Service",
+      "Android Foreground Service"
+    ],
+    "cat": "Hệ điều hành Android",
+    "plain": "Chế độ chạy nền đặc biệt của Android buộc hiển thị 1 thanh thông báo cố định đang hoạt động để hệ điều hành KHÔNG tự giết app khi khóa màn hình tiết kiệm pin.",
+    "analogy": "Treo biển 'Đang họp tuyệt đối không ngắt điện' trước cửa phòng — bảo vệ tòa nhà (Android) đi tuần thấy biển sẽ chừa phòng này ra.",
+    "inApp": "Giải quyết **`[RỦI RO SỐ 1]`** ở **Tab 01** & **Tab 07** (`Task 10`): giữ micro thu âm xuyên suốt 90–180 phút dù sinh viên tắt màn hình bỏ túi quần!",
+    "learnAt": {
+      "id": "c0_1",
+      "label": "Tab 01"
+    },
+    "essence": "Chế độ chạy nền đặc biệt của Android buộc hiển thị 1 thanh thông báo cố định đang hoạt động để hệ điều hành KHÔNG tự giết app khi khóa màn hình tiết kiệm pin."
+  },
+  {
+    "key": "spaced_repetition",
+    "term": "Spaced Repetition (Lặp lại ngắt quãng)",
+    "aliases": [
+      "Spaced Repetition"
+    ],
+    "cat": "Thuật toán học tập (GĐ 3)",
+    "plain": "Thuật toán khoa học tự tính thời điểm tối ưu để nhắc ôn lại đúng câu bạn hay làm sai (VD: sau 1 ngày → 3 ngày → 7 ngày) ngay trước lúc não sắp quên.",
+    "analogy": "Gia sư thông minh nhớ rõ bài nào bạn hay sai để đúng 3 hôm sau gọi dậy hỏi lại bài đó, còn bài thuộc rồi thì không làm phiền.",
+    "inApp": "Dùng ở **GĐ 3** (**Tab 01**, **Tab 05**): lưu ngày hẹn ôn ở cột `question_responses.next_review_at` để Cron **6AM** tự bắn thông báo nhắc học.",
+    "learnAt": {
+      "id": "c2_4",
+      "label": "Tab 05"
+    },
+    "essence": "Thuật toán khoa học tự tính thời điểm tối ưu để nhắc ôn lại đúng câu bạn hay làm sai (VD: sau 1 ngày → 3 ngày → 7 ngày) ngay trước lúc não sắp quên."
+  },
+  {
+    "key": "mindmap",
+    "term": "Mindmap (Sơ đồ tư duy dạng cây JSON)",
+    "aliases": [
+      "Mindmap",
+      "mindmap_json"
+    ],
+    "cat": "Sản phẩm đầu ra AI",
+    "plain": "Biểu diễn toàn bộ kiến thức buổi học thành 1 cây phân nhánh (Chủ đề gốc → Ý lớn → Ý nhỏ) lưu dưới cấu trúc JSON phân cấp.",
+    "analogy": "Tờ bản đồ nhánh cây tóm gọn cả chương sách 20 trang vào 1 trang giấy duy nhất để liếc mắt 10 giây nhớ cả bài.",
+    "inApp": "Là 1 trong **4 Tab học tập** do Trạm 4 AI sinh ra, lưu gọn trong cột `ai_outputs.mindmap_json` kiểu `jsonb` (**Tab 01**, **Tab 04**).",
+    "learnAt": {
+      "id": "c2_2",
+      "label": "Tab 04"
+    },
+    "essence": "Biểu diễn toàn bộ kiến thức buổi học thành 1 cây phân nhánh (Chủ đề gốc → Ý lớn → Ý nhỏ) lưu dưới cấu trúc JSON phân cấp."
+  },
+  {
+    "key": "release_cut",
+    "term": "Release Cut & Scope Creep",
+    "aliases": [
+      "RELEASE CUT",
+      "Release Cut",
+      "Scope Creep"
+    ],
+    "cat": "Quản lý phạm vi dự án",
+    "plain": "**Release Cut** là vạch đỏ khóa cứng phạm vi của phiên bản sắp ra mắt; **Scope Creep** là căn bệnh đang làm lại tự vẽ thêm tính năng ngoài kế hoạch khiến dự án trễ vô hạn.",
+    "analogy": "Gạch 1 đường chốt thực đơn khai trương — ai bảo 'làm thêm món bò bít tết đi' thì ghi vào sổ tháng sau chứ không làm ngày khai trương.",
+    "inApp": "Đường kẻ đỏ ngang giữa Slice 1 và Slice 2 trên **Tab 01 Story Map**, giúp bạn hoàn thành gọn **12 Task MVP** trước rồi mới mở GĐ 2–5.",
+    "learnAt": {
+      "id": "c0_1",
+      "label": "Tab 01"
+    },
+    "essence": "**Release Cut** là vạch đỏ khóa cứng phạm vi của phiên bản sắp ra mắt; **Scope Creep** là căn bệnh đang làm lại tự vẽ thêm tính năng ngoài kế hoạch khiến dự án trễ vô hạn."
+  },
+  {
+    "key": "prd_brd",
+    "term": "PRD / BRD (Tài liệu yêu cầu sản phẩm)",
+    "aliases": [
+      "PRD",
+      "BRD",
+      "BRD / PRD"
+    ],
+    "cat": "Tài liệu đầu vào",
+    "plain": "**BRD** (Business Requirements) chốt bài toán kinh doanh & gói tiền; **PRD** (Product Requirements) chốt chi tiết tính năng, người dùng và cam kết SLA trước khi vẽ kiến trúc.",
+    "analogy": "Bản đề bài của chủ nhà (nhà mấy phòng, ngân sách bao nhiêu) giao cho kiến trúc sư trước khi vẽ bản thiết kế kỹ thuật.",
+    "inApp": "Là Ô số 1 trên **Tab 12 Master Map** (lưu trên Notion) — chốt bài toán sinh viên, SLA ≤ 10p và gói 149k/399k làm đầu vào cho **Tab 01**.",
+    "learnAt": {
+      "id": "c0_3",
+      "label": "Tab 12"
+    },
+    "essence": "**BRD** (Business Requirements) chốt bài toán kinh doanh & gói tiền; **PRD** (Product Requirements) chốt chi tiết tính năng, người dùng và cam kết SLA trước khi vẽ kiến trúc."
+  },
+  {
+    "key": "spa",
+    "term": "SPA (Single Page Application)",
+    "aliases": [
+      "SPA",
+      "Web Share"
+    ],
+    "cat": "Kiến trúc Web Frontend",
+    "plain": "Ứng dụng Web tải giao diện 1 lần duy nhất rồi chỉ gọi API lấy JSON đổ dữ liệu vào trang mà không phải tải lại cả trang web (mượt như app).",
+    "analogy": "Cuốn menu điện tử trên máy tính bảng: bấm sang mục khác chỉ đổi nội dung ở giữa chứ không phải đóng lại mở lại cả quyển.",
+    "inApp": "Khối 2 trên **Tab 02** (GĐ 2): trang Web mở link chia sẻ `GET /api/v1/share/{token}` cho bạn cùng lớp xem tóm tắt mà không cần đăng nhập.",
+    "learnAt": {
+      "id": "c1_1",
+      "label": "Tab 02"
+    },
+    "essence": "Ứng dụng Web tải giao diện 1 lần duy nhất rồi chỉ gọi API lấy JSON đổ dữ liệu vào trang mà không phải tải lại cả trang web (mượt như app)."
+  },
+  {
+    "key": "android_ios",
+    "term": "Android & iOS",
+    "aliases": [
+      "Android",
+      "iOS"
+    ],
+    "cat": "Hệ điều hành di động",
+    "plain": "Hai hệ điều hành điện thoại phổ biến nhất: Android (Samsung, Xiaomi, Oppo...) dễ cài file `.apk` test tự do; iOS (iPhone) yêu cầu máy Mac & tài khoản Apple Developer.",
+    "analogy": "Hai loại đường ray khác nhau — nhưng nhờ dùng **Expo / React Native**, ta viết 1 mã nguồn chạy được trên cả hai.",
+    "inApp": "MVP ưu tiên **Android trước** (`Task 09–12`, build `.apk` test 4G thật) vì dễ cài thử cho 100 sinh viên nhanh nhất; mở rộng **iOS ở GĐ 2** (**Tab 01**).",
+    "learnAt": {
+      "id": "c0_1",
+      "label": "Tab 01"
+    },
+    "essence": "Hai hệ điều hành điện thoại phổ biến nhất: Android (Samsung, Xiaomi, Oppo...) dễ cài file `.apk` test tự do; iOS (iPhone) yêu cầu máy Mac & tài khoản Apple Developer."
+  },
+  {
+    "key": "securestore",
+    "term": "SecureStore vs AsyncStorage",
+    "aliases": [
+      "SecureStore",
+      "AsyncStorage"
+    ],
+    "cat": "Bảo mật lưu trữ trên điện thoại",
+    "plain": "**SecureStore** lưu dữ liệu vào kho mã hóa cấp phần cứng của điện thoại (Android Keystore / iOS Keychain); còn **AsyncStorage** lưu chữ thường không mã hóa nên dễ bị đọc trộm.",
+    "analogy": "SecureStore giống két sắt vân tay trong nhà, còn AsyncStorage giống ngăn bàn mở khóa để giấy tờ bình thường.",
+    "inApp": "Bắt buộc cất thẻ **JWT** vào `SecureStore` ngay sau khi đăng nhập (**Tab 02**, **Tab 08** `Task 09`), tuyệt đối cấm lưu JWT vào `AsyncStorage`!",
+    "learnAt": {
+      "id": "c4_1",
+      "label": "Tab 08"
+    },
+    "essence": "**SecureStore** lưu dữ liệu vào kho mã hóa cấp phần cứng của điện thoại (Android Keystore / iOS Keychain); còn **AsyncStorage** lưu chữ thường không mã hóa nên dễ bị đọc trộm."
+  },
+  {
+    "key": "deeplink",
+    "term": "Deeplink (Liên kết mở thẳng App khác)",
+    "aliases": [
+      "Deeplink"
+    ],
+    "cat": "Tích hợp App Mobile",
+    "plain": "Đường link đặc biệt (VD: `momo://...`) khi bấm vào trên điện thoại sẽ nhảy thẳng sang mở đúng màn hình thanh toán bên trong App ví đối tác.",
+    "analogy": "Cánh cửa thần kỳ dẫn thẳng từ quầy tính tiền cửa hàng sang đúng máy quẹt thẻ ngân hàng mà nhân viên cửa hàng không nhìn thấy mã PIN của bạn.",
+    "inApp": "Mũi tên 8–9 trên **Tab 08 Phần B (GĐ 4)**: App Ghi Âm nhận `pay_url` từ Server rồi mở Deeplink sang MoMo/VNPay — không bao giờ chạm thẻ/PIN của sinh viên!",
+    "learnAt": {
+      "id": "c4_2",
+      "label": "Tab 08"
+    },
+    "essence": "Đường link đặc biệt (VD: `momo://...`) khi bấm vào trên điện thoại sẽ nhảy thẳng sang mở đúng màn hình thanh toán bên trong App ví đối tác."
+  },
+  {
+    "key": "uvicorn",
+    "term": "Uvicorn (ASGI Server chạy FastAPI)",
+    "aliases": [
+      "Uvicorn"
+    ],
+    "cat": "Máy chủ chạy Python",
+    "plain": "Phần mềm web server siêu tốc chuẩn ASGI chịu trách nhiệm lắng nghe cổng mạng `:8000` và chạy song song nhiều tiến trình (`2–4 workers`) cho code FastAPI.",
+    "analogy": "Động cơ kéo đoàn tàu FastAPI chạy: code Python là toa tàu, còn Uvicorn là đầu máy nhận khách từ Nginx và chạy song song nhiều làn.",
+    "inApp": "Chạy bên trong container `ghiam_backend` trên cổng nội bộ `:8000` (`2–4 workers`) để xử lý đồng thời nhiều sinh viên nộp bài (**Tab 02**, **Tab 11**).",
+    "learnAt": {
+      "id": "c1_3",
+      "label": "Tab 02"
+    },
+    "essence": "Phần mềm web server siêu tốc chuẩn ASGI chịu trách nhiệm lắng nghe cổng mạng `:8000` và chạy song song nhiều tiến trình (`2–4 workers`) cho code FastAPI."
+  },
+  {
+    "key": "asyncpg",
+    "term": "asyncpg (Driver Postgres bất đồng bộ)",
+    "aliases": [
+      "asyncpg"
+    ],
+    "cat": "Thư viện kết nối DB Python",
+    "plain": "Thư viện kết nối Python ↔ PostgreSQL viết bằng Cython cực nhanh và hỗ trợ bất đồng bộ (`async/await`), giúp FastAPI phục vụ nhiều request trong lúc chờ SQL trả về.",
+    "analogy": "Ống dẫn cao tốc nhiều làn nối bếp FastAPI với kho PostgreSQL: trong lúc chờ lấy hàng cho đơn 1, đầu bếp vẫn nhận luôn đơn 2, 3 không bị đứng đợi.",
+    "inApp": "Nằm trong `backend/app/platform/database.py` (`Task 01`, **Tab 02**) để nối FastAPI với PostgreSQL 16 nhanh gấp nhiều lần driver đồng bộ cũ.",
+    "learnAt": {
+      "id": "c1_3",
+      "label": "Tab 02"
+    },
+    "essence": "Thư viện kết nối Python ↔ PostgreSQL viết bằng Cython cực nhanh và hỗ trợ bất đồng bộ (`async/await`), giúp FastAPI phục vụ nhiều request trong lúc chờ SQL trả về."
+  },
+  {
+    "key": "python",
+    "term": "Python (Python 3.12)",
+    "aliases": [
+      "Python",
+      "Python 3.12"
+    ],
+    "cat": "Ngôn ngữ lập trình Backend & AI",
+    "plain": "Ngôn ngữ lập trình dễ đọc, hệ sinh thái số 1 thế giới về AI/Machine Learning và cực mạnh cho Backend Web nhờ FastAPI & Pydantic.",
+    "analogy": "Ngôn ngữ chung thống nhất cả nhà máy: từ quầy lễ tân (FastAPI) tới phòng máy AI (PyTorch/Whisper/Qwen) đều nói chung 1 thứ tiếng.",
+    "inApp": "Dùng đồng bộ **Python 3.12** cho cả `backend/` (FastAPI + APScheduler) lẫn `worker/` (4 Trạm AI) giúp solo dev không phải nhảy qua lại nhiều ngôn ngữ (**Tab 11**).",
+    "learnAt": {
+      "id": "c1_3",
+      "label": "Tab 02"
+    },
+    "essence": "Ngôn ngữ lập trình dễ đọc, hệ sinh thái số 1 thế giới về AI/Machine Learning và cực mạnh cho Backend Web nhờ FastAPI & Pydantic."
+  },
+  {
+    "key": "http_range",
+    "term": "HTTP Range (Tải một đoạn byte để tua âm thanh)",
+    "aliases": [
+      "HTTP Range"
+    ],
+    "cat": "Kỹ thuật phát Media Web",
+    "plain": "Chuẩn HTTP cho phép trình phát nhạc yêu cầu Server chỉ gửi đúng một dải byte ở giữa file (VD: `Range: bytes=5000000-5500000`) thay vì tải từ đầu tới cuối.",
+    "analogy": "Bật thẳng cuốn sách tới trang 70 đọc ngay thay vì phải ngồi chép lại từ trang 1 đến trang 69 mới được đọc trang 70.",
+    "inApp": "Kết hợp cùng **Presigned URL 60p** của MinIO ở **Tab 02** & **Tab 06** (Mũi tên 12): sinh viên chạm vào dòng chữ phút thứ 70 là loa phát ngay tức thì!",
+    "learnAt": {
+      "id": "c3_1",
+      "label": "Tab 06"
+    },
+    "essence": "Chuẩn HTTP cho phép trình phát nhạc yêu cầu Server chỉ gửi đúng một dải byte ở giữa file (VD: `Range: bytes=5000000-5500000`) thay vì tải từ đầu tới cuối."
+  },
+  {
+    "key": "lpush_brpop",
+    "term": "LPUSH & BRPOP (Lệnh Hàng Đợi Redis)",
+    "aliases": [
+      "LPUSH",
+      "BRPOP",
+      "LPUSH/BRPOP"
+    ],
+    "cat": "Lệnh Redis Queue",
+    "plain": "`LPUSH` đẩy 1 phần tử mới vào đầu trái danh sách; `BRPOP` (Blocking Right Pop) đứng chờ êm không tốn CPU ở đầu phải — vừa có phần tử là rút ngay ra xử lý theo chuẩn FIFO.",
+    "analogy": "Ống thả bóng 2 đầu: nhân viên thả phiếu ở đầu trái (`LPUSH`), máy AI đứng hứng ở đầu phải (`BRPOP`) — ai vào trước ra trước, không ai tốn sức hỏi lặp!",
+    "inApp": "Mũi tên 3 (`FastAPI LPUSH`) và Mũi tên 6 (`GPU Worker BRPOP`) trên **Tab 06** — cầu nối bất đồng bộ giữa VPS và PC GPU nhà.",
+    "learnAt": {
+      "id": "c3_1",
+      "label": "Tab 06"
+    },
+    "essence": "`LPUSH` đẩy 1 phần tử mới vào đầu trái danh sách; `BRPOP` (Blocking Right Pop) đứng chờ êm không tốn CPU ở đầu phải — vừa có phần tử là rút ngay ra xử lý theo chuẩn FIFO."
+  },
+  {
+    "key": "exponential_backoff",
+    "term": "Exponential Backoff & Retry Storm",
+    "aliases": [
+      "Exponential Backoff",
+      "Backoff",
+      "Retry Storm"
+    ],
+    "cat": "Kỹ thuật chống quá tải khi thử lại",
+    "plain": "**Exponential Backoff** là kỹ thuật tăng dần thời gian chờ giữa mỗi lần gửi lại khi mạng lỗi (`10s → 30s → 2p`); tránh **Retry Storm** (hàng trăm máy đồng loạt dội bom liên tục mỗi 1 giây làm sập hẳn server).",
+    "analogy": "Gọi điện cho bạn thấy máy bận thì chờ 1 phút rồi 5 phút mới gọi lại, chứ không bấm gọi dồn dập 60 lần/phút làm nghẽn luôn tổng đài.",
+    "inApp": "Nằm trong nhánh lỗi Luồng A của **Tab 09** (`Task 10`): App Offline gửi lại theo nhịp `10s → 30s → 2p` kèm `client_uuid` chống tạo bài trùng.",
+    "learnAt": {
+      "id": "c4_3",
+      "label": "Tab 09"
+    },
+    "essence": "**Exponential Backoff** là kỹ thuật tăng dần thời gian chờ giữa mỗi lần gửi lại khi mạng lỗi (`10s → 30s → 2p`); tránh **Retry Storm** (hàng trăm máy đồng loạt dội bom liên tục mỗi 1 giây làm sập hẳn server)."
+  },
+  {
+    "key": "zero_raw_audio",
+    "term": "Zero Raw Audio (Chặn tuyệt đối âm thanh gốc)",
+    "aliases": [
+      "Zero Raw Audio"
+    ],
+    "cat": "Luật bảo vệ bản quyền (GĐ 2)",
+    "plain": "Nguyên tắc lọc cứng ngay trong câu SQL trên Server: chỉ trả tóm tắt & câu hỏi ôn tập cho link chia sẻ, cắt sạch 100% đường dẫn file ghi âm gốc (`audio_url`) và lời giảng thô (`transcript_lines`).",
+    "analogy": "Cho bạn mượn vở tóm tắt ý chính để ôn thi, tuyệt đối không giao cuộn băng ghi âm giọng thật của thầy cô tránh phát tán sai mục đích.",
+    "inApp": "Hộp lọc bảo mật ở nhánh phải **Tab 09 Luồng B (GĐ 2)** cho API `/api/v1/share/{token}` — cấm làm trò ẩn nút loa ở Frontend kẻo bấm F12 lấy được link!",
+    "learnAt": {
+      "id": "c4_3",
+      "label": "Tab 09"
+    },
+    "essence": "Nguyên tắc lọc cứng ngay trong câu SQL trên Server: chỉ trả tóm tắt & câu hỏi ôn tập cho link chia sẻ, cắt sạch 100% đường dẫn file ghi âm gốc (`audio_url`) và lời giảng thô (`transcript_lines`)."
+  },
+  {
+    "key": "http_codes",
+    "term": "Mã lỗi HTTP 401 · 403 · 404 · 500 · 5xx",
+    "aliases": [
+      "401",
+      "403",
+      "404",
+      "500",
+      "5xx",
+      "HTTP 401",
+      "HTTP 403",
+      "HTTP 404",
+      "HTTP 500",
+      "400 Bad Request",
+      "200 OK"
+    ],
+    "cat": "Mã trạng thái HTTP chuẩn",
+    "plain": "`200 OK` = thành công · `400` = dữ liệu gửi lên sai/giả mạo · `401` = chưa đăng nhập / JWT hết hạn · `403` = đã đăng nhập nhưng KHÔNG có quyền (chặn IDOR) · `404` = không tìm thấy · `500/5xx` = lỗi phía máy chủ.",
+    "analogy": "Biển báo ở cổng bảo vệ: `401` ('Quên mang thẻ!'), `403` ('Thẻ thật nhưng nhầm phòng người khác!'), `404` ('Không có phòng này!'), `5xx` ('Phòng đang mất điện, lát quay lại!').",
+    "inApp": "Dùng khắp **Tab 06, 08, 09**: chặn IDOR trả `403`, sai chữ ký HMAC trả `400`, link share rác trả `404`, còn gặp `5xx` thì App Offline kích hoạt Backoff thử lại!",
+    "learnAt": {
+      "id": "c4_3",
+      "label": "Tab 09"
+    },
+    "essence": "`200 OK` = thành công · `400` = dữ liệu gửi lên sai/giả mạo · `401` = chưa đăng nhập / JWT hết hạn · `403` = đã đăng nhập nhưng KHÔNG có quyền (chặn IDOR) · `404` = không tìm thấy · `500/5xx` = lỗi phía máy chủ."
+  },
+  {
+    "key": "ttl",
+    "term": "TTL (Time To Live — Thời gian tự hết hạn)",
+    "aliases": [
+      "TTL",
+      "Redis TTL"
+    ],
+    "cat": "Quản lý vòng đời dữ liệu tạm",
+    "plain": "Bộ đếm ngược gắn lên một khóa (key) trong Redis: hết số giây quy định (VD: 7 ngày), Redis tự động xóa sạch dữ liệu đó khỏi RAM mà không cần viết code đi dọn.",
+    "analogy": "Tấm vé gửi xe tự hủy sau đúng 24 giờ — quá giờ là vé vô hiệu luôn không thể mang ra quẹt cổng lại được.",
+    "inApp": "Dùng lưu **Refresh Token** trong Redis kèm TTL ở **Tab 08** (`Task 02`): khi sinh viên bấm Đăng xuất, xóa khóa đó trong Redis là thu hồi phiên đăng nhập tức thì!",
+    "learnAt": {
+      "id": "c4_1",
+      "label": "Tab 08"
+    },
+    "essence": "Bộ đếm ngược gắn lên một khóa (key) trong Redis: hết số giây quy định (VD: 7 ngày), Redis tự động xóa sạch dữ liệu đó khỏi RAM mà không cần viết code đi dọn."
+  },
+  {
+    "key": "crud",
+    "term": "CRUD (Create · Read · Update · Delete)",
+    "aliases": [
+      "CRUD"
+    ],
+    "cat": "4 Thao tác dữ liệu cơ bản",
+    "plain": "Viết tắt 4 thao tác nền tảng trên mọi tài nguyên: **Create** (`POST` tạo mới), **Read** (`GET` xem), **Update** (`PATCH/PUT` sửa), **Delete** (`DELETE` xóa).",
+    "analogy": "4 động tác cơ bản với cuốn sổ ghi chép: viết thêm dòng mới, mở ra đọc, gạch sửa lại, và xóa bỏ.",
+    "inApp": "Task 03 xây trọn bộ **CRUD Môn học & Từ điển thuật ngữ** (`POST/GET/PATCH/DELETE /api/v1/subjects`) kèm khóa kiểm chủ sở hữu chống IDOR.",
+    "learnAt": {
+      "id": "c1_3",
+      "label": "Tab 02"
+    },
+    "essence": "Viết tắt 4 thao tác nền tảng trên mọi tài nguyên: **Create** (`POST` tạo mới), **Read** (`GET` xem), **Update** (`PATCH/PUT` sửa), **Delete** (`DELETE` xóa)."
+  },
+  {
+    "key": "audio_formats",
+    "term": "Định dạng âm thanh .m4a (AAC) · .opus · .wav",
+    "aliases": [
+      ".m4a",
+      ".opus",
+      ".wav",
+      "AAC",
+      "m4a",
+      "opus"
+    ],
+    "cat": "Chuẩn nén âm thanh",
+    "plain": "`.wav` là âm thanh thô không nén (90p nặng ~500MB); `.m4a` (mã hóa **AAC 24–32kbps**) và `.opus` là chuẩn nén chuyên giọng nói giảm dung lượng ~30 lần xuống chỉ **~15MB** mà AI vẫn nghe rõ.",
+    "analogy": "`.wav` giống đóng nguyên tảng đá to 500kg đi gửi bưu điện, còn `.m4a/.opus` giống hút chân không gọn nhẹ còn 15kg gửi 4G vèo phát tới ngay.",
+    "inApp": "Bước 1 Luồng A trên **Tab 09** & Khối 1 **Tab 02**: nén ngay trên điện thoại trước khi cất SQLite hoặc upload qua Nginx (≤100MB).",
+    "learnAt": {
+      "id": "c4_3",
+      "label": "Tab 09"
+    },
+    "essence": "`.wav` là âm thanh thô không nén (90p nặng ~500MB); `.m4a` (mã hóa **AAC 24–32kbps**) và `.opus` là chuẩn nén chuyên giọng nói giảm dung lượng ~30 lần xuống chỉ **~15MB** mà AI vẫn nghe rõ."
+  },
+  {
+    "key": "happy_path",
+    "term": "Happy Path (Luồng suôn sẻ lý tưởng)",
+    "aliases": [
+      "Happy Path"
+    ],
+    "cat": "Thuật ngữ kiểm thử & thiết kế",
+    "plain": "Kịch bản mọi thứ diễn ra trơn tru không có lỗi mạng, không sai dữ liệu, không sập điện; kỹ sư luôn thiết kế Happy Path trước rồi bọc nhánh lỗi (`ALT` / Break-It Test) sau.",
+    "analogy": "Đi học trời nắng đẹp, xe không thủng lốp, đường không kẹt — nhưng người cẩn thận vẫn luôn mang sẵn áo mưa (nhánh lỗi).",
+    "inApp": "Nhánh `8a–9a` trên **Tab 06** và đường `uploading → queued → processing → done` trên **Tab 07** là Happy Path (99% bài giảng đi qua).",
+    "learnAt": {
+      "id": "c3_2",
+      "label": "Tab 07"
+    },
+    "essence": "Kịch bản mọi thứ diễn ra trơn tru không có lỗi mạng, không sai dữ liệu, không sập điện; kỹ sư luôn thiết kế Happy Path trước rồi bọc nhánh lỗi (`ALT` / Break-It Test) sau."
+  },
+  {
+    "key": "try_except_kill9",
+    "term": "try/except · finally · kill -9",
+    "aliases": [
+      "try/except",
+      "try / except",
+      "finally",
+      "kill -9"
+    ],
+    "cat": "Xử lý lỗi & Hệ điều hành",
+    "plain": "`try/except` bắt lỗi phần mềm để hạ cánh an toàn; khối `finally` luôn chạy cuối cùng (dù thành công hay lỗi) để dọn rác; còn `kill -9` (hoặc cúp điện) là lệnh giết nóng tiến trình ngay lập tức khiến `except` & `finally` KHÔNG KỊP chạy!",
+    "analogy": "`try/except` như túi khí xe hơi khi va chạm, `finally` là thói quen tắt bếp trước khi ra khỏi nhà, còn `kill -9` như mất điện đột ngột tắt phụp toàn bộ nhà máy!",
+    "inApp": "Chính vì `kill -9` / cúp điện PC GPU không chạy kịp `except` nên **Tab 07** PHẢI có **Cron 5p trên VPS** cứu kẹt `>15p`, còn **Tab 10** dùng `finally` xóa sạch `/tmp` sau mỗi bài!",
+    "learnAt": {
+      "id": "c3_2",
+      "label": "Tab 07"
+    },
+    "essence": "`try/except` bắt lỗi phần mềm để hạ cánh an toàn; khối `finally` luôn chạy cuối cùng (dù thành công hay lỗi) để dọn rác; còn `kill -9` (hoặc cúp điện) là lệnh giết nóng tiến trình ngay lập tức khiến `except` & `finally` KHÔNG KỊP chạy!"
+  },
+  {
+    "key": "tmp_dir",
+    "term": "Thư mục /tmp (Kho tạm trên ổ SSD)",
+    "aliases": [
+      "/tmp"
+    ],
+    "cat": "Hệ điều hành Linux",
+    "plain": "Thư mục lưu file tạm thời trên ổ cứng máy tính để chương trình giải nén/xử lý cục bộ tốc độ cao, bắt buộc phải tự dọn sau khi dùng xong tránh đầy ổ.",
+    "analogy": "Chiếc thớt sơ chế trong bếp: đặt thịt lên thái xong phải rửa sạch ngay, nếu cứ để chồng chất sẽ kín hết bàn bếp.",
+    "inApp": "PC GPU ở **Tab 10** & **Tab 11** tải file `.m4a` từ MinIO về `/tmp` để VAD/PhoWhisper đọc, xong việc khối `finally` lập tức xóa sạch!",
+    "learnAt": {
+      "id": "c5_1",
+      "label": "Tab 10"
+    },
+    "essence": "Thư mục lưu file tạm thời trên ổ cứng máy tính để chương trình giải nén/xử lý cục bộ tốc độ cao, bắt buộc phải tự dọn sau khi dùng xong tránh đầy ổ."
+  },
+  {
+    "key": "zero_trust",
+    "term": "Zero Trust & Mạng Nội Bộ Kín",
+    "aliases": [
+      "Zero Trust",
+      "Internal Network"
+    ],
+    "cat": "An ninh hạ tầng",
+    "plain": "Triết lý bảo mật 'không mặc định tin bất kỳ kết nối nào từ bên ngoài': đóng kín toàn bộ các kho dữ liệu bên trong mạng riêng, thu hẹp cửa tiếp xúc Internet xuống mức tối thiểu.",
+    "analogy": "Két sắt ngân hàng khóa trong hầm kín, chỉ để đúng 1 ô cửa kính chống đạn có bảo vệ kiểm tra từng người.",
+    "inApp": "Vòng chấm đứt **MẠNG DOCKER NỘI BỘ KÍN** trên **Tab 11**: chỉ `nginx :443` mở ra Internet, còn Postgres/Redis/MinIO/FastAPI ẩn kín 100%!",
+    "learnAt": {
+      "id": "c6_1",
+      "label": "Tab 11"
+    },
+    "essence": "Triết lý bảo mật 'không mặc định tin bất kỳ kết nối nào từ bên ngoài': đóng kín toàn bộ các kho dữ liệu bên trong mạng riêng, thu hẹp cửa tiếp xúc Internet xuống mức tối thiểu."
+  },
+  {
+    "key": "erd",
+    "term": "ERD (Entity Relationship Diagram)",
+    "aliases": [
+      "ERD",
+      "Physical ERD",
+      "Conceptual ERD"
+    ],
+    "cat": "Loại sơ đồ Database",
+    "plain": "Sơ đồ thực thể – liên kết thể hiện toàn bộ các bảng, cột, khóa chính/khóa ngoại và đường nối quan hệ (`1-1`, `1-N`, `N-N`) của cơ sở dữ liệu.",
+    "analogy": "Bản đồ phả hệ của dữ liệu: nhìn vào là biết bảng nào sinh ra bảng nào và nối với nhau bằng sợi dây cột nào.",
+    "inApp": "**Tab 03** là Conceptual ERD (toàn cảnh 5 Cụm), còn **Tab 04** & **Tab 05** là Physical ERD chi tiết từng cột & Index của cả 19 bảng.",
+    "learnAt": {
+      "id": "c2_1",
+      "label": "Tab 03"
+    },
+    "essence": "Sơ đồ thực thể – liên kết thể hiện toàn bộ các bảng, cột, khóa chính/khóa ngoại và đường nối quan hệ (`1-1`, `1-N`, `N-N`) của cơ sở dữ liệu."
+  },
+  {
+    "key": "norm_123nf",
+    "term": "Chuẩn hóa 1NF · 2NF · 3NF",
+    "aliases": [
+      "1NF",
+      "2NF",
+      "3NF",
+      "1NF–3NF"
+    ],
+    "cat": "Nguyên lý thiết kế Database",
+    "plain": "3 cấp quy tắc tách bảng sạch: **1NF** cấm nhét nhiều giá trị vào 1 ô; **2NF** mọi cột phụ thuộc trọn khóa chính; **3NF** cấm lưu lặp thông tin suy ra gián tiếp từ bảng khác.",
+    "analogy": "Sắp xếp đồ đạc gọn gàng đúng ngăn: không nhét 10 chiếc tất lẫn vào 1 hộp (1NF) và không chép lại địa chỉ nhà vào từng tờ hóa đơn lẻ (3NF).",
+    "inApp": "Dạy kỹ ở **Tab 03**: lý do tách `subject_keywords` & `transcript_lines` thành bảng riêng (1NF) và KHÔNG lưu lặp `user_id` trong `recordings` (3NF)!",
+    "learnAt": {
+      "id": "c2_1",
+      "label": "Tab 03"
+    },
+    "essence": "3 cấp quy tắc tách bảng sạch: **1NF** cấm nhét nhiều giá trị vào 1 ô; **2NF** mọi cột phụ thuộc trọn khóa chính; **3NF** cấm lưu lặp thông tin suy ra gián tiếp từ bảng khác."
+  },
+  {
+    "key": "sql_verbs",
+    "term": "Câu lệnh SQL: SELECT · INSERT · UPDATE · DELETE · JOIN · WHERE",
+    "aliases": [
+      "SELECT",
+      "INSERT",
+      "UPDATE",
+      "DELETE",
+      "JOIN",
+      "WHERE",
+      "CREATE TABLE",
+      "CREATE INDEX"
+    ],
+    "cat": "Ngôn ngữ truy vấn SQL",
+    "plain": "`SELECT` = đọc dữ liệu · `INSERT` = thêm dòng mới · `UPDATE` = sửa dòng · `DELETE` = xóa dòng · `JOIN` = ghép 2 bảng qua FK để tra cứu · `WHERE` = lọc đúng dòng thỏa điều kiện.",
+    "analogy": "6 động từ ra lệnh cho thủ kho Database: lấy xem (`SELECT`), ghi mới (`INSERT`), sửa (`UPDATE`), xóa (`DELETE`), đối chiếu 2 sổ (`JOIN`), và chỉ lọc đúng người cần (`WHERE`).",
+    "inApp": "Xuất hiện liên tục ở **Tab 06–09**: `WHERE status='failed'` chống bấm đúp `/retry`, `WHERE status='pending'` chống cộng đúp VIP, `JOIN subjects` chống IDOR!",
+    "learnAt": {
+      "id": "c2_1",
+      "label": "Tab 03"
+    },
+    "essence": "`SELECT` = đọc dữ liệu · `INSERT` = thêm dòng mới · `UPDATE` = sửa dòng · `DELETE` = xóa dòng · `JOIN` = ghép 2 bảng qua FK để tra cứu · `WHERE` = lọc đúng dòng thỏa điều kiện."
+  },
+  {
+    "key": "sql_constraints",
+    "term": "Ràng buộc DB: UNIQUE · NOT NULL · NULL · DEFAULT",
+    "aliases": [
+      "UNIQUE",
+      "NOT NULL",
+      "NULL",
+      "DEFAULT",
+      "UQ",
+      "NN"
+    ],
+    "cat": "Ràng buộc toàn vẹn Database",
+    "plain": "`UNIQUE` (`[UQ]`) cấm 2 dòng trùng giá trị · `NOT NULL` (`[NN]`) cấm bỏ trống · `NULL` nghĩa là chưa có dữ liệu (khác `0` hay `\"\"`) · `DEFAULT` tự điền giá trị mặc định nếu không truyền.",
+    "analogy": "Các ô đánh dấu sao đỏ `(*)` bắt buộc điền (`NOT NULL`) và luật cấm 2 người trùng số CCCD (`UNIQUE`) trên biểu mẫu.",
+    "inApp": "Đóng khóa toàn vẹn ngay tầng Postgres trên **Tab 04–05**: `email [UQ,NN]`, `client_uuid [UQ]`, `ai_outputs.recording_id [UQ]` (ép quan hệ 1-1), `deactivated_at` cho phép `NULL`!",
+    "learnAt": {
+      "id": "c2_2",
+      "label": "Tab 04"
+    },
+    "essence": "`UNIQUE` (`[UQ]`) cấm 2 dòng trùng giá trị · `NOT NULL` (`[NN]`) cấm bỏ trống · `NULL` nghĩa là chưa có dữ liệu (khác `0` hay `\"\"`) · `DEFAULT` tự điền giá trị mặc định nếu không truyền."
+  },
+  {
+    "key": "sql_types",
+    "term": "Kiểu dữ liệu Postgres: varchar · text · int · decimal · boolean · timestamptz · date",
+    "aliases": [
+      "varchar",
+      "text",
+      "decimal(10,3)",
+      "decimal(12,0)",
+      "decimal(5,2)",
+      "decimal",
+      "boolean",
+      "timestamptz",
+      "timestamp",
+      "float",
+      "SERIAL",
+      "BYTEA"
+    ],
+    "cat": "Kiểu dữ liệu PostgreSQL",
+    "plain": "`varchar`/`text` lưu chuỗi chữ ngắn/dài · `int` số nguyên · `decimal(p,s)` số thập phân chính xác tuyệt đối (khác `float` bị lẻ) · `boolean` đúng/sai · `timestamptz` ngày giờ chuẩn múi giờ UTC · `date` chỉ ngày.",
+    "analogy": "Chọn đúng loại hộp đựng từng món: hộp nhỏ cho email (`varchar`), thước đo mili-giây chính xác (`decimal(10,3)`), cân tiền không lệch 1 đồng (`decimal(12,0)`).",
+    "inApp": "Giải phẫu chi tiết ở **Tab 04** & **Tab 05**: `decimal(10,3)` cho tua loa mili-giây, `decimal(12,0)` cho tiền VND 149k, `timestamptz` tránh lệch 7 tiếng giữa VPS và VN!",
+    "learnAt": {
+      "id": "c2_2",
+      "label": "Tab 04"
+    },
+    "essence": "`varchar`/`text` lưu chuỗi chữ ngắn/dài · `int` số nguyên · `decimal(p,s)` số thập phân chính xác tuyệt đối (khác `float` bị lẻ) · `boolean` đúng/sai · `timestamptz` ngày giờ chuẩn múi giờ UTC · `date` chỉ ngày."
+  },
+  {
+    "key": "rel_card",
+    "term": "Quan hệ bảng: 1-1 · 1-N · N-N",
+    "aliases": [
+      "1-1",
+      "1-N",
+      "N-N"
+    ],
+    "cat": "Quan hệ dữ liệu ERD",
+    "plain": "`1-1`: 1 dòng A nối đúng 1 dòng B (`UNIQUE` trên FK) · `1-N`: 1 dòng cha nối nhiều dòng con · `N-N`: nhiều A nối nhiều B → bắt buộc tách bảng trung gian ở giữa.",
+    "analogy": "1 buổi học có 1 bản tóm tắt (`1-1`), 1 môn có nhiều buổi học (`1-N`), còn nhiều sinh viên dùng chung nhiều gói nhóm (`N-N` → tách `subscription_members`).",
+    "inApp": "Cốt lõi tư duy chia 19 bảng ở **Tab 03** — hiểu 3 quan hệ này là bạn tự thiết kế được DB cho mọi dự án khác sau này!",
+    "learnAt": {
+      "id": "c2_1",
+      "label": "Tab 03"
+    },
+    "essence": "`1-1`: 1 dòng A nối đúng 1 dòng B (`UNIQUE` trên FK) · `1-N`: 1 dòng cha nối nhiều dòng con · `N-N`: nhiều A nối nhiều B → bắt buộc tách bảng trung gian ở giữa."
+  },
+  {
+    "key": "cuda",
+    "term": "CUDA (Nền tảng chạy AI trên Card NVIDIA)",
+    "aliases": [
+      "CUDA",
+      "RTX"
+    ],
+    "cat": "Phần cứng & Thư viện GPU",
+    "plain": "Nền tảng tính toán song song của NVIDIA cho phép Python/PyTorch đẩy hàng nghìn phép tính mạng nơ-ron lên chạy trực tiếp trên card đồ họa RTX thay vì CPU.",
+    "analogy": "Bộ hộp số chuyên dụng nối động cơ Python vào hàng nghìn nhân tính toán của card đồ họa NVIDIA.",
+    "inApp": "Máy GPU nhà (Zone 3, RTX 8GB VRAM) chạy PhoWhisper & Qwen qua CUDA; khi lỗi nhánh `8b` (**Tab 06**) phải xả cache CUDA để không găm rác VRAM!",
+    "learnAt": {
+      "id": "c5_1",
+      "label": "Tab 10"
+    },
+    "essence": "Nền tảng tính toán song song của NVIDIA cho phép Python/PyTorch đẩy hàng nghìn phép tính mạng nơ-ron lên chạy trực tiếp trên card đồ họa RTX thay vì CPU."
+  },
+  {
+    "key": "offset_map",
+    "term": "Offset Map (Bảng quy đổi mốc giây gốc)",
+    "aliases": [
+      "Offset Map"
+    ],
+    "cat": "Kỹ thuật đồng bộ thời gian AI",
+    "plain": "Bảng ánh xạ ghi nhớ từng đoạn âm thanh sau khi cắt bỏ khoảng lặng tương ứng với chính xác giây thứ bao nhiêu trên file ghi âm gốc 90 phút.",
+    "analogy": "Tờ giấy ghi chú khi cắt bỏ trang trắng khỏi cuốn sách: 'Trang 10 của bản rút gọn chính là trang 18 của bản gốc' để tra ngược không bị lệch!",
+    "inApp": "Trạm 1 Silero VAD lập `Offset Map`, Trạm 2 PhoWhisper cộng ngược lại để `transcript_lines` chạm chữ tua loa khớp từng mili-giây (**Tab 10**).",
+    "learnAt": {
+      "id": "c5_1",
+      "label": "Tab 10"
+    },
+    "essence": "Bảng ánh xạ ghi nhớ từng đoạn âm thanh sau khi cắt bỏ khoảng lặng tương ứng với chính xác giây thứ bao nhiêu trên file ghi âm gốc 90 phút."
+  },
+  {
+    "key": "ct2",
+    "term": "CT2 (CTranslate2 Engine)",
+    "aliases": [
+      "CT2",
+      "CTranslate2"
+    ],
+    "cat": "Tối ưu tốc độ AI",
+    "plain": "Động cơ suy luận (inference engine) viết bằng C++ siêu tối ưu đứng sau `faster-whisper`, giúp chạy các mô hình Whisper nén `int8` nhanh gấp 4 lần và ăn ít VRAM hơn nhiều bản gốc.",
+    "analogy": "Bộ động cơ tăng áp độ lại cho chiếc xe Whisper: vẫn chở đủ người nhưng chạy nhanh gấp 4 lần mà tốn chưa tới nửa bình xăng VRAM.",
+    "inApp": "Giúp Trạm 2 **PhoWhisper CT2 int8** bóc băng 90 phút chỉ tốn **~2.0GB VRAM** và hoàn thành cực nhanh trong giới hạn SLA ≤ 10p (**Tab 10**, **Tab 11**).",
+    "learnAt": {
+      "id": "c5_1",
+      "label": "Tab 10"
+    },
+    "essence": "Động cơ suy luận (inference engine) viết bằng C++ siêu tối ưu đứng sau `faster-whisper`, giúp chạy các mô hình Whisper nén `int8` nhanh gấp 4 lần và ăn ít VRAM hơn nhiều bản gốc."
+  },
+  {
+    "key": "temp_llm",
+    "term": "Temperature (`temp=0.1` — Nhiệt độ sáng tạo của AI)",
+    "aliases": [
+      "temp=0.1",
+      "temp=0.7"
+    ],
+    "cat": "Tham số điều khiển LLM",
+    "plain": "Tham số từ `0.0 → 1.0` điều chỉnh độ 'bay bổng' của LLM: `temp` thấp (`0.0–0.1`) ép AI trả lời nghiêm túc, nhất quán, bám sát văn bản gốc; `temp` cao (`0.7+`) cho phép sáng tạo tự do.",
+    "analogy": "Vặn nút 'nghiêm túc' về mức tối đa khi nhờ thư ký chép biên bản họp — cấm tự thêm mắm dặm muối!",
+    "inApp": "Trạm 3 `Qwen2.5-7B` khóa chặt **`temp=0.1`** (**Tab 10**) để chỉ dọn từ đệm ('ờ, à') và thêm dấu câu, tuyệt đối không tự bịa kiến thức thầy không giảng!",
+    "learnAt": {
+      "id": "c5_1",
+      "label": "Tab 10"
+    },
+    "essence": "Tham số từ `0.0 → 1.0` điều chỉnh độ 'bay bổng' của LLM: `temp` thấp (`0.0–0.1`) ép AI trả lời nghiêm túc, nhất quán, bám sát văn bản gốc; `temp` cao (`0.7+`) cho phép sáng tạo tự do."
+  },
+  {
+    "key": "lost_in_middle",
+    "term": "Lost in the Middle (Quên ý ở giữa bài dài)",
+    "aliases": [
+      "Lost in the Middle",
+      "hallucination loop",
+      "Type-safe"
+    ],
+    "cat": "Hiện tượng của mô hình AI",
+    "plain": "Khi ném văn bản quá dài (VD: 15.000 chữ bài giảng 90p) vào LLM trong 1 lần, AI có xu hướng chỉ nhớ đầu và cuối còn bỏ sót chi tiết ở đoạn giữa.",
+    "analogy": "Đọc một mạch 50 trang sách không nghỉ rồi bảo tóm tắt 1 trang — ai cũng sẽ quên sạch các ví dụ hay nằm ở trang 20–35.",
+    "inApp": "Lý do ở **Tab 10 Bước 04** ta chia bài 90p thành từng **khúc ≤ 15 phút** đưa qua Trạm 4 Prompt V5 để giữ trọn độ chi tiết từ đầu tới cuối buổi!",
+    "learnAt": {
+      "id": "c5_2",
+      "label": "Tab 10"
+    },
+    "essence": "Khi ném văn bản quá dài (VD: 15.000 chữ bài giảng 90p) vào LLM trong 1 lần, AI có xu hướng chỉ nhớ đầu và cuối còn bỏ sót chi tiết ở đoạn giữa."
+  },
+  {
+    "key": "backpropagation",
+    "term": "Backpropagation (Ví dụ thuật ngữ chuyên ngành)",
+    "aliases": [
+      "Backpropagation"
+    ],
+    "cat": "Ví dụ từ điển môn học",
+    "plain": "Thuật toán lan truyền ngược kinh điển trong môn Trí tuệ nhân tạo / Học sâu (Deep Learning) — thường rất khó để AI nghe tiếng Việt nhận ra nếu không mớm trước.",
+    "analogy": "Từ chuyên ngành khó nghe giống tên thuốc y khoa — phải đưa danh sách tên trước để thư ký nghe tới là viết chuẩn ngay.",
+    "inApp": "Ví dụ minh họa trên **Tab 01** cho tác dụng của bảng `subject_keywords`: thêm `'Backpropagation'`, `'Docker'` vào từ điển môn để PhoWhisper chép chuẩn 100%!",
+    "learnAt": {
+      "id": "c0_1",
+      "label": "Tab 01"
+    },
+    "essence": "Thuật toán lan truyền ngược kinh điển trong môn Trí tuệ nhân tạo / Học sâu (Deep Learning) — thường rất khó để AI nghe tiếng Việt nhận ra nếu không mớm trước."
+  },
+  {
+    "key": "containers_ghiam",
+    "term": "6 Container VPS (ghiam_backend · ghiam_scheduler · ghiam_postgres · ghiam_redis · ghiam_minio)",
+    "aliases": [
+      "ghiam_backend",
+      "ghiam_scheduler",
+      "ghiam_postgres",
+      "ghiam_redis",
+      "ghiam_minio"
+    ],
+    "cat": "Hạ tầng Docker trên VPS",
+    "plain": "Tên định danh nội bộ của 5 container lõi nằm kín sau Nginx trong mạng Docker Compose — các container gọi nhau trực tiếp bằng đúng tên này (VD: `ghiam_postgres:5432`).",
+    "analogy": "Tên bảng hiệu từng phòng ban trong khu văn phòng kín: muốn gửi hồ sơ sang phòng DB chỉ cần gọi đúng tên `ghiam_postgres` là tới ngay.",
+    "inApp": "Sơ đồ lắp đặt thực tế trên **Tab 11 Zone 2** (`Task 01` dựng 3 kho + `Task 12` bật đủ 6 container chạy 24/7 trên Cloud VPS).",
+    "learnAt": {
+      "id": "c6_1",
+      "label": "Tab 11"
+    },
+    "essence": "Tên định danh nội bộ của 5 container lõi nằm kín sau Nginx trong mạng Docker Compose — các container gọi nhau trực tiếp bằng đúng tên này (VD: `ghiam_postgres:5432`)."
+  },
+  {
+    "key": "pending_uploads",
+    "term": "pending_uploads (Bảng hàng chờ SQLite trên điện thoại)",
+    "aliases": [
+      "pending_uploads"
+    ],
+    "cat": "Cơ chế Offline Mobile",
+    "plain": "Bảng nhỏ nằm trong SQLite ngay trên bộ nhớ điện thoại chứa đường dẫn file `.m4a`, `subject_id`, `recorded_at`, `client_uuid` của các bài chưa gửi được lên Server.",
+    "analogy": "Khay 'Hộp thư đi chờ có sóng' trên điện thoại — chỉ khi Server xác nhận `HTTP 202` mới xóa dòng khỏi khay này.",
+    "inApp": "Ô số 2 trên **Tab 07** & Luồng A **Tab 09** (`Task 10`): bảo hiểm chống mất bài giảng khi giảng đường tầng hầm mất sóng 4G!",
+    "learnAt": {
+      "id": "c4_3",
+      "label": "Tab 09"
+    },
+    "essence": "Bảng nhỏ nằm trong SQLite ngay trên bộ nhớ điện thoại chứa đường dẫn file `.m4a`, `subject_id`, `recorded_at`, `client_uuid` của các bài chưa gửi được lên Server."
+  },
+  {
+    "key": "key_columns_special",
+    "term": "Cột đặc biệt: client_uuid · updated_at · recorded_at · deactivated_at · share_token · push_token · error_message",
+    "aliases": [
+      "client_uuid",
+      "updated_at",
+      "recorded_at",
+      "deactivated_at",
+      "share_token",
+      "push_token",
+      "error_message",
+      "next_review_at",
+      "recording_number",
+      "audio_url"
+    ],
+    "cat": "Cột trọng yếu trong 19 Bảng",
+    "plain": "`client_uuid` chống nộp đúp Offline · `updated_at` cho Cron đo mốc kẹt `>15p` · `recorded_at` lưu giờ thu gốc · `deactivated_at` khóa mềm user · `share_token` link chia sẻ Web · `push_token` mã nhận FCM · `error_message` ghi lý do lỗi · `next_review_at` hẹn ôn 6AM.",
+    "analogy": "Mỗi cột giống 1 con tem nghiệp vụ sống còn trên hồ sơ — thiếu 1 cột là hỏng hẳn 1 tính năng tự bảo vệ của hệ thống!",
+    "inApp": "Được giải thích chi tiết từng cột ngay trên **Tab 04** (10 bảng MVP) & **Tab 05** (9 bảng Mở rộng).",
+    "learnAt": {
+      "id": "c2_2",
+      "label": "Tab 04"
+    },
+    "essence": "`client_uuid` chống nộp đúp Offline · `updated_at` cho Cron đo mốc kẹt `>15p` · `recorded_at` lưu giờ thu gốc · `deactivated_at` khóa mềm user · `share_token` link chia sẻ Web · `push_token` mã nhận FCM · `error_message` ghi lý do lỗi · `next_review_at` hẹn ôn 6AM."
+  },
+  {
+    "key": "tbl_users",
+    "term": "Bảng users (Cụm 1 · MVP · auth/)",
+    "aliases": [
+      "users",
+      "public.users"
+    ],
+    "cat": "Bảng DB (1/19 · MVP)",
+    "plain": "Bảng gốc lưu thông tin tài khoản người dùng (`id`, `email UQ`, `password_hash Argon2id`, `full_name`, `created_at`, `deactivated_at`).",
+    "analogy": "Sổ đăng ký thành viên chính của trường: mỗi sinh viên có đúng 1 mã UUID và 1 email duy nhất.",
+    "inApp": "Module `auth/` làm chủ (`Task 02`, **Tab 04**). Khi xóa nick chỉ điền `deactivated_at` (Xóa mềm) để giữ nguyên hóa đơn Cụm 5 (`RESTRICT`).",
+    "learnAt": {
+      "id": "c2_2",
+      "label": "Tab 04"
+    },
+    "essence": "Bảng gốc lưu thông tin tài khoản người dùng (`id`, `email UQ`, `password_hash Argon2id`, `full_name`, `created_at`, `deactivated_at`)."
+  },
+  {
+    "key": "tbl_user_devices",
+    "term": "Bảng user_devices (Cụm 1 · MVP · auth/)",
+    "aliases": [
+      "user_devices",
+      "public.user_devices"
+    ],
+    "cat": "Bảng DB (2/19 · MVP)",
+    "plain": "Bảng lưu mã nhận thông báo đẩy Firebase FCM (`push_token UQ`, `platform`) gắn với từng thiết bị điện thoại của người dùng.",
+    "analogy": "Danh bạ số điện thoại của từng sinh viên để khi bài AI làm xong biết phải rung chuông vào máy nào.",
+    "inApp": "Module `auth/` làm chủ (`Task 02`, **Tab 04** & **Tab 08**). Ghi bằng `ON CONFLICT (push_token) DO UPDATE` để đổi tài khoản trên cùng máy không lỗi trùng.",
+    "learnAt": {
+      "id": "c2_2",
+      "label": "Tab 04"
+    },
+    "essence": "Bảng lưu mã nhận thông báo đẩy Firebase FCM (`push_token UQ`, `platform`) gắn với từng thiết bị điện thoại của người dùng."
+  },
+  {
+    "key": "tbl_subjects",
+    "term": "Bảng subjects (Cụm 1 · MVP · subjects/)",
+    "aliases": [
+      "subjects",
+      "public.subjects"
+    ],
+    "cat": "Bảng DB (3/19 · MVP)",
+    "plain": "Bảng lưu danh sách môn học theo kỳ (`id`, `user_id FK+IDX`, `name`, `semester`) thuộc sở hữu của từng sinh viên.",
+    "analogy": "Các bìa kẹp hồ sơ phân theo từng môn học ('Giải tích 1', 'Hệ điều hành') trên giá sách cá nhân của sinh viên.",
+    "inApp": "Module `subjects/` làm chủ (`Task 03`, **Tab 04**). Là chốt kiểm quyền chủ sở hữu (`subjects.user_id == current_user.id`) chặn lỗ hổng IDOR!",
+    "learnAt": {
+      "id": "c2_2",
+      "label": "Tab 04"
+    },
+    "essence": "Bảng lưu danh sách môn học theo kỳ (`id`, `user_id FK+IDX`, `name`, `semester`) thuộc sở hữu của từng sinh viên."
+  },
+  {
+    "key": "tbl_subject_keywords",
+    "term": "Bảng subject_keywords (Cụm 1 · MVP · subjects/)",
+    "aliases": [
+      "subject_keywords",
+      "public.subject_keywords"
+    ],
+    "cat": "Bảng DB (4/19 · MVP)",
+    "plain": "Bảng lưu từ điển thuật ngữ chuyên ngành của từng môn (`subject_id`, `term`, `frequency`) kèm `UNIQUE(subject_id, term)` cấm trùng trong cùng 1 môn.",
+    "analogy": "Tờ danh sách từ vựng tiếng Anh/chuyên ngành của môn học đưa trước cho thư ký tốc ký đọc qua trước khi nghe băng.",
+    "inApp": "Module `subjects/` làm chủ (`Task 03`, **Tab 04**). GPU Worker kéo nạp vào `initial_prompt` của Trạm 2 PhoWhisper để chép đúng từ khó (**Tab 10**).",
+    "learnAt": {
+      "id": "c2_2",
+      "label": "Tab 04"
+    },
+    "essence": "Bảng lưu từ điển thuật ngữ chuyên ngành của từng môn (`subject_id`, `term`, `frequency`) kèm `UNIQUE(subject_id, term)` cấm trùng trong cùng 1 môn."
+  },
+  {
+    "key": "tbl_recordings",
+    "term": "Bảng recordings (Cụm 2 · TRÁI TIM MVP · recordings/)",
+    "aliases": [
+      "recordings",
+      "public.recordings"
+    ],
+    "cat": "Bảng DB (5/19 · TRÁI TIM MVP)",
+    "plain": "Bảng trung tâm lưu mỗi buổi ghi âm: link MinIO (`audio_url`), độ dài giây, trạng thái `status` (5 ENUM), `client_uuid UQ`, `updated_at`, `error_message`, `share_token UQ`.",
+    "analogy": "Tờ phiếu hồ sơ gốc của mỗi buổi học — giữ đủ thông tin từ lúc vừa ghi âm xong, đang chờ AI cho tới khi hoàn thành 4 Tab.",
+    "inApp": "Module `recordings/` làm chủ (`Task 04–08`, **Tab 04**, **Tab 06**, **Tab 07**). Có `INDEX(status, updated_at)` cho Cron 5p quét cứu kẹt `>15p`!",
+    "learnAt": {
+      "id": "c2_2",
+      "label": "Tab 04"
+    },
+    "essence": "Bảng trung tâm lưu mỗi buổi ghi âm: link MinIO (`audio_url`), độ dài giây, trạng thái `status` (5 ENUM), `client_uuid UQ`, `updated_at`, `error_message`, `share_token UQ`."
+  },
+  {
+    "key": "tbl_transcript_lines",
+    "term": "Bảng transcript_lines (Cụm 2 · MVP · recordings/)",
+    "aliases": [
+      "transcript_lines",
+      "public.transcript_lines"
+    ],
+    "cat": "Bảng DB (6/19 · MVP)",
+    "plain": "Bảng lưu từng dòng câu nói đã bóc băng và dọn sạch từ đệm theo thứ tự `order_index`, gắn chính xác mốc `start_time_seconds` và `end_time_seconds` kiểu `decimal(10,3)`.",
+    "analogy": "Phụ đề có đánh dấu đúng từng mili-giây của cả buổi giảng 90 phút để bấm vào bất kỳ dòng nào là tua tới đúng câu đó.",
+    "inApp": "Module `recordings/` làm chủ (**Tab 04**, **Tab 10**). Bị cắt sạch ở Server trong bộ lọc `Zero Raw Audio` khi chia sẻ link Web GĐ 2 (**Tab 09**).",
+    "learnAt": {
+      "id": "c2_2",
+      "label": "Tab 04"
+    },
+    "essence": "Bảng lưu từng dòng câu nói đã bóc băng và dọn sạch từ đệm theo thứ tự `order_index`, gắn chính xác mốc `start_time_seconds` và `end_time_seconds` kiểu `decimal(10,3)`."
+  },
+  {
+    "key": "tbl_ai_outputs",
+    "term": "Bảng ai_outputs (Cụm 2 · MVP · Quan hệ 1-1)",
+    "aliases": [
+      "ai_outputs",
+      "public.ai_outputs"
+    ],
+    "cat": "Bảng DB (7/19 · MVP)",
+    "plain": "Bảng lưu gọn 3 trong 4 Tab kết quả AI (`summary_text`, `detail_text`, `mindmap_json jsonb`, `content_type`), ép quan hệ 1-1 bằng `recording_id [UQ]`.",
+    "analogy": "Bản tổng hợp tài liệu ôn bài hoàn chỉnh của 1 buổi học — 1 buổi chỉ có đúng 1 bản tổng hợp duy nhất.",
+    "inApp": "GPU Worker ghi cùng 3 bảng AI khác trong **1 ACID Transaction** (**Tab 04**, **Tab 06** `Task 07`).",
+    "learnAt": {
+      "id": "c2_2",
+      "label": "Tab 04"
+    },
+    "essence": "Bảng lưu gọn 3 trong 4 Tab kết quả AI (`summary_text`, `detail_text`, `mindmap_json jsonb`, `content_type`), ép quan hệ 1-1 bằng `recording_id [UQ]`."
+  },
+  {
+    "key": "tbl_recording_questions",
+    "term": "Bảng recording_questions (Cụm 2 · MVP · recordings/)",
+    "aliases": [
+      "recording_questions",
+      "public.recording_questions"
+    ],
+    "cat": "Bảng DB (8/19 · MVP)",
+    "plain": "Bảng lưu Tab thứ 4 gồm 5–10 câu hỏi ôn tập sau buổi học (`question_text`, `question_type` `mcq`/`essay`, `options_json jsonb`, `correct_answer`).",
+    "analogy": "Bộ bài tập trắc nghiệm & tự luận mini nằm cuối mỗi chương sách giáo khoa để tự kiểm tra ngay sau giờ học.",
+    "inApp": "Sinh ra ở Trạm 4 AI (`Task 06–07`, **Tab 04**), hiển thị trên Tab 4 của App Mobile (`Task 11`) và được giữ lại trong link Web Share GĐ 2.",
+    "learnAt": {
+      "id": "c2_2",
+      "label": "Tab 04"
+    },
+    "essence": "Bảng lưu Tab thứ 4 gồm 5–10 câu hỏi ôn tập sau buổi học (`question_text`, `question_type` `mcq`/`essay`, `options_json jsonb`, `correct_answer`)."
+  },
+  {
+    "key": "tbl_flagged_segments",
+    "term": "Bảng flagged_segments (Cụm 2 · MVP · recordings/)",
+    "aliases": [
+      "flagged_segments",
+      "public.flagged_segments"
+    ],
+    "cat": "Bảng DB (9/19 · MVP)",
+    "plain": "Bảng đánh dấu các đoạn âm thanh bị ồn/mất tiếng (`start_time_seconds`, `end_time_seconds`, `reason`, `is_resolved boolean`) để AI không đoán mò.",
+    "analogy": "Bút dạ quang tô vàng chỗ ghi âm bị rè kèm giấy note 'Chỗ này tiếng quạt lớn, bạn bấm nghe lại nhé!'.",
+    "inApp": "Sinh ra từ Lỗi Mức B, C ở Trạm 4 AI (**Tab 04**, **Tab 10**); sinh viên nghe lại xong tick đổi `is_resolved = true`.",
+    "learnAt": {
+      "id": "c2_2",
+      "label": "Tab 04"
+    },
+    "essence": "Bảng đánh dấu các đoạn âm thanh bị ồn/mất tiếng (`start_time_seconds`, `end_time_seconds`, `reason`, `is_resolved boolean`) để AI không đoán mò."
+  },
+  {
+    "key": "tbl_transcript_reports",
+    "term": "Bảng transcript_reports (Cụm 2 · MVP · recordings/)",
+    "aliases": [
+      "transcript_reports",
+      "public.transcript_reports"
+    ],
+    "cat": "Bảng DB (10/19 · MVP)",
+    "plain": "Bảng lưu báo lỗi của sinh viên gắn thẳng vào đúng dòng `transcript_line_id` bị AI nghe nhầm kèm ghi chú sửa `note`.",
+    "analogy": "Hòm thư góp ý đính ngay bên cạnh từng dòng chữ sai để đội ngũ thu thập cải thiện độ chính xác AI.",
+    "inApp": "Phục vụ nút **`[Báo sai]`** trên màn 4 Tab (`Task 07 & 11`, **Tab 04**) với 2 Index trên `transcript_line_id` và `reported_by_user_id`.",
+    "learnAt": {
+      "id": "c2_2",
+      "label": "Tab 04"
+    },
+    "essence": "Bảng lưu báo lỗi của sinh viên gắn thẳng vào đúng dòng `transcript_line_id` bị AI nghe nhầm kèm ghi chú sửa `note`."
+  },
+  {
+    "key": "tbl_slides",
+    "term": "Bảng slides (Cụm 3 · GĐ 2)",
+    "aliases": [
+      "slides",
+      "public.slides"
+    ],
+    "cat": "Bảng DB (11/19 · GĐ 2)",
+    "plain": "Bảng lưu thông tin file Slide PDF (`file_url` trên MinIO) đính kèm vào một buổi ghi âm (`recording_id FK`, `ON DELETE CASCADE`).",
+    "analogy": "Kẹp thêm tập slide bài giảng của thầy cô vào cùng bìa hồ sơ của buổi học đó.",
+    "inApp": "Tạo sẵn khung trong `001_schema.sql`, bắt đầu code tính năng ở **GĐ 2** (**Tab 05**).",
+    "learnAt": {
+      "id": "c2_4",
+      "label": "Tab 05"
+    },
+    "essence": "Bảng lưu thông tin file Slide PDF (`file_url` trên MinIO) đính kèm vào một buổi ghi âm (`recording_id FK`, `ON DELETE CASCADE`)."
+  },
+  {
+    "key": "tbl_slide_pages",
+    "term": "Bảng slide_pages (Cụm 3 · GĐ 2)",
+    "aliases": [
+      "slide_pages",
+      "public.slide_pages"
+    ],
+    "cat": "Bảng DB (12/19 · GĐ 2)",
+    "plain": "Bảng tách từng trang Slide PDF (`page_number`) và nối `matched_segment_id → transcript_lines` bằng **`ON DELETE SET NULL`**.",
+    "analogy": "Đánh số từng trang slide rồi gắn ghi chú 'Trang 12 này thầy giảng ở phút thứ 34' — nếu chép lại lời giảng thì slide vẫn giữ nguyên.",
+    "inApp": "Dùng ở **GĐ 2** (**Tab 03**, **Tab 05**) giúp sinh viên bấm xem trang slide nào loa tua đúng đoạn giảng trang đó!",
+    "learnAt": {
+      "id": "c2_4",
+      "label": "Tab 05"
+    },
+    "essence": "Bảng tách từng trang Slide PDF (`page_number`) và nối `matched_segment_id → transcript_lines` bằng **`ON DELETE SET NULL`**."
+  },
+  {
+    "key": "tbl_exams",
+    "term": "Bảng exams (Cụm 4 · GĐ 3)",
+    "aliases": [
+      "exams",
+      "public.exams"
+    ],
+    "cat": "Bảng DB (13/19 · GĐ 3)",
+    "plain": "Bảng đại diện cho mỗi bộ đề thi thử cuối kỳ được AI tổng hợp từ nhiều buổi học của cùng 1 môn (`subject_id FK`).",
+    "analogy": "Bìa đề thi thử tổng hợp cuối học kỳ của cả môn học.",
+    "inApp": "Dùng ở **GĐ 3** kết hợp Qdrant Vector DB sinh đề thi thử 50 câu (**Tab 05**).",
+    "learnAt": {
+      "id": "c2_4",
+      "label": "Tab 05"
+    },
+    "essence": "Bảng đại diện cho mỗi bộ đề thi thử cuối kỳ được AI tổng hợp từ nhiều buổi học của cùng 1 môn (`subject_id FK`)."
+  },
+  {
+    "key": "tbl_exam_questions",
+    "term": "Bảng exam_questions (Cụm 4 · GĐ 3)",
+    "aliases": [
+      "exam_questions",
+      "public.exam_questions"
+    ],
+    "cat": "Bảng DB (14/19 · GĐ 3)",
+    "plain": "Bảng chứa từng câu hỏi trong đề thi thử, kèm `source_recording_id` (`ON DELETE SET NULL`) nhớ câu đó lấy từ buổi giảng nào.",
+    "analogy": "Danh sách 50 câu hỏi trong đề thi kèm ghi chú cuối câu 'Nguồn: Buổi 4' để biết mình yếu chương nào.",
+    "inApp": "Dùng ở **GĐ 3** (**Tab 05**): nhờ `SET NULL`, xóa buổi học cũ vẫn không làm hỏng đề thi đã tạo.",
+    "learnAt": {
+      "id": "c2_4",
+      "label": "Tab 05"
+    },
+    "essence": "Bảng chứa từng câu hỏi trong đề thi thử, kèm `source_recording_id` (`ON DELETE SET NULL`) nhớ câu đó lấy từ buổi giảng nào."
+  },
+  {
+    "key": "tbl_exam_results",
+    "term": "Bảng exam_results (Cụm 4 · GĐ 3)",
+    "aliases": [
+      "exam_results",
+      "public.exam_results"
+    ],
+    "cat": "Bảng DB (15/19 · GĐ 3)",
+    "plain": "Bảng lưu điểm số mỗi lần làm bài thi thử (`score decimal(5,2)`) và danh sách chương hay sai (`weak_chapters_json jsonb`).",
+    "analogy": "Phiếu báo điểm kèm nhận xét của thầy: 'Được 8.50 điểm — cần ôn kỹ lại Chương 3 & Chương 5'.",
+    "inApp": "Dùng ở **GĐ 3** (**Tab 05**) có Composite Index `(user_id, exam_id)` tra lịch sử thi cực nhanh.",
+    "learnAt": {
+      "id": "c2_4",
+      "label": "Tab 05"
+    },
+    "essence": "Bảng lưu điểm số mỗi lần làm bài thi thử (`score decimal(5,2)`) và danh sách chương hay sai (`weak_chapters_json jsonb`)."
+  },
+  {
+    "key": "tbl_question_responses",
+    "term": "Bảng question_responses (Cụm 4 · GĐ 3)",
+    "aliases": [
+      "question_responses",
+      "public.question_responses"
+    ],
+    "cat": "Bảng DB (16/19 · GĐ 3)",
+    "plain": "Bảng nhật ký từng câu sinh viên trả lời đúng/sai (từ cả câu ôn 1 buổi lẫn đề thi thử) kèm mốc hẹn ôn `next_review_at` và Index kép `(user_id, next_review_at)`.",
+    "analogy": "Sổ theo dõi trí nhớ cá nhân ghi rõ từng câu bạn vừa làm sai và hẹn đúng ngày nào sẽ hỏi lại.",
+    "inApp": "Nuôi thuật toán **Spaced Repetition** & Cron **6AM** nhắc ôn mỗi sáng ở **GĐ 3** (**Tab 05**).",
+    "learnAt": {
+      "id": "c2_4",
+      "label": "Tab 05"
+    },
+    "essence": "Bảng nhật ký từng câu sinh viên trả lời đúng/sai (từ cả câu ôn 1 buổi lẫn đề thi thử) kèm mốc hẹn ôn `next_review_at` và Index kép `(user_id, next_review_at)`."
+  },
+  {
+    "key": "tbl_orders",
+    "term": "Bảng orders (Cụm 5 · GĐ 4 · RESTRICT)",
+    "aliases": [
+      "orders",
+      "public.orders"
+    ],
+    "cat": "Bảng DB (17/19 · GĐ 4)",
+    "plain": "Bảng chứng từ hóa đơn thanh toán (`plan_type`, `amount decimal(12,0)`, `gateway`, `transaction_id UQ`, `status`), khóa `ON DELETE RESTRICT` với `users`.",
+    "analogy": "Cuốn hóa đơn đỏ kế toán — ghi chính xác từng đồng, có mã giao dịch ngân hàng chống ghi đúp và cấm tuyệt đối xé bỏ!",
+    "inApp": "Dùng ở **GĐ 4** (**Tab 05**, **Tab 08**): Webhook MoMo/VNPay chỉ cập nhật khi `WHERE status='pending'` để chống cộng tiền 2 lần.",
+    "learnAt": {
+      "id": "c2_4",
+      "label": "Tab 05"
+    },
+    "essence": "Bảng chứng từ hóa đơn thanh toán (`plan_type`, `amount decimal(12,0)`, `gateway`, `transaction_id UQ`, `status`), khóa `ON DELETE RESTRICT` với `users`."
+  },
+  {
+    "key": "tbl_subscriptions",
+    "term": "Bảng subscriptions (Cụm 5 · GĐ 4 · RESTRICT)",
+    "aliases": [
+      "subscriptions",
+      "public.subscriptions"
+    ],
+    "cat": "Bảng DB (18/19 · GĐ 4)",
+    "plain": "Bảng quản lý gói quyền VIP đang hiệu lực (`owner_user_id`, `order_id UQ` ép 1-1, `start_date`, `end_date`, `status`), tách riêng khỏi hóa đơn `orders`.",
+    "analogy": "Tấm thẻ hội viên phòng gym ghi rõ ngày bắt đầu, ngày hết hạn và mã hóa đơn gốc đã mua.",
+    "inApp": "Tạo ra trong cùng ACID Transaction với `orders` ở **Tab 08 Phần B** — nhờ `order_id [UQ]`, 1 hóa đơn không bao giờ mở nhầm 2 gói!",
+    "learnAt": {
+      "id": "c2_4",
+      "label": "Tab 05"
+    },
+    "essence": "Bảng quản lý gói quyền VIP đang hiệu lực (`owner_user_id`, `order_id UQ` ép 1-1, `start_date`, `end_date`, `status`), tách riêng khỏi hóa đơn `orders`."
+  },
+  {
+    "key": "tbl_subscription_members",
+    "term": "Bảng subscription_members (Cụm 5 · GĐ 4 · Bảng trung gian N-N)",
+    "aliases": [
+      "subscription_members",
+      "public.subscription_members"
+    ],
+    "cat": "Bảng DB (19/19 · GĐ 4)",
+    "plain": "Bảng trung gian tách quan hệ N-N cho Gói Nhóm 399k (tối đa 4 sinh viên), dùng Khóa chính kép `PRIMARY KEY (subscription_id, user_id)`.",
+    "analogy": "Danh sách 4 người chung 1 thẻ gia đình Netflix — khóa chính kép cấm 1 người ghi tên trùng 2 lần vào cùng nhóm.",
+    "inApp": "Dùng ở **GĐ 4** (**Tab 03**, **Tab 05**) có `INDEX(user_id)` kiểm nhanh sinh viên có đang hưởng VIP nhóm không.",
+    "learnAt": {
+      "id": "c2_4",
+      "label": "Tab 05"
+    },
+    "essence": "Bảng trung gian tách quan hệ N-N cho Gói Nhóm 399k (tối đa 4 sinh viên), dùng Khóa chính kép `PRIMARY KEY (subscription_id, user_id)`."
   }
 ];

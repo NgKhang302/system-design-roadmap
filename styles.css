@@ -2793,6 +2793,22 @@ summary:focus-visible,
   color: #e0f2fe;
   margin-bottom: 9px;
 }
+.inline-code .it-inline-term {
+  font-family: var(--mono);
+  font-size: inherit;
+  color: #7dd3fc;
+  border-bottom: 1.5px dotted rgba(251, 191, 36, 0.85);
+}
+.inline-code .it-inline-term:hover {
+  color: #fef08a;
+  background: rgba(251, 191, 36, 0.18);
+  border-radius: 3px;
+}
+.it-popover {
+  max-height: 82vh;
+  overflow-y: auto;
+}
+
 
 
 

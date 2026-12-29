@@ -397,7 +397,7 @@
       <div class="t12-elem-card">
         <div class="t12-elem-head">
           <span class="t12-elem-idx">Ô / Luồng ${i + 1}</span>
-          <h4 class="t12-elem-title">${fmtPlain(el.label)}</h4>
+          <h4 class="t12-elem-title">${fmt(el.label)}</h4>
         </div>
         <div class="t12-elem-quote"><strong>📝 Chữ gốc trên bản vẽ:</strong> ${fmt(el.whatWritten)}</div>
         ${el.summary ? `<div class="t12-elem-summary"><strong>🎯 Tóm lại ô này làm cái gì:</strong> ${fmt(el.summary)}</div>` : ""}
@@ -469,15 +469,15 @@
       <div class="t12-chain-strip">
         <div class="t12-chain-cell">
           <div class="t12-chain-lbl c-cyan">⬅️ Nhận đầu vào từ Tab trước</div>
-          <div>${fmtPlain(tab.chain.fromTab)}</div>
+          <div>${fmt(tab.chain.fromTab)}</div>
         </div>
         <div class="t12-chain-cell">
           <div class="t12-chain-lbl c-gold">🎯 Tại sao phải dựng riêng ${esc(tab.tabCode)}?</div>
-          <div>${fmtPlain(tab.chain.whyNeed)}</div>
+          <div>${fmt(tab.chain.whyNeed)}</div>
         </div>
         <div class="t12-chain-cell">
           <div class="t12-chain-lbl c-green">➡️ Hỗ trợ cho Tab tiếp theo</div>
-          <div>${fmtPlain(tab.chain.feedsTo)}</div>
+          <div>${fmt(tab.chain.feedsTo)}</div>
         </div>
       </div>` : "";
 
@@ -497,7 +497,7 @@
       <header class="lesson-hero">
         <div class="l-breadcrumb">${esc(stage ? stage.code + " · " + stage.title : "")} · ${esc(tab.tabCode)} / ${TABS.length}</div>
         <h2>${esc(tab.tabCode)}: ${esc(tab.title)}</h2>
-        <div class="l-focus-box"><strong>🎯 Mục tiêu sau khi học xong trang này:</strong> ${fmtPlain(tab.oneLineGoal)}</div>
+        <div class="l-focus-box"><strong>🎯 Mục tiêu sau khi học xong trang này:</strong> ${fmt(tab.oneLineGoal)}</div>
         ${chainHtml}
         <div class="quick-drive-bar">
           <span class="quick-drive-label">📐 Mở song song bản vẽ thật rồi học từ Bước 1 → 5:</span>

@@ -43,7 +43,7 @@
     return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
   }
   const IT_TERM_REGEX = IT_ALL_ALIASES.length
-    ? new RegExp(`(?<![A-Za-z0-9_\\/\\-])(${IT_ALL_ALIASES.map(escapeRegex).join("|")})(?![A-Za-z0-9_])`, "g")
+    ? new RegExp(`(?<![A-Za-z0-9_])(${IT_ALL_ALIASES.map(escapeRegex).join("|")})(?![A-Za-z0-9_])`, "g")
     : null;
 
   // Map legacy learnAt lesson IDs in it-dictionary.js to our exact 12 Tabs (Tab 01 -> Tab 12)
@@ -89,16 +89,16 @@
   function linkifyItTermsInHtml(html) {
     if (!IT_TERM_REGEX || !html) return html;
     const parts = html.split(/(<[^>]+>)/g);
-    let insideCode = 0;
+    let insideSkip = 0;
     for (let i = 0; i < parts.length; i++) {
       const part = parts[i];
       if (!part) continue;
       if (part.startsWith("<")) {
-        if (/^<code\b/i.test(part)) insideCode++;
-        else if (/^<\/code>/i.test(part)) insideCode = Math.max(0, insideCode - 1);
+        if (/^<(pre|button|a)\b/i.test(part)) insideSkip++;
+        else if (/^<\/(pre|button|a)>/i.test(part)) insideSkip = Math.max(0, insideSkip - 1);
         continue;
       }
-      if (insideCode > 0) continue;
+      if (insideSkip > 0) continue;
       IT_TERM_REGEX.lastIndex = 0;
       parts[i] = part.replace(IT_TERM_REGEX, match => {
         const key = IT_ALIAS_TO_KEY[match.toLowerCase()];
