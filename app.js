@@ -173,7 +173,7 @@
   }
 
   let state = loadState();
-  let activeTab = "core";
+  let activeTab = "tabs12";
   let searchTerm = "";
   let activeLessonId = null;
 
@@ -258,6 +258,10 @@
   }
 
   function updateStats() {
+    if (activeTab === "tabs12" && typeof window.updateTabs12Stats === "function") {
+      window.updateTabs12Stats();
+      return;
+    }
     const list = getTabLessons();
     let done = 0, doing = 0, notesCnt = 0;
     list.forEach(n => {
@@ -399,6 +403,12 @@
   }
 
   function renderMap() {
+    const zoomGrp = document.querySelector(".tree-zoom-group");
+    if (zoomGrp) zoomGrp.classList.toggle("hidden", activeTab === "tabs12");
+    if (activeTab === "tabs12" && typeof window.renderTabs12Map === "function") {
+      window.renderTabs12Map(searchTerm);
+      return;
+    }
     const container = document.getElementById("mapTree");
     container.innerHTML = "";
     const listCh = CHAPTERS.filter(c => c.level === activeTab);
@@ -693,6 +703,8 @@
     }
 
     hideItPopover();
+    const tabView = document.getElementById("viewTabStudy");
+    if (tabView) tabView.classList.add("hidden");
     document.getElementById("viewMap").classList.add("hidden");
     document.getElementById("viewLesson").classList.remove("hidden");
 
@@ -1021,8 +1033,11 @@
   function showMap() {
     flushPendingNote();
     activeLessonId = null;
+    const tabView = document.getElementById("viewTabStudy");
+    if (tabView) tabView.classList.add("hidden");
     document.getElementById("viewLesson").classList.add("hidden");
     document.getElementById("viewMap").classList.remove("hidden");
+    syncLevelTabs();
     renderMap();
   }
 
@@ -1039,8 +1054,17 @@
   function handleRoute() {
     flushPendingNote();
     const h = location.hash || "#map";
-    if (h.startsWith("#lesson/")) showLesson(h.replace("#lesson/", ""));
-    else showMap();
+    if (h.startsWith("#tab/") && typeof window.openTabStudyView === "function") {
+      activeLessonId = null;
+      activeTab = "tabs12";
+      syncLevelTabs();
+      hideItPopover();
+      window.openTabStudyView(h.replace("#tab/", ""));
+    } else if (h.startsWith("#lesson/")) {
+      showLesson(h.replace("#lesson/", ""));
+    } else {
+      showMap();
+    }
   }
 
   function syncLevelTabs() {
@@ -1843,6 +1867,11 @@
   });
   document.getElementById("backToMapBtn").addEventListener("click", navigateToMap);
   document.getElementById("resumeLearnBtn").addEventListener("click", () => {
+    if (activeTab === "tabs12" && typeof window.getNextTabs12Target === "function") {
+      const nextTab = window.getNextTabs12Target();
+      if (nextTab) location.hash = `#tab/${nextTab.pageId}`;
+      return;
+    }
     const next = getNextRecommendedLesson();
     if (next) navigateToLesson(next.id);
   });
@@ -1886,7 +1915,7 @@
   const curLesson = () => flatAll.find(n => n.id === activeLessonId);
   document.getElementById("openRefsBtn").addEventListener("click", () => {
     const l = curLesson();
-    if ((l && l.chLevel === "scale") || (!l && activeTab === "scale")) {
+    if (activeTab === "tabs12" || (l && l.chLevel === "scale") || (!l && activeTab === "scale")) {
       openInspector("report", (l && l.refTab) || "p00_master", (l && l.refTables) || []);
     } else {
       const stTab = l ? getStudyTabForLesson(l) : activeStudyTabId;
@@ -1930,7 +1959,8 @@
 
   document.querySelectorAll(".pill-tab").forEach(btn => {
     btn.addEventListener("click", () => {
-      if (activeTab === btn.dataset.tab && !activeLessonId) return;
+      const onMap = !document.getElementById("viewMap").classList.contains("hidden");
+      if (activeTab === btn.dataset.tab && onMap) return;
       activeTab = btn.dataset.tab;
       syncLevelTabs();
       searchTerm = "";
@@ -2108,6 +2138,28 @@
       }
     });
   }
+
+  window.SD_APP_BRIDGE = {
+    escapeHtml,
+    formatInlineMd,
+    formatRichMd,
+    getStatus,
+    setStatus: (id, val) => {
+      state.status[id] = val;
+      saveState();
+    },
+    getNote: (id) => state.notes[id] || "",
+    setNote: (id, val) => {
+      state.notes[id] = val;
+      saveState();
+    },
+    openInspector,
+    goHomeToTabs12: () => {
+      activeTab = "tabs12";
+      syncLevelTabs();
+      navigateToMap();
+    }
+  };
 
   handleRoute();
 })();

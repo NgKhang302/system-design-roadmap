@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>System Design &amp; Database — Lộ Trình Học Từ Sản Phẩm Thật (Top-Down)</title>
-  <link rel="stylesheet" href="styles.css?v=20261229v9" />
+  <title>System Design &amp; Database — Học &amp; Giải Thích Trọn 12 Tab Bản Chính</title>
+  <link rel="stylesheet" href="styles.css?v=20261229v10" />
 </head>
 <body>
   <header class="topbar">
@@ -13,13 +13,14 @@
         <span class="brand-logo" aria-hidden="true">🏗️</span>
         <div>
           <h1>System Design &amp; Database</h1>
-          <p>Học cuốn chiếu Ch.0 → Ch.6 · Khớp 12/12 Tab Draw.io</p>
+          <p>Học &amp; Giải Thích 1-Đối-1 Trọn Bộ 12 Tab Draw.io</p>
         </div>
       </div>
 
       <div class="topbar-actions">
-        <div class="pill-tabs" id="levelTabs" role="tablist" aria-label="Chọn cấp độ học">
-          <button class="pill-tab active" data-tab="core" role="tab" aria-selected="true">🏗️ Giáo Trình Chính (Ch.0–6)</button>
+        <div class="pill-tabs" id="levelTabs" role="tablist" aria-label="Chọn chế độ học">
+          <button class="pill-tab active" data-tab="tabs12" role="tab" aria-selected="true">🗺️ 12 Tab Bản Chính</button>
+          <button class="pill-tab" data-tab="core" role="tab" aria-selected="false">📚 Giáo Trình Nền</button>
           <button class="pill-tab" data-tab="scale" role="tab" aria-selected="false">🚀 Cấp 2: Scale</button>
         </div>
         <button id="openRefsBtn" class="btn-ghost btn-ghost-accent" title="Mở trực tiếp Bản Giảng Draw.io (8 Tab) &amp; Bản Chốt (12 Tab)">🎨 Bản Giảng Draw.io</button>
@@ -241,6 +242,12 @@
     </article>
   </main>
 
+  <!-- VIEW 3: FULL-PAGE 12-TAB DIRECT VISUAL MASTERY VIEW -->
+  <main id="viewTabStudy" class="view-lesson hidden">
+    <aside class="lesson-sidebar" id="tabStudySidebar" aria-label="Danh sách 12 Tab Bản Chính"></aside>
+    <article class="lesson-main" id="tabStudyMain"></article>
+  </main>
+
   <!-- LIVE INTERACTIVE DRAW.IO & SQL INSPECTOR MODAL -->
   <div id="refBackdrop" class="modal-backdrop hidden"></div>
   <section id="refModal" class="ref-modal hidden" role="dialog" aria-modal="true" aria-label="Bản Giảng Draw.io và Bản Chốt Hệ Thống" aria-hidden="true">
@@ -260,11 +267,13 @@
   <!-- INLINE CLICKABLE IT TERM POPOVER -->
   <div id="itTermPopover" class="it-popover hidden" role="dialog" aria-label="Giải nghĩa nhanh thuật ngữ IT"></div>
 
-  <script src="diagrams.js?v=20261229v9"></script>
-  <script src="real-project-refs.js?v=20261229v9"></script>
-  <script src="tab-dissections.js?v=20261229v9"></script>
-  <script src="it-dictionary.js?v=20261229v9"></script>
-  <script src="data-topdown.js?v=20261229v9"></script>
-  <script src="app.js?v=20261229v9"></script>
+  <script src="diagrams.js?v=20261229v10"></script>
+  <script src="real-project-refs.js?v=20261229v10"></script>
+  <script src="tab-dissections.js?v=20261229v10"></script>
+  <script src="master-12tabs.js?v=20261229v10"></script>
+  <script src="it-dictionary.js?v=20261229v10"></script>
+  <script src="data-topdown.js?v=20261229v10"></script>
+  <script src="master-12tabs-ui.js?v=20261229v10"></script>
+  <script src="app.js?v=20261229v10"></script>
 </body>
 </html>
