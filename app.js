@@ -266,7 +266,7 @@
 
   async function fetchReportDoc() {
     if (cachedDoc) return cachedDoc;
-    const res = await fetch(`${REPORT_FILE.url}?v=20261229v19`, { cache: "no-cache" });
+    const res = await fetch(`${REPORT_FILE.url}?v=20261229v20`, { cache: "no-cache" });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     cachedDoc = parseDrawioXml(await res.text());
     return cachedDoc;
