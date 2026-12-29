@@ -2,7 +2,7 @@ window.REAL_PROJECT_REFS = {
   "tabs": {
     "p00_master": {
       "id": "p00_master",
-      "name": "00. Master Map (Toàn Dự Án)",
+      "name": "12. Master Map (Tổng Hợp 12 Tab)",
       "items": [
         {
           "title": "1. Tài Liệu Gốc: BRD / PRD & Userflow [Notion]",
@@ -138,7 +138,7 @@ window.REAL_PROJECT_REFS = {
     },
     "p01_arch": {
       "id": "p01_arch",
-      "name": "01. Architecture",
+      "name": "02. Architecture (9 Khối & 4 Trục)",
       "items": [
         {
           "title": "1. App Mobile (React Native / Expo) [MVP Task 7-8]",
@@ -219,7 +219,7 @@ window.REAL_PROJECT_REFS = {
     },
     "p02_db_5c": {
       "id": "p02_db_5c",
-      "name": "02. DB Toàn Cảnh (5 Cụm · 19 Bảng)",
+      "name": "03. DB Toàn Cảnh (5 Cụm · 19 Bảng)",
       "items": [
         {
           "title": "public.users",
@@ -433,7 +433,7 @@ window.REAL_PROJECT_REFS = {
     },
     "p02a_db_mvp": {
       "id": "p02a_db_mvp",
-      "name": "02a. DB Schema (10 Bảng MVP)",
+      "name": "04. DB Schema MVP (10 Bảng Lõi)",
       "items": [
         {
           "title": "public.users",
@@ -553,7 +553,7 @@ window.REAL_PROJECT_REFS = {
     },
     "p02b_db_ext": {
       "id": "p02b_db_ext",
-      "name": "02b. DB Schema (9 Bảng Mở Rộng)",
+      "name": "05. DB Schema Mở Rộng (9 Bảng GĐ 2–4)",
       "items": [
         {
           "title": "public.slides",
@@ -671,7 +671,7 @@ window.REAL_PROJECT_REFS = {
     },
     "p03a_seq_up": {
       "id": "p03a_seq_up",
-      "name": "03a. Sequence (Upload & AI)",
+      "name": "06. Sequence: Upload 202 & AI",
       "items": [
         {
           "title": "1. App Mobile",
@@ -726,7 +726,7 @@ window.REAL_PROJECT_REFS = {
     },
     "p03b_seq_auth": {
       "id": "p03b_seq_auth",
-      "name": "03b. Sequence (Auth & Thanh Toán)",
+      "name": "08. Sequence: Auth JWT & Webhook",
       "items": [
         {
           "title": "PHẦN A — ĐĂNG NHẬP ARGON2 + JWT & ĐĂNG KÝ THIẾT BỊ FCM [TASK 2]",
@@ -785,7 +785,7 @@ window.REAL_PROJECT_REFS = {
     },
     "p04_state": {
       "id": "p04_state",
-      "name": "04. State Machine (Vòng Đời)",
+      "name": "07. State Machine (5 Trạng Thái & Cron)",
       "items": [
         {
           "title": "Bắt đầu",
@@ -867,7 +867,7 @@ window.REAL_PROJECT_REFS = {
     },
     "p05_dflow": {
       "id": "p05_dflow",
-      "name": "05. Data Flow (4 Trạm AI)",
+      "name": "10. Data Flow: 4 Trạm AI & 8GB VRAM",
       "items": [
         {
           "title": "BƯỚC 01",
@@ -983,7 +983,7 @@ window.REAL_PROJECT_REFS = {
     },
     "p06_story": {
       "id": "p06_story",
-      "name": "06. Story Map (Phạm Vi MVP)",
+      "name": "01. Story Map (Phạm Vi MVP)",
       "items": [
         {
           "title": "SLICE 1: MVP",
@@ -1110,7 +1110,7 @@ window.REAL_PROJECT_REFS = {
     },
     "p07_flow": {
       "id": "p07_flow",
-      "name": "07. Flowchart (Offline & Quyền)",
+      "name": "09. Flowchart: Offline 4G & IDOR",
       "items": [
         {
           "title": "Sinh viên bấm [Dừng ghi âm]",
@@ -1216,7 +1216,7 @@ window.REAL_PROJECT_REFS = {
     },
     "p08_deploy": {
       "id": "p08_deploy",
-      "name": "08. Deployment (VPS & Máy GPU)",
+      "name": "11. Deployment: VPS Docker & VPN",
       "items": [
         {
           "title": "Điện Thoại & Trình Duyệt",

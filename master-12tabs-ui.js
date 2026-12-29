@@ -102,11 +102,11 @@
       if (!next) {
         resumeBtn.textContent = "▶️ Bắt đầu học 12 Tab";
       } else if (done === TABS.length) {
-        resumeBtn.textContent = "🎓 Xem lại Tab 00 · Master Map";
+        resumeBtn.textContent = "🎓 Xem lại Tab 12 · Master Map";
       } else if (done === 0 && doing === 0) {
-        resumeBtn.textContent = `▶️ Bắt đầu Bước 1/12: ${next.tabCode}`;
+        resumeBtn.textContent = `▶️ Bắt đầu ${next.tabCode} / 12`;
       } else {
-        resumeBtn.textContent = `▶️ Học tiếp Bước ${next.step}/12: ${next.tabCode}`;
+        resumeBtn.textContent = `▶️ Học tiếp ${next.tabCode} / 12`;
       }
     }
   };
@@ -128,8 +128,6 @@
   window.renderTabs12Map = function (searchTerm) {
     const container = document.getElementById("mapTree");
     const nav = document.getElementById("mapQuickNav");
-    const toggleAllBtn = document.getElementById("toggleAllChBtn");
-    if (toggleAllBtn) toggleAllBtn.classList.add("hidden");
     if (!container) return;
     container.innerHTML = "";
 
@@ -175,19 +173,40 @@
       nav.appendChild(tip);
     }
 
-    // 2. Top guide banner
+    // 2. Top guide banner + Why 12 Tabs in exact order 01 -> 12
     const banner = document.createElement("div");
     banner.className = "t12-intro-banner";
     banner.innerHTML = `
       <div class="t12-intro-left">
-        <div class="t12-intro-kicker">🗺️ HỌC TRỰC QUAN 1-ĐỐI-1 TRÊN CHÍNH BẢN VẼ 12 TAB CỦA BẠN</div>
-        <div class="t12-intro-text">Học thẳng theo thứ tự <strong>Bước 1 → Bước 12</strong>. Mỗi Tab dạy đủ <strong>4 bước</strong>: <em>Kiến thức nền bắt buộc trong đúng Tab đó → Giải thích từng Ô &amp; Mũi tên thật → Tại sao chọn &amp; Trade-off → Luyện bị chỉ tay hỏi vặn!</em></div>
+        <div class="t12-intro-kicker">🗺️ QUY TRÌNH THIẾT KẾ &amp; HỌC TRỰC QUAN 12 TAB CHUẨN (TAB 01 → TAB 12)</div>
+        <div class="t12-intro-text">Thứ tự <strong>Tab 01 → Tab 12</strong> trên Web và file Draw.io đã được xếp khớp <strong>100% đúng trình tự xây hệ thống thật</strong>: làm xong Tab trước mới có đầu vào dựng Tab sau. Kiến thức nền được gài <strong>ngay trong từng Tab</strong> — học tới Tab nào chắc nền đúng Tab đó!</div>
       </div>
       <div class="t12-intro-actions">
-        <a href="${driveUrl("p00_master")}" target="_blank" rel="noopener noreferrer" class="btn-ref btn-ref-drive">🌐 Mở File 12 Tab Trên Drive ↗</a>
+        <a href="${driveUrl("p06_story")}" target="_blank" rel="noopener noreferrer" class="btn-ref btn-ref-drive">🌐 Mở Tab 01 Trên Drive ↗</a>
       </div>
     `;
     container.appendChild(banner);
+
+    const why12 = document.createElement("details");
+    why12.className = "t12-why12-box";
+    why12.open = !searchTerm;
+    why12.innerHTML = `
+      <summary>
+        <span>🔗 Tại sao phải dựng đủ 12 Tab &amp; Tab này hỗ trợ gì cho Tab kia? (Đọc 30 giây để thấy mạch logic)</span>
+        <span style="font-size:12px; color:#94a3b8;">Thu gọn / Mở ▾</span>
+      </summary>
+      <div class="t12-why12-body">
+        <div style="font-size:13.4px; line-height:1.55; color:var(--text);">Một hệ thống thật không thể nhét hết vào 1 hình vẽ vì sẽ rối mù. Kỹ sư chuyên nghiệp dựng tuần tự qua <strong>5 chặng dây chuyền</strong> — đầu ra của chặng trước là nguyên liệu của chặng sau:</div>
+        <div class="t12-why12-grid">
+          <div class="t12-why12-step"><strong>1. Chốt Phạm Vi → Vẽ Khung (Tab 01 → 02)</strong>Tab 01 cắt rõ tính năng MVP → Tab 02 mới chọn đúng 9 khối hạ tầng vừa khít, không thừa rác.</div>
+          <div class="t12-why12-step"><strong>2. Chốt Dữ Liệu 19 Bảng (Tab 03 → 05)</strong>Có kho Postgres ở Tab 02 → Tab 03 chia 5 Cụm → Tab 04–05 chốt tên cột, Index, ENUM để luồng chạy bám vào.</div>
+          <div class="t12-why12-step"><strong>3. Vẽ Luồng Chạy &amp; Tự Cứu (Tab 06 → 07)</strong>Ghép 9 khối + 10 bảng cho chạy sống (Upload 202) → khóa 5 trạng thái &amp; Cron cứu kẹt &gt;15p.</div>
+          <div class="t12-why12-step"><strong>4. Bọc Bảo Mật &amp; Offline (Tab 08 → 09)</strong>Khóa đăng nhập JWT/HMAC → dùng thẻ JWT đó vẽ rẽ nhánh IF/ELSE chống IDOR &amp; lưu SQLite khi mất 4G.</div>
+          <div class="t12-why12-step"><strong>5. Zoom AI, Đặt Máy Thật &amp; Gom Tổng (Tab 10 → 12)</strong>Giải bài toán 8GB VRAM (Tab 10) → đặt lên 2 máy VPS + VPN (Tab 11) → gom thành Master Map 12 Task (Tab 12)!</div>
+        </div>
+      </div>
+    `;
+    container.appendChild(why12);
 
     // 3. Render 5 Stages × 12 Tab Cards
     const flow = document.createElement("div");
@@ -238,13 +257,14 @@
           <div class="t12-step-badge ${s === "done" ? "done" : ""}">${s === "done" ? "✓" : tab.step}</div>
           <div class="t12-card-main">
             <div class="t12-card-top">
-              <span class="t12-tab-pill">Bước ${tab.step}/12 · ${esc(tab.tabCode)}</span>
+              <span class="t12-tab-pill">${esc(tab.tabCode)} / 12</span>
               ${isNext ? `<span class="rm-next-pill">👉 HỌC TIẾP</span>` : ""}
               <span class="t12-status-pill st-${s}">${statusBadgeText(s)}</span>
             </div>
             <h4 class="t12-card-title">${esc(tab.title)}</h4>
             <p class="t12-card-goal">${esc(tab.oneLineGoal)}</p>
-            <div class="t12-card-meta">
+            ${tab.chain ? `<div class="t12-card-chain"><strong>➡️ Hỗ trợ Tab sau:</strong> ${fmtPlain(tab.chain.feedsTo)}</div>` : ""}
+            <div class="t12-card-meta" style="margin-top:8px;">
               <span>🧱 ${(tab.foundations || []).length} kiến thức nền</span>
               <span>🔍 ${(tab.elements || []).length} cụm ô/mũi tên</span>
               <span>⚖️ ${(tab.tradeoffs || []).length} trade-off</span>
@@ -312,7 +332,7 @@
         const btn = document.createElement("button");
         btn.type = "button";
         btn.className = "sb-item" + (pid === activeTabPageId ? " active" : "");
-        btn.innerHTML = `<span>${statusEmoji(s)}</span><span><strong>${tab.step}. ${esc(tab.tabCode)}</strong> · ${esc(tab.title.split("—")[0].trim())}</span>`;
+        btn.innerHTML = `<span>${statusEmoji(s)}</span><span><strong>${esc(tab.tabCode)}</strong> · ${esc(tab.title.split("—")[0].trim())}</span>`;
         btn.addEventListener("click", () => {
           sb.classList.remove("is-mobile-open");
           location.hash = `#tab/${pid}`;
@@ -336,7 +356,6 @@
     activeTabPageId = tab.pageId;
 
     document.getElementById("viewMap").classList.add("hidden");
-    document.getElementById("viewLesson").classList.add("hidden");
     const view = document.getElementById("viewTabStudy");
     view.classList.remove("hidden");
 
@@ -397,6 +416,22 @@
       ? `<button type="button" id="t12OpenSqlBtn" class="btn-ref btn-ref-green">🗄️ Soi ${tab.sqlTables.length} Bảng SQL Liên Quan</button>`
       : "";
 
+    const chainHtml = tab.chain ? `
+      <div class="t12-chain-strip">
+        <div class="t12-chain-cell">
+          <div class="t12-chain-lbl c-cyan">⬅️ Nhận đầu vào từ Tab trước</div>
+          <div>${fmtPlain(tab.chain.fromTab)}</div>
+        </div>
+        <div class="t12-chain-cell">
+          <div class="t12-chain-lbl c-gold">🎯 Tại sao phải dựng riêng ${esc(tab.tabCode)}?</div>
+          <div>${fmtPlain(tab.chain.whyNeed)}</div>
+        </div>
+        <div class="t12-chain-cell">
+          <div class="t12-chain-lbl c-green">➡️ Hỗ trợ cho Tab tiếp theo</div>
+          <div>${fmtPlain(tab.chain.feedsTo)}</div>
+        </div>
+      </div>` : "";
+
     main.innerHTML = `
       <div class="lesson-top-nav">
         <div class="lesson-top-left">
@@ -411,9 +446,10 @@
       </div>
 
       <header class="lesson-hero">
-        <div class="l-breadcrumb">${esc(stage ? stage.code + " · " + stage.title : "")} · Bước ${tab.step} / ${TABS.length} · ${esc(tab.tabCode)}</div>
+        <div class="l-breadcrumb">${esc(stage ? stage.code + " · " + stage.title : "")} · ${esc(tab.tabCode)} / ${TABS.length}</div>
         <h2>${esc(tab.tabCode)}: ${esc(tab.title)}</h2>
         <div class="l-focus-box"><strong>🎯 Mục tiêu sau khi học xong trang này:</strong> ${fmtPlain(tab.oneLineGoal)}</div>
+        ${chainHtml}
         <div class="quick-drive-bar">
           <span class="quick-drive-label">📐 Mở song song bản vẽ thật rồi học từ Bước 1 → 4:</span>
           <a href="${driveUrl(tab.pageId)}" target="_blank" rel="noopener noreferrer" class="btn-ref btn-ref-drive">🌐 Mở Thẳng ${esc(tab.tabCode)} Trên Draw.io Drive ↗</a>

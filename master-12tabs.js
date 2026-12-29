@@ -1,3 +1,9 @@
+window.GDRIVE_DRAWIO_BASE = "https://app.diagrams.net/#G1-3HvZJdlGnU8xmN8QwV3MDZMwWJt5fn3";
+window.getGDriveTabUrl = function (pageId) {
+  const pid = pageId || "p06_story";
+  return `${window.GDRIVE_DRAWIO_BASE}#%7B%22pageId%22%3A%22${encodeURIComponent(pid)}%22%7D`;
+};
+
 // ============================================================================
 // TRUNG TÂM HỌC & GIẢI THÍCH 1-ĐỐI-1 TRỌN BỘ 12 TAB BẢN CHÍNH (v3.0.drawio)
 // Mọi kiến thức nền, từng ô, từng mũi tên đều khớp 100% chữ thật trên bản vẽ!
@@ -18,8 +24,9 @@ window.MASTER_12TABS = [
   {
     step: 1,
     pageId: "p06_story",
+    chain: {"fromTab": "Bắt đầu từ Bài toán thật của sinh viên (PRD — 90p ghi âm, hay rớt 4G, GPU 8GB ở nhà).", "whyNeed": "Không chốt rõ PHẠM VI (làm gì trước, cắt gì để sau) thì vẽ kiến trúc sẽ phình to vô hạn và code 6 tháng vẫn chưa chạy được.", "feedsTo": "Đưa danh sách tính năng MVP sang **Tab 02 (Architecture)** để chọn đúng 9 khối hạ tầng vừa khít nhu cầu."},
     stageId: "st1",
-    tabCode: "Tab 06",
+    tabCode: "Tab 01",
     title: "User Story Map — Hành Trình Sinh Viên & Cắt Phạm Vi MVP",
     oneLineGoal: "Giải thích được dự án phục vụ hành trình nào của sinh viên và TẠI SAO ta cắt ranh giới đỏ chỉ làm đúng MVP trước.",
     diagramType: "User Story Map (Bản đồ 2 chiều: Ngang = Hành trình thời gian · Dọc = Mức độ ưu tiên phát hành)",
@@ -39,7 +46,7 @@ window.MASTER_12TABS = [
       {
         term: "Release Cut (Đường cắt phát hành) & Scope Creep (Bệnh phình phạm vi)",
         plain: "Release Cut là vạch đỏ khóa cứng phạm vi; Scope Creep là căn bệnh đang code tính năng A lại nổi hứng vẽ thêm B, C, D khiến dự án không bao giờ xong.",
-        whyHere: "Trên Tab 06 có đường cắt đỏ đậm nằm giữa Slice 1 và Slice 2 để tự nhắc mình không đụng vào iOS, Slide PDF, Thi thử RAG, MoMo trước khi xong MVP."
+        whyHere: "Trên Tab 01 có đường cắt đỏ đậm nằm giữa Slice 1 và Slice 2 để tự nhắc mình không đụng vào iOS, Slide PDF, Thi thử RAG, MoMo trước khi xong MVP."
       },
       {
         term: "Android Foreground Service (Dịch vụ chạy nền ưu tiên)",
@@ -60,7 +67,7 @@ window.MASTER_12TABS = [
     elements: [
       {
         label: "Trục ngang 4 Cột: 1. Đầu kỳ → 2. Trong giảng đường (90p) → 3. Sau buổi học → 4. Học nhóm & Ôn thi",
-        whatWritten: "4 tiêu đề cột trên cùng của Tab 06.",
+        whatWritten: "4 tiêu đề cột trên cùng của Tab 01.",
         explain: "Đây là toàn bộ vòng đời học đại học của 1 sinh viên. Cột 1–3 giải quyết nhu cầu hằng tuần (MVP làm ngay); Cột 4 giải quyết nhu cầu lan truyền & cuối kỳ (để GĐ 2–4)."
       },
       {
@@ -94,7 +101,7 @@ window.MASTER_12TABS = [
     ],
     qaDrills: [
       {
-        q: "Chỉ lên Tab 06 và tóm tắt trong 30 giây: Em đang xây app gì và MVP bản đầu làm đúng những gì?",
+        q: "Chỉ lên Tab 01 và tóm tắt trong 30 giây: Em đang xây app gì và MVP bản đầu làm đúng những gì?",
         a: "App ghi âm bài giảng AI cho sinh viên. Bản MVP tập trung trọn 3 việc: (1) Đăng nhập & tạo môn kèm từ điển thuật ngữ; (2) Thu âm nền 90p tắt màn hình không đứt + rớt 4G tự lưu SQLite đẩy bù; (3) AI bóc băng Việt–Anh sinh 4 Tab học tập kèm chạm chữ tua loa chuẩn giây & tự cứu khi lỗi."
       },
       {
@@ -114,8 +121,9 @@ window.MASTER_12TABS = [
   {
     step: 2,
     pageId: "p01_arch",
+    chain: {"fromTab": "Nhận phạm vi tính năng MVP + rủi ro số 1 từ **Tab 01 (Story Map)**.", "whyNeed": "Vẽ góc nhìn TĨNH toàn hệ thống (9 khối & 4 Trục) để biết có những máy/kho nào tồn tại trước khi đi sâu vào từng bảng DB hay từng dòng luồng chạy.", "feedsTo": "Định sẵn kho PostgreSQL cho **Tab 03–05 (Database)** và 9 nhân vật cho **Tab 06–10 (Các luồng động & AI)**."},
     stageId: "st1",
-    tabCode: "Tab 01",
+    tabCode: "Tab 02",
     title: "Architecture — Kiến Trúc Tổng Thể 9 Khối & 4 Trục",
     oneLineGoal: "Giải thích trôi chảy vai trò từng khối trong 9 khối, từng mũi tên A1→A11 và TẠI SAO ta chọn Kiến trúc 4 Trục này.",
     diagramType: "C4 Container / System Architecture Diagram (3 Vùng dọc từ trái sang phải: Client/Biên → Xử lý/AI → Kho lưu trữ)",
@@ -130,12 +138,12 @@ window.MASTER_12TABS = [
       {
         term: "Reverse Proxy (Nginx) & Rate Limit",
         plain: "Nginx là 'bảo vệ cổng chung cư': nhận toàn bộ khách từ Internet, kiểm tra giấy tờ SSL, chặn ai bấm spam quá nhiều (Rate Limit theo IP), chặn file >100MB, rồi mới dẫn vào căn hộ FastAPI bên trong (:8000).",
-        whyHere: "Là Khối 3 trên Tab 01 — lá chắn đầu tiên giúp FastAPI không bị đánh sập trực tiếp."
+        whyHere: "Là Khối 3 trên Tab 02 — lá chắn đầu tiên giúp FastAPI không bị đánh sập trực tiếp."
       },
       {
         term: "Modular Monolith + Layered 3 Tầng (router → service → repo)",
         plain: "Modular Monolith = chạy chung 1 chương trình Backend duy nhất (đỡ tốn tiền & dễ debug hơn Microservices) nhưng bên trong chia ngăn module chặt chẽ (auth, subjects, recordings, system), mỗi bảng DB đúng 1 module làm chủ. Layered 3 tầng = chia mỗi module thành 3 lớp: router (tiếp khách HTTP), service (xử lý luật nghiệp vụ), repo (chạy SQL).",
-        whyHere: "Là Khối 4 trên Tab 01 — kiến trúc chuẩn thực tế cho app <5 request/giây, sau này muốn tách Microservices cũng cực dễ."
+        whyHere: "Là Khối 4 trên Tab 02 — kiến trúc chuẩn thực tế cho app <5 request/giây, sau này muốn tách Microservices cũng cực dễ."
       },
       {
         term: "Event-Driven nhẹ & Message Queue (Redis AOF: LPUSH / BRPOP)",
@@ -192,7 +200,7 @@ window.MASTER_12TABS = [
     ],
     qaDrills: [
       {
-        q: "Nhìn Tab 01, hệ thống của bạn dùng kiến trúc gì? Tại sao không dùng Microservices cho 'xịn'?",
+        q: "Nhìn Tab 02, hệ thống của bạn dùng kiến trúc gì? Tại sao không dùng Microservices cho 'xịn'?",
         a: "Dùng Kiến trúc 4 Trục: Modular Monolith + Layered 3 tầng cho Backend, Event-Driven nhẹ qua Redis Queue nối sang GPU Worker, trên 2 máy (VPS + PC GPU). Không dùng Microservices vì lưu lượng MVP nhỏ (<5 QPS) — tách nhiều service chỉ tốn RAM, tăng lỗi mạng và chậm tiến độ mà ranh giới module bên trong Modular Monolith đã đủ sạch để sau này tách nếu lớn."
       },
       {
@@ -212,8 +220,9 @@ window.MASTER_12TABS = [
   {
     step: 3,
     pageId: "p02_db_5c",
+    chain: {"fromTab": "Nhận Khối 8 (PostgreSQL) & ranh giới 4–5 module từ **Tab 02 (Architecture)**.", "whyNeed": "Nhìn toàn cảnh 19 bảng chia 5 cụm sở hữu và khóa luật xóa (`CASCADE` vs `RESTRICT` vs `SET NULL`) trước khi sa lầy vào chi tiết hàng trăm cột.", "feedsTo": "Làm bản đồ mẹ để phóng to chi tiết từng cột ở **Tab 04 (10 bảng MVP)** và **Tab 05 (9 bảng Mở rộng)**."},
     stageId: "st2",
-    tabCode: "Tab 02",
+    tabCode: "Tab 03",
     title: "DB Toàn Cảnh — Tư Duy Chia 5 Cụm & 19 Bảng",
     oneLineGoal: "Giải thích được TẠI SAO dự án có đúng 19 bảng chia 5 cụm, bảng nào là trái tim, và luật xóa dữ liệu CASCADE vs RESTRICT vs SET NULL.",
     diagramType: "Conceptual ERD / Clustered Domain Map (Bản đồ phân vùng 5 Cụm sở hữu dữ liệu)",
@@ -223,7 +232,7 @@ window.MASTER_12TABS = [
       {
         term: "Bảng (Table) · Dòng (Row) · Cột (Column) · Khóa chính (PK) · Khóa ngoại (FK)",
         plain: "Bảng giống 1 trang Excel (VD: `users`). Mỗi dòng là 1 sinh viên, mỗi cột là 1 thông tin (email, tên). PK là mã định danh duy nhất của dòng (`id`). FK là cột trỏ sang PK của bảng cha (VD: `subjects.user_id` trỏ sang `users.id`) để nối quan hệ.",
-        whyHere: "Mọi đường nối giữa 19 ô trên Tab 02 đều là quan hệ `PK ← FK`."
+        whyHere: "Mọi đường nối giữa 19 ô trên Tab 03 đều là quan hệ `PK ← FK`."
       },
       {
         term: "Quan hệ 1-1 · 1-N · N-N (Bảng trung gian)",
@@ -238,7 +247,7 @@ window.MASTER_12TABS = [
       {
         term: "ON DELETE CASCADE vs SET NULL vs RESTRICT",
         plain: "Khi xóa dòng ở bảng cha thì bảng con xử lý sao? `CASCADE` = xóa luôn con theo cha (xóa môn → xóa hết bài giảng của môn đó). `SET NULL` = giữ lại con nhưng xóa mối nối về rỗng (xóa câu transcript → trang slide vẫn còn, chỉ bỏ đánh dấu khớp). `RESTRICT` = CẤM XÓA cha nếu còn con (cấm xóa user nếu user đã có hóa đơn tiền bạc!).",
-        whyHere: "Quy tắc sống còn ngay trên Tab 02: **Học tập dùng CASCADE, Slide/Nguồn câu hỏi dùng SET NULL, Tiền bạc dùng RESTRICT**!"
+        whyHere: "Quy tắc sống còn ngay trên Tab 03: **Học tập dùng CASCADE, Slide/Nguồn câu hỏi dùng SET NULL, Tiền bạc dùng RESTRICT**!"
       },
       {
         term: "Soft Delete (`deactivated_at` — Xóa mềm)",
@@ -299,8 +308,9 @@ window.MASTER_12TABS = [
   {
     step: 4,
     pageId: "p02a_db_mvp",
+    chain: {"fromTab": "Phóng to Cụm 1 & Cụm 2 từ **Tab 03 (DB Toàn Cảnh 5 Cụm)**.", "whyNeed": "Chốt chính xác từng tên cột, kiểu dữ liệu (`uuid`, `decimal(10,3)`, `jsonb`, `updated_at`, `client_uuid`) và FK Index để khớp 100% file `001_schema.sql`.", "feedsTo": "Cung cấp đúng tên bảng/cột thật (`recordings.status`, `user_devices.push_token`, `ai_outputs`...) cho **Tab 06–10** viết luồng chạy không bị mơ hồ!"},
     stageId: "st2",
-    tabCode: "Tab 02a",
+    tabCode: "Tab 04",
     title: "DB Schema — Soi Chi Tiết Từng Cột Của 10 Bảng MVP",
     oneLineGoal: "Chỉ vào BẤT KỲ cột, kiểu dữ liệu hay dòng INDEX nào trong 10 bảng MVP đều giải thích được nó để làm gì và tại sao chọn kiểu đó.",
     diagramType: "Physical ERD (Sơ đồ vật lý chi tiết từng cột: PK, FK, UQ, NN, kiểu dữ liệu PostgreSQL & INDEX)",
@@ -330,7 +340,7 @@ window.MASTER_12TABS = [
       {
         term: "Index & FK Index (Chỉ mục tra cứu nhanh)",
         plain: "Giống mục lục cuối sách: không có Index thì Postgres phải lật từng trang từ đầu đến cuối bảng (Full Table Scan). ĐẶC BIỆT: PostgreSQL KHÔNG TỰ tạo Index cho cột Foreign Key!",
-        whyHere: "Vì vậy cuối file `001_schema.sql` và trên Tab 02a ta đánh Index tường minh cho mọi cột lọc (`user_id`, `subject_id`, `recording_id`, `(status, updated_at)`)."
+        whyHere: "Vì vậy cuối file `001_schema.sql` và trên Tab 04 ta đánh Index tường minh cho mọi cột lọc (`user_id`, `subject_id`, `recording_id`, `(status, updated_at)`)."
       },
       {
         term: "UNIQUE INDEX kép (Cấm trùng theo cặp cột)",
@@ -396,8 +406,9 @@ window.MASTER_12TABS = [
   {
     step: 5,
     pageId: "p02b_db_ext",
+    chain: {"fromTab": "Phóng to Cụm 3–5 + 8 kiểu ENUM từ **Tab 03 (DB Toàn Cảnh 5 Cụm)**.", "whyNeed": "Khóa sẵn thiết kế cho Slide PDF, Thi thử RAG & Thanh toán VIP ngay từ đầu để sau này nâng cấp không phải đập vỡ khóa ngoại của 10 bảng MVP.", "feedsTo": "Cung cấp bảng `orders` & `subscriptions` cho phần Thanh toán ở **Tab 08 (Auth & Webhook)** và 8 ENUM chuẩn cho toàn hệ thống."},
     stageId: "st2",
-    tabCode: "Tab 02b",
+    tabCode: "Tab 05",
     title: "DB Schema — 9 Bảng Mở Rộng (GĐ 2–4) & 8 Kiểu ENUM",
     oneLineGoal: "Hiểu rõ phần mở rộng tương lai (Slide, Thi thử, Tiền bạc VIP) và lý do khóa 8 kiểu ENUM ngay tầng Database.",
     diagramType: "Physical ERD (3 Cụm bảng mở rộng + Bảng liệt kê 8 PostgreSQL ENUM)",
@@ -473,8 +484,9 @@ window.MASTER_12TABS = [
   {
     step: 6,
     pageId: "p03a_seq_up",
+    chain: {"fromTab": "Ghép 9 khối ở **Tab 02** + 10 bảng MVP ở **Tab 04** cho chạy sống theo trục thời gian.", "whyNeed": "Tab 02 chỉ cho biết 'có những khối nào' chứ KHÔNG cho biết bước nào chạy trước/sau (PUT MinIO trước hay LPUSH Redis trước? Khi nào trả HTTP 202?).", "feedsTo": "Làm lộ rõ 5 trạng thái bài ghi âm & kịch bản lỗi cần khóa chặt ở **Tab 07 (State Machine & Cron)**."},
     stageId: "st3",
-    tabCode: "Tab 03a",
+    tabCode: "Tab 06",
     title: "Sequence — Luồng Upload HTTP 202, Xử Lý AI & Tua Loa",
     oneLineGoal: "Đọc thông suốt cả 12 mũi tên đánh số từ `1.` tới `12.` — giải thích rõ vì sao Upload trả về dưới 1 giây, nhánh ALT lỗi xử lý sao, và tua loa hoạt động thế nào.",
     diagramType: "Sequence Diagram (5 cột dọc = 5 nhân vật · Trục thời gian chạy từ TRÊN xuống DƯỚI · Có khung rẽ nhánh ALT Thành công / Lỗi)",
@@ -484,12 +496,12 @@ window.MASTER_12TABS = [
       {
         term: "Đồng bộ (Synchronous) vs Bất đồng bộ (Asynchronous) & `HTTP 202 Accepted`",
         plain: "Đồng bộ = đứng chờ làm xong mới về (VD: chờ AI 8 phút → đứt mạng). Bất đồng bộ = gửi đồ nhận số thứ tự (`HTTP 202` = 'Tôi đã nhận đơn, đang xếp hàng làm ngầm') rồi đi về luôn trong `<1s`!",
-        whyHere: "Cắt đôi Tab 03a: Bước 1–5 là Pha nhận đơn `<1s`; Bước 6–9 là Pha xử lý ngầm trên GPU."
+        whyHere: "Cắt đôi Tab 06: Bước 1–5 là Pha nhận đơn `<1s`; Bước 6–9 là Pha xử lý ngầm trên GPU."
       },
       {
         term: "Multipart Upload & Bearer JWT",
         plain: "Multipart là chuẩn HTTP gửi kèm file nhị phân (`.m4a`) cùng dữ liệu chữ (`subject_id`) trong 1 request. `Bearer JWT` đặt trong Header `Authorization` để server biết chính xác ai đang gửi.",
-        whyHere: "Là Mũi tên `1.` ngay đầu Tab 03a."
+        whyHere: "Là Mũi tên `1.` ngay đầu Tab 06."
       },
       {
         term: "`LPUSH` và `BRPOP` trong Redis Queue (Hàng đợi FIFO)",
@@ -504,7 +516,7 @@ window.MASTER_12TABS = [
       {
         term: "Presigned URL (hạn 60 phút) & HTTP Range (Tua loa tức thì)",
         plain: "Kho MinIO khóa kín không mở public. Khi chính chủ xem bài, Backend ký 1 link tạm sống 60 phút (Presigned URL). Khi sinh viên chạm vào chữ phút 45, App gửi yêu cầu `HTTP Range: bytes=...` tải đúng vài trăm KB âm thanh quanh phút 45 phát ngay lập tức!",
-        whyHere: "Là Mũi tên `11.` và `12.` ở cuối Tab 03a — bí quyết để chạm chữ tua loa không cần đợi tải hết file 90 phút."
+        whyHere: "Là Mũi tên `11.` và `12.` ở cuối Tab 06 — bí quyết để chạm chữ tua loa không cần đợi tải hết file 90 phút."
       }
     ],
     elements: [
@@ -545,7 +557,7 @@ window.MASTER_12TABS = [
     ],
     qaDrills: [
       {
-        q: "Nhìn mũi tên 2 và 3 trên Tab 03a: Nếu mình đẩy vé vào Redis (bước 3) trước rồi mới upload file lên MinIO (bước 2) thì chuyện gì xảy ra?",
+        q: "Nhìn mũi tên 2 và 3 trên Tab 06: Nếu mình đẩy vé vào Redis (bước 3) trước rồi mới upload file lên MinIO (bước 2) thì chuyện gì xảy ra?",
         a: "Sẽ dính Race Condition! Vì GPU Worker đang chờ `BRPOP` sẽ bốc vé ngay trong vài mili-giây trong khi file âm thanh chưa upload xong lên MinIO → Worker tải file bị lỗi `404` hoặc file cụt!"
       },
       {
@@ -565,8 +577,9 @@ window.MASTER_12TABS = [
   {
     step: 7,
     pageId: "p04_state",
+    chain: {"fromTab": "Lấy đúng vòng đời cột `recordings.status` từ **Tab 06 (Sequence Upload & AI)**.", "whyNeed": "Sequence chỉ vẽ được 1 lượt chạy xuôi; cần riêng State Machine để khóa cứng mọi đường chuyển trạng thái hợp lệ và xử lý ca chết nguồn đột ngột (`kill -9`).", "feedsTo": "Định nghĩa quy tắc cho `ghiam_scheduler` (Cron 5p cứu kẹt >15p) ở **Tab 11 (Deployment)** và nút `/retry` khi code Task 07–08."},
     stageId: "st3",
-    tabCode: "Tab 04",
+    tabCode: "Tab 07",
     title: "State Machine — Vòng Đời 5 Trạng Thái & Tự Cứu Hộ",
     oneLineGoal: "Giải thích mạch lạc hành trình bài giảng từ Offline trên máy → 5 trạng thái Postgres (`uploading → queued → processing → done / failed`) → Cron cứu hộ `>15p` & nút `[Thử lại]`.",
     diagramType: "State Machine Diagram (3 Vùng: Local Điện thoại · 5 Trạng thái DB Server · Vòng Tự Cứu Hộ & Thử Lại)",
@@ -581,7 +594,7 @@ window.MASTER_12TABS = [
       {
         term: "SQLite `pending_uploads` (Hàng chờ cục bộ trên điện thoại)",
         plain: "1 bảng nhỏ nằm ngay trong bộ nhớ điện thoại chứa danh sách các file `.m4a` chưa gửi được lên server do mất mạng, kèm giờ thu gốc `recorded_at`.",
-        whyHere: "Là ô số 2 bên trái Tab 04 — đảm bảo giảng đường mất sóng 4G không bao giờ mất bài."
+        whyHere: "Là ô số 2 bên trái Tab 07 — đảm bảo giảng đường mất sóng 4G không bao giờ mất bài."
       },
       {
         term: "Lỗi mềm (`try/except`) vs Lỗi cứng (`kill -9` / Cúp điện đột ngột)",
@@ -591,12 +604,12 @@ window.MASTER_12TABS = [
       {
         term: "Cronjob (`APScheduler` 5p/lần) & Mốc Timeout `> 15 phút`",
         plain: "Cronjob là lịch chạy tự động định kỳ trên VPS 24/7. Cứ 5 phút quét Postgres 1 lần tìm những bài đang ở `processing` quá 15 phút (tính theo `updated_at`) → kết luận máy GPU đã chết giữa chừng → ép về `failed`.",
-        whyHere: "Là hộp vàng phía dưới Tab 04 — bảo hiểm sống còn chống tình trạng App quay vòng mãi mãi."
+        whyHere: "Là hộp vàng phía dưới Tab 07 — bảo hiểm sống còn chống tình trạng App quay vòng mãi mãi."
       },
       {
         term: "Nút `[Thử lại]` (`POST /recordings/{id}/retry`) không cần upload lại",
         plain: "Vì file âm thanh gốc vẫn nằm nguyên vẹn trên MinIO kể cả khi AI lỗi, nút Thử lại chỉ đổi `failed → queued` và thả lại vé JSON vào Redis!",
-        whyHere: "Là hộp xanh góc dưới trái Tab 04 — cực kỳ tiện cho sinh viên khi bấm sửa lỗi."
+        whyHere: "Là hộp xanh góc dưới trái Tab 07 — cực kỳ tiện cho sinh viên khi bấm sửa lỗi."
       }
     ],
     elements: [
@@ -647,10 +660,11 @@ window.MASTER_12TABS = [
   {
     step: 8,
     pageId: "p03b_seq_auth",
+    chain: {"fromTab": "Lấy bảng `users`, `user_devices` (**Tab 04**) và `orders`, `subscriptions` (**Tab 05**).", "whyNeed": "Tách riêng luồng Bảo mật & Tiền bạc khỏi luồng Upload (Tab 06) để soi kỹ từng chốt chặn sống còn: `Argon2id`, `JWT`, `ON CONFLICT`, `HMAC-SHA256`, `WHERE status='pending'`.", "feedsTo": "Cấp thẻ `Bearer JWT` làm chìa khóa đầu vào cho luồng kiểm tra quyền sở hữu IDOR ở **Tab 09 (Flowchart)**."},
     stageId: "st4",
-    tabCode: "Tab 03b",
+    tabCode: "Tab 08",
     title: "Sequence — Đăng Nhập Argon2/JWT (MVP) & Đối Soát Tiền HMAC (GĐ 4)",
-    oneLineGoal: "Giải thích trọn vẹn 13 mũi tên trên Tab 03b: nửa trên bảo vệ đăng nhập & thiết bị (làm ngay Task 02), nửa dưới chống hacker giả mạo thanh toán VIP (GĐ 4).",
+    oneLineGoal: "Giải thích trọn vẹn 13 mũi tên trên Tab 08: nửa trên bảo vệ đăng nhập & thiết bị (làm ngay Task 02), nửa dưới chống hacker giả mạo thanh toán VIP (GĐ 4).",
     diagramType: "Sequence Diagram 2 Phần (Phần A: Auth + FCM Device [MVP] · Phần B: Tạo đơn + Webhook HMAC-SHA256 [GĐ 4])",
     howToRead: "Đọc **Nửa Trên (Mũi tên 1 → 5 · Phần A)** — đây là thứ bạn code ngay ở **Task 02**! Sau đó đọc **Nửa Dưới (Mũi tên 6 → 13 · Phần B + Khung ALT)** để hiểu cách các app thanh toán thật chống hack tiền ở GĐ 4.",
     sqlTables: ["users", "user_devices", "orders", "subscriptions"],
@@ -734,8 +748,9 @@ window.MASTER_12TABS = [
   {
     step: 9,
     pageId: "p07_flow",
+    chain: {"fromTab": "Nhận rủi ro mất 4G từ **Tab 01** và thẻ `Bearer JWT` từ **Tab 08**.", "whyNeed": "Các luồng trước đi theo tuyến tính; 2 bài toán Offline SQLite (Backoff 10s/30s/2p) và Chống IDOR / Zero Raw Audio có nhiều nhánh `IF/ELSE` phải vẽ Flowchart mới thấy hết đường rẽ!", "feedsTo": "Làm bản vẽ logic trực tiếp để code Backend chống IDOR (Task 03–04) và App Mobile Offline SQLite (Task 10)."},
     stageId: "st4",
-    tabCode: "Tab 07",
+    tabCode: "Tab 09",
     title: "Flowchart — 2 Thuật Toán Rẽ Nhánh: Offline 4G & Chống Xem Trộm IDOR",
     oneLineGoal: "Giải thích rành mạch từng hình thoi `IF / ELSE` trên cả 2 luồng: Bên trái cứu file khi rớt Wi-Fi/4G, Bên phải khóa chặt lỗ hổng IDOR và bảo vệ bản quyền giọng thầy.",
     diagramType: "Flowchart Diagram (2 Luồng song song với các hình thoi câu hỏi Đúng/Sai `IF / ELSE`)",
@@ -801,7 +816,7 @@ window.MASTER_12TABS = [
     ],
     qaDrills: [
       {
-        q: "Nhìn Luồng A trên Tab 07: Tại sao ở ô 'Giữ nguyên file & Chờ thử lại' mình lại ghi giãn dần `10s, 30s, 2p` thay vì thử lại mỗi 1 giây?",
+        q: "Nhìn Luồng A trên Tab 09: Tại sao ở ô 'Giữ nguyên file & Chờ thử lại' mình lại ghi giãn dần `10s, 30s, 2p` thay vì thử lại mỗi 1 giây?",
         a: "Đó là kỹ thuật Exponential Backoff! Khi server đang quá tải hoặc 4G đang chập chờn, 100 điện thoại cùng thử lại mỗi 1 giây sẽ tạo cơn bão request (Retry Storm) làm sập hẳn VPS và hao pin máy."
       },
       {
@@ -821,10 +836,11 @@ window.MASTER_12TABS = [
   {
     step: 10,
     pageId: "p05_dflow",
+    chain: {"fromTab": "Phóng to cận cảnh **Khối 6 (GPU Worker)** từ **Tab 02** & Bước 7 của **Tab 06**.", "whyNeed": "Rủi ro kỹ thuật lớn nhất phía AI là tràn 8GB VRAM (`CUDA OOM`) và lệch mốc giây tua loa — cần riêng 1 bản đồ Data Flow mổ kỹ 4 Trạm AI & cơ chế xả VRAM bằng `subprocess`.", "feedsTo": "Chốt chính xác yêu cầu phần cứng GPU 8GB + ổ `/tmp` để đặt lên Zone 3 ở **Tab 11 (Deployment)** và code `worker/` (Task 05–06)."},
     stageId: "st5",
-    tabCode: "Tab 05",
+    tabCode: "Tab 10",
     title: "Data Flow — Dây Chuyền 4 Trạm AI & Kỷ Luật Xả 8GB VRAM",
-    oneLineGoal: "Giải thích từng con số cực kỳ cụ thể trên Tab 05 (`VAD >500ms`, `cụm ≤20s`, `Offset Map`, `subprocess xả 2GB`, `Qwen 5.7GB temp=0.1`, `khúc ≤15p`, `3 mức A/B,C`, `Pydantic`)!",
+    oneLineGoal: "Giải thích từng con số cực kỳ cụ thể trên Tab 10 (`VAD >500ms`, `cụm ≤20s`, `Offset Map`, `subprocess xả 2GB`, `Qwen 5.7GB temp=0.1`, `khúc ≤15p`, `3 mức A/B,C`, `Pydantic`)!",
     diagramType: "Data Flow / 3-Tier AI Pipeline (3 Tầng ngang: Điều phối VRAM · 4 Trạm AI chính · Dữ liệu sạch ghi DB × 5 Bước dọc)",
     howToRead: "Đọc từ **TRÁI sang PHẢI qua 5 Bước (`BƯỚC 01 → BƯỚC 05`)**: xem dữ liệu biến hóa từ **file `.m4a` 15MB** → cụm `≤20s` → chữ thô → câu sạch → khúc `≤15p` → JSON thô → kiểm duyệt Pydantic → ghi ACID 4 bảng DB. Nhìn **Tầng 1 (phía trên)** để hiểu cách ép vừa khít 8GB VRAM!",
     sqlTables: ["subject_keywords", "transcript_lines", "ai_outputs", "recording_questions", "flagged_segments"],
@@ -832,7 +848,7 @@ window.MASTER_12TABS = [
       {
         term: "VRAM (Bộ nhớ Card đồ họa GPU) & Lỗi `CUDA OOM` (Out of Memory)",
         plain: "Model AI chạy nhanh phải nạp toàn bộ trọng số vào VRAM của card màn hình (máy nhà bạn có đúng **8GB VRAM**). Nếu tổng các model nạp cùng lúc vượt quá 8GB → chương trình sập ngay với lỗi `CUDA Out of Memory`!",
-        whyHere: "Toàn bộ thiết kế của Tab 05 sinh ra để đảm bảo đỉnh VRAM không bao giờ vượt 8GB (chỉ ~5.7GB max)."
+        whyHere: "Toàn bộ thiết kế của Tab 10 sinh ra để đảm bảo đỉnh VRAM không bao giờ vượt 8GB (chỉ ~5.7GB max)."
       },
       {
         term: "Quantization (`int8`, `4-bit` — Lượng tử hóa nén model)",
@@ -920,8 +936,9 @@ window.MASTER_12TABS = [
   {
     step: 11,
     pageId: "p08_deploy",
+    chain: {"fromTab": "Gom trọn 9 khối (**Tab 02**), 19 bảng (**Tab 04–05**), Cron (**Tab 07**) và 4 Trạm AI (**Tab 10**) để đặt lên máy thật.", "whyNeed": "Biết phần mềm chạy thế nào vẫn chưa đủ để ra mạng 4G — cần Deployment để chốt đặt 6 container nào lên VPS (mạng kín `:443`), gắn Volume nào và nối hầm WireGuard VPN về PC GPU nhà!", "feedsTo": "Là bản đồ thi công trực tiếp cho `docker-compose.yml` (Task 01) và Deploy Production + WireGuard VPN (Task 12)."},
     stageId: "st5",
-    tabCode: "Tab 08",
+    tabCode: "Tab 11",
     title: "Deployment — 2 Máy (VPS Docker Kín + PC GPU WireGuard VPN)",
     oneLineGoal: "Giải thích tường tận 3 Zone hạ tầng, từng Container trong 6 Container VPS, từng số cổng (`:443`, `:8000`, `:5432`, `:6379`, `:9000`, `UDP :51820`) và cách chạy AI ~0đ an toàn tuyệt đối.",
     diagramType: "Deployment / Infrastructure Topology (3 Zone vật lý: Internet · Cloud VPS Ubuntu Docker Compose · PC GPU Nhà qua WireGuard VPN)",
@@ -941,7 +958,7 @@ window.MASTER_12TABS = [
       {
         term: "Mạng Docker Nội Bộ Kín (`Internal Network`) vs Mở cổng ra Internet (`0.0.0.0`)",
         plain: "Các container trong cùng mạng nội bộ Docker gọi nhau bằng tên (`ghiam_postgres:5432`, `ghiam_redis:6379`) mà KHÔNG mở cổng ra ngoài Internet → hacker quét IP VPS chỉ thấy đúng cổng `80/443` của Nginx!",
-        whyHere: "Luật an toàn quan trọng nhất trên Tab 08: CẤM mở `:5432`, `:6379`, `:9000`, `:8000` ra Internet."
+        whyHere: "Luật an toàn quan trọng nhất trên Tab 11: CẤM mở `:5432`, `:6379`, `:9000`, `:8000` ra Internet."
       },
       {
         term: "SSL Let's Encrypt · Uvicorn · `pg_dump` · Redis `--appendonly yes`",
@@ -1012,18 +1029,19 @@ window.MASTER_12TABS = [
   {
     step: 12,
     pageId: "p00_master",
+    chain: {"fromTab": "Tổng hợp trọn vẹn **Tab 01 → Tab 11** vào duy nhất 1 trang bản đồ 4 Tầng.", "whyNeed": "Là 'Mục lục sống' để nhìn 10 giây thấy toàn cảnh dự án, thuyết trình mạch lạc trước giảng viên/nhà tuyển dụng và đối chiếu 1-1 sang 12 Task Code!", "feedsTo": "Bàn giao trực tiếp sang quy trình code **12 Task MVP (`BE → AI → FE → DEPLOY`)** — xong Task nào tô viền liền khối đó!"},
     stageId: "st5",
-    tabCode: "Tab 00",
+    tabCode: "Tab 12",
     title: "Master Map — Ghép Trọn 12 Tab & Ánh Xạ Sang 12 Task Code Thật",
-    oneLineGoal: "Tự tin thuyết trình trọn bộ dự án App Ghi Âm AI trong 3 phút chỉ bằng 1 cái nhìn lên Tab 00, nối mượt từ Nghiệp vụ → Kiến trúc → DB/Hạ tầng → 12 Task Code!",
+    oneLineGoal: "Tự tin thuyết trình trọn bộ dự án App Ghi Âm AI trong 3 phút chỉ bằng 1 cái nhìn lên Tab 12, nối mượt từ Nghiệp vụ → Kiến trúc → DB/Hạ tầng → 12 Task Code!",
     diagramType: "Architecture Master Index (Bản đồ 4 Tầng từ trên xuống dưới liên kết 100% 11 Tab còn lại sang thư mục Code)",
     howToRead: "Đọc từ **TRÊN xuống DƯỚI qua 4 TẦNG**: **Tầng 1 (WHY & WHAT — Nghiệp vụ)** → **Tầng 2 (HOW IT WORKS — Kiến trúc & Luồng động)** → **Tầng 3 (DATA & INFRA — 19 Bảng & 2 Máy)** → **Tầng 4 (CODE THẬT `/home/khang/APP-GHI-AM` — 12 Task `BE → AI → FE → DEPLOY`)**.",
     sqlTables: ["users", "subjects", "recordings", "ai_outputs", "orders"],
     foundations: [
       {
         term: "4 Góc Nhìn Chuẩn Của Một Bộ System Design Chuyên Nghiệp",
-        plain: "Không thể vẽ mọi thứ vào 1 bức tranh duy nhất vì sẽ rối mù! Kỹ sư chuyên nghiệp tách thành 4 góc nhìn bổ trợ nhau: **(1) Nghiệp vụ & Phạm vi** (Tab 06, 07) · **(2) Kiến trúc tĩnh** (Tab 01) · **(3) Hành vi động theo thời gian** (Tab 03a, 03b, 04, 05) · **(4) Dữ liệu & Hạ tầng triển khai** (Tab 02/02a/02b, 08).",
-        whyHere: "Chính là 4 Tầng trên Tab 00 Master Map!"
+        plain: "Không thể vẽ mọi thứ vào 1 bức tranh duy nhất vì sẽ rối mù! Kỹ sư chuyên nghiệp tách thành 4 góc nhìn bổ trợ nhau: **(1) Nghiệp vụ & Phạm vi** (Tab 01, 07) · **(2) Kiến trúc tĩnh** (Tab 02) · **(3) Hành vi động theo thời gian** (Tab 06, 03b, 04, 05) · **(4) Dữ liệu & Hạ tầng triển khai** (Tab 03/02a/02b, 08).",
+        whyHere: "Chính là 4 Tầng trên Tab 12 Master Map!"
       },
       {
         term: "Sơ Đồ Sống (Living Architecture: Viền nét đứt → Viền liền)",
@@ -1033,17 +1051,17 @@ window.MASTER_12TABS = [
     ],
     elements: [
       {
-        label: "Tầng 1 · Nghiệp vụ & Phạm vi (PRD → Tab 06 Story Map → Tab 07 Flowchart)",
-        whatWritten: "Chốt bài toán SV, SLA ≤10p, cắt MVP (Tab 06) và 2 luật rẽ nhánh Offline SQLite + IDOR/Zero Raw Audio (Tab 07).",
+        label: "Tầng 1 · Nghiệp vụ & Phạm vi (PRD → Tab 01 Story Map → Tab 09 Flowchart)",
+        whatWritten: "Chốt bài toán SV, SLA ≤10p, cắt MVP (Tab 01) và 2 luật rẽ nhánh Offline SQLite + IDOR/Zero Raw Audio (Tab 09).",
         explain: "Trả lời câu hỏi **TẠI SAO làm app này & LÀM ĐÚNG CÁI GÌ trước?**"
       },
       {
-        label: "Tầng 2 · Kiến trúc & Luồng Động (Tab 01 → Tab 03a/03b → Tab 04 → Tab 05)",
-        whatWritten: "9 khối tổng thể (Tab 01) zoom ra: Upload HTTP 202 (03a), Auth JWT & HMAC (03b), Vòng đời 5 trạng thái & Cron (04), 4 Trạm AI 8GB VRAM (05).",
+        label: "Tầng 2 · Kiến trúc & Luồng Động (Tab 02 → Tab 06/03b → Tab 07 → Tab 10)",
+        whatWritten: "9 khối tổng thể (Tab 02) zoom ra: Upload HTTP 202 (03a), Auth JWT & HMAC (03b), Vòng đời 5 trạng thái & Cron (04), 4 Trạm AI 8GB VRAM (05).",
         explain: "Trả lời câu hỏi **HỆ THỐNG CHẠY NHƯ THẾ NÀO & GẶP LỖI CỨU RA SAO?**"
       },
       {
-        label: "Tầng 3 · Dữ Liệu & Triển Khai (Tab 02/02a/02b → Tab 08 Deployment)",
+        label: "Tầng 3 · Dữ Liệu & Triển Khai (Tab 03/02a/02b → Tab 11 Deployment)",
         whatWritten: "5 Cụm 19 Bảng SQL-First (10 MVP + 9 Mở rộng) & Mô hình 2 máy Cloud VPS + PC GPU WireGuard VPN.",
         explain: "Trả lời câu hỏi **LƯU DỮ LIỆU Ở ĐÂU & CHẠY TRÊN MÁY NÀO?**"
       },
@@ -1054,20 +1072,20 @@ window.MASTER_12TABS = [
       }
     ],
     tradeoffs: [
-      { pick: "Dùng 1 Tab 00 Master Map nối 11 Tab chi tiết thẳng xuống 12 Task Code", skip: "Vẽ 1 sơ đồ khổng lồ nhồi cả 19 bảng + 4 trạm AI + VPN vào chung 1 trang", why: "Tách 12 góc nhìn vừa dễ đọc, dễ bảo vệ trước giảng viên/nhà tuyển dụng, vừa zoom thẳng vào đúng Tab cần xem lúc code từng Task!" }
+      { pick: "Dùng 1 Tab 12 Master Map nối 11 Tab chi tiết thẳng xuống 12 Task Code", skip: "Vẽ 1 sơ đồ khổng lồ nhồi cả 19 bảng + 4 trạm AI + VPN vào chung 1 trang", why: "Tách 12 góc nhìn vừa dễ đọc, dễ bảo vệ trước giảng viên/nhà tuyển dụng, vừa zoom thẳng vào đúng Tab cần xem lúc code từng Task!" }
     ],
     ifMissing: [
-      "Thiếu Tab 00 Master Map → người lạ (hoặc chính mình 2 tuần sau) mở file 12 Tab sẽ không biết bắt đầu đọc từ Tab nào trước.",
+      "Thiếu Tab 12 Master Map → người lạ (hoặc chính mình 2 tuần sau) mở file 12 Tab sẽ không biết bắt đầu đọc từ Tab nào trước.",
       "Không đối chiếu Tầng 4 với code thật → bản vẽ và code bị lệch nhau dần theo thời gian."
     ],
     qaDrills: [
       {
-        q: "Thử thách tốt nghiệp: Nhìn vào Tab 00 Master Map và thuyết trình toàn bộ System Design của App Ghi Âm AI trong 2–3 phút theo đúng 4 Tầng!",
-        a: "(1) Bài toán & MVP: Giúp SV thu âm nền 90p (rớt 4G lưu SQLite) → AI sinh 4 Tab chạm chữ tua loa (Tab 06, 07). (2) Kiến trúc 4 Trục: Modular Monolith FastAPI + Redis Queue HTTP 202 + GPU Worker 4 Trạm xả 2GB VRAM qua subprocess + Cron VPS cứu kẹt >15p (Tab 01, 03a, 03b, 04, 05). (3) Dữ liệu & Hạ tầng: 19 bảng 5 cụm (CASCADE học tập, RESTRICT tiền bạc) chạy trên 2 máy Cloud VPS (6 container nội bộ kín) + PC GPU nhà qua WireGuard VPN với chi phí AI ~0đ (Tab 02, 08). (4) Thi công gọn 12 Task `BE → AI → FE → DEPLOY`!"
+        q: "Thử thách tốt nghiệp: Nhìn vào Tab 12 Master Map và thuyết trình toàn bộ System Design của App Ghi Âm AI trong 2–3 phút theo đúng 4 Tầng!",
+        a: "(1) Bài toán & MVP: Giúp SV thu âm nền 90p (rớt 4G lưu SQLite) → AI sinh 4 Tab chạm chữ tua loa (Tab 01, 07). (2) Kiến trúc 4 Trục: Modular Monolith FastAPI + Redis Queue HTTP 202 + GPU Worker 4 Trạm xả 2GB VRAM qua subprocess + Cron VPS cứu kẹt >15p (Tab 02, 03a, 03b, 04, 05). (3) Dữ liệu & Hạ tầng: 19 bảng 5 cụm (CASCADE học tập, RESTRICT tiền bạc) chạy trên 2 máy Cloud VPS (6 container nội bộ kín) + PC GPU nhà qua WireGuard VPN với chi phí AI ~0đ (Tab 03, 08). (4) Thi công gọn 12 Task `BE → AI → FE → DEPLOY`!"
       },
       {
         q: "Sắp bước vào Ngày 1 (`Task 01 → 04`), bạn cần mở đúng những Tab nào để đối chiếu khi code?",
-        a: "`Task 01`: Tab 08 (Docker 3 kho) + Tab 02a (19 bảng SQL); `Task 02`: Tab 03b Phần A (Auth Argon2/JWT + `/devices`); `Task 03`: Tab 02a (`subjects`) + Tab 07 Luồng B (IDOR); `Task 04`: Tab 03a bước 1–5 (Upload `HTTP 202` + MinIO + Redis `LPUSH`) + Tab 04 (`uploading → queued`)!"
+        a: "`Task 01`: Tab 11 (Docker 3 kho) + Tab 04 (19 bảng SQL); `Task 02`: Tab 08 Phần A (Auth Argon2/JWT + `/devices`); `Task 03`: Tab 04 (`subjects`) + Tab 09 Luồng B (IDOR); `Task 04`: Tab 06 bước 1–5 (Upload `HTTP 202` + MinIO + Redis `LPUSH`) + Tab 07 (`uploading → queued`)!"
       }
     ]
   }

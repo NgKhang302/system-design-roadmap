@@ -3,51 +3,46 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>System Design &amp; Database — Học &amp; Giải Thích Trọn 12 Tab Bản Chính</title>
-  <link rel="stylesheet" href="styles.css?v=20261229v10" />
+  <title>App Ghi Âm AI — Học &amp; Giải Thích Trọn 12 Tab System Design (01 → 12)</title>
+  <link rel="stylesheet" href="styles.css?v=20261229v11" />
 </head>
 <body>
   <header class="topbar">
     <div class="topbar-inner">
-      <div class="brand" id="goHomeBtn" role="button" tabindex="0" aria-label="Về trang chủ Lộ trình">
+      <div class="brand" id="goHomeBtn" role="button" tabindex="0" aria-label="Về trang chủ 12 Tab">
         <span class="brand-logo" aria-hidden="true">🏗️</span>
         <div>
-          <h1>System Design &amp; Database</h1>
-          <p>Học &amp; Giải Thích 1-Đối-1 Trọn Bộ 12 Tab Draw.io</p>
+          <h1>System Design — 12 Tab Chuẩn Quy Trình</h1>
+          <p>Học thẳng theo đúng thứ tự thiết kế &amp; build thật: Tab 01 → Tab 12</p>
         </div>
       </div>
 
       <div class="topbar-actions">
-        <div class="pill-tabs" id="levelTabs" role="tablist" aria-label="Chọn chế độ học">
-          <button class="pill-tab active" data-tab="tabs12" role="tab" aria-selected="true">🗺️ 12 Tab Bản Chính</button>
-          <button class="pill-tab" data-tab="core" role="tab" aria-selected="false">📚 Giáo Trình Nền</button>
-          <button class="pill-tab" data-tab="scale" role="tab" aria-selected="false">🚀 Cấp 2: Scale</button>
-        </div>
-        <button id="openRefsBtn" class="btn-ghost btn-ghost-accent" title="Mở trực tiếp Bản Giảng Draw.io (8 Tab) &amp; Bản Chốt (12 Tab)">🎨 Bản Giảng Draw.io</button>
-        <button id="openDictBtn" class="btn-ghost btn-ghost-dict" title="Tra cứu nhanh 90+ thuật ngữ &amp; tên công nghệ IT bằng tiếng Việt đời thường">📖 Từ Điển IT</button>
+        <button id="openReportBtn" class="btn-ghost btn-ghost-accent" type="button" title="Mở trực tiếp 12 Tab Draw.io ngay trên web">📋 Xem 12 Tab Draw.io</button>
+        <button id="openSqlBtn" class="btn-ghost" type="button" title="Tra nhanh 5 Cụm · 19 Bảng SQL thật">🗄️ 19 Bảng SQL</button>
+        <button id="openDictBtn" class="btn-ghost btn-ghost-dict" type="button" title="Tra cứu nhanh 135 thuật ngữ IT bằng tiếng Việt đời thường">📖 Từ Điển IT</button>
         <div class="backup-group">
-          <button id="exportBtn" class="btn-ghost btn-icon" title="Sao lưu tiến độ &amp; ghi chú ra file JSON">💾 Sao lưu</button>
-          <button id="importBtn" class="btn-ghost btn-icon" title="Nạp lại file sao lưu JSON">📂 Nạp</button>
+          <button id="exportBtn" class="btn-ghost btn-icon" type="button" title="Sao lưu tiến độ &amp; ghi chú ra file JSON">💾 Sao lưu</button>
+          <button id="importBtn" class="btn-ghost btn-icon" type="button" title="Nạp lại file sao lưu JSON">📂 Nạp</button>
         </div>
         <input id="importFile" type="file" accept="application/json" hidden />
       </div>
     </div>
   </header>
 
-  <!-- VIEW 1: CLEAN TOP-TO-BOTTOM STUDY ROADMAP -->
+  <!-- VIEW 1: 12-TAB MASTER MAP (TAB 01 -> TAB 12) -->
   <main id="viewMap" class="view-map">
-    <!-- Single streamlined command bar (no redundant banners) -->
     <section class="study-cmd-bar">
       <div class="cmd-row-top">
         <div class="cmd-cta-group">
-          <button id="resumeLearnBtn" class="btn-resume" title="Nhảy thẳng vào bài đang học dở hoặc bài kế tiếp chưa xong">▶️ Bắt đầu học</button>
+          <button id="resumeLearnBtn" class="btn-resume" type="button" title="Nhảy thẳng vào Tab đang học dở hoặc Tab kế tiếp">▶️ Bắt đầu Tab 01</button>
           <div class="cmd-progress-meta">
             <div class="p-stats">
-              <span>✅ Đạt: <strong id="statDone">0</strong>/<span id="statTotal">0</span></span>
+              <span>✅ Đã làm chủ: <strong id="statDone">0</strong>/<span id="statTotal">12</span> Tab</span>
               <span>🟡 Đang học: <strong id="statDoing">0</strong></span>
               <span>📝 Ghi chú: <strong id="statNotes">0</strong></span>
             </div>
-            <div class="p-track" title="Tiến độ hoàn thành">
+            <div class="p-track" title="Tiến độ làm chủ 12 Tab">
               <div id="pFill" class="p-fill"></div>
             </div>
           </div>
@@ -55,211 +50,35 @@
 
         <div class="cmd-controls">
           <div class="search-wrap">
-            <input id="searchInput" class="search-box" type="text" aria-label="Tìm bài học hoặc khái niệm" placeholder="Tìm bài, khái niệm (VD: DBML, ACID, VRAM...)" />
+            <input id="searchInput" class="search-box" type="text" aria-label="Tìm Tab, ô, khái niệm hoặc bảng SQL" placeholder="Tìm Tab, khái niệm, bảng SQL (VD: VRAM, IDOR, HTTP 202...)" />
             <button id="clearSearchBtn" class="search-clear-btn hidden" type="button" aria-label="Xóa tìm kiếm">&times;</button>
           </div>
-          <div class="tree-zoom-group" role="group" aria-label="Độ chi tiết hiển thị lộ trình" title="Chọn mức chi tiết hiển thị từng bài">
-            <button class="tz-btn" data-depth="1">🪵 Gọn</button>
-            <button class="tz-btn active" data-depth="2">🍃 Khái niệm</button>
-            <button class="tz-btn" data-depth="3">🔬 Chi tiết</button>
-          </div>
-          <button id="toggleAllChBtn" class="btn-ghost" type="button" title="Thu gọn hoặc mở rộng tất cả các chương">📁 Thu gọn</button>
-          <button id="openSummaryBtn" class="btn-ghost btn-ghost-accent" type="button" title="Xem bảng tổng hợp từ khóa, bản chất và đầu ra khớp 12/12 Tab của cả 7 Chương">📊 Tổng hợp 7 Chương</button>
         </div>
       </div>
     </section>
 
     <div class="map-layout">
-      <aside id="mapQuickNav" class="map-quick-nav" aria-label="Mục lục nhanh các chương"></aside>
+      <aside id="mapQuickNav" class="map-quick-nav" aria-label="Mục lục 5 Chặng"></aside>
       <div id="mapTree" class="org-tree-canvas"></div>
     </div>
   </main>
 
-  <!-- VIEW 2: FULL-PAGE LESSON -->
-  <main id="viewLesson" class="view-lesson hidden">
-    <aside class="lesson-sidebar" id="lessonSidebar" aria-label="Danh sách bài học"></aside>
-    <article class="lesson-main">
-      <div class="lesson-top-nav">
-        <div class="lesson-top-left">
-          <button id="backToMapBtn" class="btn-back">← Về Lộ Trình</button>
-          <button id="toggleSidebarBtn" class="btn-back mobile-only-btn" type="button" aria-expanded="false">☰ Danh sách bài</button>
-        </div>
-        <div class="lesson-status-bar" role="group" aria-label="Trạng thái bài học">
-          <button class="st-btn" data-status="todo">⬜ Chưa học</button>
-          <button class="st-btn" data-status="doing">🟡 Đang học</button>
-          <button class="st-btn" data-status="done">✅ Đã thấm</button>
-        </div>
-      </div>
-
-      <header class="lesson-hero">
-        <div id="lBreadcrumb" class="l-breadcrumb"></div>
-        <h2 id="lTitle"></h2>
-        <div id="lFocusBox" class="l-focus-box"></div>
-        <div id="lessonQuickDriveBar" class="quick-drive-bar hidden"></div>
-        <div id="lBridgeCard" class="l-bridge-strip hidden">
-          <div id="lBridge"></div>
-        </div>
-      </header>
-
-      <!-- Streamlined jump bar -->
-      <nav id="lessonJumpBar" class="lesson-jump-bar" aria-label="Nhảy nhanh tới từng phần trong bài">
-        <button type="button" class="jump-pill hidden" id="jumpDissectPill" data-target="secDissection">🔬 Giải phẫu nguyên Tab</button>
-        <button type="button" class="jump-pill" data-target="secStory">1. Vì sao cần học</button>
-        <button type="button" class="jump-pill" data-target="secCore">2. Kiến thức chính &amp; Sơ đồ</button>
-        <button type="button" class="jump-pill" data-target="practiceRow">3. Tự kiểm tra 1 phút</button>
-        <button type="button" class="jump-pill hidden" id="jumpAssignPill" data-target="lAssignmentCard">🎙️ Thuyết trình &amp; Hỏi xoáy AI</button>
-        <button type="button" class="jump-pill" data-target="secGate">4. Chốt bài &amp; Ghi chú</button>
-      </nav>
-
-      <!-- Thanh tra nhanh từ IT (GẬP GỌN MẶC ĐỊNH — không chắn ngang đầu bài!) -->
-      <details id="secItPrimer" class="primer-drawer hidden">
-        <summary class="primer-drawer-sum">
-          <span>📖 <strong id="lPrimerSummaryText">Tra nhanh thuật ngữ IT có nhắc trong bài</strong> <span class="primer-sum-hint">(Bấm để mở — hoặc bấm thẳng vào chữ gạch chân khi đang đọc)</span></span>
-          <span id="lPrimerCount" class="primer-count-badge"></span>
-        </summary>
-        <div class="primer-drawer-body">
-          <div id="lItPrimer" class="primer-grid"></div>
-        </div>
-      </details>
-
-      <!-- GIẢI PHẪU TRỰC QUAN NGUYÊN TAB BẢN CHÍNH (HIỆN NGAY ĐẦU 7 BÀI GIẢI PHẪU TAB) -->
-      <section id="secDissection" class="l-card dissect-card hidden"></section>
-
-      <!-- PHẦN 1: TẠI SAO PHẢI HỌC BÀI NÀY? -->
-      <section id="secStory" class="l-card story-card hidden">
-        <div class="nhip-kicker">PHẦN 1 · TẠI SAO PHẢI HỌC BÀI NÀY? (ĐỌC 20 GIÂY)</div>
-        <div class="story-grid">
-          <div class="story-box story-problem">
-            <div class="story-label c-rose">💥 Không biết điều này thì hỏng chỗ nào?</div>
-            <p id="lStoryProblem" class="story-text"></p>
-          </div>
-          <div class="story-box story-analogy">
-            <div class="story-label c-gold">💡 Ví dụ đời thường dễ nhớ</div>
-            <p id="lStoryAnalogy" class="story-text"></p>
-          </div>
-        </div>
-      </section>
-
-      <!-- PHẦN 2: KIẾN THỨC TRỌNG TÂM & SƠ ĐỒ (1 KHỐI LIỀN MẠCH) -->
-      <section id="secCore" class="l-card deepdive-card">
-        <div class="nhip-kicker">PHẦN 2 · KIẾN THỨC CHÍNH CỦA BÀI (TẬP TRUNG ĐÚNG TRỌNG TÂM)</div>
-
-        <div class="dd-block">
-          <h3 class="sec-title c-cyan">🔑 2.1 Các Khái Niệm Cốt Lõi Cần Nắm Trong Bài</h3>
-          <div id="lGlossary" class="glossary-deep-list"></div>
-        </div>
-
-        <div class="dd-block dd-divider">
-          <h3 class="sec-title c-blue">🧠 2.2 Ghép Lại Thành Bức Tranh &amp; Sơ Đồ Trực Quan</h3>
-          <div id="lEssence" class="essence-blocks"></div>
-          <div id="lDiagram" class="diagram-stage" style="margin-top:16px;"></div>
-          <div id="lessonDiagramCite" class="diagram-cite-box">
-            <div id="lCiteQuote" class="diagram-cite-quote"></div>
-            <div id="lessonLinkBar" class="lesson-link-bar"></div>
-          </div>
-          <details id="inlineDissectDrawer" class="dissect-inline-drawer hidden">
-            <summary id="inlineDissectSummary">🔬 Xem nhanh Giải Phẫu Trọn Tab Bản Chính ngay tại đây (Cấu trúc · Luồng · Trade-off · Lỗi chết người)</summary>
-            <div id="inlineDissectBody" class="dissect-inline-body"></div>
-          </details>
-        </div>
-
-        <div id="secChoicesAnchor" class="dd-block dd-divider">
-          <h3 class="sec-title c-amber">⚖️ 2.3 Lưu Ý Thực Chiến &amp; So Sánh Chọn Cách Làm</h3>
-          <ul id="lMechanics" class="l-list"></ul>
-          <div id="lChoicesWrap" class="choices-wrap"></div>
-        </div>
-      </section>
-
-      <!-- PHẦN 3: TỰ KIỂM TRA 1 PHÚT (+ MẪU KHUNG / DBML NẾU CÓ) -->
-      <div id="practiceRow" class="two-col-grid">
-        <section id="cmdCard" class="l-card">
-          <div class="cmd-head">
-            <h3 class="sec-title c-purple" style="margin:0;">💻 Mẫu Khung / DBML / Lệnh Thực Chiến</h3>
-            <button id="copyCmdBtn" class="btn-copy-sm" type="button" title="Copy đoạn mẫu này">📋 Copy mẫu</button>
-          </div>
-          <pre id="lCmd" class="code-box"></pre>
-        </section>
-        <section class="l-card quiz-card">
-          <div class="nhip-kicker">PHẦN 3 · TỰ KIỂM TRA 1 PHÚT (NHẨM TRƯỚC RỒI LẬT ĐÁP ÁN)</div>
-          <h3 class="sec-title c-rose">🃏 Câu Hỏi Tự Kiểm Tra</h3>
-          <p id="lQuiz" class="l-prose"></p>
-          <div class="quiz-actions">
-            <button id="toggleQuizAnsBtn" class="btn-flip-ans" type="button" aria-expanded="false">👁️ Lật xem đáp án &amp; giải thích</button>
-          </div>
-          <div id="lQuizAnswer" class="quiz-answer-box hidden"></div>
-        </section>
-      </div>
-
-      <!-- KIỂM TRA TỰ THUYẾT TRÌNH NGUYÊN TAB CÙNG AI (HIỆN Ở 7 BÀI GIẢI PHẪU TAB) -->
-      <section id="lAssignmentCard" class="l-card assign-card hidden">
-        <div class="assign-head">
-          <h3 class="sec-title c-gold" style="margin:0;">🎙️ Tự Thuyết Trình Nguyên Tab &amp; Nhờ AI Hỏi Xoáy Kiểm Tra</h3>
-          <button id="btnCopySubmitPrompt" class="btn-ref btn-ref-gold" type="button">💬 Copy Prompt Nhờ AI Hỏi Xoáy Nguyên Tab</button>
-        </div>
-        <div id="lAssignBody" class="l-prose"></div>
-        <ul id="lAssignRubric" class="l-list" style="margin-top:10px;"></ul>
-        <p class="assign-tip">👉 Mẹo học nhanh gấp 3 lần: Mở thẳng Tab trên <strong>Draw.io Google Drive</strong> bên cạnh → vừa nhìn hình vừa tự nói thành lời theo các ý trên → bấm <strong>💬 Copy Prompt</strong> dán cho AI hỏi xoáy để khóa chắc 100% kiến thức!</p>
-      </section>
-
-      <!-- PHẦN 4: CHỐT KIẾN THỨC & GHI CHÚ NGẮN -->
-      <section id="secGate" class="l-card gate-card">
-        <div class="nhip-kicker">PHẦN 4 · CHỐT BÀI (TICK ĐỦ Ý CHÍNH LÀ QUA BÀI TIẾP)</div>
-        <div class="gate-head">
-          <h3 class="sec-title c-green" style="margin:0;">✅ Kiểm Tra Đã Nắm Chắc Bài Này Chưa?</h3>
-          <span id="lGateBadge" class="gate-badge">0 / 0</span>
-        </div>
-        <div id="lChecklist" class="checklist-wrap"></div>
-      </section>
-
-      <section id="secNotes" class="l-card note-card">
-        <div class="note-head">
-          <h3 class="sec-title c-gold" style="margin:0;">📝 Ghi Chú Của Bạn (Tự tóm tắt 2–3 câu bằng lời của mình)</h3>
-          <div class="note-head-actions">
-            <span id="lSaveBadge" class="save-badge">Đã lưu tự động ✓</span>
-            <button id="btnAskAiTutor" class="btn-tutor" type="button" title="Copy sẵn bối cảnh bài + ghi chú để dán vào chat nhờ AI giảng lại hoặc chấm ý hiểu">💬 Nhờ AI kèm bài này</button>
-          </div>
-        </div>
-        <textarea id="lNoteArea" class="note-area" aria-label="Ghi chú cá nhân cho bài học" placeholder="Tự viết lại 2–3 câu theo ý hiểu của bạn, hoặc ghi chỗ còn vướng rồi bấm 'Nhờ AI kèm bài này'..."></textarea>
-      </section>
-
-      <!-- Tải File .drawio về máy mở offline -->
-      <details class="extra-details" id="extraDetails">
-        <summary id="extraDetailsSummary">📎 Tải File .drawio Về Mở Trên VS Code / Draw.io Desktop</summary>
-        <div class="extra-details-body">
-          <div id="lLookAt" class="callout-look" style="margin-top:0;"></div>
-          <div id="extraRefActions" class="ref-actions"></div>
-        </div>
-      </details>
-
-      <footer class="lesson-footer">
-        <button id="prevLessonBtn" class="btn-nav">← Bài trước</button>
-        <div style="text-align:center;">
-          <div id="lProgressLabel" class="l-prog-label"></div>
-          <div id="lGateHint" class="gate-hint"></div>
-        </div>
-        <button id="nextLessonBtn" class="btn-nav btn-nav-primary">Bài tiếp theo →</button>
-      </footer>
-    </article>
-  </main>
-
-  <!-- VIEW 3: FULL-PAGE 12-TAB DIRECT VISUAL MASTERY VIEW -->
+  <!-- VIEW 2: FULL-PAGE TAB MASTERY STUDY (4 STEPS) -->
   <main id="viewTabStudy" class="view-lesson hidden">
-    <aside class="lesson-sidebar" id="tabStudySidebar" aria-label="Danh sách 12 Tab Bản Chính"></aside>
+    <aside class="lesson-sidebar" id="tabStudySidebar" aria-label="Danh sách 12 Tab (Tab 01 đến Tab 12)"></aside>
     <article class="lesson-main" id="tabStudyMain"></article>
   </main>
 
-  <!-- LIVE INTERACTIVE DRAW.IO & SQL INSPECTOR MODAL -->
+  <!-- LIVE INTERACTIVE 12-TAB DRAW.IO, 19-TABLE SQL & IT DICTIONARY MODAL -->
   <div id="refBackdrop" class="modal-backdrop hidden"></div>
-  <section id="refModal" class="ref-modal hidden" role="dialog" aria-modal="true" aria-label="Bản Giảng Draw.io và Bản Chốt Hệ Thống" aria-hidden="true">
+  <section id="refModal" class="ref-modal hidden" role="dialog" aria-modal="true" aria-label="Xem Sơ Đồ 12 Tab, 19 Bảng SQL và Từ Điển IT" aria-hidden="true">
     <div class="ref-modal-head">
       <div class="ref-mode-tabs" role="tablist">
-        <button class="ref-mode-btn active" data-mode="study" role="tab">🎨 Bản Giảng Học (8 Tab Draw.io)</button>
-        <button class="ref-mode-btn" data-mode="report" role="tab">📋 Bản Chốt Báo Cáo (12 Tab Draw.io)</button>
+        <button class="ref-mode-btn active" data-mode="report" role="tab">📋 Bản Chốt 12 Tab Draw.io (01 → 12)</button>
         <button class="ref-mode-btn" data-mode="db" role="tab">🗄️ 5 Cụm · 19 Bảng SQL Thật</button>
-        <button class="ref-mode-btn" data-mode="summary" role="tab">📊 Tổng Hợp 7 Chương (Từ Khóa → Bản Chính)</button>
         <button class="ref-mode-btn" data-mode="dict" role="tab">📖 Từ Điển IT (135 Từ)</button>
       </div>
-      <button id="closeRefModal" class="close-modal-btn" aria-label="Đóng cửa sổ sơ đồ">&times;</button>
+      <button id="closeRefModal" class="close-modal-btn" aria-label="Đóng cửa sổ">&times;</button>
     </div>
     <div id="refModalBody" class="ref-modal-body"></div>
   </section>
@@ -267,13 +86,10 @@
   <!-- INLINE CLICKABLE IT TERM POPOVER -->
   <div id="itTermPopover" class="it-popover hidden" role="dialog" aria-label="Giải nghĩa nhanh thuật ngữ IT"></div>
 
-  <script src="diagrams.js?v=20261229v10"></script>
-  <script src="real-project-refs.js?v=20261229v10"></script>
-  <script src="tab-dissections.js?v=20261229v10"></script>
-  <script src="master-12tabs.js?v=20261229v10"></script>
-  <script src="it-dictionary.js?v=20261229v10"></script>
-  <script src="data-topdown.js?v=20261229v10"></script>
-  <script src="master-12tabs-ui.js?v=20261229v10"></script>
-  <script src="app.js?v=20261229v10"></script>
+  <script src="real-project-refs.js?v=20261229v11"></script>
+  <script src="master-12tabs.js?v=20261229v11"></script>
+  <script src="it-dictionary.js?v=20261229v11"></script>
+  <script src="master-12tabs-ui.js?v=20261229v11"></script>
+  <script src="app.js?v=20261229v11"></script>
 </body>
 </html>
