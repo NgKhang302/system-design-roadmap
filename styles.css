@@ -2731,4 +2731,18 @@ summary:focus-visible,
   align-items: flex-start;
   gap: 3px;
 }
+.it-pop-row {
+  font-size: 13.2px;
+  line-height: 1.58;
+  color: var(--text);
+}
+.it-pop-row + .it-pop-row {
+  margin-top: 7px;
+  padding-top: 7px;
+  border-top: 1px dashed rgba(148, 163, 184, 0.2);
+}
+.it-pop-row strong {
+  color: #f8fafc;
+}
+
 

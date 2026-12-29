@@ -104,7 +104,7 @@
         const key = IT_ALIAS_TO_KEY[match.toLowerCase()];
         if (!key) return match;
         const entry = IT_DICT_BY_KEY[key];
-        const tip = escapeHtml(`${entry.term}: ${entry.essence || entry.cat || ""}`);
+        const tip = escapeHtml(`${entry.term}: ${entry.plain || entry.essence || ""}`);
         return `<button type="button" class="it-inline-term" data-it-key="${escapeHtml(key)}" title="${tip}">${match}</button>`;
       });
     }
@@ -125,20 +125,21 @@
     const pop = document.getElementById("itTermPopover");
     if (!entry || !pop || !anchorEl) return;
     const targetTab = resolveTermTargetTab(entry);
-    const aliasesHtml = (entry.aliases && entry.aliases.length > 1)
-      ? `<div style="font-size:11.5px; color:#94a3b8; margin-top:6px;">Tên gọi khác: <code>${escapeHtml(entry.aliases.join(" · "))}</code></div>`
-      : "";
+    const plainText = entry.plain || entry.essence || "";
+    const analogyText = entry.analogy || "";
+    const inAppText = entry.inApp || "";
     pop.innerHTML = `
       <div class="it-pop-head">
         <div>
-          <div class="it-pop-term">${escapeHtml(entry.term)}</div>
           <span class="it-pop-cat">${escapeHtml(entry.cat || "Thuật ngữ IT")}</span>
+          <div class="it-pop-term" style="margin-top:4px;">${escapeHtml(entry.term)}</div>
         </div>
         <button type="button" class="it-pop-close" aria-label="Đóng">&times;</button>
       </div>
       <div class="it-pop-body">
-        ${formatInlineMd(entry.essence || "Chưa có mô tả.")}
-        ${aliasesHtml}
+        <div class="it-pop-row"><strong>🧠 Bản chất:</strong> ${formatInlineMd(plainText)}</div>
+        ${analogyText ? `<div class="it-pop-row"><strong>🏠 Đời thường:</strong> ${formatInlineMd(analogyText)}</div>` : ""}
+        ${inAppText ? `<div class="it-pop-row"><strong>🎯 Trong App Ghi Âm:</strong> ${formatInlineMd(inAppText)}</div>` : ""}
       </div>
       ${targetTab ? `
         <div class="it-pop-foot">
@@ -147,9 +148,9 @@
     `;
     pop.classList.remove("hidden");
     const rect = anchorEl.getBoundingClientRect();
-    const popW = Math.min(390, window.innerWidth - 24);
+    const popW = Math.min(410, window.innerWidth - 24);
     pop.style.width = popW + "px";
-    const popH = pop.offsetHeight || 200;
+    const popH = pop.offsetHeight || 250;
     let left = rect.left;
     if (left + popW > window.innerWidth - 12) left = window.innerWidth - popW - 12;
     if (left < 12) left = 12;
@@ -516,18 +517,25 @@
     const filtered = IT_DICT.filter(e => {
       if (dictCatFilter !== "ALL" && (e.cat || "Khác") !== dictCatFilter) return false;
       if (!q) return true;
-      return `${e.term} ${(e.aliases || []).join(" ")} ${e.cat || ""} ${e.essence || ""}`.toLowerCase().includes(q);
+      return `${e.term} ${(e.aliases || []).join(" ")} ${e.cat || ""} ${e.plain || ""} ${e.analogy || ""} ${e.inApp || ""} ${e.essence || ""}`.toLowerCase().includes(q);
     });
     if (countEl) countEl.textContent = `${filtered.length} / ${IT_DICT.length} thuật ngữ`;
     gridEl.innerHTML = filtered.map(e => {
       const targetTab = resolveTermTargetTab(e);
+      const plainText = e.plain || e.essence || "";
       return `
         <div class="dict-card">
-          <div class="dict-card-head">
-            <div class="it-pop-term">${escapeHtml(e.term)}</div>
-            <span class="it-pop-cat">${escapeHtml(e.cat || "Thuật ngữ IT")}</span>
+          <div>
+            <div class="dict-card-head">
+              <span class="it-pop-cat">${escapeHtml(e.cat || "Thuật ngữ IT")}</span>
+              <div class="it-pop-term" style="margin-top:4px;">${escapeHtml(e.term)}</div>
+            </div>
+            <div class="it-pop-body" style="margin-top:8px;">
+              <div class="it-pop-row"><strong>🧠 Bản chất:</strong> ${formatInlineMd(plainText)}</div>
+              ${e.analogy ? `<div class="it-pop-row"><strong>🏠 Đời thường:</strong> ${formatInlineMd(e.analogy)}</div>` : ""}
+              ${e.inApp ? `<div class="it-pop-row"><strong>🎯 Trong App Ghi Âm:</strong> ${formatInlineMd(e.inApp)}</div>` : ""}
+            </div>
           </div>
-          <div class="it-pop-body" style="margin-top:8px;">${formatInlineMd(e.essence || "")}</div>
           ${targetTab ? `
             <div class="it-pop-foot">
               <button type="button" class="it-pop-jump js-jump-tab" data-page-id="${escapeHtml(targetTab.pageId)}">📖 Học sâu tại ${escapeHtml(targetTab.label)} →</button>

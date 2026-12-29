@@ -1,1095 +1,2211 @@
-// TỪ ĐIỂN THUẬT NGỮ & TÊN CÔNG NGHỆ IT CHO NGƯỜI MỚI TỪ CON SỐ 0
-// Mỗi mục giải thích bằng ngôn ngữ đời thường (không dùng thuật ngữ khó chồng thuật ngữ khó)
-// và chỉ rõ bài học cụ thể trong lộ trình sẽ dạy sâu về nó.
+// TỪ ĐIỂN 135 THUẬT NGỮ & CÔNG NGHỆ IT CHO NGƯỜI MỚI TỪ CON SỐ 0 (v13)
+// Mỗi mục tách rõ 3 lớp siêu dễ nhớ: 🧠 Bản chất · 🏠 Đời thường · 🎯 Trong App Ghi Âm
+// và tự nối thẳng tới đúng Tab (Tab 01 → Tab 12) học sâu về nó.
 
 window.IT_DICTIONARY = [
-  // ===== 1. TÊN PHẦN MỀM, CÔNG CỤ & CÔNG NGHỆ TRONG DỰ ÁN =====
-  {
-    key: "nginx",
-    term: "Nginx",
-    aliases: ["Nginx"],
-    cat: "Phần mềm gác cổng",
-    essence: "Phần mềm đứng ngay cổng ngoài cùng của máy chủ — đóng vai 'anh bảo vệ + lễ tân': nhận mọi yêu cầu từ Internet, bật ổ khóa bảo mật HTTPS, chặn kẻ spam rồi mới dẫn vào đúng chương trình xử lý bên trong.",
-    learnAt: { id: "c1_2", label: "Bài 1.2: Cổng Bảo Vệ Nginx & HTTPS" }
-  },
-  {
-    key: "fastapi",
-    term: "FastAPI",
-    aliases: ["FastAPI"],
-    cat: "Khung viết code Backend (Python)",
-    essence: "Bộ khung lập trình bằng ngôn ngữ Python giúp viết nhanh phần 'bộ não xử lý ngầm' trên máy chủ: nhận yêu cầu từ App điện thoại, kiểm tra xem người dùng có quyền không, lưu dữ liệu vào kho rồi trả kết quả về.",
-    learnAt: { id: "c1_3", label: "Bài 1.3: REST API & Giao Tiếp Backend" }
-  },
-  {
-    key: "minio",
-    term: "MinIO",
-    aliases: ["MinIO"],
-    cat: "Kho chứa file nặng (Object Storage)",
-    essence: "Phần mềm tự dựng 'nhà kho khổng lồ' trên máy chủ (hoạt động y hệt Google Drive / Amazon S3), chuyên để cất các file nặng như file ghi âm bài giảng (.m4a, vài chục MB) để không làm nặng bảng dữ liệu chính.",
-    learnAt: { id: "c1_5", label: "Bài 1.5: Tách 3 Kho Dữ Liệu (Postgres · MinIO · Redis)" }
-  },
-  {
-    key: "postgresql",
-    term: "PostgreSQL (Postgres)",
-    aliases: ["PostgreSQL", "Postgres"],
-    cat: "Kho dữ liệu dạng bảng (SQL)",
-    essence: "Phần mềm quản lý kho dữ liệu dạng bảng có hàng và cột (giống cuốn sổ kế toán Excel siêu mạnh, nhiều người ghi cùng lúc không bị loạn), dùng để lưu tài khoản, môn học, bài ghi âm, gói VIP và lịch sử thanh toán.",
-    learnAt: { id: "c2_1", label: "Bài 2.1: Thiết Kế Bảng & Quan Hệ Database" }
-  },
-  {
-    key: "redis_queue",
-    term: "Redis Queue",
-    aliases: ["Redis Queue"],
-    cat: "Hàng đợi việc trên RAM",
-    essence: "Dùng phần mềm Redis làm 'kệ kẹp phiếu order' chạy cực nhanh: khi có bài ghi âm cần AI xử lý 6 phút, máy chủ chỉ thả 1 tờ phiếu vào hàng đợi này rồi báo điện thoại xong ngay, để máy AI từ từ gắp phiếu làm sau.",
-    learnAt: { id: "c3_1", label: "Bài 3.1: Hàng Đợi Việc (Queue) & Worker Nền" }
-  },
-  {
-    key: "redis",
-    term: "Redis",
-    aliases: ["Redis"],
-    cat: "Kho nhớ siêu tốc trên RAM",
-    essence: "Kho dữ liệu chạy thẳng trên bộ nhớ RAM nên đọc/ghi nhanh chưa tới 1 mili-giây (nhanh gấp hàng chục lần ổ cứng). Thường dùng làm bộ nhớ đệm (Cache), đếm chống spam (Rate Limit) và hàng đợi việc (Queue).",
-    learnAt: { id: "c2_4", label: "Bài 2.4: Tốc Độ Đọc (Index & Redis Cache)" }
-  },
-  {
-    key: "react_native",
-    term: "React Native",
-    aliases: ["React Native"],
-    cat: "Công cụ làm App điện thoại",
-    essence: "Bộ khung lập trình giúp bạn viết 1 bộ code giao diện duy nhất mà xuất ra chạy được trên cả điện thoại iPhone (iOS) lẫn Android (Samsung, Xiaomi...), thay vì phải viết riêng 2 lần.",
-    learnAt: { id: "c0_1", label: "Bài 0.1: Tổng Quan Client & Frontend" }
-  },
-  {
-    key: "docker_compose",
-    term: "Docker Compose",
-    aliases: ["Docker Compose"],
-    cat: "Công cụ chạy nhiều phần mềm cùng lúc",
-    essence: "Tập tin 'bản nhạc trưởng' liệt kê sẵn toàn bộ các hộp Docker cần bật (Nginx, FastAPI, PostgreSQL, MinIO, Redis...) để chỉ cần gõ ĐÚNG 1 LỆNH là cả hệ thống tự khởi động và nối mạng với nhau.",
-    learnAt: { id: "c6_2", label: "Bài 6.2: Docker, Volume & Tự Khởi Động Lại" }
-  },
-  {
-    key: "docker_volume",
-    term: "Docker Volume (Ổ lưu trữ gắn ngoài)",
-    aliases: ["Docker Volume", "Volume"],
-    cat: "Ổ đĩa lưu trữ bền vững cho Docker",
-    essence: "Thư mục ổ cứng thật của máy chủ được gắn xuyên vào bên trong hộp Docker, giúp dữ liệu Database và file ghi âm KHÔNG BỊ MẤT SẠCH khi hộp Docker bị tắt, cập nhật code hoặc khởi động lại.",
-    learnAt: { id: "c6_2", label: "Bài 6.2: Docker, Volume & Tự Khởi Động Lại" }
-  },
-  {
-    key: "docker",
-    term: "Docker",
-    aliases: ["Docker"],
-    cat: "Công nghệ đóng gói phần mềm",
-    essence: "Giống chiếc 'thùng container vận tải': đóng gói sẵn code cùng mọi thư viện cần thiết vào 1 hộp khép kín, giúp phần mềm chạy ở máy tính cá nhân thế nào thì bê lên máy chủ thật chạy y chang vậy, không bị lỗi thiếu môi trường.",
-    learnAt: { id: "c6_2", label: "Bài 6.2: Docker, Volume & Tự Khởi Động Lại" }
-  },
-  {
-    key: "wireguard",
-    term: "WireGuard VPN",
-    aliases: ["WireGuard VPN", "WireGuard"],
-    cat: "Đường hầm mạng mã hóa riêng",
-    essence: "Phần mềm tạo 'đường hầm bí mật có mã hóa' nối trực tiếp Máy chủ thuê ngoài (VPS) với Máy tính có card AI đặt ở nhà, giúp 2 máy nói chuyện riêng tư mà người ngoài Internet không nhìn thấy hay xâm nhập được.",
-    learnAt: { id: "c6_1", label: "Bài 6.1: Nối 2 Máy VPS + GPU Qua WireGuard VPN" }
-  },
-  {
-    key: "sqlite",
-    term: "SQLite",
-    aliases: ["SQLite"],
-    cat: "Kho dữ liệu mini lưu ngay trong điện thoại",
-    essence: "Phiên bản Database siêu gọn nằm gói gọn trong 1 file ngay trên bộ nhớ điện thoại (không cần mạng Internet). App ghi âm dùng nó để lưu tạm bài ghi khi giảng đường mất sóng 4G/Wi-Fi, có mạng lại sẽ tự đẩy lên sau.",
-    learnAt: { id: "c4_3", label: "Bài 4.3: Lưu Tạm Offline (SQLite) & Đồng Bộ Khi Có Mạng" }
-  },
-  {
-    key: "fcm",
-    term: "Push FCM (Firebase Cloud Messaging)",
-    aliases: ["Push FCM", "FCM"],
-    cat: "Dịch vụ gửi thông báo đẩy của Google",
-    essence: "Dịch vụ miễn phí của Google giúp máy chủ gửi 'tiếng ting-ting thông báo' đánh thức màn hình điện thoại người dùng (kể cả khi đã khóa màn hình), ví dụ báo: 'Bài giảng Giải tích 1 đã tóm tắt xong!'",
-    learnAt: { id: "c1_3", label: "Bài 1.3: 5 Kiểu Cập Nhật Kết Quả Về App" }
-  },
-  {
-    key: "ffmpeg",
-    term: "FFmpeg",
-    aliases: ["FFmpeg"],
-    cat: "Công cụ xử lý âm thanh & video",
-    essence: "Phần mềm dòng lệnh cực mạnh chuyên cắt ghép, đổi định dạng và nén file âm thanh/video. App dùng nó để chuẩn hóa mọi file ghi âm về dạng gọn nhẹ, dễ nghe nhất cho AI đọc chữ.",
-    learnAt: { id: "c5_1", label: "Bài 5.1: Dây Chuyền AI 4 Trạm & Quản Lý 8GB VRAM" }
-  },
-  {
-    key: "phowhisper",
-    term: "PhoWhisper / Whisper",
-    aliases: ["PhoWhisper", "Whisper"],
-    cat: "Mô hình AI nghe giọng nói thành chữ",
-    essence: "Mô hình AI chuyên nghe file âm thanh và gõ lại thành văn bản tiếng Việt kèm mốc thời gian từng câu (Speech-to-Text). PhoWhisper là bản đã được huấn luyện chuyên sâu cho giọng tiếng Việt.",
-    learnAt: { id: "c5_1", label: "Bài 5.1: Dây Chuyền AI 4 Trạm & Quản Lý 8GB VRAM" }
-  },
-  {
-    key: "qwen",
-    term: "Qwen-7B (LLM)",
-    aliases: ["Qwen-7B", "Qwen"],
-    cat: "Mô hình ngôn ngữ lớn (AI tóm tắt)",
-    essence: "Mô hình AI dạng 'ChatGPT thu nhỏ' (7 tỷ tham số) có thể chạy ngay trên card đồ họa 8GB ở nhà mà không tốn tiền thuê API theo tháng, chuyên đọc văn bản bài giảng để viết Tóm tắt, Flashcard và Sơ đồ tư duy.",
-    learnAt: { id: "c5_1", label: "Bài 5.1: Dây Chuyền AI 4 Trạm & Quản Lý 8GB VRAM" }
-  },
-  {
-    key: "pydantic",
-    term: "Pydantic",
-    aliases: ["Pydantic"],
-    cat: "Bộ kiểm tra khuôn mẫu dữ liệu (Python)",
-    essence: "Công cụ 'kiểm duyệt đầu vào/đầu ra' dùng chung với FastAPI và AI: nếu dữ liệu gửi lên sai kiểu (VD: tiền là chữ thay vì số) hoặc AI trả thiếu mục JSON, Pydantic lập tức bắt lỗi ngay.",
-    learnAt: { id: "c5_2", label: "Bài 5.2: Ép AI Trả Đúng Khuôn JSON & Chống Lừa Prompt" }
-  },
-  {
-    key: "qdrant",
-    term: "Qdrant (Vector DB)",
-    aliases: ["Qdrant"],
-    cat: "Kho tìm kiếm theo ý nghĩa cho AI",
-    essence: "Kho dữ liệu chuyên biệt lưu các đoạn văn bản dưới dạng dãy số tọa độ (vector) để AI tìm nhanh những đoạn bài giảng có nội dung gần nghĩa nhất với câu hỏi của sinh viên (dùng cho tính năng Hỏi-Đáp AI sau MVP).",
-    learnAt: { id: "c5_2", label: "Bài 5.2: RAG & Tìm Kiếm Theo Ngữ Nghĩa" }
-  },
-  {
-    key: "momo",
-    term: "MoMo / Cổng thanh toán",
-    aliases: ["MoMo"],
-    cat: "Cổng thanh toán điện tử",
-    essence: "Đơn vị trung gian thu tiền hộ App (quét mã QR chuyển khoản). Khi khách trả tiền thành công, MoMo sẽ chủ động gọi một thông báo mật (Webhook) báo cho máy chủ mở khóa gói VIP.",
-    learnAt: { id: "c4_2", label: "Bài 4.2: Thanh Toán MoMo Webhook, HMAC & Chống Cộng Đúp" }
-  },
-  {
-    key: "drawio",
-    term: "Draw.io",
-    aliases: ["Draw.io", "draw.io"],
-    cat: "Công cụ vẽ sơ đồ kỹ thuật",
-    essence: "Phần mềm vẽ sơ đồ kiến trúc hệ thống, luồng chạy và sơ đồ Database miễn phí (dùng được trên web hoặc ngay trong VS Code), lưu thành file `.drawio` gồm nhiều Tab như một cuốn bản vẽ hoàn chỉnh."
-  },
-  {
-    key: "dbdiagram",
-    term: "dbdiagram.io",
-    aliases: ["dbdiagram.io", "dbdiagram"],
-    cat: "Công cụ vẽ sơ đồ Database bằng chữ",
-    essence: "Trang web miễn phí cho phép bạn gõ vài dòng mô tả bảng bằng cú pháp DBML, rồi nó tự vẽ ra sơ đồ Database đẹp mắt kèm đầy đủ đường dây nối giữa các bảng."
-  },
-  {
-    key: "vscode",
-    term: "VS Code",
-    aliases: ["VS Code"],
-    cat: "Phần mềm viết code",
-    essence: "Trình soạn thảo mã nguồn phổ biến nhất thế giới của Microsoft — giống 'Microsoft Word dành riêng cho lập trình viên', hỗ trợ viết code, chạy lệnh và mở luôn file sơ đồ `.drawio`."
-  },
-  {
-    key: "chrome",
-    term: "Trình duyệt Web (Chrome)",
-    aliases: ["Chrome"],
-    cat: "Phần mềm lướt Web (Client)",
-    essence: "Phần mềm mở trang web trên máy tính hoặc điện thoại (như Google Chrome, Safari). Khi người dùng bấm link chia sẻ bài giảng, Chrome đóng vai Client gửi yêu cầu lên máy chủ để tải nội dung về hiển thị."
-  },
-
-  // ===== 2. PHẦN CỨNG, HẠ TẦNG & MẠNG CƠ BẢN =====
-  {
-    key: "vps",
-    term: "VPS (Virtual Private Server)",
-    aliases: ["VPS"],
-    cat: "Máy chủ thuê chạy 24/7",
-    essence: "Một 'máy tính thuê đặt ở trung tâm dữ liệu' luôn bật điện và nối mạng cáp quang tốc độ cao 24/7 (có địa chỉ IP cố định trên Internet). App Ghi Âm đặt Nginx, FastAPI, PostgreSQL, MinIO và Redis trên máy này.",
-    learnAt: { id: "c6_1", label: "Bài 6.1: Tách 2 Máy VPS 24/7 + PC GPU Ở Nhà" }
-  },
-  {
-    key: "server",
-    term: "Server (Máy chủ)",
-    aliases: ["Server"],
-    cat: "Hạ tầng cốt lõi",
-    essence: "Máy tính bật 24/7 trên mạng để phục vụ hàng nghìn người dùng cùng lúc: nơi giữ luật thật (giá VIP, quyền xem bài), xử lý yêu cầu và quản lý các kho dữ liệu.",
-    learnAt: { id: "c0_1", label: "Bài 0.1: Client vs Server" }
-  },
-  {
-    key: "client",
-    term: "Client (Phía người dùng)",
-    aliases: ["Client"],
-    cat: "Hạ tầng cốt lõi",
-    essence: "Phần mềm chạy ngay trên thiết bị người dùng cầm trên tay (App điện thoại, trình duyệt Web). Vì nằm trên máy người khác nên kẻ xấu có thể chỉnh sửa được — máy chủ không bao giờ được tin mù quáng dữ liệu gửi lên.",
-    learnAt: { id: "c0_1", label: "Bài 0.1: Client vs Server" }
-  },
-  {
-    key: "frontend",
-    term: "Frontend",
-    aliases: ["Frontend"],
-    cat: "Phân tầng phần mềm",
-    essence: "Toàn bộ phần giao diện người dùng nhìn thấy và bấm được (nút Ghi âm, danh sách môn học, 4 Tab đọc tóm tắt trên điện thoại hoặc trang Web).",
-    learnAt: { id: "c0_1", label: "Bài 0.1: Frontend vs Backend" }
-  },
-  {
-    key: "backend",
-    term: "Backend",
-    aliases: ["Backend"],
-    cat: "Phân tầng phần mềm",
-    essence: "Phần 'hậu trường' chạy ngầm trên máy chủ (như FastAPI): kiểm tra tài khoản, tính tiền, đọc/ghi Database, cất file ghi âm và điều phối AI xử lý.",
-    learnAt: { id: "c0_1", label: "Bài 0.1: Frontend vs Backend" }
-  },
-  {
-    key: "cpu",
-    term: "CPU (Bộ vi xử lý trung tâm)",
-    aliases: ["CPU"],
-    cat: "Phần cứng máy tính",
-    essence: "Bộ não đa năng của máy tính — rất giỏi xử lý tuần tự các logic như kiểm tra mật khẩu, định tuyến yêu cầu web, truy vấn bảng dữ liệu (nhưng chạy AI nặng sẽ rất chậm so với GPU).",
-    learnAt: { id: "c0_1", label: "Bài 0.1: Phân Biệt CPU · GPU · RAM · Ổ Cứng" }
-  },
   {
-    key: "gpu",
-    term: "GPU (Card đồ họa chạy AI)",
-    aliases: ["GPU"],
-    cat: "Phần cứng chạy AI",
-    essence: "Chip tính toán có hàng nghìn nhân làm việc song song (giống card chơi game NVIDIA). Nhờ làm hàng nghìn phép tính cùng lúc, GPU giúp chạy AI nghe giọng nói và tóm tắt nhanh gấp hàng chục lần CPU.",
-    learnAt: { id: "c5_1", label: "Bài 5.1: Dây Chuyền AI & Quản Lý 8GB VRAM" }
-  },
-  {
-    key: "vram",
-    term: "VRAM (Bộ nhớ riêng của Card GPU)",
-    aliases: ["VRAM"],
-    cat: "Phần cứng chạy AI",
-    essence: "Bộ nhớ tốc độ siêu cao gắn ngay trên Card đồ họa (VD: 8GB VRAM). Muốn chạy mô hình AI thì phải nạp cả mô hình vào đây; nếu nạp vượt quá 8GB sẽ lập tức bị tràn bộ nhớ và sập chương trình (lỗi OOM).",
-    learnAt: { id: "c5_1", label: "Bài 5.1: Quản Lý 8GB VRAM Bằng Subprocess" }
-  },
-  {
-    key: "ram",
-    term: "RAM (Bộ nhớ tạm siêu tốc)",
-    aliases: ["RAM"],
-    cat: "Phần cứng máy tính",
-    essence: "Chiếc 'bàn làm việc' cực nhanh (< 1 mili-giây) để máy tính đặt dữ liệu đang xử lý. Nhược điểm lớn nhất: **tắt máy hoặc cúp điện là sạch trơn mọi thứ trên RAM**.",
-    learnAt: { id: "c0_1", label: "Bài 0.1: RAM vs Ổ Cứng" }
-  },
-  {
-    key: "ssd",
-    term: "SSD / Disk (Ổ cứng lưu lâu dài)",
-    aliases: ["SSD", "Disk"],
-    cat: "Phần cứng máy tính",
-    essence: "Chiếc 'tủ hồ sơ' lưu trữ lâu dài của máy tính: đọc/ghi chậm hơn RAM một chút nhưng **tắt máy, cúp điện dữ liệu vẫn còn nguyên**. Database và file ghi âm bắt buộc phải cất trên ổ cứng.",
-    learnAt: { id: "c0_1", label: "Bài 0.1: RAM vs Ổ Cứng" }
-  },
-  {
-    key: "dns",
-    term: "DNS (Danh bạ tên miền)",
-    aliases: ["DNS"],
-    cat: "Mạng Internet",
-    essence: "Cuốn 'danh bạ điện thoại' của Internet: tự động dịch tên miền dễ nhớ bạn gõ (như `api.ghiam.vn`) thành địa chỉ số IP thật của máy chủ (như `103.15.22.8`) để điện thoại biết đường gửi tới.",
-    learnAt: { id: "c1_1", label: "Bài 1.1: Hành Trình 1 Cú Bấm Nút (DNS · IP · Port)" }
-  },
-  {
-    key: "ip",
-    term: "Địa chỉ IP",
-    aliases: ["Public IP", "Private IP", "IP"],
-    cat: "Mạng Internet",
-    essence: "'Số nhà' duy nhất của mỗi máy tính trên mạng. **Public IP** là số nhà ngoài mặt tiền Internet ai cũng gọi tới được; **Private IP** là số phòng nội bộ chỉ máy trong cùng mạng riêng mới gọi nhau được.",
-    learnAt: { id: "c1_1", label: "Bài 1.1: DNS, IP Public/Private & Port" }
-  },
-  {
-    key: "port",
-    term: "Port (Cổng mạng)",
-    aliases: ["Port"],
-    cat: "Mạng Internet",
-    essence: "Nếu IP là 'số nhà' của máy chủ thì Port là 'số phòng' bên trong máy đó để phân biệt nhiều phần mềm chạy chung 1 máy (VD: cổng `443` cho Web bảo mật HTTPS, `8000` cho FastAPI, `5432` cho PostgreSQL).",
-    learnAt: { id: "c1_1", label: "Bài 1.1: DNS, IP & Port" }
-  },
-  {
-    key: "localhost",
-    term: "localhost (127.0.0.1)",
-    aliases: ["localhost"],
-    cat: "Mạng nội bộ máy",
-    essence: "Địa chỉ đặc biệt luôn chỉ về **chính cái máy tính đang chạy lệnh đó** ('nhà của chính mình'). Lưu ý khi chạy Docker: mỗi hộp Container có một `localhost` riêng của nó!",
-    learnAt: { id: "c1_1", label: "Bài 1.1: Hiểu Đúng localhost" }
-  },
-  {
-    key: "vpn",
-    term: "VPN (Mạng riêng ảo)",
-    aliases: ["VPN"],
-    cat: "Bảo mật mạng",
-    essence: "Đường ống mã hóa đi xuyên qua Internet công cộng, giúp 2 máy ở xa nhau (như VPS ngoài trung tâm dữ liệu và PC GPU ở nhà) kết nối an toàn như đang cắm chung 1 dây mạng LAN trong cùng 1 phòng.",
-    learnAt: { id: "c6_1", label: "Bài 6.1: Nối 2 Máy Qua WireGuard VPN" }
-  },
-  {
-    key: "firewall",
-    term: "Firewall (Tường lửa)",
-    aliases: ["Firewall"],
-    cat: "Bảo mật mạng",
-    essence: "Hàng rào kiểm soát ra vào ở cấp mạng: khóa chặt toàn bộ các cổng nội bộ (Database, Redis, MinIO) để hacker ngoài Internet không thể gõ cửa, chỉ mở duy nhất cổng web `443` và cổng quản trị riêng.",
-    learnAt: { id: "c1_2", label: "Bài 1.2: Cổng Bảo Vệ & Firewall" }
-  },
-  {
-    key: "cdn",
-    term: "CDN (Mạng phân phối nội dung)",
-    aliases: ["CDN"],
-    cat: "Tăng tốc mạng",
-    essence: "Hệ thống các 'kho chi nhánh đặt gần nhà người dùng' (ở Hà Nội, TP.HCM, Singapore...) giữ sẵn bản sao ảnh/trang web tĩnh để tải cực nhanh mà không cần chạy tận máy chủ gốc.",
-    learnAt: { id: "s04", label: "Bài S4 (Cấp 2): CDN & Tối Ưu Tốc Độ Toàn Cầu" }
-  },
-
-  // ===== 3. GIAO TIẾP API, WEB & GIAO THỨC =====
-  {
-    key: "api",
-    term: "API (Cầu nối giao tiếp)",
-    aliases: ["API"],
-    cat: "Giao tiếp phần mềm",
-    essence: "Đóng vai 'người bồi bàn' đứng giữa App (Frontend) và Máy chủ (Backend): nhận yêu cầu từ khách mang vào bếp xử lý, rồi bưng đúng món kết quả ra trả lại theo quy ước rõ ràng.",
-    learnAt: { id: "c0_1", label: "Bài 0.1 & Bài 1.3: Bản Chất API & REST" }
-  },
-  {
-    key: "api_contract",
-    term: "API Contract (Hợp đồng giao tiếp)",
-    aliases: ["API Contract"],
-    cat: "Thiết kế giao tiếp",
-    essence: "Bản 'thực đơn quy ước cứng' giữa đội làm App và đội làm Server: gọi đường dẫn nào, gửi những trường gì, thành công trả JSON nào, lỗi trả mã nào — để 2 bên code song song không bị lệch pha.",
-    learnAt: { id: "c1_4", label: "Bài 1.4: Viết API Contract Chuẩn Đi Làm" }
-  },
-  {
-    key: "rest",
-    term: "REST API",
-    aliases: ["REST API", "REST"],
-    cat: "Kiến trúc gọi API",
-    essence: "Bộ quy tắc thiết kế API phổ biến nhất: đặt tên đường dẫn theo danh từ tài nguyên (`/recordings`) và dùng 4 động từ HTTP (`GET` xem, `POST` tạo mới, `PATCH` sửa, `DELETE` xóa) cho gọn gàng, dễ đoán.",
-    learnAt: { id: "c1_3", label: "Bài 1.3: REST API & Stateless" }
-  },
-  {
-    key: "json",
-    term: "JSON",
-    aliases: ["JSON"],
-    cat: "Định dạng dữ liệu",
-    essence: "Cách đóng gói dữ liệu bằng chữ cực gọn theo từng cặp `\"tên\": giá trị` (VD: `{\"mon\": \"Giải tích\", \"phut\": 90}`). Mọi ngôn ngữ lập trình và App/Web đều đọc hiểu được định dạng này.",
-    learnAt: { id: "c0_1", label: "Bài 0.1: API & JSON" }
-  },
-  {
-    key: "jsonb",
-    term: "JSONB",
-    aliases: ["JSONB"],
-    cat: "Kiểu cột dữ liệu linh hoạt trong PostgreSQL",
-    essence: "Kiểu cột đặc biệt của PostgreSQL cho phép lưu cả một cục cấu trúc JSON (như bộ Flashcard hay cây Mindmap do AI sinh ra) đã được nén gọn dạng nhị phân để tìm kiếm nhanh.",
-    learnAt: { id: "c2_1", label: "Bài 2.1: Kiểu Dữ Liệu Chuẩn & Cột JSONB" }
-  },
-  {
-    key: "http_202",
-    term: "HTTP 202 (Accepted)",
-    aliases: ["HTTP 202"],
-    cat: "Mã trạng thái Web",
-    essence: "Mã phản hồi chuẩn của máy chủ mang nghĩa: **'Tôi đã nhận được phiếu việc rồi và đang xếp hàng xử lý ngầm, bạn cứ đi làm việc khác đi, xong tôi báo lại!'** — dùng cho mọi tác vụ nặng như chạy AI.",
-    learnAt: { id: "c1_2", label: "Bài 1.2 & 3.1: Mã HTTP & Luồng Bất Đồng Bộ" }
-  },
-  {
-    key: "http_https",
-    term: "HTTP / HTTPS",
-    aliases: ["HTTPS", "HTTP"],
-    cat: "Ngôn ngữ giao tiếp Web",
-    essence: "**HTTP** là quy tắc gửi thư hỏi–đáp giữa trình duyệt/App và máy chủ (nhưng viết chữ trần dễ bị đọc lén). **HTTPS** là phiên bản HTTP có thêm ổ khóa mã hóa bảo mật (SSL/TLS) chống nghe lén mật khẩu và dữ liệu.",
-    learnAt: { id: "c1_2", label: "Bài 1.2: 4 Phần HTTP Request & Ổ Khóa HTTPS/TLS" }
-  },
-  {
-    key: "tls_ssl",
-    term: "SSL / TLS",
-    aliases: ["SSL/TLS", "TLS", "SSL"],
-    cat: "Công nghệ mã hóa đường truyền",
-    essence: "Lớp 'phong bì khóa kín' bọc quanh đường truyền mạng để tạo ra HTTPS: giúp điện thoại xác minh đúng là đang nói chuyện với máy chủ thật (chống giả mạo) và mã hóa toàn bộ dữ liệu đi qua Wi-Fi công cộng.",
-    learnAt: { id: "c1_2", label: "Bài 1.2: Bắt Tay SSL/TLS & Nginx :443" }
-  },
-  {
-    key: "tcp_udp",
-    term: "TCP / UDP",
-    aliases: ["TCP", "UDP"],
-    cat: "Tầng vận chuyển mạng",
-    essence: "**TCP** là kiểu gửi hàng bảo đảm: kiểm đủ từng gói, rớt gói nào gửi lại gói đó (dùng cho Web, API, gửi file). **UDP** là kiểu gửi siêu nhanh không chờ xác nhận (dùng cho gọi video, WireGuard VPN).",
-    learnAt: { id: "c1_1", label: "Bài 1.1: Tầng Vận Chuyển Mạng" }
-  },
-  {
-    key: "url",
-    term: "URL (Đường dẫn mạng)",
-    aliases: ["URL"],
-    cat: "Địa chỉ tài nguyên Web",
-    essence: "Địa chỉ đầy đủ chỉ thẳng tới một trang web, API hoặc file trên mạng (VD: `https://api.ghiam.vn/api/v1/subjects`).",
-    learnAt: { id: "c1_1", label: "Bài 1.1: Cấu Tạo Đường Dẫn & Tên Miền" }
-  },
-  {
-    key: "presigned_url",
-    term: "Presigned URL (Link tải tạm có chữ ký)",
-    aliases: ["Presigned URL", "Presigned"],
-    cat: "Kỹ thuật tải file trực tiếp an toàn",
-    essence: "Chiếc 'vé vào kho có hạn sử dụng 15 phút' do máy chủ ký cấp cho App: giúp điện thoại tải lên hoặc nghe trực tiếp file ghi âm nặng từ kho MinIO mà KHÔNG đi vòng làm nghẽn cổ chai FastAPI.",
-    learnAt: { id: "c1_5", label: "Bài 1.5: Presigned URL & Tách Luồng File Nặng" }
-  },
-  {
-    key: "reverse_proxy",
-    term: "Reverse Proxy (Cổng trung gian phía Server)",
-    aliases: ["Reverse Proxy"],
-    cat: "Kiến trúc cổng mạng",
-    essence: "Lớp cổng đứng chắn trước toàn bộ các chương trình máy chủ (như Nginx): người dùng chỉ nhìn thấy 1 cánh cửa duy nhất, còn bên trong cánh cửa này tự điều phối yêu cầu tới đúng dịch vụ.",
-    learnAt: { id: "c1_2", label: "Bài 1.2: Reverse Proxy & Nginx" }
-  },
-  {
-    key: "stateless",
-    term: "Stateless (Không nhớ trạng thái trên RAM)",
-    aliases: ["Stateless"],
-    cat: "Nguyên tắc thiết kế Server",
-    essence: "Máy chủ xử lý từng yêu cầu một cách độc lập mà không lưu thông tin phiên đăng nhập vào RAM riêng của nó (thay vào đó khách luôn kẹp thẻ JWT theo mỗi lần gọi). Nhờ vậy sau này nhân đôi máy chủ cực dễ.",
-    learnAt: { id: "c1_3", label: "Bài 1.3: Nguyên Tắc Stateless" }
-  },
-  {
-    key: "webhook",
-    term: "Webhook (Gọi báo ngược tự động)",
-    aliases: ["Webhook"],
-    cat: "Cơ chế thông báo giữa 2 hệ thống",
-    essence: "Thay vì máy chủ của bạn cứ phải hỏi đi hỏi lại 'Khách trả tiền chưa?', bạn đưa cho MoMo 1 địa chỉ URL: khi nào khách chuyển tiền xong, MoMo sẽ **tự động gọi ngược** vào địa chỉ đó để báo tin.",
-    learnAt: { id: "c4_2", label: "Bài 4.2: Thanh Toán Qua Webhook & Chữ Ký HMAC" }
-  },
-  {
-    key: "polling",
-    term: "Polling (Hỏi thăm định kỳ)",
-    aliases: ["Polling"],
-    cat: "Cơ chế cập nhật trạng thái",
-    essence: "Cách App tự động hỏi máy chủ theo nhịp (VD: cứ 5 giây hỏi 1 lần 'Bài AI làm xong chưa?'). Đơn giản dễ làm, nhưng hỏi quá dày khi có đông người sẽ làm tốn sức máy chủ.",
-    learnAt: { id: "c1_3", label: "Bài 1.3: So Sánh 5 Kiểu Cập Nhật Kết Quả" }
-  },
-  {
-    key: "websocket",
-    term: "WebSocket",
-    aliases: ["WebSocket"],
-    cat: "Kết nối 2 chiều liên tục",
-    essence: "Giống 'cuộc gọi điện thoại giữ máy liên tục' giữa App và Server: cả 2 bên có thể bắn tin qua lại tức thì theo thời gian thực (hợp ứng dụng Chat, game online — nặng hơn HTTP thường).",
-    learnAt: { id: "c1_3", label: "Bài 1.3: 5 Kiểu Cập Nhật (HTTP · Polling · SSE · WebSocket · Push)" }
-  },
-  {
-    key: "sse",
-    term: "SSE (Server-Sent Events)",
-    aliases: ["SSE"],
-    cat: "Đẩy chữ 1 chiều liên tục",
-    essence: "Đường truyền 1 chiều nhẹ gọn từ Server xuống App, chuyên dùng để đổ chữ AI gõ ra từng chữ một theo thời gian thực (y hệt lúc ChatGPT đang gõ câu trả lời).",
-    learnAt: { id: "c1_3", label: "Bài 1.3: 5 Kiểu Cập Nhật Kết Quả" }
-  },
-  {
-    key: "cors",
-    term: "CORS",
-    aliases: ["CORS"],
-    cat: "Quy tắc an toàn trình duyệt Web",
-    essence: "Hàng rào bảo vệ của trình duyệt: chặn trang web lạ tự tiện gọi API đánh cắp dữ liệu từ máy chủ của bạn, trừ khi máy chủ của bạn chủ động ghi rõ cho phép tên miền nào được gọi.",
-    learnAt: { id: "c1_2", label: "Bài 1.2: Cổng Nginx & An Ninh Web" }
-  },
-
-  // ===== 4. DATABASE, LƯU TRỮ & TỐC ĐỘ =====
-  {
-    key: "database",
-    term: "Database (Cơ sở dữ liệu — DB)",
-    aliases: ["Database", "DB"],
-    cat: "Lưu trữ dữ liệu",
-    essence: "Hệ thống lưu trữ dữ liệu có tổ chức trên ổ cứng (gồm các bảng, hàng, cột và mối liên kết) giúp tìm kiếm nhanh trong vài mili-giây và không bị mất khi tắt máy.",
-    learnAt: { id: "c2_1", label: "Bài 2.1: Nền Tảng Thiết Kế Database" }
-  },
-  {
-    key: "sql",
-    term: "SQL",
-    aliases: ["SQL"],
-    cat: "Ngôn ngữ làm việc với Database",
-    essence: "Ngôn ngữ chuẩn dùng để tạo bảng, thêm, sửa, xóa và tìm kiếm dữ liệu trong các kho dữ liệu dạng bảng như PostgreSQL, MySQL, SQLite.",
-    learnAt: { id: "c2_1", label: "Bài 2.1: Nền Tảng Database Dạng Bảng" }
-  },
-  {
-    key: "dbml",
-    term: "DBML (Database Markup Language)",
-    aliases: ["DBML"],
-    cat: "Cú pháp viết bản vẽ Database",
-    essence: "Ngôn ngữ viết cực kỳ gọn nhẹ (dễ đọc hơn SQL nhiều lần) để mô tả các bảng, cột, đường nối và nhóm bảng trên trang `dbdiagram.io`.",
-    learnAt: { id: "c2_3", label: "Bài 2.3: Viết Bản Vẽ Database Chuẩn Bằng DBML" }
-  },
-  {
-    key: "schema",
-    term: "Schema (Lược đồ cấu trúc bảng)",
-    aliases: ["Schema"],
-    cat: "Thiết kế Database",
-    essence: "Bản thiết kế quy định rõ hệ thống có bao nhiêu bảng, mỗi bảng có những cột nào, kiểu dữ liệu gì và nối với nhau ra sao — giống 'bản vẽ khung ngăn tủ' trước khi bỏ đồ vào.",
-    learnAt: { id: "c2_1", label: "Bài 2.1: Thiết Kế Bảng & Schema 5 Cụm" }
-  },
-  {
-    key: "pk_fk",
-    term: "PK (Khóa chính) & FK (Khóa ngoại)",
-    aliases: ["Primary Key", "Foreign Key", "FK", "PK"],
-    cat: "Liên kết bảng Database",
-    essence: "**Khóa chính (PK)** là 'số CCCD' định danh duy nhất 1 dòng trong bảng không bao giờ trùng. **Khóa ngoại (FK)** là cột giữ số CCCD của bảng khác để móc nối quan hệ giữa 2 bảng (VD: bài ghi âm thuộc về sinh viên nào).",
-    learnAt: { id: "c2_1", label: "Bài 2.1: Khóa Chính (PK), Khóa Ngoại (FK) & Quan Hệ" }
-  },
-  {
-    key: "uuid",
-    term: "UUID",
-    aliases: ["UUID"],
-    cat: "Mã định danh ngẫu nhiên",
-    essence: "Chuỗi mã định danh dài 36 ký tự ngẫu nhiên (VD: `9f8b2a1c-...`) thay cho số đếm `1, 2, 3` để kẻ xấu không thể đoán mò số tiếp theo mà xem trộm bài của người khác.",
-    learnAt: { id: "c2_1", label: "Bài 2.1: Chọn Kiểu Khóa UUID vs Số Tăng Dần" }
-  },
-  {
-    key: "index",
-    term: "Index (Mục lục tra nhanh trong DB)",
-    aliases: ["Index"],
-    cat: "Tối ưu tốc độ Database",
-    essence: "Giống 'trang mục lục ở cuối sách giáo khoa': thay vì phải lật từng trang từ 1 đến 1.000.000 để tìm 1 bài ghi âm (mất vài giây), Database nhìn mục lục nhảy thẳng tới đúng dòng trong vài mili-giây.",
-    learnAt: { id: "c2_4", label: "Bài 2.4: Index & Tăng Tốc Truy Vấn" }
-  },
-  {
-    key: "cache",
-    term: "Cache (Bộ nhớ đệm tạm)",
-    aliases: ["Cache"],
-    cat: "Tối ưu tốc độ",
-    essence: "Cất sẵn bản sao kết quả hay được hỏi lặp đi lặp lại ngay trên RAM (như Redis) để lần sau lấy ra trả ngay lập tức thay vì phải chạy vào tận ổ cứng Database tìm lại từ đầu.",
-    learnAt: { id: "c2_4", label: "Bài 2.4: Chiến Lược Redis Cache" }
-  },
-  {
-    key: "aof",
-    term: "Redis AOF (Append-Only File)",
-    aliases: ["AOF"],
-    cat: "Chống mất dữ liệu trên Redis",
-    essence: "Chế độ tự động chép nhật ký mọi lệnh ghi của Redis xuống ổ cứng thật (SSD). Nhờ bật AOF, lỡ máy chủ cúp điện làm bay sạch RAM thì lúc bật lại Redis vẫn đọc sổ nhật ký khôi phục nguyên hàng đợi việc.",
-    learnAt: { id: "c3_1", label: "Bài 3.1: Redis Queue & Bật AOF Chống Cúp Điện" }
-  },
-  {
-    key: "acid",
-    term: "ACID",
-    aliases: ["ACID"],
-    cat: "4 Luật an toàn dữ liệu Database",
-    essence: "4 cam kết vàng khi ghi dữ liệu quan trọng (như trừ tiền, mở khóa VIP): **A** (Làm trọn vẹn hoặc hủy hết, không làm nửa vời), **C** (Đúng luật bảng), **I** (Nhiều người bấm cùng lúc không giẫm chân nhau), **D** (Đã báo xong thì cúp điện cũng không mất).",
-    learnAt: { id: "c2_4", label: "Bài 2.4: Transaction & 4 Tính Chất ACID" }
-  },
-  {
-    key: "transaction",
-    term: "Transaction (Giao dịch trọn gói)",
-    aliases: ["Transaction", "COMMIT", "ROLLBACK"],
-    cat: "An toàn dữ liệu",
-    essence: "Gom nhiều lệnh ghi liên quan thành 1 gói 'được ăn cả, ngã về không': tất cả thành công thì chốt sổ (**COMMIT**), hễ gãy bất kỳ bước nào giữa chừng thì quay ngược lại như chưa từng xảy ra (**ROLLBACK**).",
-    learnAt: { id: "c2_4", label: "Bài 2.4: Transaction, COMMIT & ROLLBACK" }
-  },
-  {
-    key: "cascade_restrict",
-    term: "ON DELETE CASCADE / RESTRICT",
-    aliases: ["CASCADE", "RESTRICT"],
-    cat: "Luật xóa dữ liệu liên kết",
-    essence: "**CASCADE:** Xóa cha thì tự động xóa luôn toàn bộ con đi theo (VD: xóa bài ghi âm thì xóa luôn các dòng chép lời). **RESTRICT:** Cấm xóa nếu vẫn còn dữ liệu con quan trọng (VD: cấm xóa user khi còn hóa đơn thanh toán).",
-    learnAt: { id: "c2_3", label: "Bài 2.3: Quy Tắc Xóa CASCADE vs RESTRICT" }
-  },
-  {
-    key: "tablegroup",
-    term: "TableGroup (Gom cụm bảng)",
-    aliases: ["TableGroup"],
-    cat: "Tổ chức sơ đồ Database",
-    essence: "Từ khóa trong DBML giúp đóng khung các bảng có cùng nghiệp vụ vào chung 1 cụm màu sắc (như 5 Cụm: Tài khoản, Học tập, AI, Thanh toán, Hệ thống) để nhìn sơ đồ 19 bảng không bị rối như mạng nhện.",
-    learnAt: { id: "c2_3", label: "Bài 2.3: Chia 5 Cụm Bảng Bằng TableGroup" }
-  },
-  {
-    key: "object_storage",
-    term: "Object Storage (Kho lưu file đối tượng)",
-    aliases: ["Object Storage"],
-    cat: "Lưu trữ file nặng",
-    essence: "Loại kho dữ liệu chuyên cất các tệp nhị phân nặng (ảnh, ghi âm, video, PDF) và cấp cho mỗi file một đường dẫn riêng — đại diện tiêu biểu là Amazon S3 và MinIO.",
-    learnAt: { id: "c1_5", label: "Bài 1.5: Vì Sao Phải Tách File Nặng Sang MinIO" }
-  },
-  {
-    key: "soft_delete",
-    term: "Soft Delete (Xóa mềm)",
-    aliases: ["Soft Delete"],
-    cat: "An toàn dữ liệu",
-    essence: "Không xóa vĩnh viễn dòng dữ liệu khỏi ổ cứng, mà chỉ đánh dấu thời điểm xóa (`deleted_at`) giống cho vào 'Thùng rác' — giúp người dùng khôi phục lại nếu bấm nhầm và giữ lịch sử đối soát.",
-    learnAt: { id: "c2_1", label: "Bài 2.1: Soft Delete vs Hard Delete" }
-  },
-  {
-    key: "upsert",
-    term: "Upsert (Update + Insert)",
-    aliases: ["Upsert"],
-    cat: "Thao tác ghi dữ liệu",
-    essence: "Gộp 2 thao tác thành 1: nếu bản ghi chưa tồn tại thì thêm mới (Insert), còn nếu đã có sẵn rồi thì cập nhật đè lên (Update) — giúp tránh lỗi trùng lặp dữ liệu khi chạy lại.",
-    learnAt: { id: "c2_2", label: "Bài 2.2: Ghi Kết Quả AI An Toàn Với Upsert" }
-  },
-  {
-    key: "migration",
-    term: "Database Migration",
-    aliases: ["Migration"],
-    cat: "Quản lý phiên bản Database",
-    essence: "Các tập tin lịch sử ghi lại từng thay đổi cấu trúc bảng (thêm cột mới, tạo bảng mới) theo thứ tự thời gian, giúp cập nhật Database thật an toàn mà không làm mất dữ liệu đang chạy.",
-    learnAt: { id: "c2_3", label: "Bài 2.3: Từ Bản Vẽ DBML Ra Database Thật" }
-  },
-  {
-    key: "backup_rpo_rto",
-    term: "Backup · RPO · RTO",
-    aliases: ["RPO", "RTO", "Backup"],
-    cat: "Sao lưu & Khôi phục thảm họa",
-    essence: "**Backup** là chép bản dự phòng sang nơi khác đề phòng cháy ổ cứng. **RPO** là lượng dữ liệu tối đa chấp nhận mất (VD: mất tối đa 1 ngày), **RTO** là thời gian tối đa phải khôi phục xong hệ thống.",
-    learnAt: { id: "c6_2", label: "Bài 6.2: Sao Lưu Backup & RPO/RTO" }
-  },
-
-  // ===== 5. XỬ LÝ NỀN, ĐỒNG BỘ & CHỊU LỖI =====
-  {
-    key: "queue",
-    term: "Message Queue (Hàng đợi công việc)",
-    aliases: ["Message Queue", "Queue"],
-    cat: "Kiến trúc xử lý bất đồng bộ",
-    essence: "Giống 'thanh kẹp phiếu order trước cửa bếp': phục vụ nhận đơn xong kẹp lên thanh rồi đi tiếp, còn đầu bếp (Worker) cứ theo thứ tự lấy từng tờ xuống nấu, không bao giờ làm khách đứng đơ ngoài quầy.",
-    learnAt: { id: "c3_1", label: "Bài 3.1: Hàng Đợi Việc (Queue) & Worker" }
-  },
-  {
-    key: "worker",
-    term: "Worker (Máy/Tiến trình làm việc nền)",
-    aliases: ["GPU Worker", "Worker"],
-    cat: "Xử lý tác vụ nặng",
-    essence: "Chương trình chạy âm thầm ở hậu trường chuyên nhặt các phiếu việc nặng từ Hàng đợi (Queue) ra xử lý (như chạy AI 4 Trạm mất 6 phút) mà không làm ảnh hưởng tới tốc độ bấm App của người dùng.",
-    learnAt: { id: "c3_1", label: "Bài 3.1: Queue & GPU Worker Chạy Nền" }
-  },
-  {
-    key: "cron",
-    term: "Cron / Scheduler (Đồng hồ hẹn giờ tự động)",
-    aliases: ["Cron Rescue", "Cron Job", "Cron", "Scheduler"],
-    cat: "Tự động hóa định kỳ",
-    essence: "Bộ đồng hồ báo thức chạy ngầm trên máy chủ (VD: cứ đúng 5 phút tự thức dậy 1 lần) để quét xem có bài AI nào bị treo do cúp điện hay mất mạng không rồi tự động cứu hộ chạy lại.",
-    learnAt: { id: "c3_3", label: "Bài 3.3: Tự Cứu Hộ Bằng Cron Rescue Trên VPS" }
-  },
-  {
-    key: "state_machine",
-    term: "State Machine (Máy trạng thái)",
-    aliases: ["State Machine"],
-    cat: "Kiểm soát vòng đời nghiệp vụ",
-    essence: "Bản luật quy định rõ một đối tượng có những trạng thái nào (`Đang tải → Chờ AI → Đang xử lý → Hoàn thành / Lỗi`) và chỉ cho phép chuyển bước theo đúng mũi tên hợp lệ — ngăn lỗi nhảy cóc hay xử lý trùng.",
-    learnAt: { id: "c3_3", label: "Bài 3.3: State Machine & Chống Kẹt Trạng Thái" }
-  },
-  {
-    key: "idempotency",
-    term: "Idempotency (Tính lũy đẳng — Bấm 10 lần như 1)",
-    aliases: ["Idempotency-Key", "Idempotency"],
-    cat: "Chống trùng lặp giao dịch",
-    essence: "Thiết kế sao cho dù khách bấm nút Thanh toán hoặc gửi lại yêu cầu 3 lần do lag mạng, hệ thống vẫn nhận ra cùng 1 mã phiếu và **chỉ trừ tiền / cộng VIP đúng 1 lần duy nhất**.",
-    learnAt: { id: "c3_2", label: "Bài 3.2 & 4.2: Idempotency Chống Bấm Đúp" }
-  },
-  {
-    key: "locking_race",
-    term: "Race Condition & Locking",
-    aliases: ["Race Condition", "Locking", "Deadlock"],
-    cat: "Xử lý tranh chấp đồng thời",
-    essence: "**Race Condition** là lỗi '2 người cùng lao vào sửa 1 số dư cùng 1 mili-giây' làm sai tiền. **Locking** là chốt khóa cửa cho từng người vào sửa lần lượt; **Deadlock** là cảnh 2 bên cầm chìa khóa của nhau rồi đứng chờ nhau mãi mãi.",
-    learnAt: { id: "c3_2", label: "Bài 3.2: Chống Tranh Chấp Đồng Thời (Race Condition & Lock)" }
-  },
-  {
-    key: "subprocess",
-    term: "Process · Thread · Subprocess",
-    aliases: ["Subprocess", "Process", "Thread"],
-    cat: "Hệ điều hành & Quản lý bộ nhớ",
-    essence: "**Process** là 1 chương trình độc lập có vùng nhớ riêng; **Thread** là luồng việc chạy chung bộ nhớ bên trong nó. **Subprocess** là gọi mở 1 chương trình con chạy xong rồi tắt hẳn — dùng để ép GPU xả sạch 100% 8GB VRAM sau mỗi trạm AI!",
-    learnAt: { id: "c5_1", label: "Bài 5.1: Vì Sao Phải Chạy AI Bằng Subprocess" }
-  },
-  {
-    key: "oom",
-    term: "OOM (Out Of Memory — Tràn bộ nhớ)",
-    aliases: ["OOM"],
-    cat: "Lỗi sập phần cứng",
-    essence: "Lỗi xảy ra khi chương trình ngốn vượt quá dung lượng RAM hoặc 8GB VRAM có sẵn, khiến hệ điều hành lập tức 'giết chết' chương trình đó để tự bảo vệ máy.",
-    learnAt: { id: "c5_1", label: "Bài 5.1: Chống Tràn 8GB VRAM (OOM)" }
-  },
-  {
-    key: "container",
-    term: "Container (Hộp chạy phần mềm)",
-    aliases: ["Container"],
-    cat: "Triển khai hệ thống",
-    essence: "Một phần mềm đang chạy thực tế bên trong chiếc hộp khép kín do Docker tạo ra (VD: hộp chạy FastAPI riêng, hộp chạy PostgreSQL riêng — hộp này lỗi không làm hỏng cài đặt của hộp kia).",
-    learnAt: { id: "c6_2", label: "Bài 6.2: Docker Container & Volume" }
-  },
-
-  // ===== 6. BẢO MẬT & KIỂM SOÁT TRUY CẬP =====
-  {
-    key: "jwt",
-    term: "JWT (JSON Web Token — Thẻ ra vào có chữ ký)",
-    aliases: ["JWT"],
-    cat: "Bảo mật đăng nhập",
-    essence: "Chiếc 'thẻ nhân viên có dấu mộc chống giả' mà Server cấp sau khi bạn đăng nhập thành công. Những lần bấm sau, App chỉ cần chìa thẻ này ra là Server biết ngay bạn là ai mà không cần nhập lại mật khẩu.",
-    learnAt: { id: "c4_1", label: "Bài 4.1: Đăng Nhập JWT, Access/Refresh Token" }
-  },
-  {
-    key: "token",
-    term: "Token (Thẻ xác thực)",
-    aliases: ["Access Token", "Refresh Token", "Token"],
-    cat: "Bảo mật & AI",
-    essence: "Trong bảo mật: chuỗi mã đại diện cho quyền đăng nhập (**Access Token** hết hạn nhanh 15 phút để an toàn, **Refresh Token** dùng để xin cấp lại thẻ mới). Trong AI: đơn vị cắt nhỏ văn bản (~1 từ/âm tiết) để tính giới hạn đọc của mô hình.",
-    learnAt: { id: "c4_1", label: "Bài 4.1 (Thẻ JWT) & Bài 5.2 (Token AI)" }
-  },
-  {
-    key: "idor",
-    term: "IDOR (Lỗ hổng đổi mã xem trộm)",
-    aliases: ["IDOR"],
-    cat: "Lỗ hổng bảo mật kinh điển",
-    essence: "Lỗi cực nguy hiểm khi người dùng A đổi mã bài trên đường dẫn (từ `bai_10` thành `bai_11`) mà máy chủ quên kiểm tra 'bài này có đúng của A không?', dẫn đến đọc trộm sạch dữ liệu người khác.",
-    learnAt: { id: "c4_1", label: "Bài 4.1: Chống Xem Trộm IDOR Bằng Kiểm Tra Chủ Sở Hữu" }
-  },
-  {
-    key: "hmac",
-    term: "HMAC (Chữ ký xác thực tin nhắn)",
-    aliases: ["HMAC"],
-    cat: "Mật mã bảo mật",
-    essence: "'Con dấu mật mã' tạo từ nội dung tin nhắn trộn với một mật khẩu bí mật chỉ 2 bên biết (VD: App và MoMo). Nhờ kiểm tra chữ ký HMAC, máy chủ phát hiện ngay nếu kẻ xấu giả mạo tin báo đã chuyển khoản.",
-    learnAt: { id: "c4_2", label: "Bài 4.2: Xác Thực Webhook Thanh Toán Bằng HMAC" }
-  },
-  {
-    key: "argon2",
-    term: "Argon2 / Bcrypt (Băm mật khẩu một chiều)",
-    aliases: ["Argon2", "Bcrypt"],
-    cat: "Bảo mật mật khẩu",
-    essence: "Thuật toán 'xay nhuyễn' mật khẩu thành chuỗi mã lộn xộn một chiều (không thể dịch ngược lại mật khẩu gốc), trộn thêm muối ngẫu nhiên (Salt) — để lỡ bị lộ Database thì hacker cũng không đọc được mật khẩu của khách.",
-    learnAt: { id: "c4_1", label: "Bài 4.1: Hash Mật Khẩu An Toàn Với Argon2 + Salt" }
-  },
-  {
-    key: "rate_limit",
-    term: "Rate Limit (Giới hạn tốc độ bấm)",
-    aliases: ["Rate Limit", "Rate Limiting"],
-    cat: "Chống spam & quá tải",
-    essence: "Luật 'mỗi người chỉ được gửi tối đa X yêu cầu trong 1 phút' (đặt ngay tại cổng Nginx/Redis) để chặn kẻ xấu dùng bot bấm hàng nghìn lần làm treo máy chủ hoặc dò mật khẩu.",
-    learnAt: { id: "c1_2", label: "Bài 1.2: Cổng Nginx & Rate Limiting" }
-  },
-  {
-    key: "ddos",
-    term: "DDoS (Tấn công làm ngập cổng)",
-    aliases: ["DDoS"],
-    cat: "Tấn công mạng",
-    essence: "Kẻ xấu huy động hàng chục nghìn máy tính ảo cùng lao vào gửi yêu cầu dồn dập khiến đường mạng và máy chủ tắc nghẽn hoàn toàn, người dùng thật không vào được.",
-    learnAt: { id: "c1_2", label: "Bài 1.2: Bảo Vệ Cổng Mạng" }
-  },
-  {
-    key: "quota",
-    term: "Quota (Hạn mức sử dụng)",
-    aliases: ["Quota"],
-    cat: "Kiểm soát tài nguyên & Gói cước",
-    essence: "Định mức giới hạn tài nguyên cho từng gói người dùng (VD: gói Free chỉ được AI tóm tắt tối đa 30 phút/tháng, gói VIP được 1.000 phút/tháng) để tránh bị lạm dụng đốt cháy máy GPU.",
-    learnAt: { id: "c4_2", label: "Bài 4.2: Quản Lý Gói VIP & Trừ Hạn Mức Quota" }
-  },
-
-  // ===== 7. THUẬT NGỮ AI, SẢN PHẨM & ĐO LƯỜNG =====
-  {
-    key: "llm",
-    term: "LLM (Large Language Model)",
-    aliases: ["LLM"],
-    cat: "Trí tuệ nhân tạo",
-    essence: "Mô hình ngôn ngữ lớn (như ChatGPT, Gemini, Qwen) có khả năng đọc hiểu văn bản dài, tóm tắt ý chính, tạo câu hỏi ôn tập và trả lời câu hỏi giống con người.",
-    learnAt: { id: "c5_1", label: "Bài 5.1 & 5.2: Dây Chuyền LLM & Ép Khuôn JSON" }
-  },
-  {
-    key: "vad",
-    term: "VAD (Voice Activity Detection)",
-    aliases: ["VAD"],
-    cat: "Xử lý âm thanh AI",
-    essence: "Bộ lọc thông minh tự phát hiện và cắt bỏ các khoảng im lặng, tiếng quạt/tiếng sột soạt trong file ghi âm trước khi đưa cho AI đọc chữ — vừa giúp AI nhanh hơn, vừa tránh AI bị 'ảo giác' tự bịa lời.",
-    learnAt: { id: "c5_1", label: "Bài 5.1: Trạm 1 — Chuẩn Hóa Âm Thanh & VAD" }
-  },
-  {
-    key: "prompt",
-    term: "Prompt (Câu lệnh giao việc cho AI)",
-    aliases: ["Prompt Injection", "Prompt"],
-    cat: "Kỹ thuật điều khiển AI",
-    essence: "Bản hướng dẫn chi tiết bằng chữ gửi cho AI để nó biết phải làm gì và trả kết quả theo định dạng nào. **Prompt Injection** là chiêu trò kẻ xấu giấu lệnh độc vào văn bản để lừa AI làm sai chỉ thị gốc.",
-    learnAt: { id: "c5_2", label: "Bài 5.2: Ép Khuôn Đầu Ra & Chống Prompt Injection" }
-  },
-  {
-    key: "rag",
-    term: "RAG (Tra tài liệu trước khi AI trả lời)",
-    aliases: ["RAG"],
-    cat: "Kiến trúc AI Hỏi-Đáp",
-    essence: "Kỹ thuật tìm đúng các đoạn bài giảng thật trong kho (như Qdrant) rồi nhét kèm vào câu hỏi cho AI đọc trước khi trả lời — giúp AI trả lời bám sát lời thầy giảng, không tự bịa kiến thức sai.",
-    learnAt: { id: "c5_2", label: "Bài 5.2: Tư Duy RAG Cho Tính Năng Hỏi-Đáp" }
-  },
-  {
-    key: "quantization",
-    term: "Quantization (Nén nhẹ mô hình AI 4-bit)",
-    aliases: ["Quantization"],
-    cat: "Tối ưu phần cứng AI",
-    essence: "Kỹ thuật làm tròn các con số bên trong mô hình AI từ 16-bit xuống 4-bit để giảm kích thước xuống gần 4 lần — giúp mô hình AI lớn có thể nhét vừa card đồ họa 8GB VRAM ở nhà mà chất lượng gần như giữ nguyên.",
-    learnAt: { id: "c5_1", label: "Bài 5.1: Chạy Mô Hình 7B Trên 8GB VRAM" }
-  },
-  {
-    key: "mvp",
-    term: "MVP (Sản phẩm khả dụng tối thiểu)",
-    aliases: ["MVP"],
-    cat: "Quản lý phạm vi dự án",
-    essence: "Phiên bản đầu tiên gọn nhất nhưng chạy ngon lành trọn vẹn luồng giá trị cốt lõi để ra mắt sớm và kiểm chứng người dùng thật — cắt bỏ các tính năng 'râu ria' làm chậm tiến độ sang Giai đoạn 2.",
-    learnAt: { id: "c0_4", label: "Bài 0.5: Cắt Phạm Vi MVP (Story Map)" }
-  },
-  {
-    key: "qps",
-    term: "QPS (Queries Per Second)",
-    aliases: ["Peak QPS", "QPS"],
-    cat: "Chỉ số đo tải hệ thống",
-    essence: "Số lượng yêu cầu đổ về máy chủ trong **1 giây**. **Peak QPS** là con số vào giờ cao điểm đông nhất (như lúc cả lớp vừa tan học bấm nộp bài cùng lúc) — kỹ sư luôn thiết kế theo giờ cao điểm.",
-    learnAt: { id: "c0_2", label: "Bài 0.2: Con Số Vàng Latency & Peak QPS" }
-  },
-  {
-    key: "latency",
-    term: "Latency (Độ trễ)",
-    aliases: ["Latency"],
-    cat: "Chỉ số hiệu năng",
-    essence: "Khoảng thời gian người dùng phải chờ từ lúc bấm nút đến khi nhận được phản hồi (tính bằng mili-giây `ms` hoặc giây `s`). Độ trễ càng nhỏ, App càng mượt.",
-    learnAt: { id: "c0_2", label: "Bài 0.2: Bảng Con Số Vàng Độ Trễ" }
-  },
-  {
-    key: "throughput",
-    term: "Throughput & Bandwidth",
-    aliases: ["Throughput", "Bandwidth"],
-    cat: "Chỉ số hiệu năng",
-    essence: "**Throughput** là tổng số lượt việc hệ thống gánh được mỗi giây (sức chứa). **Bandwidth (Băng thông)** là độ rộng đường ống mạng truyền được tối đa bao nhiêu MB mỗi giây.",
-    learnAt: { id: "c0_2", label: "Bài 0.2: Phân Biệt Latency, Throughput & Bandwidth" }
-  },
-  {
-    key: "spof",
-    term: "SPOF (Điểm chết đơn lẻ)",
-    aliases: ["SPOF"],
-    cat: "Độ ổn định hệ thống",
-    essence: "Một bộ phận mà chỉ cần mình nó hỏng là kéo sập toàn bộ hệ thống (không có phương án dự phòng hay tự cứu). Kỹ sư System Design luôn đi soi SPOF để chặn trước.",
-    learnAt: { id: "c0_3", label: "Bài 0.3: Tư Duy Phản Biện & Soi Điểm Chết SPOF" }
-  },
-  {
-    key: "sequence",
-    term: "Sequence Diagram (Sơ đồ trình tự thời gian)",
-    aliases: ["Sequence Diagram", "Sequence"],
-    cat: "Loại sơ đồ kỹ thuật",
-    essence: "Sơ đồ vẽ theo chiều thời gian từ trên xuống dưới, chỉ rõ từng bước `Bước 1 → Bước 2 → Bước 3` ai gọi ai và trả lại gì (rất dễ đọc cho luồng thanh toán và luồng chạy AI).",
-    learnAt: { id: "c0_4", label: "Bài 0.5: 6 Loại Sơ Đồ Chuẩn Trong System Design" }
-  },
-  {
-    key: "flowchart",
-    term: "Flowchart (Lưu đồ rẽ nhánh)",
-    aliases: ["Flowchart"],
-    cat: "Loại sơ đồ kỹ thuật",
-    essence: "Sơ đồ biểu diễn luồng đi kèm các câu hỏi rẽ nhánh Có/Không (hình thoi), giúp thấy rõ mọi tình huống bình thường lẫn tình huống lỗi.",
-    learnAt: { id: "c0_4", label: "Bài 0.5: 6 Loại Sơ Đồ Chuẩn Trong System Design" }
-  },
-  {
-    key: "architecture",
-    term: "Architecture (Kiến trúc hệ thống)",
-    aliases: ["Architecture"],
-    cat: "Bản vẽ tổng thể",
-    essence: "Sơ đồ 'tổng mặt bằng' chỉ rõ hệ thống có bao nhiêu khối chính (App, Nginx, FastAPI, 3 Kho dữ liệu, Máy GPU), đặt ở đâu và kết nối với nhau bằng đường mạng nào.",
-    learnAt: { id: "c1_lab", label: "Bài Thực Hành Ch.1: Tự Vẽ Tab 01 Architecture" }
-  },
-  {
-    key: "deployment",
-    term: "Deployment (Triển khai chạy thật)",
-    aliases: ["Deployment"],
-    cat: "Vận hành hệ thống",
-    essence: "Đưa toàn bộ code và Database từ máy tính cá nhân lên chạy ổn định 24/7 trên máy chủ thật (VPS + GPU), kèm theo đóng gói Docker, sao lưu và theo dõi lỗi.",
-    learnAt: { id: "c6_1", label: "Chương 6: Triển Khai 2 Máy VPS + GPU Thật" }
-  },
-  {
-    key: "offline",
-    term: "Offline-first (Chạy được khi mất mạng)",
-    aliases: ["Offline"],
-    cat: "Trải nghiệm App di động",
-    essence: "Thiết kế App lưu dữ liệu tạm ngay vào máy điện thoại trước, không phụ thuộc 100% vào sóng Internet — giúp sinh viên ghi âm ở giảng đường tầng hầm mất 4G không bị mất bài.",
-    learnAt: { id: "c4_3", label: "Bài 4.3: Lưu Tạm Offline SQLite & Tự Đồng Bộ" }
-  },
-  {
-    key: "load_balancer",
-    term: "Load Balancer (Bộ cân bằng tải)",
-    aliases: ["Load Balancer"],
-    cat: "Mở rộng quy mô (Cấp 2)",
-    essence: "'Anh điều phối giao thông' đứng trước nhiều máy chủ giống nhau: chia đều khách vào các máy đang rảnh, hễ 1 máy bị hỏng thì tự động chuyển khách sang các máy còn sống.",
-    learnAt: { id: "s01", label: "Bài S1 (Cấp 2): Scale Out & Load Balancer" }
-  },
-  {
-    key: "replication",
-    term: "Replication (Nhân bản Database)",
-    aliases: ["Replication"],
-    cat: "Mở rộng quy mô (Cấp 2)",
-    essence: "Tạo thêm các bản sao Database tự động chép theo máy chính: máy chính chuyên Ghi, các máy phụ chuyên Đọc — giúp gánh lượng người xem đông gấp nhiều lần và có bản dự phòng ngay lập tức.",
-    learnAt: { id: "s02", label: "Bài S2 (Cấp 2): Database Replication" }
-  },
-  {
-    key: "sharding",
-    term: "Sharding (Chia nhỏ dữ liệu sang nhiều máy)",
-    aliases: ["Sharding"],
-    cat: "Mở rộng quy mô (Cấp 2)",
-    essence: "Khi 1 máy Database đã phình tới hàng tỷ dòng không chứa nổi nữa, tách dữ liệu ra nhiều máy độc lập (VD: user A–M ở máy 1, N–Z ở máy 2) để chia tải cả dung lượng lẫn tốc độ ghi.",
-    learnAt: { id: "s03", label: "Bài S3 (Cấp 2): Database Sharding" }
-  },
-  {
-    key: "circuit_breaker",
-    term: "Circuit Breaker (Cầu dao tự ngắt)",
-    aliases: ["Circuit Breaker"],
-    cat: "Chịu lỗi quy mô lớn (Cấp 2)",
-    essence: "Giống cầu dao điện trong nhà: khi thấy 1 dịch vụ bên thứ ba bị sập liên tục, cầu dao tự ngắt ngay để trả lỗi nhanh gọn thay vì cố gọi chờ làm cháy dây chuyền cả hệ thống.",
-    learnAt: { id: "s06", label: "Bài S6 (Cấp 2): Circuit Breaker & Chống Sập Dây Chuyền" }
-  },
-  {
-    key: "kafka",
-    term: "Kafka",
-    aliases: ["Kafka"],
-    cat: "Hàng đợi siêu tải (Cấp 2)",
-    essence: "Hệ thống truyền tải hàng triệu sự kiện mỗi giây dành cho công ty lớn (lưu lại toàn bộ dòng sự kiện trên đĩa để nhiều hệ thống khác nhau đọc lại song song) — vượt mức cần thiết với quy mô MVP nhưng rất quan trọng ở Cấp 2.",
-    learnAt: { id: "s07", label: "Bài S7 (Cấp 2): Event Streaming & Kafka" }
-  },
-  {
-    key: "microservices",
-    term: "Monolith vs Microservices",
-    aliases: ["Microservices", "Monolith"],
-    cat: "Kiến trúc tổ chức code",
-    essence: "**Monolith** gom toàn bộ tính năng vào 1 ứng dụng Backend gọn gàng (tối ưu cho đội nhỏ & MVP). **Microservices** xé nhỏ thành hàng chục dịch vụ chạy riêng biệt cho đội ngũ hàng trăm lập trình viên.",
-    learnAt: { id: "c0_arch", label: "Bài 0.4: Bản Đồ 6 Kiến Trúc Backend (4 Trục)" }
-  },
-  {
-    key: "sync_async",
-    term: "Sync (Đồng bộ) vs Async (Bất đồng bộ)",
-    aliases: ["Async", "Sync"],
-    cat: "Kiểu xử lý yêu cầu",
-    essence: "**Sync (Đồng bộ):** Gửi yêu cầu xong phải đứng chờ làm xong mới đi tiếp (hợp việc nhanh dưới 0.5 giây). **Async (Bất đồng bộ):** Gửi phiếu xong đi làm việc khác ngay, lát làm xong hệ thống tự báo ngược lại (bắt buộc cho việc AI chạy vài phút).",
-    learnAt: { id: "c0_1", label: "Bài 0.1 & Chương 3: Xử Lý Bất Đồng Bộ" }
-  },
-  {
-    key: "enum",
-    term: "Enum (Danh sách giá trị cố định)",
-    aliases: ["Enum", "ENUM"],
-    cat: "Kiểu dữ liệu Database",
-    essence: "Kiểu cột khóa cứng chỉ cho phép chọn 1 trong vài nhãn quy định sẵn (VD: trạng thái chỉ được là `PENDING`, `PROCESSING`, `COMPLETED`, `FAILED`) để lập trình viên không bao giờ gõ sai chính tả làm gãy hệ thống.",
-    learnAt: { id: "c2_1", label: "Bài 2.1: Thiết Kế Cột & Kiểu Dữ Liệu Enum" }
-  },
-  {
-    key: "pagination",
-    term: "Pagination (Phân trang dữ liệu)",
-    aliases: ["Cursor Pagination", "Pagination"],
-    cat: "Tối ưu tải danh sách",
-    essence: "Chia danh sách dài thành từng trang nhỏ (VD: mỗi lần chỉ tải 20 bài ghi âm thay vì kéo cả 10.000 bài một lúc) để App mở nhanh và không làm tràn RAM điện thoại.",
-    learnAt: { id: "c1_4", label: "Bài 1.4: API Contract & Phân Trang" }
-  },
-  {
-    key: "healthcheck",
-    term: "Healthcheck (Kiểm tra nhịp tim)",
-    aliases: ["Healthcheck"],
-    cat: "Giám sát vận hành",
-    essence: "Đường dẫn kiểm tra sức khỏe tự động (như `/api/v1/health`) để hệ thống cứ vài giây lại hỏi 'Server, Database, Redis còn sống khỏe không?' — nếu thấy treo sẽ tự động khởi động lại.",
-    learnAt: { id: "c6_2", label: "Bài 6.2: Docker Healthcheck & Tự Khởi Động Lại" }
-  },
-  {
-    key: "cookie",
-    term: "Cookie (Mẫu giấy nhớ trên trình duyệt)",
-    aliases: ["Cookie", "Cookies"],
-    cat: "Lưu phiên trên Web",
-    essence: "Mẩu dữ liệu nhỏ mà trình duyệt Web tự động lưu và tự đính kèm vào mỗi lần gửi yêu cầu lên máy chủ (hay dùng để giữ trạng thái đăng nhập trên Web, cần bật cờ `HttpOnly` để chống đánh cắp).",
-    learnAt: { id: "c4_1", label: "Bài 4.1: So Sánh Cookie vs Bearer Token JWT" }
-  },
-  {
-    key: "hash_encrypt",
-    term: "Encoding · Encryption · Hashing",
-    aliases: ["Encryption", "Hashing", "Encoding", "Hash"],
-    cat: "3 Khái niệm mật mã dễ nhầm",
-    essence: "**Encoding** chỉ đổi định dạng cho dễ truyền (ai cũng dịch ngược được). **Encryption** là khóa bằng chìa khóa (có chìa thì mở ngược lại được — như HTTPS). **Hashing** là xay nhuyễn một chiều không thể dịch ngược (dùng lưu mật khẩu).",
-    learnAt: { id: "c4_1", label: "Bài 4.1: Phân Biệt Encoding · Encryption · Hashing" }
-  },
-  {
-    key: "salt",
-    term: "Salt (Muối ngẫu nhiên cho mật khẩu)",
-    aliases: ["Salt"],
-    cat: "Bảo mật mật khẩu",
-    essence: "Một chuỗi ký tự ngẫu nhiên trộn thêm vào từng mật khẩu trước khi băm (Hash), giúp 2 người đặt cùng mật khẩu `123456` vẫn cho ra 2 mã băm hoàn toàn khác nhau — chống hacker tra bảng dò mật khẩu.",
-    learnAt: { id: "c4_1", label: "Bài 4.1: Hash Mật Khẩu + Salt" }
-  },
-  {
-    key: "sla",
-    term: "Availability & SLA (Độ sẵn sàng 99.9%)",
-    aliases: ["Availability", "SLA"],
-    cat: "Chỉ số vận hành hệ thống",
-    essence: "Cam kết tỷ lệ thời gian hệ thống chạy ổn định không bị sập trong năm. VD: **99.9%** nghĩa là cả năm hệ thống chỉ được phép ngừng hoạt động tối đa khoảng **8.7 giờ**.",
-    learnAt: { id: "c0_3", label: "Bài 0.3: Tư Duy Thiết Kế Chịu Lỗi & Availability" }
-  },
-  {
-    key: "structured_log",
-    term: "Structured Log (Nhật ký hệ thống dạng JSON)",
-    aliases: ["Structured Log", "Log"],
-    cat: "Theo dõi & Truy tìm lỗi",
-    essence: "Ghi lại toàn bộ sự kiện và lỗi xảy ra trên máy chủ theo cấu trúc rõ ràng (thời gian, mức độ `INFO/WARN/ERROR`, mã yêu cầu) để khi App bị lỗi lúc 2h sáng vẫn truy ra nguyên nhân trong vài giây.",
-    learnAt: { id: "c6_2", label: "Bài 6.2: Ghi Log Chuẩn & Giám Sát Hệ Thống" }
-  },
-  {
-    key: "domain_subdomain",
-    term: "Domain & Subdomain (Tên miền chính & phụ)",
-    aliases: ["Subdomain", "Domain"],
-    cat: "Địa chỉ Web",
-    essence: "**Domain** là tên địa chỉ chính của dự án (VD: `ghiam.vn`). **Subdomain** là các nhánh con gắn phía trước để tách khu vực chức năng (VD: `api.ghiam.vn` cho Backend, `share.ghiam.vn` cho trang xem bài chia sẻ).",
-    learnAt: { id: "c1_1", label: "Bài 1.1: Tên Miền, Subdomain & DNS" }
-  },
-  {
-    key: "multipart",
-    term: "multipart/form-data",
-    aliases: ["multipart/form-data"],
-    cat: "Cách gửi file qua HTTP",
-    essence: "Định dạng đóng gói đặc biệt của HTTP cho phép gửi kèm **file nhị phân nặng** (như file ghi âm `.m4a`, ảnh chụp) song song với các trường chữ thông thường.",
-    learnAt: { id: "c1_2", label: "Bài 1.2: 4 Phần HTTP Request & Gửi File" }
-  },
-  {
-    key: "context_window",
-    term: "Context Window & TTFT (Giới hạn đọc & tốc độ phản hồi AI)",
-    aliases: ["Context Window", "TTFT"],
-    cat: "Thông số chạy AI LLM",
-    essence: "**Context Window** là độ dài văn bản tối đa mà mô hình AI đọc hiểu được trong 1 lần (vượt quá phải cắt nhỏ). **TTFT (Time To First Token)** là thời gian từ lúc hỏi đến khi AI nhả ra chữ đầu tiên.",
-    learnAt: { id: "c5_2", label: "Bài 5.2: Giới Hạn Ngữ Cảnh & Tối Ưu Tốc Độ AI" }
-  },
-  {
-    key: "rbac",
-    term: "RBAC (Phân quyền theo vai trò)",
-    aliases: ["RBAC"],
-    cat: "Kiểm soát quyền hạn",
-    essence: "Chia người dùng theo vai trò (`Sinh viên Free`, `Sinh viên VIP`, `Admin`) và gắn quyền rõ ràng cho từng vai trò — ai không có quyền thì bị máy chủ chặn ngay từ cửa.",
-    learnAt: { id: "c4_1", label: "Bài 4.1: Xác Thực Danh Tính & Phân Quyền" }
-  },
-  {
-    key: "story_map",
-    term: "Story Map (Bản đồ hành trình & cắt phạm vi tính năng)",
-    aliases: ["Story Map"],
-    cat: "Lập kế hoạch sản phẩm",
-    essence: "Bản đồ xếp các bước người dùng đi từ trái sang phải (Đăng nhập → Ghi âm → Xem AI → Chia sẻ), rồi kẻ 1 đường ngang tách rõ: phía trên là **làm ngay cho MVP**, phía dưới là **để Sau MVP**.",
-    learnAt: { id: "c0_4", label: "Bài 0.5 & Thực Hành Ch.0: Vẽ Tab 06 Story Map" }
-  },
-  {
-    key: "top_down",
-    term: "Top-Down (Học từ toàn cảnh xuống chi tiết)",
-    aliases: ["Top-Down"],
-    cat: "Phương pháp học hệ thống",
-    essence: "Đứng nhìn tổng thể cả tòa nhà trước để biết từng phần nằm ở đâu và để làm gì, rồi mới mổ xẻ dần từng tầng — giúp nhớ bản chất lâu hơn hẳn so với học vẹt từng định nghĩa rời rạc.",
-    learnAt: { id: "c0_1", label: "Bài 0.1: Bức Tranh Toàn Cảnh 6 Mảnh Ghép" }
-  },
-  {
-    key: "ssh_nat",
-    term: "SSH & NAT",
-    aliases: ["SSH", "NAT"],
-    cat: "Kết nối & Mạng máy chủ",
-    essence: "**SSH** là đường điều khiển từ xa có mã hóa giúp bạn mở cửa sổ dòng lệnh để quản trị máy chủ VPS. **NAT** là cơ chế cục phát Wi-Fi ở nhà giấu máy tính cá nhân sau 1 IP chung khiến ngoài Internet không gọi thẳng vào được (lý do cần WireGuard VPN).",
-    learnAt: { id: "c6_1", label: "Bài 6.1: Vượt NAT Nhà Bằng WireGuard VPN" }
-  },
-  {
-    key: "modular_monolith",
-    term: "Modular Monolith",
-    aliases: ["Modular Monolith", "Monolithic"],
-    cat: "Kiến trúc Backend (Trục 1)",
-    essence: "Vẫn chạy gọn trong 1 ứng dụng Backend + 1 Database chung (dễ code, rẻ server), nhưng bên trong ngăn vách rõ theo từng module nghiệp vụ — mỗi bảng chỉ 1 module làm chủ. Đây chính là kiến trúc App Ghi Âm đang dùng!",
-    learnAt: { id: "c0_arch", label: "Bài 0.4: Bản Đồ 6 Kiến Trúc Backend (4 Trục)" }
-  },
-  {
-    key: "event_driven",
-    term: "Event-Driven (Hướng sự kiện)",
-    aliases: ["Event-Driven"],
-    cat: "Kiến trúc giao tiếp (Trục 2)",
-    essence: "Thay vì gọi trực tiếp rồi đứng đợi nhau, bên A phát 1 sự kiện/phiếu việc vào hàng đợi (Redis Queue / Kafka) để các bên khác tự nghe và xử lý ngầm (App Ghi Âm dùng cho luồng chạy AI 6 phút).",
-    learnAt: { id: "c0_arch", label: "Bài 0.4 & Chương 3: Hàng Đợi & Event-Driven" }
-  },
-  {
-    key: "serverless",
-    term: "Serverless (AWS Lambda / Cloud Functions)",
-    aliases: ["Serverless", "Cold Start"],
-    cat: "Kiến trúc hạ tầng (Trục 3)",
-    essence: "Không thuê máy VPS chạy 24/7, chỉ đẩy từng hàm nhỏ lên Cloud — có người gọi thì Cloud mới bật máy chạy rồi tắt. Dễ bị khựng lần đầu (**Cold Start**) và không hợp chạy AI nặng 8GB VRAM dài 6 phút.",
-    learnAt: { id: "c0_arch", label: "Bài 0.4: Bản Đồ 6 Kiến Trúc Backend (4 Trục)" }
-  },
-  {
-    key: "layered_arch",
-    term: "Layered Architecture (Kiến trúc 3 tầng)",
-    aliases: ["Layered Architecture", "Layered"],
-    cat: "Tổ chức code bên trong (Trục 4)",
-    essence: "Chia code bên trong mỗi module thẳng 3 tầng từ trên xuống: **Giao diện API (router) → Logic nghiệp vụ (service) → Truy cập dữ liệu (repository)**. Gọn gàng, cực kỳ hợp MVP!",
-    learnAt: { id: "c0_arch", label: "Bài 0.4: Bản Đồ 6 Kiến Trúc Backend (4 Trục)" }
-  },
-  {
-    key: "hexagonal_arch",
-    term: "Hexagonal Architecture (Kiến trúc Lục giác)",
-    aliases: ["Hexagonal Architecture", "Hexagonal"],
-    cat: "Tổ chức code bên trong (Trục 4)",
-    essence: "Nhốt Lõi nghiệp vụ ở giữa, mọi thứ ngoài (Web, DB, Email, API) gắn qua các lớp Cổng & Bộ chuyển đổi (Port/Adapter) để dễ thay thế sau này. Mạnh cho hệ thống cực lớn sống lâu, nhưng đẻ nhiều file với MVP.",
-    learnAt: { id: "c0_arch", label: "Bài 0.4: Bản Đồ 6 Kiến Trúc Backend (4 Trục)" }
+    "key": "nginx",
+    "term": "Nginx",
+    "aliases": [
+      "Nginx"
+    ],
+    "cat": "Phần mềm gác cổng",
+    "plain": "Web server & Reverse Proxy mã nguồn mở đứng ở cổng ngoài cùng máy chủ để nhận request HTTPS, lọc spam và chuyển tiếp vào ứng dụng nội bộ.",
+    "analogy": "Anh bảo vệ kiêm lễ tân đứng ở cổng chung cư: kiểm tra thẻ ra vào, chặn người gây rối rồi mới dẫn khách lên đúng căn hộ bên trong.",
+    "inApp": "Container duy nhất mở cổng `:80/:443` trên VPS (Tab 02, Tab 11): tự gia hạn SSL Let's Encrypt, áp Rate Limit, giới hạn file upload ≤ 100MB rồi đẩy vào FastAPI `:8000`.",
+    "essence": "Phần mềm đứng ngay cổng ngoài cùng của máy chủ — đóng vai 'anh bảo vệ + lễ tân': nhận mọi yêu cầu từ Internet, bật ổ khóa bảo mật HTTPS, chặn kẻ spam rồi mới dẫn vào đúng chương trình xử lý bên trong.",
+    "learnAt": {
+      "id": "c1_2",
+      "label": "Bài 1.2: Cổng Bảo Vệ Nginx & HTTPS"
+    }
+  },
+  {
+    "key": "fastapi",
+    "term": "FastAPI",
+    "aliases": [
+      "FastAPI"
+    ],
+    "cat": "Khung viết code Backend (Python)",
+    "plain": "Framework Python hiện đại, tốc độ cao (hỗ trợ async) dùng để xây dựng REST API cho Backend kèm tự sinh tài liệu Swagger.",
+    "analogy": "Quầy điều phối trung tâm của cửa hàng: tiếp nhận yêu cầu khách gửi tới, kiểm tra đúng luật hay chưa rồi sai các bộ phận kho/bếp làm việc.",
+    "inApp": "Trái tim Backend (`ghiam_backend`, cổng nội bộ `:8000`) xây theo Modular Monolith + Layered 3 tầng (`router → service → repo`) chạy trên Uvicorn (Tab 02, Tab 06).",
+    "essence": "Bộ khung lập trình bằng ngôn ngữ Python giúp viết nhanh phần 'bộ não xử lý ngầm' trên máy chủ: nhận yêu cầu từ App điện thoại, kiểm tra xem người dùng có quyền không, lưu dữ liệu vào kho rồi trả kết quả về.",
+    "learnAt": {
+      "id": "c1_3",
+      "label": "Bài 1.3: REST API & Giao Tiếp Backend"
+    }
+  },
+  {
+    "key": "minio",
+    "term": "MinIO",
+    "aliases": [
+      "MinIO"
+    ],
+    "cat": "Kho chứa file nặng (Object Storage)",
+    "plain": "Phần mềm Object Storage mã nguồn mở tương thích chuẩn Amazon S3, chuyên lưu trữ file nhị phân dung lượng lớn (âm thanh, PDF, ảnh).",
+    "analogy": "Nhà kho chứa thùng hàng cồng kềnh tách riêng khỏi cuốn sổ kế toán — để sổ sách luôn mỏng nhẹ còn hàng nặng có kho riêng cất giữ.",
+    "inApp": "Container `ghiam_minio` (`:9000`, bucket `ghiam-audio`) chứa file `.m4a/.opus` và Slide PDF, cấp Presigned URL 60p hỗ trợ HTTP Range tua loa (Tab 02, Tab 06, Tab 11).",
+    "essence": "Phần mềm tự dựng 'nhà kho khổng lồ' trên máy chủ (hoạt động y hệt Google Drive / Amazon S3), chuyên để cất các file nặng như file ghi âm bài giảng (.m4a, vài chục MB) để không làm nặng bảng dữ liệu chính.",
+    "learnAt": {
+      "id": "c1_5",
+      "label": "Bài 1.5: Tách 3 Kho Dữ Liệu (Postgres · MinIO · Redis)"
+    }
+  },
+  {
+    "key": "postgresql",
+    "term": "PostgreSQL (Postgres)",
+    "aliases": [
+      "PostgreSQL",
+      "Postgres"
+    ],
+    "cat": "Kho dữ liệu dạng bảng (SQL)",
+    "plain": "Hệ quản trị cơ sở dữ liệu quan hệ (RDBMS/SQL) cực mạnh, chuẩn ACID, hỗ trợ mạnh khóa ngoại, Index, ENUM và cột `jsonb`.",
+    "analogy": "Cuốn sổ kế toán siêu chuẩn có khóa chống ghi nhầm: hàng trăm người cùng ghi vẫn không bị sai số hay mất trang.",
+    "inApp": "Container `ghiam_postgres` (`:5432`) giữ trọn **5 Cụm · 19 Bảng · 8 ENUM** (`database/001_schema.sql`), dùng ACID Transaction ghi đồng bộ 4 bảng AI & mở gói VIP (Tab 03–05).",
+    "essence": "Phần mềm quản lý kho dữ liệu dạng bảng có hàng và cột (giống cuốn sổ kế toán Excel siêu mạnh, nhiều người ghi cùng lúc không bị loạn), dùng để lưu tài khoản, môn học, bài ghi âm, gói VIP và lịch sử thanh toán.",
+    "learnAt": {
+      "id": "c2_1",
+      "label": "Bài 2.1: Thiết Kế Bảng & Quan Hệ Database"
+    }
+  },
+  {
+    "key": "redis_queue",
+    "term": "Redis Queue",
+    "aliases": [
+      "Redis Queue"
+    ],
+    "cat": "Hàng đợi việc trên RAM",
+    "plain": "Mô hình dùng danh sách (List) của Redis với cặp lệnh `LPUSH` (đẩy vào) và `BRPOP` (chờ rút ra) để tạo hàng đợi xử lý việc bất đồng bộ.",
+    "analogy": "Thanh kẹp phiếu order đặt trước cửa bếp: thu ngân kẹp phiếu xong trả khách ngay, đầu bếp rảnh thì rút từng tờ từ đầu kia xuống nấu.",
+    "inApp": "Nối FastAPI (`LPUSH`, trả HTTP 202 <1s) với GPU Worker ở nhà (`BRPOP` chạy 4 Trạm AI), bật AOF chống mất phiếu khi cúp điện (Tab 02, Tab 06).",
+    "essence": "Dùng phần mềm Redis làm 'kệ kẹp phiếu order' chạy cực nhanh: khi có bài ghi âm cần AI xử lý 6 phút, máy chủ chỉ thả 1 tờ phiếu vào hàng đợi này rồi báo điện thoại xong ngay, để máy AI từ từ gắp phiếu làm sau.",
+    "learnAt": {
+      "id": "c3_1",
+      "label": "Bài 3.1: Hàng Đợi Việc (Queue) & Worker Nền"
+    }
+  },
+  {
+    "key": "redis",
+    "term": "Redis",
+    "aliases": [
+      "Redis"
+    ],
+    "cat": "Kho nhớ siêu tốc trên RAM",
+    "plain": "Kho dữ liệu Key-Value chạy trực tiếp trên RAM nên tốc độ đọc/ghi dưới 1 mili-giây, hỗ trợ TTL tự hết hạn và lưu nhật ký đĩa AOF.",
+    "analogy": "Tờ giấy nhớ dán ngay trước mặt bàn làm việc — liếc mắt là thấy ngay trong tích tắc, nhanh hơn hẳn việc mở tủ hồ sơ tìm kiếm.",
+    "inApp": "Container `ghiam_redis` (`:6379`, `--appendonly yes`) làm 2 việc chính: Hàng đợi bài AI (`LPUSH/BRPOP`) và lưu Refresh Token có TTL để Logout thu hồi ngay (Tab 02, Tab 08, Tab 11).",
+    "essence": "Kho dữ liệu chạy thẳng trên bộ nhớ RAM nên đọc/ghi nhanh chưa tới 1 mili-giây (nhanh gấp hàng chục lần ổ cứng). Thường dùng làm bộ nhớ đệm (Cache), đếm chống spam (Rate Limit) và hàng đợi việc (Queue).",
+    "learnAt": {
+      "id": "c2_4",
+      "label": "Bài 2.4: Tốc Độ Đọc (Index & Redis Cache)"
+    }
+  },
+  {
+    "key": "react_native",
+    "term": "React Native",
+    "aliases": [
+      "React Native"
+    ],
+    "cat": "Công cụ làm App điện thoại",
+    "plain": "Framework JavaScript/TypeScript cho phép viết 1 bộ mã nguồn duy nhất để xuất ra App di động chạy thật trên cả Android và iOS.",
+    "analogy": "Khuôn đúc đa năng: thiết kế bản vẽ 1 lần nhưng đúc ra được cả chìa khóa cho xe hãng A lẫn xe hãng B.",
+    "inApp": "Dùng kết hợp **Expo TypeScript** để xây App Mobile (Task 09–11): thu âm nền 90p Foreground Service, lưu SQLite Offline và màn hình 4 Tab chạm chữ tua loa (Tab 01, Tab 02).",
+    "essence": "Bộ khung lập trình giúp bạn viết 1 bộ code giao diện duy nhất mà xuất ra chạy được trên cả điện thoại iPhone (iOS) lẫn Android (Samsung, Xiaomi...), thay vì phải viết riêng 2 lần.",
+    "learnAt": {
+      "id": "c0_1",
+      "label": "Bài 0.1: Tổng Quan Client & Frontend"
+    }
+  },
+  {
+    "key": "docker_compose",
+    "term": "Docker Compose",
+    "aliases": [
+      "Docker Compose"
+    ],
+    "cat": "Công cụ chạy nhiều phần mềm cùng lúc",
+    "plain": "Công cụ dùng 1 file YAML (`docker-compose.yml`) để khai báo, nối mạng nội bộ và bật/tắt đồng thời nhiều Docker Container bằng 1 câu lệnh.",
+    "analogy": "Bản tổng phổ của nhạc trưởng: chỉ cần phất đũa 1 cái là cả dàn nhạc 6 nhạc cụ cùng cất tiếng khớp nhịp với nhau.",
+    "inApp": "Bật trọn 3 kho ở Task 01 (`postgres`, `redis`, `minio`) và toàn bộ 6 container trên VPS ở Task 12 (`nginx`, `backend`, `scheduler` + 3 kho) trên cùng mạng kín (Tab 11).",
+    "essence": "Tập tin 'bản nhạc trưởng' liệt kê sẵn toàn bộ các hộp Docker cần bật (Nginx, FastAPI, PostgreSQL, MinIO, Redis...) để chỉ cần gõ ĐÚNG 1 LỆNH là cả hệ thống tự khởi động và nối mạng với nhau.",
+    "learnAt": {
+      "id": "c6_2",
+      "label": "Bài 6.2: Docker, Volume & Tự Khởi Động Lại"
+    }
+  },
+  {
+    "key": "docker_volume",
+    "term": "Docker Volume (Ổ lưu trữ gắn ngoài)",
+    "aliases": [
+      "Docker Volume",
+      "Volume"
+    ],
+    "cat": "Ổ đĩa lưu trữ bền vững cho Docker",
+    "plain": "Vùng lưu trữ bền vững nằm trên ổ cứng máy chủ thật được gắn xuyên vào trong Container để dữ liệu không mất khi xóa/tạo lại Container.",
+    "analogy": "Ổ cứng gắn ngoài cắm vào máy tính: thay vỏ máy hay cài lại Windows thì toàn bộ tài liệu trong ổ gắn ngoài vẫn còn nguyên vẹn.",
+    "inApp": "3 Named Volume sống còn trên VPS: `pg_data` (19 bảng DB), `redis_data` (nhật ký AOF) và `minio_data` (toàn bộ file âm thanh) (Tab 11).",
+    "essence": "Thư mục ổ cứng thật của máy chủ được gắn xuyên vào bên trong hộp Docker, giúp dữ liệu Database và file ghi âm KHÔNG BỊ MẤT SẠCH khi hộp Docker bị tắt, cập nhật code hoặc khởi động lại.",
+    "learnAt": {
+      "id": "c6_2",
+      "label": "Bài 6.2: Docker, Volume & Tự Khởi Động Lại"
+    }
+  },
+  {
+    "key": "docker",
+    "term": "Docker",
+    "aliases": [
+      "Docker"
+    ],
+    "cat": "Công nghệ đóng gói phần mềm",
+    "plain": "Nền tảng ảo hóa mức hệ điều hành giúp đóng gói code cùng toàn bộ thư viện phụ thuộc vào một chiếc hộp (Container) chạy đồng nhất ở mọi máy.",
+    "analogy": "Thùng container vận tải biển chuẩn quốc tế: đóng hàng ở Việt Nam thế nào thì cẩu lên tàu sang châu Âu vẫn giữ nguyên vẹn, không vỡ hay thiếu đồ.",
+    "inApp": "Đóng gói sạch sẽ toàn bộ hạ tầng VPS (`nginx`, `ghiam_backend`, `ghiam_scheduler`, `postgres`, `redis`, `minio`) để máy cá nhân và VPS chạy y hệt nhau (Tab 11).",
+    "essence": "Giống chiếc 'thùng container vận tải': đóng gói sẵn code cùng mọi thư viện cần thiết vào 1 hộp khép kín, giúp phần mềm chạy ở máy tính cá nhân thế nào thì bê lên máy chủ thật chạy y chang vậy, không bị lỗi thiếu môi trường.",
+    "learnAt": {
+      "id": "c6_2",
+      "label": "Bài 6.2: Docker, Volume & Tự Khởi Động Lại"
+    }
+  },
+  {
+    "key": "wireguard",
+    "term": "WireGuard VPN",
+    "aliases": [
+      "WireGuard VPN",
+      "WireGuard"
+    ],
+    "cat": "Đường hầm mạng mã hóa riêng",
+    "plain": "Giao thức VPN thế hệ mới chạy trên UDP, mã hóa cực mạnh, siêu nhẹ và nhanh, tạo mạng LAN ảo bảo mật giữa các máy ở xa nhau.",
+    "analogy": "Đường hầm tàu điện ngầm riêng tư nối thẳng nhà bạn tới văn phòng — không ai ngoài đường nhìn thấy hay chen chân vào được.",
+    "inApp": "PC GPU ở nhà chủ động nối hầm **WireGuard UDP `:51820`** lên VPS để kéo việc Redis, tải audio MinIO & ghi Postgres mà KHÔNG cần mở port modem nhà (Tab 11).",
+    "essence": "Phần mềm tạo 'đường hầm bí mật có mã hóa' nối trực tiếp Máy chủ thuê ngoài (VPS) với Máy tính có card AI đặt ở nhà, giúp 2 máy nói chuyện riêng tư mà người ngoài Internet không nhìn thấy hay xâm nhập được.",
+    "learnAt": {
+      "id": "c6_1",
+      "label": "Bài 6.1: Nối 2 Máy VPS + GPU Qua WireGuard VPN"
+    }
+  },
+  {
+    "key": "sqlite",
+    "term": "SQLite",
+    "aliases": [
+      "SQLite"
+    ],
+    "cat": "Kho dữ liệu mini lưu ngay trong điện thoại",
+    "plain": "Hệ quản trị cơ sở dữ liệu SQL siêu gọn nhẹ nằm trọn trong 1 file duy nhất ngay trên thiết bị, chạy cục bộ không cần server hay mạng Internet.",
+    "analogy": "Cuốn sổ tay nhỏ đút trong túi áo: đi vào tầng hầm mất sóng vẫn ghi chép đủ mọi thứ, ra chỗ có mạng mới chép sang sổ tổng công ty.",
+    "inApp": "Lưu bảng `pending_uploads` trên điện thoại khi giảng đường rớt Wi-Fi/4G: cất tạm file `.m4a` (~15MB), giờ thu `recorded_at`, bookmark rồi tự đẩy bù khi có sóng (Tab 01, Tab 07, Tab 09).",
+    "essence": "Phiên bản Database siêu gọn nằm gói gọn trong 1 file ngay trên bộ nhớ điện thoại (không cần mạng Internet). App ghi âm dùng nó để lưu tạm bài ghi khi giảng đường mất sóng 4G/Wi-Fi, có mạng lại sẽ tự đẩy lên sau.",
+    "learnAt": {
+      "id": "c4_3",
+      "label": "Bài 4.3: Lưu Tạm Offline (SQLite) & Đồng Bộ Khi Có Mạng"
+    }
+  },
+  {
+    "key": "fcm",
+    "term": "Push FCM (Firebase Cloud Messaging)",
+    "aliases": [
+      "Push FCM",
+      "FCM"
+    ],
+    "cat": "Dịch vụ gửi thông báo đẩy của Google",
+    "plain": "Firebase Cloud Messaging — dịch vụ thông báo đẩy miễn phí của Google giúp gửi tin nhắn đánh thức App trên điện thoại Android/iOS từ xa.",
+    "analogy": "Chiếc chuông gọi bàn không dây: khách gọi món xong ngồi chơi, khi bếp làm xong chỉ bấm nút là máy trên tay khách rung ting-ting báo ra lấy.",
+    "inApp": "GPU Worker bắn Push FCM qua `user_devices.push_token` ngay sau khi `COMMIT` xong 4 bảng AI (hoặc báo lỗi để bấm Thử lại) — khỏi tốn pin hỏi Polling (Tab 02, Tab 06).",
+    "essence": "Dịch vụ miễn phí của Google giúp máy chủ gửi 'tiếng ting-ting thông báo' đánh thức màn hình điện thoại người dùng (kể cả khi đã khóa màn hình), ví dụ báo: 'Bài giảng Giải tích 1 đã tóm tắt xong!'",
+    "learnAt": {
+      "id": "c1_3",
+      "label": "Bài 1.3: 5 Kiểu Cập Nhật Kết Quả Về App"
+    }
+  },
+  {
+    "key": "ffmpeg",
+    "term": "FFmpeg",
+    "aliases": [
+      "FFmpeg"
+    ],
+    "cat": "Công cụ xử lý âm thanh & video",
+    "plain": "Bộ công cụ dòng lệnh mã nguồn mở mạnh nhất thế giới chuyên giải mã, cắt ghép, chuyển đổi định dạng và nén âm thanh/video.",
+    "analogy": "Xưởng sơ chế đa năng: đưa bất kỳ nguyên liệu thô kích thước nào vào cũng gọt rửa, cắt khúc và đóng gói chuẩn xác theo đúng thông số.",
+    "inApp": "Nén file ghi âm 90p từ ~500MB thô xuống `.m4a` (AAC 24–32kbps) hoặc `.opus` (~15MB) và chuyển chuẩn âm thanh 16kHz cho Trạm 1–2 AI xử lý (Tab 09, Tab 10).",
+    "essence": "Phần mềm dòng lệnh cực mạnh chuyên cắt ghép, đổi định dạng và nén file âm thanh/video. App dùng nó để chuẩn hóa mọi file ghi âm về dạng gọn nhẹ, dễ nghe nhất cho AI đọc chữ.",
+    "learnAt": {
+      "id": "c5_1",
+      "label": "Bài 5.1: Dây Chuyền AI 4 Trạm & Quản Lý 8GB VRAM"
+    }
+  },
+  {
+    "key": "phowhisper",
+    "term": "PhoWhisper / Whisper",
+    "aliases": [
+      "PhoWhisper",
+      "Whisper"
+    ],
+    "cat": "Mô hình AI nghe giọng nói thành chữ",
+    "plain": "Mô hình Speech-to-Text (nghe giọng nói ra chữ) do VinAI tinh chỉnh từ OpenAI Whisper chuyên sâu cho giọng Việt 3 miền & Việt xen Anh.",
+    "analogy": "Thư ký tốc ký siêu giỏi tiếng Việt lẫn thuật ngữ tiếng Anh, ngồi nghe băng giảng và ghi lại chính xác từng câu kèm giây bắt đầu/kết thúc.",
+    "inApp": "Trạm 2 AI (`step2_asr.py`) chạy bằng engine CTranslate2 (`CT2 int8`, ~2.0GB VRAM) trong `subprocess` riêng, mớm `subject_keywords` vào `initial_prompt` (Tab 10).",
+    "essence": "Mô hình AI chuyên nghe file âm thanh và gõ lại thành văn bản tiếng Việt kèm mốc thời gian từng câu (Speech-to-Text). PhoWhisper là bản đã được huấn luyện chuyên sâu cho giọng tiếng Việt.",
+    "learnAt": {
+      "id": "c5_1",
+      "label": "Bài 5.1: Dây Chuyền AI 4 Trạm & Quản Lý 8GB VRAM"
+    }
+  },
+  {
+    "key": "qwen",
+    "term": "Qwen-7B (LLM)",
+    "aliases": [
+      "Qwen-7B",
+      "Qwen"
+    ],
+    "cat": "Mô hình ngôn ngữ lớn (AI tóm tắt)",
+    "plain": "Mô hình ngôn ngữ lớn (LLM) mã nguồn mở của Alibaba (bản 7 tỷ tham số nén 4-bit chỉ ăn ~5.7GB VRAM), rất giỏi xử lý tiếng Việt.",
+    "analogy": "Trợ lý biên tập thông minh chạy ngay trên máy tính cá nhân — không cần trả phí từng câu hỏi mà vẫn dọn chữ mượt mà.",
+    "inApp": "Trạm 3 AI (`step3_llm_small.py`, `temp=0.1`) chạy cục bộ trên card RTX 8GB ở nhà để xóa từ đệm ('ờ, à, thì, là') và thêm dấu câu theo từng ID dòng giữ nguyên mốc giây (Tab 10).",
+    "essence": "Mô hình AI dạng 'ChatGPT thu nhỏ' (7 tỷ tham số) có thể chạy ngay trên card đồ họa 8GB ở nhà mà không tốn tiền thuê API theo tháng, chuyên đọc văn bản bài giảng để viết Tóm tắt, Flashcard và Sơ đồ tư duy.",
+    "learnAt": {
+      "id": "c5_1",
+      "label": "Bài 5.1: Dây Chuyền AI 4 Trạm & Quản Lý 8GB VRAM"
+    }
+  },
+  {
+    "key": "pydantic",
+    "term": "Pydantic",
+    "aliases": [
+      "Pydantic"
+    ],
+    "cat": "Bộ kiểm tra khuôn mẫu dữ liệu (Python)",
+    "plain": "Thư viện kiểm duyệt và ép kiểu dữ liệu cực chặt của Python — tự động từ chối dữ liệu sai kiểu, thiếu trường hoặc ngoài giới hạn cho phép.",
+    "analogy": "Nhân viên KCS kiểm tra chất lượng ở cuối băng chuyền: sản phẩm nào méo mó hay thiếu ốc vít là chặn lại ngay, tuyệt đối không cho xuất xưởng.",
+    "inApp": "Dùng ở FastAPI kiểm request đầu vào và ở Bước 05 Trạm AI kiểm JSON đầu ra (đúng `decimal(10,3)`, chặn AI bịa số giây vượt thời lượng bài) trước khi ghi Postgres (Tab 10).",
+    "essence": "Công cụ 'kiểm duyệt đầu vào/đầu ra' dùng chung với FastAPI và AI: nếu dữ liệu gửi lên sai kiểu (VD: tiền là chữ thay vì số) hoặc AI trả thiếu mục JSON, Pydantic lập tức bắt lỗi ngay.",
+    "learnAt": {
+      "id": "c5_2",
+      "label": "Bài 5.2: Ép AI Trả Đúng Khuôn JSON & Chống Lừa Prompt"
+    }
+  },
+  {
+    "key": "qdrant",
+    "term": "Qdrant (Vector DB)",
+    "aliases": [
+      "Qdrant"
+    ],
+    "cat": "Kho tìm kiếm theo ý nghĩa cho AI",
+    "plain": "Cơ sở dữ liệu Vector mã nguồn mở chuyên lưu văn bản dạng tọa độ số (embedding) để tìm kiếm theo ngữ nghĩa gần giống nhất siêu nhanh.",
+    "analogy": "Thủ thư thông thái hiểu ý bạn hỏi: dù bạn không nhớ đúng từ khóa trong sách, họ vẫn rút ra ngay đúng 20 trang giảng liên quan nhất.",
+    "inApp": "Container `ghiam_qdrant` (`:6333`, bật từ **GĐ 3 — sau MVP**) tìm 20–30 đoạn bài giảng trọng tâm trong cả môn học để AI sinh đề thi thử cuối kỳ RAG (Tab 01, Tab 02, Tab 11).",
+    "essence": "Kho dữ liệu chuyên biệt lưu các đoạn văn bản dưới dạng dãy số tọa độ (vector) để AI tìm nhanh những đoạn bài giảng có nội dung gần nghĩa nhất với câu hỏi của sinh viên (dùng cho tính năng Hỏi-Đáp AI sau MVP).",
+    "learnAt": {
+      "id": "c5_2",
+      "label": "Bài 5.2: RAG & Tìm Kiếm Theo Ngữ Nghĩa"
+    }
+  },
+  {
+    "key": "momo",
+    "term": "MoMo / Cổng thanh toán",
+    "aliases": [
+      "MoMo"
+    ],
+    "cat": "Cổng thanh toán điện tử",
+    "plain": "Cổng thanh toán điện tử trung gian xử lý thu tiền qua Ví/VietQR và gửi thông báo kết quả tự động (IPN Webhook) có chữ ký bảo mật về Server.",
+    "analogy": "Thu ngân ngân hàng uy tín đứng giữa giữ tiền: chỉ khi ngân hàng gọi điện đóng dấu xác nhận 'tiền đã vào két' thì cửa hàng mới giao thẻ VIP.",
+    "inApp": "Tích hợp ở **GĐ 4 (sau MVP)** cho gói 149k/399k: App chỉ mở Deeplink sang Ví (không chạm PIN), Server chỉ mở VIP khi nhận Webhook khớp `HMAC-SHA256` (Tab 05, Tab 08).",
+    "essence": "Đơn vị trung gian thu tiền hộ App (quét mã QR chuyển khoản). Khi khách trả tiền thành công, MoMo sẽ chủ động gọi một thông báo mật (Webhook) báo cho máy chủ mở khóa gói VIP.",
+    "learnAt": {
+      "id": "c4_2",
+      "label": "Bài 4.2: Thanh Toán MoMo Webhook, HMAC & Chống Cộng Đúp"
+    }
+  },
+  {
+    "key": "drawio",
+    "term": "Draw.io",
+    "aliases": [
+      "Draw.io",
+      "draw.io"
+    ],
+    "cat": "Công cụ vẽ sơ đồ kỹ thuật",
+    "plain": "Công cụ vẽ sơ đồ kỹ thuật miễn phí lưu dưới dạng file XML `.drawio` chứa nhiều Tab, mở được trực tiếp trên Web, Google Drive và VS Code.",
+    "analogy": "Cuốn bản vẽ kiến trúc tổng hợp gồm nhiều tờ mặt bằng, sơ đồ điện, sơ đồ ống nước đóng chung 1 tập hồ sơ.",
+    "inApp": "Chính là file gốc 12 Tab `AppGhiAmBaiGiang_SystemDesign_v3.0.drawio` (Tab 01 → Tab 12) mà trang Web này đang mổ xẻ 1-đối-1 cho bạn!",
+    "essence": "Phần mềm vẽ sơ đồ kiến trúc hệ thống, luồng chạy và sơ đồ Database miễn phí (dùng được trên web hoặc ngay trong VS Code), lưu thành file `.drawio` gồm nhiều Tab như một cuốn bản vẽ hoàn chỉnh."
+  },
+  {
+    "key": "dbdiagram",
+    "term": "dbdiagram.io",
+    "aliases": [
+      "dbdiagram.io",
+      "dbdiagram"
+    ],
+    "cat": "Công cụ vẽ sơ đồ Database bằng chữ",
+    "plain": "Công cụ Web chuyên dụng chuyển code mô tả bảng ngắn gọn (DBML) thành sơ đồ quan hệ ERD trực quan và xuất ra mã SQL chuẩn PostgreSQL.",
+    "analogy": "Máy vẽ tự động: bạn chỉ cần gõ danh sách phòng và cửa nối, máy tự căn chỉnh sơ đồ mặt bằng đẹp mắt và in luôn bảng dự toán.",
+    "inApp": "Dùng để gõ DBML chia 5 Cụm 19 Bảng, kéo gọn trực quan rồi xuất thẳng ra file `database/001_schema.sql` (Tab 03).",
+    "essence": "Trang web miễn phí cho phép bạn gõ vài dòng mô tả bảng bằng cú pháp DBML, rồi nó tự vẽ ra sơ đồ Database đẹp mắt kèm đầy đủ đường dây nối giữa các bảng."
+  },
+  {
+    "key": "vscode",
+    "term": "VS Code",
+    "aliases": [
+      "VS Code"
+    ],
+    "cat": "Phần mềm viết code",
+    "plain": "Trình soạn thảo mã nguồn (Code Editor) miễn phí phổ biến nhất của Microsoft, hỗ trợ hàng nghìn tiện ích lập trình, Terminal và Git.",
+    "analogy": "Bàn làm việc toàn năng của kỹ sư: có sẵn thước kẻ, đèn soi lỗi, máy chạy thử và bản vẽ đặt ngay cạnh nhau.",
+    "inApp": "Nơi bạn viết code toàn bộ 12 Task MVP (`/home/khang/APP-GHI-AM`), chạy Docker/pytest và mở đối chiếu bản vẽ `.drawio` song song.",
+    "essence": "Trình soạn thảo mã nguồn phổ biến nhất thế giới của Microsoft — giống 'Microsoft Word dành riêng cho lập trình viên', hỗ trợ viết code, chạy lệnh và mở luôn file sơ đồ `.drawio`."
+  },
+  {
+    "key": "chrome",
+    "term": "Trình duyệt Web (Chrome)",
+    "aliases": [
+      "Chrome"
+    ],
+    "cat": "Phần mềm lướt Web (Client)",
+    "plain": "Trình duyệt Web đóng vai trò Client gửi request HTTP/HTTPS, tải HTML/CSS/JS về hiển thị và tích hợp DevTools (F12) để soi mạng/lỗi.",
+    "analogy": "Chiếc TV thông minh thu sóng từ đài truyền hình (Server) rồi dựng thành hình ảnh bấm được cho người xem.",
+    "inApp": "Là Client mở **Web Xem Link Chia Sẻ SPA** (`GET /api/v1/share/{token}`, GĐ 2) — lý do ta phải lọc `Zero Raw Audio` ở Server chứ không giấu bằng CSS kẻo bấm F12 lộ link! (Tab 02, Tab 09).",
+    "essence": "Phần mềm mở trang web trên máy tính hoặc điện thoại (như Google Chrome, Safari). Khi người dùng bấm link chia sẻ bài giảng, Chrome đóng vai Client gửi yêu cầu lên máy chủ để tải nội dung về hiển thị."
+  },
+  {
+    "key": "vps",
+    "term": "VPS (Virtual Private Server)",
+    "aliases": [
+      "VPS"
+    ],
+    "cat": "Máy chủ thuê chạy 24/7",
+    "plain": "Virtual Private Server — máy chủ ảo chạy Linux 24/7 đặt tại trung tâm dữ liệu với địa chỉ IP tĩnh công khai, thuê với chi phí thấp.",
+    "analogy": "Mặt bằng cửa hàng thuê ngoài mặt tiền phố mở cửa 24/7 có địa chỉ rõ ràng, điện mạng dự phòng không bao giờ tắt.",
+    "inApp": "Zone 2 (`Ubuntu 24.04`, ~150k/tháng) chạy 6 container MVP (`nginx`, `backend`, `scheduler`, `postgres`, `redis`, `minio`) giúp App sống 24/7 dù máy GPU nhà cúp điện (Tab 11).",
+    "essence": "Một 'máy tính thuê đặt ở trung tâm dữ liệu' luôn bật điện và nối mạng cáp quang tốc độ cao 24/7 (có địa chỉ IP cố định trên Internet). App Ghi Âm đặt Nginx, FastAPI, PostgreSQL, MinIO và Redis trên máy này.",
+    "learnAt": {
+      "id": "c6_1",
+      "label": "Bài 6.1: Tách 2 Máy VPS 24/7 + PC GPU Ở Nhà"
+    }
+  },
+  {
+    "key": "server",
+    "term": "Server (Máy chủ)",
+    "aliases": [
+      "Server"
+    ],
+    "cat": "Hạ tầng cốt lõi",
+    "plain": "Máy tính trung tâm hoạt động liên tục trên mạng để tiếp nhận yêu cầu từ Client, thực thi luật nghiệp vụ, bảo mật và quản lý kho dữ liệu.",
+    "analogy": "Trụ sở chính kiêm két sắt của ngân hàng: mọi quyết định cộng trừ tiền hay cấp quyền đều phải do trụ sở kiểm tra và phê duyệt.",
+    "inApp": "Gồm Cloud VPS (xử lý HTTP API, giữ 3 kho dữ liệu, chạy Cron cứu hộ) và PC GPU Worker ở nhà (chạy 4 Trạm AI nặng) (Tab 02, Tab 11).",
+    "essence": "Máy tính bật 24/7 trên mạng để phục vụ hàng nghìn người dùng cùng lúc: nơi giữ luật thật (giá VIP, quyền xem bài), xử lý yêu cầu và quản lý các kho dữ liệu.",
+    "learnAt": {
+      "id": "c0_1",
+      "label": "Bài 0.1: Client vs Server"
+    }
+  },
+  {
+    "key": "client",
+    "term": "Client (Phía người dùng)",
+    "aliases": [
+      "Client"
+    ],
+    "cat": "Hạ tầng cốt lõi",
+    "plain": "Ứng dụng chạy trực tiếp trên thiết bị người dùng (App điện thoại, trình duyệt Web) chịu trách nhiệm hiển thị giao diện và gửi request lên Server.",
+    "analogy": "Khách hàng đứng ngoài quầy giao dịch — có thể tự sửa tờ giấy trên tay nên nhân viên ngân hàng (Server) KHÔNG BAO GIỜ được tin mù quáng số tiền khách tự ghi.",
+    "inApp": "App Mobile (Expo TS) và Web Share SPA (GĐ 2). Mọi dữ liệu gửi lên đều phải kiểm JWT, chống IDOR và tra giá VIP trên Server (Tab 02, Tab 08, Tab 09).",
+    "essence": "Phần mềm chạy ngay trên thiết bị người dùng cầm trên tay (App điện thoại, trình duyệt Web). Vì nằm trên máy người khác nên kẻ xấu có thể chỉnh sửa được — máy chủ không bao giờ được tin mù quáng dữ liệu gửi lên.",
+    "learnAt": {
+      "id": "c0_1",
+      "label": "Bài 0.1: Client vs Server"
+    }
+  },
+  {
+    "key": "frontend",
+    "term": "Frontend",
+    "aliases": [
+      "Frontend"
+    ],
+    "cat": "Phân tầng phần mềm",
+    "plain": "Phần giao diện người dùng nhìn thấy và tương tác trực tiếp (màn hình, nút bấm, hiệu ứng, lưu tạm cục bộ) chạy trên thiết bị Client.",
+    "analogy": "Mặt tiền, bàn ghế và thực đơn đẹp mắt của quán cà phê nơi khách trực tiếp ngồi trải nghiệm.",
+    "inApp": "Thư mục `mobile/` (Task 09–11): màn hình thu âm 90p, SQLite Offline, 4 Tab học tập và chạm chữ tua loa (Tab 01, Tab 12).",
+    "essence": "Toàn bộ phần giao diện người dùng nhìn thấy và bấm được (nút Ghi âm, danh sách môn học, 4 Tab đọc tóm tắt trên điện thoại hoặc trang Web).",
+    "learnAt": {
+      "id": "c0_1",
+      "label": "Bài 0.1: Frontend vs Backend"
+    }
+  },
+  {
+    "key": "backend",
+    "term": "Backend",
+    "aliases": [
+      "Backend"
+    ],
+    "cat": "Phân tầng phần mềm",
+    "plain": "Phần chương trình chạy ngầm trên máy chủ (Server) xử lý xác thực, phân quyền, nghiệp vụ, kết nối Database và điều phối dịch vụ nền.",
+    "analogy": "Khu bếp, thủ quỹ và nhà kho nằm sau cánh cửa nhân viên — khách không nhìn thấy nhưng quyết định toàn bộ chất lượng và an toàn của quán.",
+    "inApp": "Thư mục `backend/app/` viết bằng FastAPI (Task 01–04, 07–08) theo chuẩn Modular Monolith + Layered 3 tầng (Tab 02, Tab 12).",
+    "essence": "Phần 'hậu trường' chạy ngầm trên máy chủ (như FastAPI): kiểm tra tài khoản, tính tiền, đọc/ghi Database, cất file ghi âm và điều phối AI xử lý.",
+    "learnAt": {
+      "id": "c0_1",
+      "label": "Bài 0.1: Frontend vs Backend"
+    }
+  },
+  {
+    "key": "cpu",
+    "term": "CPU (Bộ vi xử lý trung tâm)",
+    "aliases": [
+      "CPU"
+    ],
+    "cat": "Phần cứng máy tính",
+    "plain": "Bộ vi xử lý trung tâm có ít nhân nhưng mỗi nhân rất thông minh, chuyên xử lý nhanh các tác vụ logic rẽ nhánh, HTTP API và truy vấn DB.",
+    "analogy": "Vài vị giáo sư cực giỏi xử lý các thủ tục giấy tờ phức tạp từng bước một cực nhanh và chuẩn xác.",
+    "inApp": "Chạy toàn bộ 6 container trên Cloud VPS (Nginx, FastAPI, Postgres, Redis, MinIO, Scheduler) và Trạm 1 Silero VAD (Tab 10, Tab 11).",
+    "essence": "Bộ não đa năng của máy tính — rất giỏi xử lý tuần tự các logic như kiểm tra mật khẩu, định tuyến yêu cầu web, truy vấn bảng dữ liệu (nhưng chạy AI nặng sẽ rất chậm so với GPU).",
+    "learnAt": {
+      "id": "c0_1",
+      "label": "Bài 0.1: Phân Biệt CPU · GPU · RAM · Ổ Cứng"
+    }
+  },
+  {
+    "key": "gpu",
+    "term": "GPU (Card đồ họa chạy AI)",
+    "aliases": [
+      "GPU"
+    ],
+    "cat": "Phần cứng chạy AI",
+    "plain": "Bộ xử lý đồ họa sở hữu hàng nghìn nhân tính toán nhỏ chạy song song, tăng tốc gấp hàng chục lần các phép nhân ma trận của mô hình AI.",
+    "analogy": "Đội quân 3.000 công nhân cùng đồng loạt tính hàng nghìn phép toán đơn giản trong cùng 1 giây — gấp hàng chục lần vài vị giáo sư làm tuần tự.",
+    "inApp": "Card RTX 8GB+ VRAM đặt trên PC nhà (Zone 3) chạy Trạm 2 PhoWhisper và Trạm 3 Qwen2.5-7B với chi phí AI gần như 0đ (Tab 10, Tab 11).",
+    "essence": "Chip tính toán có hàng nghìn nhân làm việc song song (giống card chơi game NVIDIA). Nhờ làm hàng nghìn phép tính cùng lúc, GPU giúp chạy AI nghe giọng nói và tóm tắt nhanh gấp hàng chục lần CPU.",
+    "learnAt": {
+      "id": "c5_1",
+      "label": "Bài 5.1: Dây Chuyền AI & Quản Lý 8GB VRAM"
+    }
+  },
+  {
+    "key": "vram",
+    "term": "VRAM (Bộ nhớ riêng của Card GPU)",
+    "aliases": [
+      "VRAM"
+    ],
+    "cat": "Phần cứng chạy AI",
+    "plain": "Bộ nhớ tốc độ siêu cao nằm trực tiếp trên card đồ họa GPU — toàn bộ trọng số mô hình AI đang chạy phải được nạp vào đây.",
+    "analogy": "Mặt bàn thao tác ngay sát tay của thợ AI: bàn rộng đúng 8GB, cố đặt thêm đồ nặng quá 8GB là đổ vỡ ngay (lỗi CUDA OOM).",
+    "inApp": "Giới hạn sống còn **8GB VRAM** buộc ta nén `PhoWhisper int8 (~2.0GB)` chạy trong `subprocess` riêng rồi tắt hẳn để xả sạch về 0GB trước khi nạp `Qwen 4-bit (~5.7GB)` (Tab 10).",
+    "essence": "Bộ nhớ tốc độ siêu cao gắn ngay trên Card đồ họa (VD: 8GB VRAM). Muốn chạy mô hình AI thì phải nạp cả mô hình vào đây; nếu nạp vượt quá 8GB sẽ lập tức bị tràn bộ nhớ và sập chương trình (lỗi OOM).",
+    "learnAt": {
+      "id": "c5_1",
+      "label": "Bài 5.1: Quản Lý 8GB VRAM Bằng Subprocess"
+    }
+  },
+  {
+    "key": "ram",
+    "term": "RAM (Bộ nhớ tạm siêu tốc)",
+    "aliases": [
+      "RAM"
+    ],
+    "cat": "Phần cứng máy tính",
+    "plain": "Bộ nhớ truy cập ngẫu nhiên siêu tốc (<1ms) lưu dữ liệu chương trình đang chạy; nhược điểm là mất sạch dữ liệu ngay khi tắt nguồn/cúp điện.",
+    "analogy": "Mặt bàn làm việc lấy hồ sơ trong chớp mắt, nhưng cuối ngày tắt đèn cúp điện là mặt bàn bị dọn trắng trơn.",
+    "inApp": "Redis chạy trên RAM để đẩy/kéo hàng đợi AI siêu nhanh — chính vì RAM mất khi cúp điện nên ta PHẢI bật `--appendonly yes` (AOF) ghi nhật ký ra ổ cứng (Tab 02, Tab 11).",
+    "essence": "Chiếc 'bàn làm việc' cực nhanh (< 1 mili-giây) để máy tính đặt dữ liệu đang xử lý. Nhược điểm lớn nhất: **tắt máy hoặc cúp điện là sạch trơn mọi thứ trên RAM**.",
+    "learnAt": {
+      "id": "c0_1",
+      "label": "Bài 0.1: RAM vs Ổ Cứng"
+    }
+  },
+  {
+    "key": "ssd",
+    "term": "SSD / Disk (Ổ cứng lưu lâu dài)",
+    "aliases": [
+      "SSD",
+      "Disk"
+    ],
+    "cat": "Phần cứng máy tính",
+    "plain": "Ổ cứng thể rắn lưu trữ dữ liệu lâu dài (bền vững khi mất điện), tốc độ đọc/ghi chậm hơn RAM nhưng dung lượng lớn và an toàn.",
+    "analogy": "Tủ sắt đựng hồ sơ lưu trữ lâu dài: lấy ra chậm hơn đồ trên bàn một chút nhưng cúp điện cả tuần hồ sơ vẫn còn nguyên.",
+    "inApp": "Chứa 3 Docker Volume (`pg_data`, `redis_data`, `minio_data`) trên VPS và thư mục tạm `/tmp` trên PC GPU (luôn xóa sạch bằng khối `finally` sau mỗi bài) (Tab 10, Tab 11).",
+    "essence": "Chiếc 'tủ hồ sơ' lưu trữ lâu dài của máy tính: đọc/ghi chậm hơn RAM một chút nhưng **tắt máy, cúp điện dữ liệu vẫn còn nguyên**. Database và file ghi âm bắt buộc phải cất trên ổ cứng.",
+    "learnAt": {
+      "id": "c0_1",
+      "label": "Bài 0.1: RAM vs Ổ Cứng"
+    }
+  },
+  {
+    "key": "dns",
+    "term": "DNS (Danh bạ tên miền)",
+    "aliases": [
+      "DNS"
+    ],
+    "cat": "Mạng Internet",
+    "plain": "Hệ thống phân giải tên miền giúp đổi tên miền dạng chữ dễ nhớ (`api.ghiam.vn`) sang địa chỉ số IP thật của máy chủ để định tuyến mạng.",
+    "analogy": "Cuốn danh bạ điện thoại: bạn chỉ cần bấm tên 'Quán Phở A', điện thoại tự tra ra đúng số `0901...` để gọi.",
+    "inApp": "Trỏ tên miền dự án (`api.ghiam.vn`) về IP công khai của Cloud VPS để App Mobile và chứng chỉ SSL Let's Encrypt hoạt động qua HTTPS `:443` (Tab 11).",
+    "essence": "Cuốn 'danh bạ điện thoại' của Internet: tự động dịch tên miền dễ nhớ bạn gõ (như `api.ghiam.vn`) thành địa chỉ số IP thật của máy chủ (như `103.15.22.8`) để điện thoại biết đường gửi tới.",
+    "learnAt": {
+      "id": "c1_1",
+      "label": "Bài 1.1: Hành Trình 1 Cú Bấm Nút (DNS · IP · Port)"
+    }
+  },
+  {
+    "key": "ip",
+    "term": "Địa chỉ IP",
+    "aliases": [
+      "Public IP",
+      "Private IP",
+      "IP"
+    ],
+    "cat": "Mạng Internet",
+    "plain": "Địa chỉ số định danh duy nhất cho mỗi thiết bị trên mạng; chia thành Public IP (ra Internet) và Private IP (chỉ nội bộ LAN/Docker/VPN).",
+    "analogy": "Số nhà ngoài mặt đường lớn (Public IP ai cũng tìm thấy) vs số phòng bên trong tòa nhà (Private IP chỉ người trong nhà mới gõ cửa được).",
+    "inApp": "VPS có 1 Public IP mở duy nhất cổng Nginx `:443`; còn Postgres/Redis/MinIO chỉ dùng Private IP trong mạng Docker nội bộ và dải IP nội bộ WireGuard VPN (Tab 11).",
+    "essence": "'Số nhà' duy nhất của mỗi máy tính trên mạng. **Public IP** là số nhà ngoài mặt tiền Internet ai cũng gọi tới được; **Private IP** là số phòng nội bộ chỉ máy trong cùng mạng riêng mới gọi nhau được.",
+    "learnAt": {
+      "id": "c1_1",
+      "label": "Bài 1.1: DNS, IP Public/Private & Port"
+    }
+  },
+  {
+    "key": "port",
+    "term": "Port (Cổng mạng)",
+    "aliases": [
+      "Port"
+    ],
+    "cat": "Mạng Internet",
+    "plain": "Số cổng logic (từ 1–65535) phân biệt nhiều dịch vụ phần mềm khác nhau chạy đồng thời trên cùng một máy chủ có chung 1 địa chỉ IP.",
+    "analogy": "Nếu địa chỉ IP là số nhà tòa nhà thì Port là số tầng/số phòng (`:443` lễ tân HTTPS, `:8000` phòng FastAPI, `:5432` phòng kho DB).",
+    "inApp": "6 số cổng phải thuộc lòng trên Tab 11: Nginx `:80/:443`, FastAPI `:8000`, Postgres `:5432`, Redis `:6379`, MinIO `:9000`, WireGuard `UDP :51820`.",
+    "essence": "Nếu IP là 'số nhà' của máy chủ thì Port là 'số phòng' bên trong máy đó để phân biệt nhiều phần mềm chạy chung 1 máy (VD: cổng `443` cho Web bảo mật HTTPS, `8000` cho FastAPI, `5432` cho PostgreSQL).",
+    "learnAt": {
+      "id": "c1_1",
+      "label": "Bài 1.1: DNS, IP & Port"
+    }
+  },
+  {
+    "key": "localhost",
+    "term": "localhost (127.0.0.1)",
+    "aliases": [
+      "localhost"
+    ],
+    "cat": "Mạng nội bộ máy",
+    "plain": "Địa chỉ vòng lặp `127.0.0.1` luôn trỏ ngược về chính máy tính (hoặc chính Container Docker) đang chạy dòng code đó.",
+    "analogy": "Chữ 'nhà của chính mình' — ai nói câu đó thì tự chỉ về nhà người ấy (trong Docker, mỗi container có 1 `localhost` riêng!).",
+    "inApp": "Khi code FastAPI trong Docker gọi Postgres, KHÔNG được gõ `localhost:5432` mà phải gọi bằng tên container `ghiam_postgres:5432` (Tab 11).",
+    "essence": "Địa chỉ đặc biệt luôn chỉ về **chính cái máy tính đang chạy lệnh đó** ('nhà của chính mình'). Lưu ý khi chạy Docker: mỗi hộp Container có một `localhost` riêng của nó!",
+    "learnAt": {
+      "id": "c1_1",
+      "label": "Bài 1.1: Hiểu Đúng localhost"
+    }
+  },
+  {
+    "key": "vpn",
+    "term": "VPN (Mạng riêng ảo)",
+    "aliases": [
+      "VPN"
+    ],
+    "cat": "Bảo mật mạng",
+    "plain": "Virtual Private Network — tạo đường hầm mạng mã hóa đi xuyên qua Internet công cộng để nối các máy ở xa vào chung 1 mạng nội bộ riêng.",
+    "analogy": "Chiếc xe bọc thép có đường hầm riêng nối từ chi nhánh về trụ sở chính, đi giữa đường đông nhưng không ai nhìn hay chạm vào bên trong.",
+    "inApp": "Dùng **WireGuard VPN (`UDP :51820`)** nối PC GPU ở nhà lên Cloud VPS giúp vượt CGNAT nhà mạng và bảo mật tuyệt đối 3 kho dữ liệu (Tab 11).",
+    "essence": "Đường ống mã hóa đi xuyên qua Internet công cộng, giúp 2 máy ở xa nhau (như VPS ngoài trung tâm dữ liệu và PC GPU ở nhà) kết nối an toàn như đang cắm chung 1 dây mạng LAN trong cùng 1 phòng.",
+    "learnAt": {
+      "id": "c6_1",
+      "label": "Bài 6.1: Nối 2 Máy Qua WireGuard VPN"
+    }
+  },
+  {
+    "key": "firewall",
+    "term": "Firewall (Tường lửa)",
+    "aliases": [
+      "Firewall"
+    ],
+    "cat": "Bảo mật mạng",
+    "plain": "Tường lửa kiểm soát lưu lượng mạng ra/vào máy chủ theo luật cổng (Port) và địa chỉ IP, mặc định chặn mọi cổng không được phép.",
+    "analogy": "Hệ thống rào chắn và cổng khóa tự động quanh khu dân cư: đóng kín tất cả lối phụ, chỉ mở đúng 1 cổng chính có bảo vệ canh gác.",
+    "inApp": "Khóa chặt cổng `:5432`, `:6379`, `:9000`, `:8000` khỏi Internet; trên VPS chỉ mở đúng `80/443` (Nginx), `UDP 51820` (WireGuard) và SSH quản trị (Tab 11).",
+    "essence": "Hàng rào kiểm soát ra vào ở cấp mạng: khóa chặt toàn bộ các cổng nội bộ (Database, Redis, MinIO) để hacker ngoài Internet không thể gõ cửa, chỉ mở duy nhất cổng web `443` và cổng quản trị riêng.",
+    "learnAt": {
+      "id": "c1_2",
+      "label": "Bài 1.2: Cổng Bảo Vệ & Firewall"
+    }
+  },
+  {
+    "key": "cdn",
+    "term": "CDN (Mạng phân phối nội dung)",
+    "aliases": [
+      "CDN"
+    ],
+    "cat": "Tăng tốc mạng",
+    "plain": "Content Delivery Network — mạng lưới máy chủ biên đặt khắp nơi để lưu sẵn bản sao file tĩnh (ảnh, JS/CSS) gần người dùng nhất.",
+    "analogy": "Chuỗi cửa hàng tiện lợi mở ngay đầu ngõ: khách mua chai nước mất 1 phút thay vì phải chạy lên tận nhà máy ở tỉnh khác.",
+    "inApp": "MVP chưa cần dựng CDN riêng; từ GĐ 2 trở đi có thể đặt Cloudflare trước Web Share SPA để trang chia sẻ tải siêu nhanh và chống DDoS.",
+    "essence": "Hệ thống các 'kho chi nhánh đặt gần nhà người dùng' (ở Hà Nội, TP.HCM, Singapore...) giữ sẵn bản sao ảnh/trang web tĩnh để tải cực nhanh mà không cần chạy tận máy chủ gốc.",
+    "learnAt": {
+      "id": "s04",
+      "label": "Bài S4 (Cấp 2): CDN & Tối Ưu Tốc Độ Toàn Cầu"
+    }
+  },
+  {
+    "key": "api",
+    "term": "API (Cầu nối giao tiếp)",
+    "aliases": [
+      "API"
+    ],
+    "cat": "Giao tiếp phần mềm",
+    "plain": "Application Programming Interface — tập hợp các điểm đầu cuối (Endpoint) và quy tắc để 2 phần mềm (App và Server) trao đổi dữ liệu với nhau.",
+    "analogy": "Người phục vụ bàn trong nhà hàng: nhận yêu cầu từ thực khách (App), đưa vào bếp (Server) nấu rồi bưng đúng món kết quả mang ra.",
+    "inApp": "Hệ thống các đường dẫn `/api/v1/auth/login`, `/api/v1/subjects`, `/api/v1/recordings/upload`, `/api/v1/health` do FastAPI cung cấp (Tab 02, Tab 06, Tab 08).",
+    "essence": "Đóng vai 'người bồi bàn' đứng giữa App (Frontend) và Máy chủ (Backend): nhận yêu cầu từ khách mang vào bếp xử lý, rồi bưng đúng món kết quả ra trả lại theo quy ước rõ ràng.",
+    "learnAt": {
+      "id": "c0_1",
+      "label": "Bài 0.1 & Bài 1.3: Bản Chất API & REST"
+    }
+  },
+  {
+    "key": "api_contract",
+    "term": "API Contract (Hợp đồng giao tiếp)",
+    "aliases": [
+      "API Contract"
+    ],
+    "cat": "Thiết kế giao tiếp",
+    "plain": "Bản thỏa thuận cứng quy định chính xác URL, phương thức HTTP, dữ liệu đầu vào (Request), định dạng JSON trả về (Response) và mã lỗi.",
+    "analogy": "Tờ hợp đồng giao nhận hàng ghi rõ quy cách đóng gói, số lượng và điều khoản đền bù — hai bên cứ bám hợp đồng mà làm song song không cãi nhau.",
+    "inApp": "Bắt buộc chốt ở Giai đoạn 1 trước khi code mọi Task trong quy trình AI Coding (`AGENTS.md`) để Backend FastAPI và App Mobile khớp nhau 100%.",
+    "essence": "Bản 'thực đơn quy ước cứng' giữa đội làm App và đội làm Server: gọi đường dẫn nào, gửi những trường gì, thành công trả JSON nào, lỗi trả mã nào — để 2 bên code song song không bị lệch pha.",
+    "learnAt": {
+      "id": "c1_4",
+      "label": "Bài 1.4: Viết API Contract Chuẩn Đi Làm"
+    }
+  },
+  {
+    "key": "rest",
+    "term": "REST API",
+    "aliases": [
+      "REST API",
+      "REST"
+    ],
+    "cat": "Kiến trúc gọi API",
+    "plain": "Chuẩn thiết kế API đặt tên đường dẫn theo danh từ tài nguyên (`/subjects`, `/recordings/{id}`) kết hợp 4 động từ HTTP (`GET`, `POST`, `PATCH`, `DELETE`).",
+    "analogy": "Ngữ pháp chuẩn quốc tế để gọi dịch vụ: nhìn tên đường dẫn và động từ là lập trình viên nào cũng đoán ra ngay API đó làm gì.",
+    "inApp": "Toàn bộ API của App Ghi Âm tuân thủ REST: `POST /recordings/upload`, `GET /recordings/{id}`, `POST /recordings/{id}/retry` (Tab 06, Tab 08, Tab 09).",
+    "essence": "Bộ quy tắc thiết kế API phổ biến nhất: đặt tên đường dẫn theo danh từ tài nguyên (`/recordings`) và dùng 4 động từ HTTP (`GET` xem, `POST` tạo mới, `PATCH` sửa, `DELETE` xóa) cho gọn gàng, dễ đoán.",
+    "learnAt": {
+      "id": "c1_3",
+      "label": "Bài 1.3: REST API & Stateless"
+    }
+  },
+  {
+    "key": "json",
+    "term": "JSON",
+    "aliases": [
+      "JSON"
+    ],
+    "cat": "Định dạng dữ liệu",
+    "plain": "JavaScript Object Notation — định dạng văn bản chuẩn siêu nhẹ biểu diễn dữ liệu theo từng cặp `\"khóa\": giá_trị` và mảng `[...]`.",
+    "analogy": "Tờ phiếu khai thông tin có từng ô rõ ràng (`Họ tên: ...`, `Môn học: ...`) mà mọi ngôn ngữ lập trình trên thế giới đều đọc hiểu ngay.",
+    "inApp": "Mọi request/response của FastAPI, phiếu việc ném vào Redis Queue và đầu ra 4 Tab từ Trạm 4 AI đều đóng gói bằng JSON (Tab 06, Tab 10).",
+    "essence": "Cách đóng gói dữ liệu bằng chữ cực gọn theo từng cặp `\"tên\": giá trị` (VD: `{\"mon\": \"Giải tích\", \"phut\": 90}`). Mọi ngôn ngữ lập trình và App/Web đều đọc hiểu được định dạng này.",
+    "learnAt": {
+      "id": "c0_1",
+      "label": "Bài 0.1: API & JSON"
+    }
+  },
+  {
+    "key": "jsonb",
+    "term": "JSONB",
+    "aliases": [
+      "JSONB"
+    ],
+    "cat": "Kiểu cột dữ liệu linh hoạt trong PostgreSQL",
+    "plain": "Kiểu cột JSON nhị phân độc quyền của PostgreSQL: lưu cấu trúc cây/mảng linh hoạt mà vẫn nén gọn và đánh Index tìm kiếm nhanh được.",
+    "analogy": "Ngăn kéo thông minh ngay trong tủ hồ sơ chuẩn mực — cất được những sơ đồ nhánh phức tạp mà không cần mua thêm cả 1 cái tủ NoSQL khác.",
+    "inApp": "Dùng cho `ai_outputs.mindmap_json` (cây sơ đồ tư duy), `recording_questions.options_json` (4 đáp án A/B/C/D) và `exam_results.weak_chapters_json` (Tab 04, Tab 05).",
+    "essence": "Kiểu cột đặc biệt của PostgreSQL cho phép lưu cả một cục cấu trúc JSON (như bộ Flashcard hay cây Mindmap do AI sinh ra) đã được nén gọn dạng nhị phân để tìm kiếm nhanh.",
+    "learnAt": {
+      "id": "c2_1",
+      "label": "Bài 2.1: Kiểu Dữ Liệu Chuẩn & Cột JSONB"
+    }
+  },
+  {
+    "key": "http_202",
+    "term": "HTTP 202 (Accepted)",
+    "aliases": [
+      "HTTP 202"
+    ],
+    "cat": "Mã trạng thái Web",
+    "plain": "Mã trạng thái HTTP `202 Accepted` mang nghĩa: Server đã nhận yêu cầu hợp lệ và đưa vào hàng đợi xử lý nền, chưa có kết quả cuối ngay lập tức.",
+    "analogy": "Tờ giấy hẹn lấy số thứ tự ở tiệm sửa xe: gửi xe xong cầm phiếu về luôn trong 1 giây, sửa xong tiệm nhắn tin báo ra lấy.",
+    "inApp": "Bước 5 trên Tab 06: sau khi PUT file lên MinIO và `LPUSH` vào Redis, FastAPI trả ngay `HTTP 202 {recording_id}` (<1s) để App không bị đơ Timeout (Tab 06, Tab 09).",
+    "essence": "Mã phản hồi chuẩn của máy chủ mang nghĩa: **'Tôi đã nhận được phiếu việc rồi và đang xếp hàng xử lý ngầm, bạn cứ đi làm việc khác đi, xong tôi báo lại!'** — dùng cho mọi tác vụ nặng như chạy AI.",
+    "learnAt": {
+      "id": "c1_2",
+      "label": "Bài 1.2 & 3.1: Mã HTTP & Luồng Bất Đồng Bộ"
+    }
+  },
+  {
+    "key": "http_https",
+    "term": "HTTP / HTTPS",
+    "aliases": [
+      "HTTPS",
+      "HTTP"
+    ],
+    "cat": "Ngôn ngữ giao tiếp Web",
+    "plain": "HTTP là giao thức truyền dữ liệu Web dạng chữ trần; HTTPS là HTTP được bọc thêm lớp mã hóa bảo mật SSL/TLS chống nghe lén và sửa đổi.",
+    "analogy": "HTTP giống gửi bưu thiếp ai cầm ngang cũng đọc được mật khẩu; HTTPS giống bỏ thư vào két sắt khóa mã chỉ người nhận mở được.",
+    "inApp": "100% lưu lượng từ App Mobile, Web Share và Webhook MoMo đều bắt buộc đi qua **HTTPS `:443`** tại Nginx (Tab 02, Tab 11).",
+    "essence": "**HTTP** là quy tắc gửi thư hỏi–đáp giữa trình duyệt/App và máy chủ (nhưng viết chữ trần dễ bị đọc lén). **HTTPS** là phiên bản HTTP có thêm ổ khóa mã hóa bảo mật (SSL/TLS) chống nghe lén mật khẩu và dữ liệu.",
+    "learnAt": {
+      "id": "c1_2",
+      "label": "Bài 1.2: 4 Phần HTTP Request & Ổ Khóa HTTPS/TLS"
+    }
+  },
+  {
+    "key": "tls_ssl",
+    "term": "SSL / TLS",
+    "aliases": [
+      "SSL/TLS",
+      "TLS",
+      "SSL"
+    ],
+    "cat": "Công nghệ mã hóa đường truyền",
+    "plain": "Giao thức mật mã (TLS 1.3 hiện đại, tên cũ là SSL) giúp xác thực danh tính máy chủ qua chứng chỉ số và mã hóa toàn bộ đường truyền Internet.",
+    "analogy": "Con dấu chống giả xác minh đúng ngân hàng thật + lớp vỏ bọc mã hóa mọi cuộc trò chuyện trên đường dây.",
+    "inApp": "Nginx tự động gia hạn chứng chỉ SSL miễn phí qua **Let's Encrypt** và gọi các đối tác Cloud (FCM, LLM API, MoMo) bằng **HTTPS TLS 1.3** (Tab 11).",
+    "essence": "Lớp 'phong bì khóa kín' bọc quanh đường truyền mạng để tạo ra HTTPS: giúp điện thoại xác minh đúng là đang nói chuyện với máy chủ thật (chống giả mạo) và mã hóa toàn bộ dữ liệu đi qua Wi-Fi công cộng.",
+    "learnAt": {
+      "id": "c1_2",
+      "label": "Bài 1.2: Bắt Tay SSL/TLS & Nginx :443"
+    }
+  },
+  {
+    "key": "tcp_udp",
+    "term": "TCP / UDP",
+    "aliases": [
+      "TCP",
+      "UDP"
+    ],
+    "cat": "Tầng vận chuyển mạng",
+    "plain": "Hai giao thức tầng vận chuyển mạng: **TCP** kiểm đủ gói, mất gói tự gửi lại (chắc chắn); **UDP** bắn gói siêu nhanh không chờ xác nhận (độ trễ cực thấp).",
+    "analogy": "TCP giống gửi chuyển phát nhanh có ký nhận từng kiện; UDP giống gọi bộ đàm nói thẳng tức thì — nhanh gọn không chờ giấy biên nhận.",
+    "inApp": "HTTPS API & upload audio chạy trên **TCP** (không được rớt 1 byte nào); đường hầm **WireGuard VPN** chạy trên **UDP `:51820`** để truyền siêu nhanh (Tab 11).",
+    "essence": "**TCP** là kiểu gửi hàng bảo đảm: kiểm đủ từng gói, rớt gói nào gửi lại gói đó (dùng cho Web, API, gửi file). **UDP** là kiểu gửi siêu nhanh không chờ xác nhận (dùng cho gọi video, WireGuard VPN).",
+    "learnAt": {
+      "id": "c1_1",
+      "label": "Bài 1.1: Tầng Vận Chuyển Mạng"
+    }
+  },
+  {
+    "key": "url",
+    "term": "URL (Đường dẫn mạng)",
+    "aliases": [
+      "URL"
+    ],
+    "cat": "Địa chỉ tài nguyên Web",
+    "plain": "Uniform Resource Locator — địa chỉ định vị duy nhất trên Internet chỉ rõ giao thức (`https`), tên miền, đường dẫn và tài nguyên cần truy cập.",
+    "analogy": "Địa chỉ nhà đầy đủ gồm số nhà, tên đường, quận, thành phố để người giao hàng đi thẳng tới đúng cửa.",
+    "inApp": "Ví dụ `https://api.ghiam.vn/api/v1/recordings/{id}` (API chính chủ) hay `https://share.ghiam.vn/share/{share_token}` (Link chia sẻ GĐ 2) (Tab 02, Tab 09).",
+    "essence": "Địa chỉ đầy đủ chỉ thẳng tới một trang web, API hoặc file trên mạng (VD: `https://api.ghiam.vn/api/v1/subjects`).",
+    "learnAt": {
+      "id": "c1_1",
+      "label": "Bài 1.1: Cấu Tạo Đường Dẫn & Tên Miền"
+    }
+  },
+  {
+    "key": "presigned_url",
+    "term": "Presigned URL (Link tải tạm có chữ ký)",
+    "aliases": [
+      "Presigned URL",
+      "Presigned"
+    ],
+    "cat": "Kỹ thuật tải file trực tiếp an toàn",
+    "plain": "Đường link tải/đọc file tạm thời có kẹp chữ ký mật mã và thời hạn hết hiệu lực (VD: 60 phút) do Backend ký cấp cho kho Object Storage kín.",
+    "analogy": "Chiếc vé vào kho tự lấy đồ có giá trị đúng 60 phút: khách cầm vé vào thẳng nhà kho MinIO lấy hàng mà không phải nhờ lễ tân bê hộ.",
+    "inApp": "Khi chính chủ mở bài, FastAPI ký **Presigned URL 60p** trỏ thẳng vào bucket kín `ghiam-audio` trên MinIO giúp App phát & tua loa trực tiếp (Tab 02, Tab 06).",
+    "essence": "Chiếc 'vé vào kho có hạn sử dụng 15 phút' do máy chủ ký cấp cho App: giúp điện thoại tải lên hoặc nghe trực tiếp file ghi âm nặng từ kho MinIO mà KHÔNG đi vòng làm nghẽn cổ chai FastAPI.",
+    "learnAt": {
+      "id": "c1_5",
+      "label": "Bài 1.5: Presigned URL & Tách Luồng File Nặng"
+    }
+  },
+  {
+    "key": "reverse_proxy",
+    "term": "Reverse Proxy (Cổng trung gian phía Server)",
+    "aliases": [
+      "Reverse Proxy"
+    ],
+    "cat": "Kiến trúc cổng mạng",
+    "plain": "Máy chủ trung gian đứng phía trước các ứng dụng Backend để tiếp nhận mọi request từ Internet, lo SSL/lọc tải rồi chuyển vào đúng cổng nội bộ.",
+    "analogy": "Quầy tổng đài một cửa của tập đoàn: khách chỉ cần gọi đúng 1 số hotline duy nhất, tổng đài tự nối máy tới đúng phòng ban bên trong.",
+    "inApp": "Chính là **Khối 3 (`nginx:1.27-alpine`)** chắn trước `ghiam_backend:8000` giúp ẩn toàn bộ mạng Docker nội bộ kín khỏi hacker (Tab 02, Tab 11).",
+    "essence": "Lớp cổng đứng chắn trước toàn bộ các chương trình máy chủ (như Nginx): người dùng chỉ nhìn thấy 1 cánh cửa duy nhất, còn bên trong cánh cửa này tự điều phối yêu cầu tới đúng dịch vụ.",
+    "learnAt": {
+      "id": "c1_2",
+      "label": "Bài 1.2: Reverse Proxy & Nginx"
+    }
+  },
+  {
+    "key": "stateless",
+    "term": "Stateless (Không nhớ trạng thái trên RAM)",
+    "aliases": [
+      "Stateless"
+    ],
+    "cat": "Nguyên tắc thiết kế Server",
+    "plain": "Kiến trúc Backend không lưu trạng thái đăng nhập của người dùng vào RAM riêng của tiến trình server — mọi request đều tự mang đủ thông tin xác thực.",
+    "analogy": "Nhân viên soát vé chỉ nhìn tấm thẻ từ trên tay khách mỗi lần qua cửa, không cần nhớ mặt từng khách — đổi nhân viên khác trực vẫn chạy trơn tru.",
+    "inApp": "FastAPI xác thực bằng thẻ **JWT** kẹp trong Header `Authorization` nên chạy được `2–4 Uvicorn workers` song song mà không bị lệch phiên đăng nhập (Tab 08, Tab 11).",
+    "essence": "Máy chủ xử lý từng yêu cầu một cách độc lập mà không lưu thông tin phiên đăng nhập vào RAM riêng của nó (thay vào đó khách luôn kẹp thẻ JWT theo mỗi lần gọi). Nhờ vậy sau này nhân đôi máy chủ cực dễ.",
+    "learnAt": {
+      "id": "c1_3",
+      "label": "Bài 1.3: Nguyên Tắc Stateless"
+    }
+  },
+  {
+    "key": "webhook",
+    "term": "Webhook (Gọi báo ngược tự động)",
+    "aliases": [
+      "Webhook"
+    ],
+    "cat": "Cơ chế thông báo giữa 2 hệ thống",
+    "plain": "Cơ chế giao tiếp Server-to-Server theo kiểu đẩy ngược: khi có sự kiện hoàn tất, hệ thống đối tác chủ động gọi HTTP POST vào URL của bạn để báo tin.",
+    "analogy": "Để lại số điện thoại cho bưu điện: khi hàng về kho, bưu điện tự gọi báo ngay thay vì bạn cứ 5 phút lại chạy ra hỏi một lần.",
+    "inApp": "Ở **GĐ 4**, khi sinh viên chuyển khoản xong, MoMo/VNPay tự gọi ngầm `POST /payments/webhook` kèm chữ ký `HMAC-SHA256` để Backend kích hoạt VIP (Tab 08).",
+    "essence": "Thay vì máy chủ của bạn cứ phải hỏi đi hỏi lại 'Khách trả tiền chưa?', bạn đưa cho MoMo 1 địa chỉ URL: khi nào khách chuyển tiền xong, MoMo sẽ **tự động gọi ngược** vào địa chỉ đó để báo tin.",
+    "learnAt": {
+      "id": "c4_2",
+      "label": "Bài 4.2: Thanh Toán Qua Webhook & Chữ Ký HMAC"
+    }
+  },
+  {
+    "key": "polling",
+    "term": "Polling (Hỏi thăm định kỳ)",
+    "aliases": [
+      "Polling"
+    ],
+    "cat": "Cơ chế cập nhật trạng thái",
+    "plain": "Kỹ thuật Client tự lặp lại việc gửi request hỏi thăm Server theo chu kỳ (VD: 5 giây/lần) để kiểm tra xem công việc nền đã xong chưa.",
+    "analogy": "Ngồi chờ đồ ăn mà cứ 30 giây lại chạy vào bếp hỏi 'Xong chưa anh ơi?' — đơn giản nhưng đông khách là bếp loạn ngay.",
+    "inApp": "Ta **KHÔNG dùng Polling liên tục** làm hao pin 4G & nặng VPS, mà dùng **Push FCM** báo ngay khi AI chạy xong (chỉ gọi `GET` khi mở màn hình) (Tab 06).",
+    "essence": "Cách App tự động hỏi máy chủ theo nhịp (VD: cứ 5 giây hỏi 1 lần 'Bài AI làm xong chưa?'). Đơn giản dễ làm, nhưng hỏi quá dày khi có đông người sẽ làm tốn sức máy chủ.",
+    "learnAt": {
+      "id": "c1_3",
+      "label": "Bài 1.3: So Sánh 5 Kiểu Cập Nhật Kết Quả"
+    }
+  },
+  {
+    "key": "websocket",
+    "term": "WebSocket",
+    "aliases": [
+      "WebSocket"
+    ],
+    "cat": "Kết nối 2 chiều liên tục",
+    "plain": "Giao thức giữ kết nối 2 chiều mở liên tục (Full-duplex) trên 1 đường TCP giúp Server và Client bắn tin qua lại tức thì theo thời gian thực.",
+    "analogy": "Cuộc gọi điện thoại giữ máy thông suốt: hai bên nói và nghe đồng thời bất cứ lúc nào không cần bấm gọi lại.",
+    "inApp": "App Ghi Âm **không cần WebSocket** ở MVP (tránh tốn RAM giữ kết nối thừa) vì kết quả AI mất vài phút → dùng HTTP 202 + Push FCM nhẹ và ổn định hơn nhiều (Tab 06).",
+    "essence": "Giống 'cuộc gọi điện thoại giữ máy liên tục' giữa App và Server: cả 2 bên có thể bắn tin qua lại tức thì theo thời gian thực (hợp ứng dụng Chat, game online — nặng hơn HTTP thường).",
+    "learnAt": {
+      "id": "c1_3",
+      "label": "Bài 1.3: 5 Kiểu Cập Nhật (HTTP · Polling · SSE · WebSocket · Push)"
+    }
+  },
+  {
+    "key": "sse",
+    "term": "SSE (Server-Sent Events)",
+    "aliases": [
+      "SSE"
+    ],
+    "cat": "Đẩy chữ 1 chiều liên tục",
+    "plain": "Server-Sent Events — chuẩn HTTP giữ luồng đẩy dữ liệu 1 chiều liên tục từ Server xuống Client (rất nhẹ, tự kết nối lại khi đứt).",
+    "analogy": "Đài phát thanh phát 1 chiều liên tục: người nghe chỉ cần bật máy là chữ/âm thanh tự đổ về từng nhịp một.",
+    "inApp": "MVP chưa cần vì AI chạy nền rồi trả trọn 4 Tab; phù hợp sau này (GĐ 3) nếu bạn làm khung chat Hỏi-Đáp AI gõ chữ từng từ giống ChatGPT.",
+    "essence": "Đường truyền 1 chiều nhẹ gọn từ Server xuống App, chuyên dùng để đổ chữ AI gõ ra từng chữ một theo thời gian thực (y hệt lúc ChatGPT đang gõ câu trả lời).",
+    "learnAt": {
+      "id": "c1_3",
+      "label": "Bài 1.3: 5 Kiểu Cập Nhật Kết Quả"
+    }
+  },
+  {
+    "key": "cors",
+    "term": "CORS",
+    "aliases": [
+      "CORS"
+    ],
+    "cat": "Quy tắc an toàn trình duyệt Web",
+    "plain": "Cross-Origin Resource Sharing — cơ chế an toàn của trình duyệt Web chỉ cho phép trang Web ở tên miền A gọi API của tên miền B khi B cho phép rõ ràng.",
+    "analogy": "Quy định bảo vệ tòa nhà: người giao hàng từ công ty lạ chỉ được vào sảnh nếu tên công ty họ có nằm trong danh sách duyệt trước của ban quản lý.",
+    "inApp": "Cấu hình danh sách tên miền cho phép (`CORS_ORIGINS`) trong FastAPI để **Web Share SPA** (GĐ 2) gọi được `/api/v1/share/{token}` nhưng chặn trang lạ gọi trộm.",
+    "essence": "Hàng rào bảo vệ của trình duyệt: chặn trang web lạ tự tiện gọi API đánh cắp dữ liệu từ máy chủ của bạn, trừ khi máy chủ của bạn chủ động ghi rõ cho phép tên miền nào được gọi.",
+    "learnAt": {
+      "id": "c1_2",
+      "label": "Bài 1.2: Cổng Nginx & An Ninh Web"
+    }
+  },
+  {
+    "key": "database",
+    "term": "Database (Cơ sở dữ liệu — DB)",
+    "aliases": [
+      "Database",
+      "DB"
+    ],
+    "cat": "Lưu trữ dữ liệu",
+    "plain": "Hệ thống lưu trữ dữ liệu có cấu trúc lâu dài trên ổ cứng, hỗ trợ truy vấn nhanh, ràng buộc toàn vẹn và cho phép nhiều người đọc/ghi an toàn cùng lúc.",
+    "analogy": "Thư viện kho lưu trữ có hệ thống đánh số ngăn tủ và mục lục chặt chẽ — tìm đúng 1 hồ sơ trong hàng triệu tờ chỉ mất tích tắc.",
+    "inApp": "Dùng **PostgreSQL 16** trên VPS (19 bảng chính) và **SQLite** mini trên điện thoại (lưu hàng chờ Offline khi mất 4G) (Tab 03–05, Tab 09).",
+    "essence": "Hệ thống lưu trữ dữ liệu có tổ chức trên ổ cứng (gồm các bảng, hàng, cột và mối liên kết) giúp tìm kiếm nhanh trong vài mili-giây và không bị mất khi tắt máy.",
+    "learnAt": {
+      "id": "c2_1",
+      "label": "Bài 2.1: Nền Tảng Thiết Kế Database"
+    }
+  },
+  {
+    "key": "sql",
+    "term": "SQL",
+    "aliases": [
+      "SQL"
+    ],
+    "cat": "Ngôn ngữ làm việc với Database",
+    "plain": "Structured Query Language — ngôn ngữ chuẩn để định nghĩa bảng (`CREATE TABLE`), ràng buộc, Index và truy vấn dữ liệu (`SELECT/INSERT/UPDATE/DELETE`).",
+    "analogy": "Ngôn ngữ chuẩn dùng để ra lệnh cho thủ kho Database sắp xếp ngăn tủ, tìm kiếm, thêm mới hoặc khóa dữ liệu.",
+    "inApp": "File gốc `database/001_schema.sql` chứa trọn bộ 19 bảng + 8 ENUM + 26 Index + khóa ngoại của dự án (xem ngay trong modal **🗄️ 19 Bảng SQL**) (Tab 03–05).",
+    "essence": "Ngôn ngữ chuẩn dùng để tạo bảng, thêm, sửa, xóa và tìm kiếm dữ liệu trong các kho dữ liệu dạng bảng như PostgreSQL, MySQL, SQLite.",
+    "learnAt": {
+      "id": "c2_1",
+      "label": "Bài 2.1: Nền Tảng Database Dạng Bảng"
+    }
+  },
+  {
+    "key": "dbml",
+    "term": "DBML (Database Markup Language)",
+    "aliases": [
+      "DBML"
+    ],
+    "cat": "Cú pháp viết bản vẽ Database",
+    "plain": "Database Markup Language — ngôn ngữ văn bản siêu gọn để định nghĩa bảng, cột, ENUM, Index và đường nối `Ref` rồi render thành sơ đồ ERD.",
+    "analogy": "Bản tốc ký gọn gàng gấp 3 lần SQL giúp bạn phác thảo nhanh toàn bộ thiết kế DB trên `dbdiagram.io` trước khi xuất mã thật.",
+    "inApp": "Xem ngay khung **📐 Mẫu Cú Pháp DBML Chuẩn** có nút Copy ngay ở Bước 1 của **Tab 03** để tự vẽ & xuất `001_schema.sql`!",
+    "essence": "Ngôn ngữ viết cực kỳ gọn nhẹ (dễ đọc hơn SQL nhiều lần) để mô tả các bảng, cột, đường nối và nhóm bảng trên trang `dbdiagram.io`.",
+    "learnAt": {
+      "id": "c2_3",
+      "label": "Bài 2.3: Viết Bản Vẽ Database Chuẩn Bằng DBML"
+    }
+  },
+  {
+    "key": "schema",
+    "term": "Schema (Lược đồ cấu trúc bảng)",
+    "aliases": [
+      "Schema"
+    ],
+    "cat": "Thiết kế Database",
+    "plain": "Bản thiết kế cấu trúc chi tiết của Database: gồm danh sách bảng, từng tên cột, kiểu dữ liệu, ràng buộc (`PK/FK/UQ/NN`), ENUM và Index.",
+    "analogy": "Bản vẽ kỹ thuật quy định kích thước từng ngăn tủ và loại đồ được phép đặt vào trước khi đóng tủ thật.",
+    "inApp": "Được giải phẫu 1-đối-1 ở **Tab 04** (10 bảng MVP) và **Tab 05** (9 bảng Mở rộng & 8 ENUM), khớp từng chữ với `database/001_schema.sql`.",
+    "essence": "Bản thiết kế quy định rõ hệ thống có bao nhiêu bảng, mỗi bảng có những cột nào, kiểu dữ liệu gì và nối với nhau ra sao — giống 'bản vẽ khung ngăn tủ' trước khi bỏ đồ vào.",
+    "learnAt": {
+      "id": "c2_1",
+      "label": "Bài 2.1: Thiết Kế Bảng & Schema 5 Cụm"
+    }
+  },
+  {
+    "key": "pk_fk",
+    "term": "PK (Khóa chính) & FK (Khóa ngoại)",
+    "aliases": [
+      "Primary Key",
+      "Foreign Key",
+      "FK",
+      "PK"
+    ],
+    "cat": "Liên kết bảng Database",
+    "plain": "**PK (Primary Key)** định danh duy nhất 1 dòng trong bảng; **FK (Foreign Key)** là cột ở bảng con trỏ về PK bảng cha để nối quan hệ và cấm dữ liệu mồ côi.",
+    "analogy": "PK giống số CCCD duy nhất của mỗi công dân; FK giống ô 'CCCD của chủ hộ' trên sổ hộ khẩu để biết ai thuộc gia đình nào.",
+    "inApp": "Mọi đường nối giữa 19 bảng trên Tab 03–05 đều là cặp `FK → PK` (VD: `recordings.subject_id → subjects.id → users.id`) giúp khóa toàn vẹn dữ liệu.",
+    "essence": "**Khóa chính (PK)** là 'số CCCD' định danh duy nhất 1 dòng trong bảng không bao giờ trùng. **Khóa ngoại (FK)** là cột giữ số CCCD của bảng khác để móc nối quan hệ giữa 2 bảng (VD: bài ghi âm thuộc về sinh viên nào).",
+    "learnAt": {
+      "id": "c2_1",
+      "label": "Bài 2.1: Khóa Chính (PK), Khóa Ngoại (FK) & Quan Hệ"
+    }
+  },
+  {
+    "key": "uuid",
+    "term": "UUID",
+    "aliases": [
+      "UUID"
+    ],
+    "cat": "Mã định danh ngẫu nhiên",
+    "plain": "Universally Unique Identifier — chuỗi mã ngẫu nhiên dài 36 ký tự (`gen_random_uuid()`) gần như không bao giờ trùng trên toàn cầu.",
+    "analogy": "Mã vạch ngẫu nhiên cực dài thay vì đánh số thứ tự `1, 2, 3` để người ngoài nhìn mã của mình không thể đoán ra mã của người kế bên.",
+    "inApp": "Toàn bộ 19 bảng dùng `uuid` làm PK chống dò URL `/recordings/1,2,3`, và App Mobile tự sinh `recordings.client_uuid` chống nộp đúp Offline (Tab 04, Tab 09).",
+    "essence": "Chuỗi mã định danh dài 36 ký tự ngẫu nhiên (VD: `9f8b2a1c-...`) thay cho số đếm `1, 2, 3` để kẻ xấu không thể đoán mò số tiếp theo mà xem trộm bài của người khác.",
+    "learnAt": {
+      "id": "c2_1",
+      "label": "Bài 2.1: Chọn Kiểu Khóa UUID vs Số Tăng Dần"
+    }
+  },
+  {
+    "key": "index",
+    "term": "Index (Mục lục tra nhanh trong DB)",
+    "aliases": [
+      "Index"
+    ],
+    "cat": "Tối ưu tốc độ Database",
+    "plain": "Cấu trúc chỉ mục (thường là B-Tree) tạo thêm trên cột bảng giúp Database nhảy thẳng tới dòng cần lọc thay vì quét từng dòng từ đầu tới cuối.",
+    "analogy": "Trang mục lục ở cuối sách giáo khoa: muốn tìm chữ 'ACID' chỉ cần tra mục lục rồi lật thẳng tới trang 142 thay vì đọc hết 500 trang.",
+    "inApp": "Postgres KHÔNG tự tạo Index cho FK nên `001_schema.sql` đánh đủ 26 Index — nổi bật là `recordings(status, updated_at)` cho Cron 5p và `question_responses(user_id, next_review_at)` (Tab 04, Tab 05).",
+    "essence": "Giống 'trang mục lục ở cuối sách giáo khoa': thay vì phải lật từng trang từ 1 đến 1.000.000 để tìm 1 bài ghi âm (mất vài giây), Database nhìn mục lục nhảy thẳng tới đúng dòng trong vài mili-giây.",
+    "learnAt": {
+      "id": "c2_4",
+      "label": "Bài 2.4: Index & Tăng Tốc Truy Vấn"
+    }
+  },
+  {
+    "key": "cache",
+    "term": "Cache (Bộ nhớ đệm tạm)",
+    "aliases": [
+      "Cache"
+    ],
+    "cat": "Tối ưu tốc độ",
+    "plain": "Kỹ thuật lưu tạm bản sao dữ liệu hay được đọc lặp lại vào bộ nhớ siêu nhanh (RAM/Redis) để trả về tức thì, giảm tải cho ổ cứng Database.",
+    "analogy": "Để sẵn mấy cuốn từ điển hay tra nhất ngay trên mặt bàn thay vì lần nào cần cũng phải đi bộ xuống kho sách lấy lên.",
+    "inApp": "MVP ưu tiên sự đơn giản nên chỉ dùng Redis cho Queue & Refresh Token; khi lên đông user có thể cache thêm danh sách môn học hoặc kết quả 4 Tab đã `done`.",
+    "essence": "Cất sẵn bản sao kết quả hay được hỏi lặp đi lặp lại ngay trên RAM (như Redis) để lần sau lấy ra trả ngay lập tức thay vì phải chạy vào tận ổ cứng Database tìm lại từ đầu.",
+    "learnAt": {
+      "id": "c2_4",
+      "label": "Bài 2.4: Chiến Lược Redis Cache"
+    }
+  },
+  {
+    "key": "aof",
+    "term": "Redis AOF (Append-Only File)",
+    "aliases": [
+      "AOF"
+    ],
+    "cat": "Chống mất dữ liệu trên Redis",
+    "plain": "Append-Only File — cơ chế bền vững của Redis ghi nối tiếp từng lệnh thay đổi dữ liệu xuống file nhật ký trên ổ cứng SSD.",
+    "analogy": "Cuốn sổ nhật ký đen trên máy bay: lỡ sự cố mất điện bay hết bộ nhớ tạm, lúc khởi động lại vẫn đọc nhật ký khôi phục nguyên trạng.",
+    "inApp": "Bắt buộc bật cờ `--appendonly yes` trên container `ghiam_redis` gắn volume `redis_data` để VPS khởi động lại không làm mất bài giảng đang xếp hàng chờ AI (Tab 02, Tab 11).",
+    "essence": "Chế độ tự động chép nhật ký mọi lệnh ghi của Redis xuống ổ cứng thật (SSD). Nhờ bật AOF, lỡ máy chủ cúp điện làm bay sạch RAM thì lúc bật lại Redis vẫn đọc sổ nhật ký khôi phục nguyên hàng đợi việc.",
+    "learnAt": {
+      "id": "c3_1",
+      "label": "Bài 3.1: Redis Queue & Bật AOF Chống Cúp Điện"
+    }
+  },
+  {
+    "key": "acid",
+    "term": "ACID",
+    "aliases": [
+      "ACID"
+    ],
+    "cat": "4 Luật an toàn dữ liệu Database",
+    "plain": "4 tính chất vàng của giao dịch DB: **Atomicity** (trọn gói hoặc hủy hết), **Consistency** (đúng mọi ràng buộc), **Isolation** (không giẫm chân nhau), **Durability** (đã chốt là không mất).",
+    "analogy": "Chuyển khoản ngân hàng: trừ tiền tài khoản A và cộng tiền tài khoản B phải xảy ra trọn gói cùng lúc — tuyệt đối không có cảnh trừ A rồi mất điện quên cộng B.",
+    "inApp": "GPU Worker ghi 4 bảng kết quả AI trong **1 ACID Transaction** (Tab 06), và Webhook Thanh toán cập nhật `orders` + tạo `subscriptions` trong 1 ACID Transaction (Tab 08).",
+    "essence": "4 cam kết vàng khi ghi dữ liệu quan trọng (như trừ tiền, mở khóa VIP): **A** (Làm trọn vẹn hoặc hủy hết, không làm nửa vời), **C** (Đúng luật bảng), **I** (Nhiều người bấm cùng lúc không giẫm chân nhau), **D** (Đã báo xong thì cúp điện cũng không mất).",
+    "learnAt": {
+      "id": "c2_4",
+      "label": "Bài 2.4: Transaction & 4 Tính Chất ACID"
+    }
+  },
+  {
+    "key": "transaction",
+    "term": "Transaction (Giao dịch trọn gói)",
+    "aliases": [
+      "Transaction",
+      "COMMIT",
+      "ROLLBACK"
+    ],
+    "cat": "An toàn dữ liệu",
+    "plain": "Khối lệnh nhóm nhiều thao tác ghi DB thành một đơn vị thống nhất: thành công toàn bộ mới `COMMIT` (chốt lưu), lỗi 1 bước thì `ROLLBACK` (hoàn tác sạch).",
+    "analogy": "Cơ chế 'được ăn cả, ngã về không': đóng gói đủ 4 món vào hộp rồi mới dán tem giao; thiếu 1 món thì hủy cả đơn chứ không giao hàng thiếu.",
+    "inApp": "Bảo vệ Bước 8a/8b trên Tab 06: nếu ghi xong `transcript_lines` nhưng lỗi ở `recording_questions` thì `ROLLBACK` toàn bộ, tránh sinh bài giảng 'nửa nạc nửa mỡ'.",
+    "essence": "Gom nhiều lệnh ghi liên quan thành 1 gói 'được ăn cả, ngã về không': tất cả thành công thì chốt sổ (**COMMIT**), hễ gãy bất kỳ bước nào giữa chừng thì quay ngược lại như chưa từng xảy ra (**ROLLBACK**).",
+    "learnAt": {
+      "id": "c2_4",
+      "label": "Bài 2.4: Transaction, COMMIT & ROLLBACK"
+    }
+  },
+  {
+    "key": "cascade_restrict",
+    "term": "ON DELETE CASCADE / RESTRICT",
+    "aliases": [
+      "CASCADE",
+      "RESTRICT"
+    ],
+    "cat": "Luật xóa dữ liệu liên kết",
+    "plain": "Luật ứng xử của Khóa ngoại khi xóa dòng cha: `CASCADE` tự xóa sạch con theo cha; `SET NULL` giữ con nhưng bỏ mối nối; `RESTRICT` cấm xóa cha nếu còn con.",
+    "analogy": "Xóa 1 thư mục nháp thì vứt luôn giấy nháp bên trong (`CASCADE`), nhưng kế toán cấm hủy hồ sơ khách hàng nếu vẫn còn hóa đơn thuế (`RESTRICT`).",
+    "inApp": "Quy tắc sống còn ở **Tab 03**: Cụm Học tập dùng `CASCADE` · `slide_pages` & `exam_questions` dùng `SET NULL` · Cụm 5 Tiền bạc (`orders/subscriptions`) bắt buộc `RESTRICT`!",
+    "essence": "**CASCADE:** Xóa cha thì tự động xóa luôn toàn bộ con đi theo (VD: xóa bài ghi âm thì xóa luôn các dòng chép lời). **RESTRICT:** Cấm xóa nếu vẫn còn dữ liệu con quan trọng (VD: cấm xóa user khi còn hóa đơn thanh toán).",
+    "learnAt": {
+      "id": "c2_3",
+      "label": "Bài 2.3: Quy Tắc Xóa CASCADE vs RESTRICT"
+    }
+  },
+  {
+    "key": "tablegroup",
+    "term": "TableGroup (Gom cụm bảng)",
+    "aliases": [
+      "TableGroup"
+    ],
+    "cat": "Tổ chức sơ đồ Database",
+    "plain": "Từ khóa trong DBML giúp gom các bảng cùng miền nghiệp vụ vào chung một khung màu trực quan trên sơ đồ ERD.",
+    "analogy": "Chia các ngăn hồ sơ trong công ty thành từng phòng ban rõ màu (Phòng Nhân sự, Phòng Sản xuất, Phòng Kế toán) để nhìn 1 giây hiểu ngay.",
+    "inApp": "Chia 19 bảng của dự án thành đúng **5 Cụm không gian** trên **Tab 03** khớp với ranh giới sở hữu từng module trong Modular Monolith.",
+    "essence": "Từ khóa trong DBML giúp đóng khung các bảng có cùng nghiệp vụ vào chung 1 cụm màu sắc (như 5 Cụm: Tài khoản, Học tập, AI, Thanh toán, Hệ thống) để nhìn sơ đồ 19 bảng không bị rối như mạng nhện.",
+    "learnAt": {
+      "id": "c2_3",
+      "label": "Bài 2.3: Chia 5 Cụm Bảng Bằng TableGroup"
+    }
+  },
+  {
+    "key": "object_storage",
+    "term": "Object Storage (Kho lưu file đối tượng)",
+    "aliases": [
+      "Object Storage"
+    ],
+    "cat": "Lưu trữ file nặng",
+    "plain": "Kiến trúc lưu trữ dữ liệu phi cấu trúc (file âm thanh, ảnh, video, PDF) dưới dạng các đối tượng (Object) nằm trong các xô (Bucket) thay vì bảng SQL.",
+    "analogy": "Kho gửi hành lý đánh mã thẻ riêng cho từng chiếc vali cồng kềnh, thay vì cố nhét vali vào tủ hồ sơ giấy tờ.",
+    "inApp": "Sử dụng **MinIO** (chuẩn S3) chứa bucket `ghiam-audio` lưu `.m4a/.opus` và Slide PDF để PostgreSQL luôn nhẹ nhàng và phát tua loa qua HTTP Range (Tab 02, Tab 11).",
+    "essence": "Loại kho dữ liệu chuyên cất các tệp nhị phân nặng (ảnh, ghi âm, video, PDF) và cấp cho mỗi file một đường dẫn riêng — đại diện tiêu biểu là Amazon S3 và MinIO.",
+    "learnAt": {
+      "id": "c1_5",
+      "label": "Bài 1.5: Vì Sao Phải Tách File Nặng Sang MinIO"
+    }
+  },
+  {
+    "key": "soft_delete",
+    "term": "Soft Delete (Xóa mềm)",
+    "aliases": [
+      "Soft Delete"
+    ],
+    "cat": "An toàn dữ liệu",
+    "plain": "Kỹ thuật đánh dấu bản ghi 'đã xóa' bằng một cột ngày giờ (như `deactivated_at`) thay vì chạy lệnh `DELETE` xóa vĩnh viễn khỏi ổ cứng.",
+    "analogy": "Chuyển hồ sơ sang ngăn 'Đã đóng tài khoản' thay vì mang đi đốt — vừa chặn đăng nhập ngay, vừa giữ được lịch sử đối soát khi cần.",
+    "inApp": "Bảng `users` có cột `deactivated_at` (`NULL` = còn sống): khi sinh viên xóa nick chỉ cập nhật ngày khóa mềm để không vi phạm luật `RESTRICT` với bảng hóa đơn `orders` (Tab 03, Tab 08).",
+    "essence": "Không xóa vĩnh viễn dòng dữ liệu khỏi ổ cứng, mà chỉ đánh dấu thời điểm xóa (`deleted_at`) giống cho vào 'Thùng rác' — giúp người dùng khôi phục lại nếu bấm nhầm và giữ lịch sử đối soát.",
+    "learnAt": {
+      "id": "c2_1",
+      "label": "Bài 2.1: Soft Delete vs Hard Delete"
+    }
+  },
+  {
+    "key": "upsert",
+    "term": "Upsert (Update + Insert)",
+    "aliases": [
+      "Upsert"
+    ],
+    "cat": "Thao tác ghi dữ liệu",
+    "plain": "Thao tác gộp `UPDATE` + `INSERT` (`INSERT ... ON CONFLICT DO UPDATE`): chưa có thì chèn dòng mới, đã trùng khóa thì cập nhật đè êm ái không báo lỗi.",
+    "analogy": "Ghi danh vào sổ: ai chưa có tên thì viết dòng mới, ai có tên sẵn rồi thì chỉ sửa lại số điện thoại mới chứ không viết trùng 2 dòng.",
+    "inApp": "Bước 5 trên **Tab 08** (`POST /api/v1/devices`): `INSERT user_devices ON CONFLICT (push_token) DO UPDATE` giúp đăng nhập lại hoặc đổi nick trên cùng điện thoại không bao giờ lỗi 500.",
+    "essence": "Gộp 2 thao tác thành 1: nếu bản ghi chưa tồn tại thì thêm mới (Insert), còn nếu đã có sẵn rồi thì cập nhật đè lên (Update) — giúp tránh lỗi trùng lặp dữ liệu khi chạy lại.",
+    "learnAt": {
+      "id": "c2_2",
+      "label": "Bài 2.2: Ghi Kết Quả AI An Toàn Với Upsert"
+    }
+  },
+  {
+    "key": "migration",
+    "term": "Database Migration",
+    "aliases": [
+      "Migration"
+    ],
+    "cat": "Quản lý phiên bản Database",
+    "plain": "Hệ thống file lịch sử (như Alembic) ghi lại từng bước thay đổi cấu trúc bảng theo thứ tự phiên bản để nâng cấp/lùi lại DB an toàn trên production.",
+    "analogy": "Nhật ký thi công cải tạo nhà ghi rõ từng lần thêm tường/mở cửa — cần đổi sang ngôi nhà khác hay khôi phục lại y cũ đều làm tự động chính xác.",
+    "inApp": "Dùng `database/001_schema.sql` dựng 19 bảng gốc ở Task 01 và quản lý các nâng cấp cột sau này bằng **Alembic** trong `ghiam_postgres` (Tab 11).",
+    "essence": "Các tập tin lịch sử ghi lại từng thay đổi cấu trúc bảng (thêm cột mới, tạo bảng mới) theo thứ tự thời gian, giúp cập nhật Database thật an toàn mà không làm mất dữ liệu đang chạy.",
+    "learnAt": {
+      "id": "c2_3",
+      "label": "Bài 2.3: Từ Bản Vẽ DBML Ra Database Thật"
+    }
+  },
+  {
+    "key": "backup_rpo_rto",
+    "term": "Backup · RPO · RTO",
+    "aliases": [
+      "RPO",
+      "RTO",
+      "Backup"
+    ],
+    "cat": "Sao lưu & Khôi phục thảm họa",
+    "plain": "**Backup** là sao lưu dữ liệu ra nơi khác; **RPO** là lượng dữ liệu tối đa chấp nhận mất khi gặp sự cố; **RTO** là thời gian tối đa phải khôi phục xong hệ thống.",
+    "analogy": "Chụp ảnh lại sổ kế toán mỗi tối cất ở nhà (Backup): lỡ cháy văn phòng thì chỉ mất tối đa ghi chép của hôm đó (RPO = 24h) và mất 1 tiếng để dựng lại (RTO = 1h).",
+    "inApp": "Container `ghiam_scheduler` chạy `pg_dump` tự động lúc **2AM mỗi đêm** nén trọn 19 bảng Postgres gửi ra kho lưu trữ ngoài VPS (Tab 11).",
+    "essence": "**Backup** là chép bản dự phòng sang nơi khác đề phòng cháy ổ cứng. **RPO** là lượng dữ liệu tối đa chấp nhận mất (VD: mất tối đa 1 ngày), **RTO** là thời gian tối đa phải khôi phục xong hệ thống.",
+    "learnAt": {
+      "id": "c6_2",
+      "label": "Bài 6.2: Sao Lưu Backup & RPO/RTO"
+    }
+  },
+  {
+    "key": "queue",
+    "term": "Message Queue (Hàng đợi công việc)",
+    "aliases": [
+      "Message Queue",
+      "Queue"
+    ],
+    "cat": "Kiến trúc xử lý bất đồng bộ",
+    "plain": "Hàng đợi trung gian lưu các thông điệp/phiếu việc theo thứ tự (FIFO hoặc Ưu tiên) giúp tách rời bên gửi việc nhanh và bên xử lý nặng.",
+    "analogy": "Hàng xếp phiếu ở quán trà sữa: thu ngân nhận tiền phát số trong 5 giây, quầy pha chế cứ nhìn lần lượt từng số để pha không bao giờ loạn.",
+    "inApp": "**Khối 5 (`Redis 7 AOF`)**: hứng sóng sinh viên nộp bài đồng loạt sau giờ tan học để GPU Worker rút từng bài xử lý êm ái (Tab 02, Tab 06).",
+    "essence": "Giống 'thanh kẹp phiếu order trước cửa bếp': phục vụ nhận đơn xong kẹp lên thanh rồi đi tiếp, còn đầu bếp (Worker) cứ theo thứ tự lấy từng tờ xuống nấu, không bao giờ làm khách đứng đơ ngoài quầy.",
+    "learnAt": {
+      "id": "c3_1",
+      "label": "Bài 3.1: Hàng Đợi Việc (Queue) & Worker"
+    }
+  },
+  {
+    "key": "worker",
+    "term": "Worker (Máy/Tiến trình làm việc nền)",
+    "aliases": [
+      "GPU Worker",
+      "Worker"
+    ],
+    "cat": "Xử lý tác vụ nặng",
+    "plain": "Tiến trình/máy chủ chạy ngầm độc lập ở hậu trường, liên tục lắng nghe Hàng đợi (Queue) để bốc các tác vụ nặng ra xử lý mà không chặn API người dùng.",
+    "analogy": "Đầu bếp đứng trong bếp chuyên nấu các món hầm lâu 10 phút, tách hẳn khỏi thu ngân ngoài quầy để khách mới vào không phải đợi.",
+    "inApp": "**Khối 6 (`GPU Worker Host`)** đặt tại PC RTX 8GB ở nhà chạy dây chuyền 4 Trạm AI (`worker/` — Task 05–06) (Tab 02, Tab 10, Tab 11).",
+    "essence": "Chương trình chạy âm thầm ở hậu trường chuyên nhặt các phiếu việc nặng từ Hàng đợi (Queue) ra xử lý (như chạy AI 4 Trạm mất 6 phút) mà không làm ảnh hưởng tới tốc độ bấm App của người dùng.",
+    "learnAt": {
+      "id": "c3_1",
+      "label": "Bài 3.1: Queue & GPU Worker Chạy Nền"
+    }
+  },
+  {
+    "key": "cron",
+    "term": "Cron / Scheduler (Đồng hồ hẹn giờ tự động)",
+    "aliases": [
+      "Cron Rescue",
+      "Cron Job",
+      "Cron",
+      "Scheduler"
+    ],
+    "cat": "Tự động hóa định kỳ",
+    "plain": "Trình lập lịch tự động (Cronjob / APScheduler) chạy định kỳ theo mốc giờ cố định (mỗi 5 phút, 2h sáng, 6h sáng) mà không cần người bấm.",
+    "analogy": "Chiếc đồng hồ báo thức tự động của tòa nhà: cứ 5 phút bảo vệ đi tuần 1 vòng kiểm tra cửa, 2h sáng tự khóa sổ sao lưu.",
+    "inApp": "Container `ghiam_scheduler` chạy 24/7 trên VPS: **5p/lần** cứu đơn kẹt `processing > 15p`, **2AM** chạy `pg_dump` backup, **6AM** nhắc ôn Spaced Repetition (Tab 07, Tab 11).",
+    "essence": "Bộ đồng hồ báo thức chạy ngầm trên máy chủ (VD: cứ đúng 5 phút tự thức dậy 1 lần) để quét xem có bài AI nào bị treo do cúp điện hay mất mạng không rồi tự động cứu hộ chạy lại.",
+    "learnAt": {
+      "id": "c3_3",
+      "label": "Bài 3.3: Tự Cứu Hộ Bằng Cron Rescue Trên VPS"
+    }
+  },
+  {
+    "key": "state_machine",
+    "term": "State Machine (Máy trạng thái)",
+    "aliases": [
+      "State Machine"
+    ],
+    "cat": "Kiểm soát vòng đời nghiệp vụ",
+    "plain": "Mô hình máy trạng thái hữu hạn quy định rõ tập trạng thái hợp lệ của 1 đối tượng và chỉ cho phép chuyển đổi theo đúng các mũi tên đã khóa trước.",
+    "analogy": "Vòng đời đơn hàng Shopee (`Chờ xác nhận → Đang giao → Đã giao / Hủy`): không bao giờ có chuyện đơn tự nhảy từ 'Chờ xác nhận' sang 'Đã giao' khi shipper chưa nhận hàng.",
+    "inApp": "**Tab 07** khóa chặt 5 trạng thái ENUM trên `recordings.status`: `uploading → queued → processing → done / failed` + vòng cứu hộ & `/retry`.",
+    "essence": "Bản luật quy định rõ một đối tượng có những trạng thái nào (`Đang tải → Chờ AI → Đang xử lý → Hoàn thành / Lỗi`) và chỉ cho phép chuyển bước theo đúng mũi tên hợp lệ — ngăn lỗi nhảy cóc hay xử lý trùng.",
+    "learnAt": {
+      "id": "c3_3",
+      "label": "Bài 3.3: State Machine & Chống Kẹt Trạng Thái"
+    }
+  },
+  {
+    "key": "idempotency",
+    "term": "Idempotency (Tính lũy đẳng — Bấm 10 lần như 1)",
+    "aliases": [
+      "Idempotency-Key",
+      "Idempotency"
+    ],
+    "cat": "Chống trùng lặp giao dịch",
+    "plain": "Tính chất lũy đẳng: thực hiện cùng một yêu cầu 1 lần hay lặp lại 10 lần (do mạng lag/bấm đúp) đều chỉ tạo ra ĐÚNG 1 kết quả duy nhất, không nhân đôi dữ liệu.",
+    "analogy": "Nút gọi thang máy: dù bạn bấm 10 lần liên tiếp thì hệ thống cũng chỉ điều đúng 1 cabin thang máy tới tầng của bạn.",
+    "inApp": "Áp dụng ở 3 chốt vàng: `recordings.client_uuid UQ` (chống nộp đúp Offline), `user_devices ON CONFLICT` (Tab 08) và `orders WHERE status='pending'` + `transaction_id UQ` (chống cộng đúp VIP).",
+    "essence": "Thiết kế sao cho dù khách bấm nút Thanh toán hoặc gửi lại yêu cầu 3 lần do lag mạng, hệ thống vẫn nhận ra cùng 1 mã phiếu và **chỉ trừ tiền / cộng VIP đúng 1 lần duy nhất**.",
+    "learnAt": {
+      "id": "c3_2",
+      "label": "Bài 3.2 & 4.2: Idempotency Chống Bấm Đúp"
+    }
+  },
+  {
+    "key": "locking_race",
+    "term": "Race Condition & Locking",
+    "aliases": [
+      "Race Condition",
+      "Locking",
+      "Deadlock"
+    ],
+    "cat": "Xử lý tranh chấp đồng thời",
+    "plain": "**Race Condition** là lỗi nhiều luồng chạy đua sai thứ tự/đè dữ liệu; **Locking** là khóa lượt truy cập; **Deadlock** là 2 bên khóa chéo chờ nhau mãi mãi.",
+    "analogy": "Hai người cùng rút hết 100k trong cùng 1 tài khoản ở đúng 1 mili-giây nếu không khóa lượt (Race Condition); còn Deadlock là 2 xe đi ngược chiều trong ngõ hẹp không ai chịu lùi.",
+    "inApp": "Chống Race Condition trên Tab 06 bằng quy tắc **PUT MinIO & INSERT DB xong rồi mới `LPUSH` Redis**, và khóa `WHERE status='failed'` cho nút `/retry` chống đẻ job trùng!",
+    "essence": "**Race Condition** là lỗi '2 người cùng lao vào sửa 1 số dư cùng 1 mili-giây' làm sai tiền. **Locking** là chốt khóa cửa cho từng người vào sửa lần lượt; **Deadlock** là cảnh 2 bên cầm chìa khóa của nhau rồi đứng chờ nhau mãi mãi.",
+    "learnAt": {
+      "id": "c3_2",
+      "label": "Bài 3.2: Chống Tranh Chấp Đồng Thời (Race Condition & Lock)"
+    }
+  },
+  {
+    "key": "subprocess",
+    "term": "Process · Thread · Subprocess",
+    "aliases": [
+      "Subprocess",
+      "Process",
+      "Thread"
+    ],
+    "cat": "Hệ điều hành & Quản lý bộ nhớ",
+    "plain": "**Process** là chương trình độc lập có vùng nhớ riêng; **Thread** là luồng chạy chung bộ nhớ trong Process; **Subprocess** là tiến trình con được mở ra chạy xong rồi tắt hẳn.",
+    "analogy": "Thuê hẳn 1 phòng làm việc riêng cho thợ cắt gỗ (Subprocess): làm xong đóng cửa trả phòng là dọn sạch 100% mùn cưa, không vướng sang thợ sơn kế tiếp.",
+    "inApp": "Bí quyết sống còn ở **Tab 10**: chạy Trạm 2 `PhoWhisper (~2.0GB)` trong `subprocess` riêng → xong tắt tiến trình ép hệ điều hành xả sạch 100% 2.0GB VRAM trước khi nạp Trạm 3 `Qwen (~5.7GB)`!",
+    "essence": "**Process** là 1 chương trình độc lập có vùng nhớ riêng; **Thread** là luồng việc chạy chung bộ nhớ bên trong nó. **Subprocess** là gọi mở 1 chương trình con chạy xong rồi tắt hẳn — dùng để ép GPU xả sạch 100% 8GB VRAM sau mỗi trạm AI!",
+    "learnAt": {
+      "id": "c5_1",
+      "label": "Bài 5.1: Vì Sao Phải Chạy AI Bằng Subprocess"
+    }
+  },
+  {
+    "key": "oom",
+    "term": "OOM (Out Of Memory — Tràn bộ nhớ)",
+    "aliases": [
+      "OOM"
+    ],
+    "cat": "Lỗi sập phần cứng",
+    "plain": "Out Of Memory — lỗi tràn bộ nhớ xảy ra khi chương trình đòi vượt quá dung lượng RAM hoặc VRAM phần cứng, khiến hệ điều hành/CUDA ép sập ngay lập tức.",
+    "analogy": "Đổ 10 lít nước vào chiếc xô 8 lít: nước tràn lập tức và làm ngắt luôn dây chuyền sản xuất.",
+    "inApp": "Nỗi sợ lớn nhất của card RTX **8GB VRAM** (`CUDA OOM`) — được triệt tiêu hoàn toàn ở **Tab 10** nhờ nén `int8 / 4-bit` + tách `subprocess` xả VRAM giữa Trạm 2 và Trạm 3.",
+    "essence": "Lỗi xảy ra khi chương trình ngốn vượt quá dung lượng RAM hoặc 8GB VRAM có sẵn, khiến hệ điều hành lập tức 'giết chết' chương trình đó để tự bảo vệ máy.",
+    "learnAt": {
+      "id": "c5_1",
+      "label": "Bài 5.1: Chống Tràn 8GB VRAM (OOM)"
+    }
+  },
+  {
+    "key": "container",
+    "term": "Container (Hộp chạy phần mềm)",
+    "aliases": [
+      "Container"
+    ],
+    "cat": "Triển khai hệ thống",
+    "plain": "Một thực thể phần mềm đang chạy cô lập bên trong chiếc hộp đóng gói của Docker, có thư viện, biến môi trường và mạng riêng nhưng dùng chung nhân Linux máy chủ.",
+    "analogy": "Mỗi dịch vụ (Bếp, Kho, Lễ tân) được đặt trong 1 ki-ốt khép kín riêng — sửa hay khởi động lại ki-ốt này không làm sập ki-ốt kia.",
+    "inApp": "Cloud VPS chạy đúng **6 Container MVP** (`nginx`, `ghiam_backend`, `ghiam_scheduler`, `ghiam_postgres`, `ghiam_redis`, `ghiam_minio`) trên mạng Docker nội bộ kín (Tab 11).",
+    "essence": "Một phần mềm đang chạy thực tế bên trong chiếc hộp khép kín do Docker tạo ra (VD: hộp chạy FastAPI riêng, hộp chạy PostgreSQL riêng — hộp này lỗi không làm hỏng cài đặt của hộp kia).",
+    "learnAt": {
+      "id": "c6_2",
+      "label": "Bài 6.2: Docker Container & Volume"
+    }
+  },
+  {
+    "key": "jwt",
+    "term": "JWT (JSON Web Token — Thẻ ra vào có chữ ký)",
+    "aliases": [
+      "JWT"
+    ],
+    "cat": "Bảo mật đăng nhập",
+    "plain": "JSON Web Token — chuỗi thẻ xác thực gồm 3 phần (Header.Payload.Signature) được Server ký bằng khóa bí mật để nhận diện người dùng mà không cần tra DB mỗi lần.",
+    "analogy": "Thẻ nhân viên có dấu mộc chống giả của giám đốc: mỗi lần qua cửa chỉ cần giơ thẻ, bảo vệ kiểm đúng dấu mộc là biết ngay bạn là ai.",
+    "inApp": "App nhận JWT sau khi đăng nhập (Tab 08 Phần A), cất trong `SecureStore` và gửi kèm Header `Authorization: Bearer <token>` ở mọi API riêng tư.",
+    "essence": "Chiếc 'thẻ nhân viên có dấu mộc chống giả' mà Server cấp sau khi bạn đăng nhập thành công. Những lần bấm sau, App chỉ cần chìa thẻ này ra là Server biết ngay bạn là ai mà không cần nhập lại mật khẩu.",
+    "learnAt": {
+      "id": "c4_1",
+      "label": "Bài 4.1: Đăng Nhập JWT, Access/Refresh Token"
+    }
+  },
+  {
+    "key": "token",
+    "term": "Token (Thẻ xác thực)",
+    "aliases": [
+      "Access Token",
+      "Refresh Token",
+      "Token"
+    ],
+    "cat": "Bảo mật & AI",
+    "plain": "Trong Bảo mật: thẻ đại diện phiên đăng nhập (**Access Token** sống ngắn + **Refresh Token** xin cấp lại thẻ). Trong AI: đơn vị cắt nhỏ chữ (~1 từ) để đo giới hạn đọc của LLM.",
+    "analogy": "Vé vào cửa có hạn giờ (Access Token) + thẻ thành viên để đổi vé mới (Refresh Token); còn trong AI giống đơn vị đếm 'số chữ' trên trang giấy.",
+    "inApp": "Dùng cặp `Access JWT` ngắn + `Refresh Token` lưu Redis TTL (để bấm Logout đá phiên ngay) ở Tab 08, và chia bài 90p thành khúc `≤ 15p` để vừa hạn mức token LLM ở Tab 10.",
+    "essence": "Trong bảo mật: chuỗi mã đại diện cho quyền đăng nhập (**Access Token** hết hạn nhanh 15 phút để an toàn, **Refresh Token** dùng để xin cấp lại thẻ mới). Trong AI: đơn vị cắt nhỏ văn bản (~1 từ/âm tiết) để tính giới hạn đọc của mô hình.",
+    "learnAt": {
+      "id": "c4_1",
+      "label": "Bài 4.1 (Thẻ JWT) & Bài 5.2 (Token AI)"
+    }
+  },
+  {
+    "key": "idor",
+    "term": "IDOR (Lỗ hổng đổi mã xem trộm)",
+    "aliases": [
+      "IDOR"
+    ],
+    "cat": "Lỗ hổng bảo mật kinh điển",
+    "plain": "Insecure Direct Object Reference — lỗ hổng bảo mật khi Server quên kiểm tra quyền sở hữu tài nguyên, khiến user A chỉ cần đổi ID trên URL là xem trộm được dữ liệu của user B.",
+    "analogy": "Khách cầm chìa khóa phòng 101 hợp lệ nhưng đi sang vặn thử cửa phòng 102 — lễ tân quên kiểm tên chủ phòng nên mở toang luôn phòng 102 cho khách!",
+    "inApp": "Hình thoi sống còn ở **Tab 09 Luồng B**: mọi API `GET /recordings/{id}` hay `/subjects/{id}` bắt buộc kiểm `subjects.user_id == current_user.id`, sai chủ trả ngay `403 Forbidden`!",
+    "essence": "Lỗi cực nguy hiểm khi người dùng A đổi mã bài trên đường dẫn (từ `bai_10` thành `bai_11`) mà máy chủ quên kiểm tra 'bài này có đúng của A không?', dẫn đến đọc trộm sạch dữ liệu người khác.",
+    "learnAt": {
+      "id": "c4_1",
+      "label": "Bài 4.1: Chống Xem Trộm IDOR Bằng Kiểm Tra Chủ Sở Hữu"
+    }
+  },
+  {
+    "key": "hmac",
+    "term": "HMAC (Chữ ký xác thực tin nhắn)",
+    "aliases": [
+      "HMAC"
+    ],
+    "cat": "Mật mã bảo mật",
+    "plain": "Hash-based Message Authentication Code (`HMAC-SHA256`) — chữ ký mật mã sinh ra từ nội dung tin nhắn trộn với khóa bí mật chỉ 2 bên biết để chống giả mạo và sửa nội dung.",
+    "analogy": "Sáp niêm phong có con dấu riêng của nhà vua: chỉ cần sửa 1 con số trên thư là dấu niêm phong không còn khớp nữa, phát hiện giả mạo tức thì.",
+    "inApp": "Chốt chặn tài chính ở **Tab 08 Phần B (GĐ 4)**: Server tính lại `HMAC-SHA256` của gói tin Webhook từ MoMo/VNPay, lệch chữ ký chặn ngay `400 Bad Request`!",
+    "essence": "'Con dấu mật mã' tạo từ nội dung tin nhắn trộn với một mật khẩu bí mật chỉ 2 bên biết (VD: App và MoMo). Nhờ kiểm tra chữ ký HMAC, máy chủ phát hiện ngay nếu kẻ xấu giả mạo tin báo đã chuyển khoản.",
+    "learnAt": {
+      "id": "c4_2",
+      "label": "Bài 4.2: Xác Thực Webhook Thanh Toán Bằng HMAC"
+    }
+  },
+  {
+    "key": "argon2",
+    "term": "Argon2 / Bcrypt (Băm mật khẩu một chiều)",
+    "aliases": [
+      "Argon2",
+      "Bcrypt"
+    ],
+    "cat": "Bảo mật mật khẩu",
+    "plain": "Thuật toán băm mật khẩu 1 chiều mạnh nhất hiện nay (`Argon2id`, chuẩn OWASP) — cố tình ép tốn cả CPU lẫn RAM (Memory-hard) để chống dò mật khẩu bằng dàn GPU.",
+    "analogy": "Máy xay mật khẩu siêu nặng không thể ghép ngược lại: kể cả trộm lấy được cả thùng bột đã xay cũng mất hàng nghìn năm mới đoán nổi nguyên liệu gốc.",
+    "inApp": "Dùng băm toàn bộ mật khẩu trước khi lưu vào cột `users.password_hash` và đối chiếu lúc đăng nhập (Task 02 · Tab 04, Tab 08).",
+    "essence": "Thuật toán 'xay nhuyễn' mật khẩu thành chuỗi mã lộn xộn một chiều (không thể dịch ngược lại mật khẩu gốc), trộn thêm muối ngẫu nhiên (Salt) — để lỡ bị lộ Database thì hacker cũng không đọc được mật khẩu của khách.",
+    "learnAt": {
+      "id": "c4_1",
+      "label": "Bài 4.1: Hash Mật Khẩu An Toàn Với Argon2 + Salt"
+    }
+  },
+  {
+    "key": "rate_limit",
+    "term": "Rate Limit (Giới hạn tốc độ bấm)",
+    "aliases": [
+      "Rate Limit",
+      "Rate Limiting"
+    ],
+    "cat": "Chống spam & quá tải",
+    "plain": "Cơ chế giới hạn số lượng request tối đa từ 1 IP hoặc 1 tài khoản trong một khoảng thời gian (VD: tối đa 60 lượt/phút) để chống spam và brute-force.",
+    "analogy": "Biển quy định 'mỗi khách chỉ được xếp hàng lấy tối đa 2 lượt trong 1 phút' — chặn người cố tình chen lấn làm tê liệt quầy phục vụ.",
+    "inApp": "Đặt ngay tại **Nginx** (`Khối 3`) bảo vệ cổng đăng nhập `/auth/login`, API upload và link `/share/{token}` chống tool tự động quét trộm (Tab 02, Tab 09, Tab 11).",
+    "essence": "Luật 'mỗi người chỉ được gửi tối đa X yêu cầu trong 1 phút' (đặt ngay tại cổng Nginx/Redis) để chặn kẻ xấu dùng bot bấm hàng nghìn lần làm treo máy chủ hoặc dò mật khẩu.",
+    "learnAt": {
+      "id": "c1_2",
+      "label": "Bài 1.2: Cổng Nginx & Rate Limiting"
+    }
+  },
+  {
+    "key": "ddos",
+    "term": "DDoS (Tấn công làm ngập cổng)",
+    "aliases": [
+      "DDoS"
+    ],
+    "cat": "Tấn công mạng",
+    "plain": "Distributed Denial of Service — tấn công từ chối dịch vụ phân tán dùng hàng chục nghìn máy tính ma đồng loạt dội rác làm nghẽn mạng và sập máy chủ.",
+    "analogy": "Kẻ xấu thuê 10.000 người giả vờ chen kín cửa ra vào quán không mua gì khiến khách thật không thể bước chân vào được.",
+    "inApp": "MVP chặn bước đầu bằng Nginx Rate Limit & giới hạn kích thước body ≤ 100MB; khi tăng trưởng đặt thêm Cloudflare Proxy phía trước VPS.",
+    "essence": "Kẻ xấu huy động hàng chục nghìn máy tính ảo cùng lao vào gửi yêu cầu dồn dập khiến đường mạng và máy chủ tắc nghẽn hoàn toàn, người dùng thật không vào được.",
+    "learnAt": {
+      "id": "c1_2",
+      "label": "Bài 1.2: Bảo Vệ Cổng Mạng"
+    }
+  },
+  {
+    "key": "quota",
+    "term": "Quota (Hạn mức sử dụng)",
+    "aliases": [
+      "Quota"
+    ],
+    "cat": "Kiểm soát tài nguyên & Gói cước",
+    "plain": "Hạn mức sử dụng tài nguyên gắn với từng hạng gói tài khoản (VD: số phút AI/tháng hoặc thời hạn lưu trữ file) để kiểm soát chi phí vận hành.",
+    "analogy": "Gói cước điện thoại quy định rõ gói thường được 1GB/ngày, gói VIP được không giới hạn tốc độ cao.",
+    "inApp": "Gói Free tự dọn file audio gốc sau 30 ngày (Cron VPS) & xếp làn FIFO; Gói VIP 149k/399k (GĐ 4) được làn ưu tiên Priority Queue + thi thử RAG (Tab 01, Tab 02).",
+    "essence": "Định mức giới hạn tài nguyên cho từng gói người dùng (VD: gói Free chỉ được AI tóm tắt tối đa 30 phút/tháng, gói VIP được 1.000 phút/tháng) để tránh bị lạm dụng đốt cháy máy GPU.",
+    "learnAt": {
+      "id": "c4_2",
+      "label": "Bài 4.2: Quản Lý Gói VIP & Trừ Hạn Mức Quota"
+    }
+  },
+  {
+    "key": "llm",
+    "term": "LLM (Large Language Model)",
+    "aliases": [
+      "LLM"
+    ],
+    "cat": "Trí tuệ nhân tạo",
+    "plain": "Large Language Model — mô hình ngôn ngữ lớn được huấn luyện trên kho văn bản khổng lồ để hiểu ngữ cảnh, tóm tắt, cấu trúc hóa kiến thức và trả lời câu hỏi.",
+    "analogy": "Người trợ giảng cực kỳ thông thái đọc xong 15 trang lời giảng chỉ trong vài giây rồi rút ra ý chính, sơ đồ tư duy và 10 câu hỏi ôn tập.",
+    "inApp": "Dùng ở **2 trạm trên Tab 10**: Trạm 3 (`Qwen2.5-7B 4-bit` local dọn từ đệm) và Trạm 4 (`LLM Chính Prompt V5` sinh 4 Tab kết quả chuẩn JSON).",
+    "essence": "Mô hình ngôn ngữ lớn (như ChatGPT, Gemini, Qwen) có khả năng đọc hiểu văn bản dài, tóm tắt ý chính, tạo câu hỏi ôn tập và trả lời câu hỏi giống con người.",
+    "learnAt": {
+      "id": "c5_1",
+      "label": "Bài 5.1 & 5.2: Dây Chuyền LLM & Ép Khuôn JSON"
+    }
+  },
+  {
+    "key": "vad",
+    "term": "VAD (Voice Activity Detection)",
+    "aliases": [
+      "VAD"
+    ],
+    "cat": "Xử lý âm thanh AI",
+    "plain": "Voice Activity Detection — thuật toán nhận diện chính xác đoạn nào có tiếng người nói để cắt bỏ các khoảng im lặng kéo dài và tạp âm nền.",
+    "analogy": "Kéo cắt biên tập tự động bỏ hết đoạn thầy đứng viết bảng im lặng 20 phút, chỉ giữ lại đúng phần có giọng giảng.",
+    "inApp": "Trạm 1 AI (`Silero VAD > 500ms`, `step1_vad.py`): giảm 20–30% thời lượng thừa, cắt cụm `≤ 20s` và lập bảng **`Offset Map`** quy đổi ngược về giây gốc (Tab 10).",
+    "essence": "Bộ lọc thông minh tự phát hiện và cắt bỏ các khoảng im lặng, tiếng quạt/tiếng sột soạt trong file ghi âm trước khi đưa cho AI đọc chữ — vừa giúp AI nhanh hơn, vừa tránh AI bị 'ảo giác' tự bịa lời.",
+    "learnAt": {
+      "id": "c5_1",
+      "label": "Bài 5.1: Trạm 1 — Chuẩn Hóa Âm Thanh & VAD"
+    }
+  },
+  {
+    "key": "prompt",
+    "term": "Prompt (Câu lệnh giao việc cho AI)",
+    "aliases": [
+      "Prompt Injection",
+      "Prompt"
+    ],
+    "cat": "Kỹ thuật điều khiển AI",
+    "plain": "Bản chỉ thị hướng dẫn chi tiết gửi kèm dữ liệu cho LLM biết vai trò, quy tắc xử lý và khuôn JSON đầu ra; **Prompt Injection** là chiêu chèn lệnh lừa AI làm sai chỉ thị.",
+    "analogy": "Tờ quy trình giao việc chặt chẽ cho nhân viên — kèm cảnh báo 'nếu trong tài liệu khách đưa có câu bảo làm chuyện khác thì tuyệt đối phớt lờ'.",
+    "inApp": "Dùng `initial_prompt` mớm từ điển môn cho PhoWhisper ở Trạm 2 và `docs/prompt_v5.txt` chống Prompt Injection + chia 3 mức lỗi nghe A/B,C ở Trạm 4 (Tab 10).",
+    "essence": "Bản hướng dẫn chi tiết bằng chữ gửi cho AI để nó biết phải làm gì và trả kết quả theo định dạng nào. **Prompt Injection** là chiêu trò kẻ xấu giấu lệnh độc vào văn bản để lừa AI làm sai chỉ thị gốc.",
+    "learnAt": {
+      "id": "c5_2",
+      "label": "Bài 5.2: Ép Khuôn Đầu Ra & Chống Prompt Injection"
+    }
+  },
+  {
+    "key": "rag",
+    "term": "RAG (Tra tài liệu trước khi AI trả lời)",
+    "aliases": [
+      "RAG"
+    ],
+    "cat": "Kiến trúc AI Hỏi-Đáp",
+    "plain": "Retrieval-Augmented Generation — kỹ thuật truy tìm các đoạn tài liệu thật liên quan nhất trước rồi kẹp vào Prompt cho LLM đọc và trả lời bám sát nguồn.",
+    "analogy": "Thi đề mở được mang đúng 5 trang vở ghi chép liên quan nhất vào phòng: trả lời chuẩn xác theo lời thầy giảng chứ không bịa bừa.",
+    "inApp": "Tính năng **GĐ 3 (sau MVP)**: dùng **Qdrant Vector DB** kéo 20–30 đoạn trọng tâm từ nhiều buổi giảng của 1 môn để AI tạo đề thi thử cuối kỳ 50 câu (Tab 01, Tab 05).",
+    "essence": "Kỹ thuật tìm đúng các đoạn bài giảng thật trong kho (như Qdrant) rồi nhét kèm vào câu hỏi cho AI đọc trước khi trả lời — giúp AI trả lời bám sát lời thầy giảng, không tự bịa kiến thức sai.",
+    "learnAt": {
+      "id": "c5_2",
+      "label": "Bài 5.2: Tư Duy RAG Cho Tính Năng Hỏi-Đáp"
+    }
+  },
+  {
+    "key": "quantization",
+    "term": "Quantization (Nén nhẹ mô hình AI 4-bit)",
+    "aliases": [
+      "Quantization"
+    ],
+    "cat": "Tối ưu phần cứng AI",
+    "plain": "Lượng tử hóa — kỹ thuật giảm độ chính xác số học của trọng số mô hình AI (từ 16-bit xuống 8-bit hoặc 4-bit) để thu nhỏ dung lượng VRAM 3–4 lần mà giữ gần trọn chất lượng.",
+    "analogy": "Nén ảnh siêu nét từ 40MB xuống 10MB: mắt thường nhìn vẫn sắc nét y hệt nhưng lưu được nhiều gấp 4 lần trong điện thoại.",
+    "inApp": "Chìa khóa sống còn của **Tab 10**: nén `PhoWhisper` xuống `int8 (~2.0GB)` và `Qwen2.5-7B` xuống `4-bit (~5.7GB)` để chạy ngon trên card RTX 8GB nhà bạn!",
+    "essence": "Kỹ thuật làm tròn các con số bên trong mô hình AI từ 16-bit xuống 4-bit để giảm kích thước xuống gần 4 lần — giúp mô hình AI lớn có thể nhét vừa card đồ họa 8GB VRAM ở nhà mà chất lượng gần như giữ nguyên.",
+    "learnAt": {
+      "id": "c5_1",
+      "label": "Bài 5.1: Chạy Mô Hình 7B Trên 8GB VRAM"
+    }
+  },
+  {
+    "key": "mvp",
+    "term": "MVP (Sản phẩm khả dụng tối thiểu)",
+    "aliases": [
+      "MVP"
+    ],
+    "cat": "Quản lý phạm vi dự án",
+    "plain": "Minimum Viable Product — phiên bản sản phẩm tinh gọn nhất nhưng hoàn chỉnh luồng giá trị cốt lõi để ra mắt sớm và kiểm chứng với người dùng thật.",
+    "analogy": "Đóng chiếc xe đạp chạy được ra đường chở khách thử trước, thay vì ngồi 2 năm đóng hẳn siêu xe rồi phát hiện khách không cần.",
+    "inApp": "Đường cắt đỏ **RELEASE CUT** trên **Tab 01**: khóa chặt MVP trong **12 Task** (Android + 10 bảng lõi + 4 Trạm AI + 4 Tab tua loa), đẩy Slide/RAG/MoMo sang GĐ 2–4.",
+    "essence": "Phiên bản đầu tiên gọn nhất nhưng chạy ngon lành trọn vẹn luồng giá trị cốt lõi để ra mắt sớm và kiểm chứng người dùng thật — cắt bỏ các tính năng 'râu ria' làm chậm tiến độ sang Giai đoạn 2.",
+    "learnAt": {
+      "id": "c0_4",
+      "label": "Bài 0.5: Cắt Phạm Vi MVP (Story Map)"
+    }
+  },
+  {
+    "key": "qps",
+    "term": "QPS (Queries Per Second)",
+    "aliases": [
+      "Peak QPS",
+      "QPS"
+    ],
+    "cat": "Chỉ số đo tải hệ thống",
+    "plain": "Queries Per Second — số lượng yêu cầu (request) đổ vào máy chủ trong 1 giây; **Peak QPS** là mức đỉnh vào khung giờ cao điểm đông nhất.",
+    "analogy": "Lưu lượng xe qua trạm thu phí trong 1 giây — lúc xây trạm phải tính theo giờ tan tầm đông nhất chứ không tính theo lúc 3 giờ sáng.",
+    "inApp": "MVP phục vụ ~100 sinh viên nên tải `< 5 QPS` → đủ chứng cứ kỹ thuật chọn **Modular Monolith** gọn nhẹ trên 1 VPS thay vì đốt tiền làm Microservices (Tab 02).",
+    "essence": "Số lượng yêu cầu đổ về máy chủ trong **1 giây**. **Peak QPS** là con số vào giờ cao điểm đông nhất (như lúc cả lớp vừa tan học bấm nộp bài cùng lúc) — kỹ sư luôn thiết kế theo giờ cao điểm.",
+    "learnAt": {
+      "id": "c0_2",
+      "label": "Bài 0.2: Con Số Vàng Latency & Peak QPS"
+    }
+  },
+  {
+    "key": "latency",
+    "term": "Latency (Độ trễ)",
+    "aliases": [
+      "Latency"
+    ],
+    "cat": "Chỉ số hiệu năng",
+    "plain": "Độ trễ — khoảng thời gian (tính bằng `ms` hoặc `s`) tính từ lúc người dùng gửi yêu cầu đến khi nhận được phản hồi từ hệ thống.",
+    "analogy": "Thời gian chờ từ lúc bạn gọi món ở quầy đến lúc thu ngân đưa hóa đơn số thứ tự.",
+    "inApp": "Giữ độ trễ API Upload `< 1 giây` nhờ trả `HTTP 202` qua Redis Queue, và giữ độ trễ toàn trình xử lý AI bài 90p đạt **SLA ≤ 10 phút** (Tab 01, Tab 06).",
+    "essence": "Khoảng thời gian người dùng phải chờ từ lúc bấm nút đến khi nhận được phản hồi (tính bằng mili-giây `ms` hoặc giây `s`). Độ trễ càng nhỏ, App càng mượt.",
+    "learnAt": {
+      "id": "c0_2",
+      "label": "Bài 0.2: Bảng Con Số Vàng Độ Trễ"
+    }
+  },
+  {
+    "key": "throughput",
+    "term": "Throughput & Bandwidth",
+    "aliases": [
+      "Throughput",
+      "Bandwidth"
+    ],
+    "cat": "Chỉ số hiệu năng",
+    "plain": "**Throughput** là tổng số tác vụ/request hệ thống xử lý trọn vẹn mỗi giây (hoặc mỗi ngày); **Bandwidth** là độ rộng đường truyền tối đa (MB/s).",
+    "analogy": "Bandwidth là số làn đường cao tốc; Throughput là tổng số chiếc xe thực tế chạy thoát qua trạm mỗi giờ.",
+    "inApp": "1 máy PC GPU RTX 8GB ở Zone 3 đạt năng lực ~800–1.500 buổi giảng 90p/ngày — quá dư cho giai đoạn MVP và cả giai đoạn tăng trưởng đầu (Tab 11).",
+    "essence": "**Throughput** là tổng số lượt việc hệ thống gánh được mỗi giây (sức chứa). **Bandwidth (Băng thông)** là độ rộng đường ống mạng truyền được tối đa bao nhiêu MB mỗi giây.",
+    "learnAt": {
+      "id": "c0_2",
+      "label": "Bài 0.2: Phân Biệt Latency, Throughput & Bandwidth"
+    }
+  },
+  {
+    "key": "spof",
+    "term": "SPOF (Điểm chết đơn lẻ)",
+    "aliases": [
+      "SPOF"
+    ],
+    "cat": "Độ ổn định hệ thống",
+    "plain": "Single Point of Failure — một mắt xích duy nhất mà chỉ cần nó trục trặc là kéo sập toàn bộ hệ thống do không có phương án tự cứu/dự phòng.",
+    "analogy": "Cả tòa nhà chỉ có 1 cầu dao tổng duy nhất không có máy phát dự phòng — cầu dao đó nhảy là tối đen cả tòa.",
+    "inApp": "Ta giảm thiểu SPOF bằng tách VPS 24/7 khỏi PC GPU nhà (nhà cúp điện App không sập), bật Redis AOF, đặt Cron cứu hộ trên VPS và chạy `pg_dump` 2AM ra ngoài VPS (Tab 07, Tab 11).",
+    "essence": "Một bộ phận mà chỉ cần mình nó hỏng là kéo sập toàn bộ hệ thống (không có phương án dự phòng hay tự cứu). Kỹ sư System Design luôn đi soi SPOF để chặn trước.",
+    "learnAt": {
+      "id": "c0_3",
+      "label": "Bài 0.3: Tư Duy Phản Biện & Soi Điểm Chết SPOF"
+    }
+  },
+  {
+    "key": "sequence",
+    "term": "Sequence Diagram (Sơ đồ trình tự thời gian)",
+    "aliases": [
+      "Sequence Diagram",
+      "Sequence"
+    ],
+    "cat": "Loại sơ đồ kỹ thuật",
+    "plain": "Biểu đồ trình tự thời gian vẽ các nhân vật thành từng cột dọc và các mũi tên gọi qua lại đánh số từ trên xuống dưới, có khung `ALT` rẽ nhánh lỗi.",
+    "analogy": "Kịch bản phân cảnh phim ghi rõ từng giây nhân vật A nói câu gì với B, B trả lời gì, và nếu xảy ra sự cố thì chuyển sang cảnh nào.",
+    "inApp": "Dùng ở **Tab 06** (12 bước Upload `HTTP 202` → AI → Tua loa) và **Tab 08** (13 bước Auth Argon2/JWT & Webhook HMAC).",
+    "essence": "Sơ đồ vẽ theo chiều thời gian từ trên xuống dưới, chỉ rõ từng bước `Bước 1 → Bước 2 → Bước 3` ai gọi ai và trả lại gì (rất dễ đọc cho luồng thanh toán và luồng chạy AI).",
+    "learnAt": {
+      "id": "c0_4",
+      "label": "Bài 0.5: 6 Loại Sơ Đồ Chuẩn Trong System Design"
+    }
+  },
+  {
+    "key": "flowchart",
+    "term": "Flowchart (Lưu đồ rẽ nhánh)",
+    "aliases": [
+      "Flowchart"
+    ],
+    "cat": "Loại sơ đồ kỹ thuật",
+    "plain": "Lưu đồ thuật toán dùng hình chữ nhật (hành động) và hình thoi (câu hỏi Đúng/Sai `IF / ELSE`) để vẽ tường minh mọi nhánh rẽ logic.",
+    "analogy": "Sơ đồ hướng dẫn xử lý sự cố: 'Có mạng không? Có → gửi luôn; Không → cất vào sổ chờ'.",
+    "inApp": "Chính là **Tab 09**: 2 cột song song cho thuật toán **Offline SQLite + Backoff 10s/30s/2p** và thuật toán **Chống IDOR + Zero Raw Audio**.",
+    "essence": "Sơ đồ biểu diễn luồng đi kèm các câu hỏi rẽ nhánh Có/Không (hình thoi), giúp thấy rõ mọi tình huống bình thường lẫn tình huống lỗi.",
+    "learnAt": {
+      "id": "c0_4",
+      "label": "Bài 0.5: 6 Loại Sơ Đồ Chuẩn Trong System Design"
+    }
+  },
+  {
+    "key": "architecture",
+    "term": "Architecture (Kiến trúc hệ thống)",
+    "aliases": [
+      "Architecture"
+    ],
+    "cat": "Bản vẽ tổng thể",
+    "plain": "Bản vẽ kiến trúc cấp cao (C4 Container) thể hiện toàn bộ các khối phần mềm/kho dữ liệu tồn tại trong hệ thống, ranh giới vùng và đường nối giữa chúng.",
+    "analogy": "Bản vẽ tổng mặt bằng khu đô thị nhìn từ trên cao: biết ngay khu nào là cổng bảo vệ, khu nào là nhà máy xử lý, khu nào là kho lưu trữ.",
+    "inApp": "Chính là **Tab 02 (Architecture — 9 Khối & 4 Trục)** giúp bạn thấy bức tranh tĩnh toàn dự án trước khi đi sâu vào DB và các luồng động.",
+    "essence": "Sơ đồ 'tổng mặt bằng' chỉ rõ hệ thống có bao nhiêu khối chính (App, Nginx, FastAPI, 3 Kho dữ liệu, Máy GPU), đặt ở đâu và kết nối với nhau bằng đường mạng nào.",
+    "learnAt": {
+      "id": "c1_lab",
+      "label": "Bài Thực Hành Ch.1: Tự Vẽ Tab 01 Architecture"
+    }
+  },
+  {
+    "key": "deployment",
+    "term": "Deployment (Triển khai chạy thật)",
+    "aliases": [
+      "Deployment"
+    ],
+    "cat": "Vận hành hệ thống",
+    "plain": "Quá trình và bản vẽ đưa phần mềm đã code lên chạy thực tế 24/7 trên các máy chủ vật lý/Cloud, kèm Container, mạng nội bộ, SSL và sao lưu.",
+    "analogy": "Bản vẽ lắp đặt thiết bị thật vào nhà máy: máy nào đặt phòng nào, dây điện nào cắm vào ổ nào, ống nước nào khóa kín.",
+    "inApp": "Chính là **Tab 11**: mô hình Lai 2 Máy (**Cloud VPS 6 Container kín** + **PC GPU nhà qua WireGuard VPN UDP `:51820`**) giúp chi phí AI ~0đ.",
+    "essence": "Đưa toàn bộ code và Database từ máy tính cá nhân lên chạy ổn định 24/7 trên máy chủ thật (VPS + GPU), kèm theo đóng gói Docker, sao lưu và theo dõi lỗi.",
+    "learnAt": {
+      "id": "c6_1",
+      "label": "Chương 6: Triển Khai 2 Máy VPS + GPU Thật"
+    }
+  },
+  {
+    "key": "offline",
+    "term": "Offline-first (Chạy được khi mất mạng)",
+    "aliases": [
+      "Offline"
+    ],
+    "cat": "Trải nghiệm App di động",
+    "plain": "Triết lý thiết kế App ưu tiên lưu dữ liệu an toàn ngay trên bộ nhớ máy người dùng trước, rồi mới đồng bộ lên Server khi có kết nối mạng ổn định.",
+    "analogy": "Viết nháp email lưu sẵn trên máy khi ngồi máy bay, vừa hạ cánh bật 4G là thư tự động gửi đi không mất 1 chữ.",
+    "inApp": "Giải quyết **`[RỦI RO SỐ 1]`** ở giảng đường đại học yếu sóng 4G: nén `.m4a` lưu SQLite `pending_uploads`, chỉ xóa trên máy sau khi nhận `HTTP 202` (Tab 01, Tab 07, Tab 09).",
+    "essence": "Thiết kế App lưu dữ liệu tạm ngay vào máy điện thoại trước, không phụ thuộc 100% vào sóng Internet — giúp sinh viên ghi âm ở giảng đường tầng hầm mất 4G không bị mất bài.",
+    "learnAt": {
+      "id": "c4_3",
+      "label": "Bài 4.3: Lưu Tạm Offline SQLite & Tự Đồng Bộ"
+    }
+  },
+  {
+    "key": "load_balancer",
+    "term": "Load Balancer (Bộ cân bằng tải)",
+    "aliases": [
+      "Load Balancer"
+    ],
+    "cat": "Mở rộng quy mô (Cấp 2)",
+    "plain": "Bộ cân bằng tải đứng trước cụm nhiều máy chủ Backend giống nhau để chia đều lượng khách và tự động cắt máy chết ra khỏi cụm.",
+    "analogy": "Nhân viên hướng dẫn trước 5 quầy thu ngân siêu thị: thấy quầy nào vắng thì chỉ khách vào, quầy nào hỏng máy thì đóng làn ngay.",
+    "inApp": "MVP chỉ cần 1 VPS (`Nginx + 2–4 Uvicorn workers`) là đủ dư; khi vượt hàng chục nghìn sinh viên mới cần thêm Load Balancer chia tải nhiều máy chủ (hậu MVP).",
+    "essence": "'Anh điều phối giao thông' đứng trước nhiều máy chủ giống nhau: chia đều khách vào các máy đang rảnh, hễ 1 máy bị hỏng thì tự động chuyển khách sang các máy còn sống.",
+    "learnAt": {
+      "id": "s01",
+      "label": "Bài S1 (Cấp 2): Scale Out & Load Balancer"
+    }
+  },
+  {
+    "key": "replication",
+    "term": "Replication (Nhân bản Database)",
+    "aliases": [
+      "Replication"
+    ],
+    "cat": "Mở rộng quy mô (Cấp 2)",
+    "plain": "Kỹ thuật nhân bản dữ liệu tự động từ 1 Database chính (Primary — chuyên Ghi) sang 1 hoặc nhiều Database phụ (Replica — chuyên Đọc & dự phòng nóng).",
+    "analogy": "1 kế toán trưởng chuyên ghi sổ gốc, đồng thời có máy photo tự in ngay sang 2 cuốn sổ phụ cho nhân viên khác tra cứu đỡ tắc nghẽn.",
+    "inApp": "MVP chưa cần (1 PostgreSQL 16 + `pg_dump` 2AM là chuẩn gọn); dùng khi lên quy mô lớn cần gánh hàng nghìn lượt đọc song song (hậu MVP).",
+    "essence": "Tạo thêm các bản sao Database tự động chép theo máy chính: máy chính chuyên Ghi, các máy phụ chuyên Đọc — giúp gánh lượng người xem đông gấp nhiều lần và có bản dự phòng ngay lập tức.",
+    "learnAt": {
+      "id": "s02",
+      "label": "Bài S2 (Cấp 2): Database Replication"
+    }
+  },
+  {
+    "key": "sharding",
+    "term": "Sharding (Chia nhỏ dữ liệu sang nhiều máy)",
+    "aliases": [
+      "Sharding"
+    ],
+    "cat": "Mở rộng quy mô (Cấp 2)",
+    "plain": "Kỹ thuật chia ngang dữ liệu khổng lồ (hàng tỷ dòng) sang nhiều máy chủ Database độc lập theo khóa phân vùng (VD: theo `user_id` hoặc khu vực).",
+    "analogy": "Khi 1 tủ hồ sơ đầy cứng 10 triệu tập, tách thành 4 tủ ở 4 phòng: họ A–G vào phòng 1, H–N vào phòng 2...",
+    "inApp": "KHÔNG dùng cho MVP (over-engineering nặng!) — chỉ cần biết khái niệm cho kiến thức nền System Design khi hệ thống đạt cỡ hàng chục triệu người dùng.",
+    "essence": "Khi 1 máy Database đã phình tới hàng tỷ dòng không chứa nổi nữa, tách dữ liệu ra nhiều máy độc lập (VD: user A–M ở máy 1, N–Z ở máy 2) để chia tải cả dung lượng lẫn tốc độ ghi.",
+    "learnAt": {
+      "id": "s03",
+      "label": "Bài S3 (Cấp 2): Database Sharding"
+    }
+  },
+  {
+    "key": "circuit_breaker",
+    "term": "Circuit Breaker (Cầu dao tự ngắt)",
+    "aliases": [
+      "Circuit Breaker"
+    ],
+    "cat": "Chịu lỗi quy mô lớn (Cấp 2)",
+    "plain": "Mẫu thiết kế chịu lỗi: tự động ngắt kết nối tạm thời tới 1 dịch vụ bên thứ ba đang chết liên tục để trả lỗi nhanh thay vì chờ timeout làm nghẽn cả hệ thống.",
+    "analogy": "Cầu dao điện trong nhà: thấy máy bơm chập điện là tự ngắt ngay để cứu cả mạng điện gia đình không bị cháy lây.",
+    "inApp": "Hữu ích khi mở rộng gọi API LLM Trạm 4 hoặc cổng MoMo ở quy mô lớn (tạm thời trả về fallback/failed sạch sẽ khi đối tác sập mạng).",
+    "essence": "Giống cầu dao điện trong nhà: khi thấy 1 dịch vụ bên thứ ba bị sập liên tục, cầu dao tự ngắt ngay để trả lỗi nhanh gọn thay vì cố gọi chờ làm cháy dây chuyền cả hệ thống.",
+    "learnAt": {
+      "id": "s06",
+      "label": "Bài S6 (Cấp 2): Circuit Breaker & Chống Sập Dây Chuyền"
+    }
+  },
+  {
+    "key": "kafka",
+    "term": "Kafka",
+    "aliases": [
+      "Kafka"
+    ],
+    "cat": "Hàng đợi siêu tải (Cấp 2)",
+    "plain": "Nền tảng truyền phát sự kiện phân tán (Distributed Event Streaming) chịu tải hàng triệu tin nhắn/giây và lưu trữ nhật ký cho nhiều hệ thống cùng đọc song song.",
+    "analogy": "Hệ thống băng chuyền khổng lồ của sân bay quốc tế phục vụ hàng trăm hãng hàng không cùng lúc.",
+    "inApp": "Ta **chủ động KHÔNG chọn Kafka** cho MVP vì quá nặng RAM & phức tạp — **Redis 7 AOF (`LPUSH/BRPOP`)** gọn gấp 10 lần và vừa khít nhu cầu (Tab 02).",
+    "essence": "Hệ thống truyền tải hàng triệu sự kiện mỗi giây dành cho công ty lớn (lưu lại toàn bộ dòng sự kiện trên đĩa để nhiều hệ thống khác nhau đọc lại song song) — vượt mức cần thiết với quy mô MVP nhưng rất quan trọng ở Cấp 2.",
+    "learnAt": {
+      "id": "s07",
+      "label": "Bài S7 (Cấp 2): Event Streaming & Kafka"
+    }
+  },
+  {
+    "key": "microservices",
+    "term": "Monolith vs Microservices",
+    "aliases": [
+      "Microservices",
+      "Monolith"
+    ],
+    "cat": "Kiến trúc tổ chức code",
+    "plain": "**Monolith** gộp toàn bộ tính năng vào 1 tiến trình Backend; **Microservices** tách thành nhiều dịch vụ độc lập có DB riêng giao tiếp qua mạng.",
+    "analogy": "Monolith là 1 cửa hàng gọn gàng đủ quầy bên trong; Microservices là 1 tập đoàn tách riêng 10 công ty con mỗi công ty 1 tòa nhà.",
+    "inApp": "Ta chọn **Modular Monolith** (điểm cân bằng hoàn hảo cho MVP <5 QPS): gọn nhẹ như Monolith nhưng chia ranh giới module sạch như Microservices (Tab 02).",
+    "essence": "**Monolith** gom toàn bộ tính năng vào 1 ứng dụng Backend gọn gàng (tối ưu cho đội nhỏ & MVP). **Microservices** xé nhỏ thành hàng chục dịch vụ chạy riêng biệt cho đội ngũ hàng trăm lập trình viên.",
+    "learnAt": {
+      "id": "c0_arch",
+      "label": "Bài 0.4: Bản Đồ 6 Kiến Trúc Backend (4 Trục)"
+    }
+  },
+  {
+    "key": "sync_async",
+    "term": "Sync (Đồng bộ) vs Async (Bất đồng bộ)",
+    "aliases": [
+      "Async",
+      "Sync"
+    ],
+    "cat": "Kiểu xử lý yêu cầu",
+    "plain": "**Đồng bộ (Sync)** = gọi xong đứng chờ kết quả mới chạy tiếp; **Bất đồng bộ (Async)** = gửi phiếu việc rồi trả về ngay, phần nặng chạy ngầm rồi báo sau.",
+    "analogy": "Sync giống đứng chờ pha ly trà đá 10 giây lấy ngay; Async giống đặt nấu nồi lẩu 15 phút: cầm thẻ rung về bàn ngồi, xong bếp báo.",
+    "inApp": "Đăng nhập/xem bài dùng **Sync** (<200ms); Upload file chạy AI 6–8 phút bắt buộc dùng **Async** (`HTTP 202` + Redis Queue + Push FCM) (Tab 06).",
+    "essence": "**Sync (Đồng bộ):** Gửi yêu cầu xong phải đứng chờ làm xong mới đi tiếp (hợp việc nhanh dưới 0.5 giây). **Async (Bất đồng bộ):** Gửi phiếu xong đi làm việc khác ngay, lát làm xong hệ thống tự báo ngược lại (bắt buộc cho việc AI chạy vài phút).",
+    "learnAt": {
+      "id": "c0_1",
+      "label": "Bài 0.1 & Chương 3: Xử Lý Bất Đồng Bộ"
+    }
+  },
+  {
+    "key": "enum",
+    "term": "Enum (Danh sách giá trị cố định)",
+    "aliases": [
+      "Enum",
+      "ENUM"
+    ],
+    "cat": "Kiểu dữ liệu Database",
+    "plain": "Kiểu dữ liệu liệt kê đóng trong PostgreSQL chỉ chấp nhận đúng tập giá trị đã khai báo sẵn, từ chối mọi giá trị gõ sai chính tả ngay ở tầng DB.",
+    "analogy": "Ô chọn sẵn trên đơn hành chính (`Đang xử lý / Hoàn thành / Lỗi`): chỉ được tick đúng ô có sẵn, không được tự viết chữ linh tinh vào.",
+    "inApp": "Dự án khóa chặt **8 kiểu ENUM** trong `001_schema.sql` (như `recording_status`, `content_type`, `question_type`, `order_status`...) — giải phẫu đủ ở **Tab 05**!",
+    "essence": "Kiểu cột khóa cứng chỉ cho phép chọn 1 trong vài nhãn quy định sẵn (VD: trạng thái chỉ được là `PENDING`, `PROCESSING`, `COMPLETED`, `FAILED`) để lập trình viên không bao giờ gõ sai chính tả làm gãy hệ thống.",
+    "learnAt": {
+      "id": "c2_1",
+      "label": "Bài 2.1: Thiết Kế Cột & Kiểu Dữ Liệu Enum"
+    }
+  },
+  {
+    "key": "pagination",
+    "term": "Pagination (Phân trang dữ liệu)",
+    "aliases": [
+      "Cursor Pagination",
+      "Pagination"
+    ],
+    "cat": "Tối ưu tải danh sách",
+    "plain": "Kỹ thuật chia danh sách dài thành từng trang nhỏ (VD: mỗi lần lấy 20 dòng với `limit/offset` hoặc `cursor`) thay vì tải toàn bộ bảng trong 1 lần gọi.",
+    "analogy": "Đọc sách từng trang một thay vì bắt người đọc bê cả giá sách 10.000 tờ đổ lên mặt bàn cùng lúc.",
+    "inApp": "Dùng cho API lấy danh sách môn học, danh sách buổi ghi âm và hàng trăm dòng `transcript_lines` để App mượt mà, không ngốn RAM điện thoại.",
+    "essence": "Chia danh sách dài thành từng trang nhỏ (VD: mỗi lần chỉ tải 20 bài ghi âm thay vì kéo cả 10.000 bài một lúc) để App mở nhanh và không làm tràn RAM điện thoại.",
+    "learnAt": {
+      "id": "c1_4",
+      "label": "Bài 1.4: API Contract & Phân Trang"
+    }
+  },
+  {
+    "key": "healthcheck",
+    "term": "Healthcheck (Kiểm tra nhịp tim)",
+    "aliases": [
+      "Healthcheck"
+    ],
+    "cat": "Giám sát vận hành",
+    "plain": "Endpoint kiểm tra sức khỏe tự động (như `GET /api/v1/health`) thử kết nối nhanh tới các kho phụ thuộc để xác nhận toàn dịch vụ còn sống khỏe.",
+    "analogy": "Nhịp tim trên máy theo dõi bệnh viện: cứ vài giây đo một lần, thấy tim ngừng đập là báo động hoặc tự kích hoạt cấp cứu ngay.",
+    "inApp": "FastAPI mở sẵn `GET /api/v1/health` kiểm sống cùng lúc **PostgreSQL + Redis + MinIO** (Khối 4 Tab 02 & `ghiam_backend` Tab 11).",
+    "essence": "Đường dẫn kiểm tra sức khỏe tự động (như `/api/v1/health`) để hệ thống cứ vài giây lại hỏi 'Server, Database, Redis còn sống khỏe không?' — nếu thấy treo sẽ tự động khởi động lại.",
+    "learnAt": {
+      "id": "c6_2",
+      "label": "Bài 6.2: Docker Healthcheck & Tự Khởi Động Lại"
+    }
+  },
+  {
+    "key": "cookie",
+    "term": "Cookie (Mẫu giấy nhớ trên trình duyệt)",
+    "aliases": [
+      "Cookie",
+      "Cookies"
+    ],
+    "cat": "Lưu phiên trên Web",
+    "plain": "Mẩu dữ liệu nhỏ trình duyệt Web tự lưu và tự gửi kèm mỗi request lên cùng tên miền; hay dùng giữ phiên đăng nhập Web (cần bật `HttpOnly`, `Secure`, `SameSite`).",
+    "analogy": "Con dấu mực đóng lên mu bàn tay khi vào công viên: lần sau qua cổng chỉ cần giơ tay là tự qua, không phải móc ví tìm vé.",
+    "inApp": "App Mobile của mình dùng **JWT trong `SecureStore`** thay vì Cookie trình duyệt; biết rõ Cookie để phân biệt khi mở rộng Web Admin/Web App sau này.",
+    "essence": "Mẩu dữ liệu nhỏ mà trình duyệt Web tự động lưu và tự đính kèm vào mỗi lần gửi yêu cầu lên máy chủ (hay dùng để giữ trạng thái đăng nhập trên Web, cần bật cờ `HttpOnly` để chống đánh cắp).",
+    "learnAt": {
+      "id": "c4_1",
+      "label": "Bài 4.1: So Sánh Cookie vs Bearer Token JWT"
+    }
+  },
+  {
+    "key": "hash_encrypt",
+    "term": "Encoding · Encryption · Hashing",
+    "aliases": [
+      "Encryption",
+      "Hashing",
+      "Encoding",
+      "Hash"
+    ],
+    "cat": "3 Khái niệm mật mã dễ nhầm",
+    "plain": "**Encoding** (Base64) chỉ đổi định dạng, ai cũng dịch ngược được; **Encryption** (HTTPS/AES) khóa bằng chìa để mở ngược lại; **Hashing** (Argon2) xay 1 chiều không dịch ngược được.",
+    "analogy": "Encoding = viết chữ ngược (đọc được ngay); Encryption = khóa trong két sắt có chìa mở; Hashing = xay thịt thành chả (không thể ghép lại thành miếng thịt gốc).",
+    "inApp": "Phân biệt sống còn ở **Tab 08**: payload JWT chỉ là Base64 (không giấu bí mật trong đó), đường truyền dùng Encryption (TLS), còn mật khẩu bắt buộc Hashing (Argon2id)!",
+    "essence": "**Encoding** chỉ đổi định dạng cho dễ truyền (ai cũng dịch ngược được). **Encryption** là khóa bằng chìa khóa (có chìa thì mở ngược lại được — như HTTPS). **Hashing** là xay nhuyễn một chiều không thể dịch ngược (dùng lưu mật khẩu).",
+    "learnAt": {
+      "id": "c4_1",
+      "label": "Bài 4.1: Phân Biệt Encoding · Encryption · Hashing"
+    }
+  },
+  {
+    "key": "salt",
+    "term": "Salt (Muối ngẫu nhiên cho mật khẩu)",
+    "aliases": [
+      "Salt"
+    ],
+    "cat": "Bảo mật mật khẩu",
+    "plain": "Chuỗi ký tự ngẫu nhiên duy nhất trộn thêm vào từng mật khẩu trước khi băm (Hash), giúp 2 người cùng đặt mật khẩu giống hệt nhau vẫn ra 2 mã băm khác hẳn nhau.",
+    "analogy": "Nêm thêm 1 nhúm gia vị bí mật riêng vào từng bát phở để không ai nhìn màu nước dùng mà đoán ra công thức gốc.",
+    "inApp": "Thư viện **Argon2id** tự động sinh Salt ngẫu nhiên cho từng dòng `users.password_hash`, chống triệt để tấn công tra bảng Rainbow Table (Tab 08).",
+    "essence": "Một chuỗi ký tự ngẫu nhiên trộn thêm vào từng mật khẩu trước khi băm (Hash), giúp 2 người đặt cùng mật khẩu `123456` vẫn cho ra 2 mã băm hoàn toàn khác nhau — chống hacker tra bảng dò mật khẩu.",
+    "learnAt": {
+      "id": "c4_1",
+      "label": "Bài 4.1: Hash Mật Khẩu + Salt"
+    }
+  },
+  {
+    "key": "sla",
+    "term": "Availability & SLA (Độ sẵn sàng 99.9%)",
+    "aliases": [
+      "Availability",
+      "SLA"
+    ],
+    "cat": "Chỉ số vận hành hệ thống",
+    "plain": "Service Level Agreement — bản cam kết định lượng về độ sẵn sàng (VD: `99.9%` = tối đa ~8.7 giờ chết/năm) hoặc tốc độ hoàn thành dịch vụ.",
+    "analogy": "Cam kết của tiệm pizza: 'Giao hàng tối đa trong 30 phút, quá giờ miễn phí' — giúp đo lường hệ thống đạt chuẩn hay chưa.",
+    "inApp": "Chốt ngay ở **Tab 01**: App Ghi Âm cam kết **SLA xử lý AI ≤ 10 phút** cho 1 buổi giảng 90 phút và VPS sống 24/7 kể cả khi máy GPU nhà tắt (Tab 01, Tab 11).",
+    "essence": "Cam kết tỷ lệ thời gian hệ thống chạy ổn định không bị sập trong năm. VD: **99.9%** nghĩa là cả năm hệ thống chỉ được phép ngừng hoạt động tối đa khoảng **8.7 giờ**.",
+    "learnAt": {
+      "id": "c0_3",
+      "label": "Bài 0.3: Tư Duy Thiết Kế Chịu Lỗi & Availability"
+    }
+  },
+  {
+    "key": "structured_log",
+    "term": "Structured Log (Nhật ký hệ thống dạng JSON)",
+    "aliases": [
+      "Structured Log",
+      "Log"
+    ],
+    "cat": "Theo dõi & Truy tìm lỗi",
+    "plain": "Nhật ký hệ thống ghi theo định dạng JSON có cấu trúc cố định (`timestamp`, `level`, `request_id`, `user_id`, `error`) thay vì in dòng chữ tự do lộn xộn.",
+    "analogy": "Sổ trực bảo vệ chia sẵn cột Ngày giờ · Mức độ · Sự việc · Mã phòng — có sự cố lúc 2h sáng lọc 3 giây là ra ngay nguyên nhân.",
+    "inApp": "Bắt buộc dùng ở `backend/app/platform/logger.py` và `worker/` để truy vết lỗi kẹt AI, Webhook sai chữ ký HMAC hay lỗi DB trong vài giây.",
+    "essence": "Ghi lại toàn bộ sự kiện và lỗi xảy ra trên máy chủ theo cấu trúc rõ ràng (thời gian, mức độ `INFO/WARN/ERROR`, mã yêu cầu) để khi App bị lỗi lúc 2h sáng vẫn truy ra nguyên nhân trong vài giây.",
+    "learnAt": {
+      "id": "c6_2",
+      "label": "Bài 6.2: Ghi Log Chuẩn & Giám Sát Hệ Thống"
+    }
+  },
+  {
+    "key": "domain_subdomain",
+    "term": "Domain & Subdomain (Tên miền chính & phụ)",
+    "aliases": [
+      "Subdomain",
+      "Domain"
+    ],
+    "cat": "Địa chỉ Web",
+    "plain": "**Domain** là tên miền chính (`ghiam.vn`); **Subdomain** là các nhánh tiền tố phía trước (`api.ghiam.vn`, `share.ghiam.vn`) dùng tách rõ từng khu vực dịch vụ.",
+    "analogy": "Domain là tên khu phức hợp ('Vincom'), còn Subdomain là tên từng tòa riêng bên trong ('Toa-Van-Phong.Vincom', 'Toa-Thuong-Mai.Vincom').",
+    "inApp": "Nginx trên VPS nhận nhiều Subdomain qua chung 1 cổng `:443`: `api.ghiam.vn` dẫn vào FastAPI, còn `share.ghiam.vn` dẫn vào Web Xem Link Chia Sẻ (GĐ 2).",
+    "essence": "**Domain** là tên địa chỉ chính của dự án (VD: `ghiam.vn`). **Subdomain** là các nhánh con gắn phía trước để tách khu vực chức năng (VD: `api.ghiam.vn` cho Backend, `share.ghiam.vn` cho trang xem bài chia sẻ).",
+    "learnAt": {
+      "id": "c1_1",
+      "label": "Bài 1.1: Tên Miền, Subdomain & DNS"
+    }
+  },
+  {
+    "key": "multipart",
+    "term": "multipart/form-data",
+    "aliases": [
+      "multipart/form-data"
+    ],
+    "cat": "Cách gửi file qua HTTP",
+    "plain": "Chuẩn đóng gói HTTP `multipart/form-data` cho phép gửi file nhị phân dung lượng lớn song song với các trường chữ thông thường trong cùng 1 request `POST`.",
+    "analogy": "Thùng bưu kiện vừa đựng chiếc băng ghi âm bên trong vừa dán kèm tờ phiếu ghi tên môn học và giờ thu ở mặt ngoài.",
+    "inApp": "Mũi tên 1 trên **Tab 06**: App gửi `POST /api/v1/recordings/upload` dạng `multipart/form-data` chứa file `.m4a` + `subject_id` + `recorded_at` + `client_uuid`.",
+    "essence": "Định dạng đóng gói đặc biệt của HTTP cho phép gửi kèm **file nhị phân nặng** (như file ghi âm `.m4a`, ảnh chụp) song song với các trường chữ thông thường.",
+    "learnAt": {
+      "id": "c1_2",
+      "label": "Bài 1.2: 4 Phần HTTP Request & Gửi File"
+    }
+  },
+  {
+    "key": "context_window",
+    "term": "Context Window & TTFT (Giới hạn đọc & tốc độ phản hồi AI)",
+    "aliases": [
+      "Context Window",
+      "TTFT"
+    ],
+    "cat": "Thông số chạy AI LLM",
+    "plain": "**Context Window** là lượng văn bản tối đa (tính theo token) LLM đọc được trong 1 lần; **TTFT** (Time To First Token) là độ trễ tới khi AI nhả chữ đầu tiên.",
+    "analogy": "Context Window giống độ rộng trí nhớ ngắn hạn đọc 1 lượt tài liệu — đưa cả cuốn sách dày 500 trang 1 lúc sẽ bị quên mất phần giữa!",
+    "inApp": "Lý do ở **Tab 10 Bước 04** ta cắt bản chép lời 90 phút thành từng **khúc ≤ 15 phút** trước khi đưa vào Trạm 4 LLM để tránh bệnh 'Lost in the Middle' bỏ sót kiến thức.",
+    "essence": "**Context Window** là độ dài văn bản tối đa mà mô hình AI đọc hiểu được trong 1 lần (vượt quá phải cắt nhỏ). **TTFT (Time To First Token)** là thời gian từ lúc hỏi đến khi AI nhả ra chữ đầu tiên.",
+    "learnAt": {
+      "id": "c5_2",
+      "label": "Bài 5.2: Giới Hạn Ngữ Cảnh & Tối Ưu Tốc Độ AI"
+    }
+  },
+  {
+    "key": "rbac",
+    "term": "RBAC (Phân quyền theo vai trò)",
+    "aliases": [
+      "RBAC"
+    ],
+    "cat": "Kiểm soát quyền hạn",
+    "plain": "Role-Based Access Control — cơ chế kiểm soát quyền truy cập dựa trên vai trò người dùng (`Free`, `VIP`, `Admin`) thay vì viết if/else rời rạc từng người.",
+    "analogy": "Thẻ ra vào tòa nhà chia theo màu: Thẻ Xanh vào sảnh thường, Thẻ Vàng vào phòng VIP, Thẻ Đỏ vào phòng máy chủ.",
+    "inApp": "Kiểm tra quyền gói **Free vs VIP** (làn Queue ưu tiên, thi thử RAG 50 câu, hạn lưu audio 30 ngày) kết hợp kiểm quyền chủ sở hữu chống IDOR (Tab 01, Tab 09).",
+    "essence": "Chia người dùng theo vai trò (`Sinh viên Free`, `Sinh viên VIP`, `Admin`) và gắn quyền rõ ràng cho từng vai trò — ai không có quyền thì bị máy chủ chặn ngay từ cửa.",
+    "learnAt": {
+      "id": "c4_1",
+      "label": "Bài 4.1: Xác Thực Danh Tính & Phân Quyền"
+    }
+  },
+  {
+    "key": "story_map",
+    "term": "Story Map (Bản đồ hành trình & cắt phạm vi tính năng)",
+    "aliases": [
+      "Story Map"
+    ],
+    "cat": "Lập kế hoạch sản phẩm",
+    "plain": "Kỹ thuật lập kế hoạch sản phẩm 2 chiều: trục ngang là hành trình thời gian người dùng đi qua, trục dọc là độ ưu tiên cắt phát hành (Release Cut).",
+    "analogy": "Bản đồ lên thực đơn khai trương quán: đi từ lúc khách gửi xe → gọi món → ăn → tính tiền, gạch đường đỏ rõ món nào bán ngày đầu, món nào để tháng sau.",
+    "inApp": "Chính là **Tab 01 (User Story Map)** — trang khởi đầu của toàn bộ quy trình thiết kế giúp khóa cứng phạm vi 12 Task MVP, chặn bệnh Scope Creep!",
+    "essence": "Bản đồ xếp các bước người dùng đi từ trái sang phải (Đăng nhập → Ghi âm → Xem AI → Chia sẻ), rồi kẻ 1 đường ngang tách rõ: phía trên là **làm ngay cho MVP**, phía dưới là **để Sau MVP**.",
+    "learnAt": {
+      "id": "c0_4",
+      "label": "Bài 0.5 & Thực Hành Ch.0: Vẽ Tab 06 Story Map"
+    }
+  },
+  {
+    "key": "top_down",
+    "term": "Top-Down (Học từ toàn cảnh xuống chi tiết)",
+    "aliases": [
+      "Top-Down"
+    ],
+    "cat": "Phương pháp học hệ thống",
+    "plain": "Phương pháp học và thiết kế đi từ bức tranh tổng thể (tòa nhà làm gì, gồm mấy khối) xuống dần chi tiết từng phòng, từng dòng code.",
+    "analogy": "Xem bản đồ cả thành phố trước để biết hướng Đông-Tây, rồi mới phóng to vào từng con hẻm — không bao giờ bị lạc đường.",
+    "inApp": "Chính là mạch bố trí **Tab 01 → Tab 12** của dự án: từ Story Map → Architecture 9 khối → DB 5 Cụm → từng cột 19 bảng → từng luồng động & AI → Deployment!",
+    "essence": "Đứng nhìn tổng thể cả tòa nhà trước để biết từng phần nằm ở đâu và để làm gì, rồi mới mổ xẻ dần từng tầng — giúp nhớ bản chất lâu hơn hẳn so với học vẹt từng định nghĩa rời rạc.",
+    "learnAt": {
+      "id": "c0_1",
+      "label": "Bài 0.1: Bức Tranh Toàn Cảnh 6 Mảnh Ghép"
+    }
+  },
+  {
+    "key": "ssh_nat",
+    "term": "SSH & NAT",
+    "aliases": [
+      "SSH",
+      "NAT"
+    ],
+    "cat": "Kết nối & Mạng máy chủ",
+    "plain": "**SSH** là giao thức điều khiển dòng lệnh máy chủ từ xa có mã hóa; **NAT/CGNAT** là cơ chế router/nhà mạng chia sẻ 1 Public IP cho nhiều máy khiến ngoài Internet không gọi ngược vào được.",
+    "analogy": "SSH là chiếc điều khiển từ xa có khóa mã để vận hành VPS; NAT giống tổng đài nội bộ chung cư — người bên trong gọi ra ngoài được nhưng người ngoài không gọi thẳng vào từng phòng được.",
+    "inApp": "Dùng SSH quản trị Cloud VPS Ubuntu, và vì Wi-Fi nhà dính NAT/CGNAT nên PC GPU ở Zone 3 phải **chủ động gọi ra VPS** qua WireGuard VPN (Tab 11).",
+    "essence": "**SSH** là đường điều khiển từ xa có mã hóa giúp bạn mở cửa sổ dòng lệnh để quản trị máy chủ VPS. **NAT** là cơ chế cục phát Wi-Fi ở nhà giấu máy tính cá nhân sau 1 IP chung khiến ngoài Internet không gọi thẳng vào được (lý do cần WireGuard VPN).",
+    "learnAt": {
+      "id": "c6_1",
+      "label": "Bài 6.1: Vượt NAT Nhà Bằng WireGuard VPN"
+    }
+  },
+  {
+    "key": "modular_monolith",
+    "term": "Modular Monolith",
+    "aliases": [
+      "Modular Monolith",
+      "Monolithic"
+    ],
+    "cat": "Kiến trúc Backend (Trục 1)",
+    "plain": "Kiến trúc chạy 1 ứng dụng Backend + 1 Database chung nhưng chia nội bộ thành các module nghiệp vụ kín kẽ — mỗi bảng DB chỉ đúng 1 module làm chủ.",
+    "analogy": "Một tòa văn phòng chung mái nhà nhưng mỗi phòng ban có vách ngăn và cửa giao tiếp rõ ràng, không ai được tự tiện lục tủ hồ sơ phòng khác.",
+    "inApp": "**Trục 1** kiến trúc Backend của App Ghi Âm (`auth/`, `subjects/`, `recordings/`, `system/` + `platform/` dùng chung) trên Tab 02 & `AGENTS.md`.",
+    "essence": "Vẫn chạy gọn trong 1 ứng dụng Backend + 1 Database chung (dễ code, rẻ server), nhưng bên trong ngăn vách rõ theo từng module nghiệp vụ — mỗi bảng chỉ 1 module làm chủ. Đây chính là kiến trúc App Ghi Âm đang dùng!",
+    "learnAt": {
+      "id": "c0_arch",
+      "label": "Bài 0.4: Bản Đồ 6 Kiến Trúc Backend (4 Trục)"
+    }
+  },
+  {
+    "key": "event_driven",
+    "term": "Event-Driven (Hướng sự kiện)",
+    "aliases": [
+      "Event-Driven"
+    ],
+    "cat": "Kiến trúc giao tiếp (Trục 2)",
+    "plain": "Kiến trúc giao tiếp hướng sự kiện: bên A chỉ phát thông điệp/phiếu việc vào Hàng đợi (Queue) rồi đi tiếp, bên B lắng nghe và tự xử lý độc lập.",
+    "analogy": "Phát loa thông báo 'Có đơn số 42 cần xử lý' thay vì phải chạy tới cầm tay lôi từng nhân viên đi làm cùng.",
+    "inApp": "**Trục 2** kiến trúc của App Ghi Âm: nối FastAPI (`LPUSH`) sang GPU Worker (`BRPOP`) qua Redis 7 AOF giúp xử lý AI 6–8 phút hoàn toàn bất đồng bộ (Tab 02, Tab 06).",
+    "essence": "Thay vì gọi trực tiếp rồi đứng đợi nhau, bên A phát 1 sự kiện/phiếu việc vào hàng đợi (Redis Queue / Kafka) để các bên khác tự nghe và xử lý ngầm (App Ghi Âm dùng cho luồng chạy AI 6 phút).",
+    "learnAt": {
+      "id": "c0_arch",
+      "label": "Bài 0.4 & Chương 3: Hàng Đợi & Event-Driven"
+    }
+  },
+  {
+    "key": "serverless",
+    "term": "Serverless (AWS Lambda / Cloud Functions)",
+    "aliases": [
+      "Serverless",
+      "Cold Start"
+    ],
+    "cat": "Kiến trúc hạ tầng (Trục 3)",
+    "plain": "Mô hình điện toán đám mây không cần thuê máy chạy 24/7 — chỉ đẩy từng hàm nhỏ lên Cloud, có người gọi mới tự bật lên chạy rồi tắt (hay bị trễ khởi động Cold Start).",
+    "analogy": "Gọi Grab từng chuyến thay vì thuê xe theo tháng — tiện cho việc lặt vặt ngắn vài giây, nhưng chở hàng nặng 8 tiếng/ngày sẽ cực kỳ đắt và chậm.",
+    "inApp": "Ta **KHÔNG chọn Serverless** vì chạy AI 8GB VRAM mất 6–8 phút (vượt giới hạn timeout & đắt đỏ) → dùng mô hình Lai 2 Máy (VPS + PC GPU nhà) tối ưu hơn hẳn (Tab 11).",
+    "essence": "Không thuê máy VPS chạy 24/7, chỉ đẩy từng hàm nhỏ lên Cloud — có người gọi thì Cloud mới bật máy chạy rồi tắt. Dễ bị khựng lần đầu (**Cold Start**) và không hợp chạy AI nặng 8GB VRAM dài 6 phút.",
+    "learnAt": {
+      "id": "c0_arch",
+      "label": "Bài 0.4: Bản Đồ 6 Kiến Trúc Backend (4 Trục)"
+    }
+  },
+  {
+    "key": "layered_arch",
+    "term": "Layered Architecture (Kiến trúc 3 tầng)",
+    "aliases": [
+      "Layered Architecture",
+      "Layered"
+    ],
+    "cat": "Tổ chức code bên trong (Trục 4)",
+    "plain": "Kiến trúc phân lớp 3 tầng gọn gàng bên trong mỗi module: **Router** (nhận/trả HTTP) → **Service** (xử lý luật nghiệp vụ) → **Repository** (chạy câu lệnh SQL).",
+    "analogy": "Dây chuyền 3 khâu rõ vai: Lễ tân tiếp khách → Chuyên viên thẩm định luật → Thủ kho lấy sổ; không để lễ tân tự thò tay vào kho.",
+    "inApp": "**Trục 4** tổ chức code trong `backend/app/modules/<tên>/` (`router.py` → `service.py` → `repository.py` + `schemas.py`) giúp code sạch, dễ đọc và dễ viết test (Tab 02).",
+    "essence": "Chia code bên trong mỗi module thẳng 3 tầng từ trên xuống: **Giao diện API (router) → Logic nghiệp vụ (service) → Truy cập dữ liệu (repository)**. Gọn gàng, cực kỳ hợp MVP!",
+    "learnAt": {
+      "id": "c0_arch",
+      "label": "Bài 0.4: Bản Đồ 6 Kiến Trúc Backend (4 Trục)"
+    }
+  },
+  {
+    "key": "hexagonal_arch",
+    "term": "Hexagonal Architecture (Kiến trúc Lục giác)",
+    "aliases": [
+      "Hexagonal Architecture",
+      "Hexagonal"
+    ],
+    "cat": "Tổ chức code bên trong (Trục 4)",
+    "plain": "Kiến trúc Lục giác (Ports & Adapters) cô lập hoàn toàn lõi nghiệp vụ ở giữa, mọi kết nối ra DB/Web/Email đều đi qua lớp giao diện trừu tượng (Port/Adapter).",
+    "analogy": "Ổ cắm điện đa năng có đầu chuyển cho mọi chuẩn phích cắm quốc tế — cực linh hoạt cho hệ thống sống 10 năm nhưng hơi rườm rà cho MVP.",
+    "inApp": "Ta **chưa áp dụng Hexagonal** ở MVP để tránh đẻ thừa hàng chục file interface — chọn **Layered 3 tầng** kết hợp ranh giới Modular Monolith là đẹp và nhanh nhất!",
+    "essence": "Nhốt Lõi nghiệp vụ ở giữa, mọi thứ ngoài (Web, DB, Email, API) gắn qua các lớp Cổng & Bộ chuyển đổi (Port/Adapter) để dễ thay thế sau này. Mạnh cho hệ thống cực lớn sống lâu, nhưng đẻ nhiều file với MVP.",
+    "learnAt": {
+      "id": "c0_arch",
+      "label": "Bài 0.4: Bản Đồ 6 Kiến Trúc Backend (4 Trục)"
+    }
   }
 ];
