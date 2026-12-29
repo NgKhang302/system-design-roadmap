@@ -2053,23 +2053,25 @@ summary:focus-visible,
   box-shadow: 0 18px 44px rgba(0, 0, 0, 0.65);
   padding: 14px 16px;
   max-width: calc(100vw - 24px);
+  max-height: 82vh;
+  overflow-y: auto;
 }
 .it-pop-head {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
   gap: 10px;
-  margin-bottom: 8px;
+  margin-bottom: 10px;
 }
 .it-pop-term {
   font-family: var(--mono);
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 800;
   color: #fde68a;
 }
 .it-pop-cat {
   display: inline-block;
-  margin-top: 3px;
+  margin-top: 2px;
   font-size: 11px;
   font-weight: 600;
   color: #bae6fd;
@@ -2092,6 +2094,30 @@ summary:focus-visible,
   font-size: 13.5px;
   line-height: 1.62;
   color: var(--text);
+}
+.it-pop-purpose {
+  background: rgba(16, 185, 129, 0.12);
+  border: 1px solid rgba(52, 211, 153, 0.35);
+  border-left: 3px solid #34d399;
+  border-radius: 8px;
+  padding: 8px 10px;
+  margin-bottom: 10px;
+  color: #ecfdf5;
+  font-size: 13.5px;
+  line-height: 1.55;
+}
+.it-pop-purpose strong {
+  color: #6ee7b7;
+}
+.it-pop-inapp {
+  margin-top: 3px;
+  line-height: 1.65;
+}
+.it-popover .inline-code,
+.dict-card .inline-code {
+  white-space: nowrap;
+  display: inline-block;
+  line-height: 1.35;
 }
 .it-pop-foot {
   margin-top: 10px;

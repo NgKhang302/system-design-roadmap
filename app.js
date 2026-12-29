@@ -82,7 +82,9 @@
   };
 
   function resolveTermTargetTab(entry) {
-    if (!entry || !entry.learnAt || !entry.learnAt.id) return null;
+    if (!entry) return null;
+    if (entry.tabTarget && entry.tabTarget.pageId) return entry.tabTarget;
+    if (!entry.learnAt || !entry.learnAt.id) return null;
     return LEARN_ID_TO_TAB[entry.learnAt.id] || null;
   }
 
@@ -104,7 +106,7 @@
         const key = IT_ALIAS_TO_KEY[match.toLowerCase()];
         if (!key) return match;
         const entry = IT_DICT_BY_KEY[key];
-        const tip = escapeHtml(`${entry.term}: ${entry.plain || entry.essence || ""}`);
+        const tip = escapeHtml(`${entry.term}: ${entry.purpose || entry.plain || entry.essence || ""}`);
         return `<button type="button" class="it-inline-term" data-it-key="${escapeHtml(key)}" title="${tip}">${match}</button>`;
       });
     }
@@ -125,6 +127,7 @@
     const pop = document.getElementById("itTermPopover");
     if (!entry || !pop || !anchorEl) return;
     const targetTab = resolveTermTargetTab(entry);
+    const purposeText = entry.purpose || "";
     const plainText = entry.plain || entry.essence || "";
     const analogyText = entry.analogy || "";
     const inAppText = entry.inApp || "";
@@ -137,9 +140,10 @@
         <button type="button" class="it-pop-close" aria-label="Đóng">&times;</button>
       </div>
       <div class="it-pop-body">
-        <div class="it-pop-row"><strong>🧠 Bản chất:</strong> ${formatInlineMd(plainText)}</div>
-        ${analogyText ? `<div class="it-pop-row"><strong>🏠 Đời thường:</strong> ${formatInlineMd(analogyText)}</div>` : ""}
-        ${inAppText ? `<div class="it-pop-row"><strong>🎯 Trong App Ghi Âm:</strong> ${formatInlineMd(inAppText)}</div>` : ""}
+        ${purposeText ? `<div class="it-pop-purpose"><strong>💡 Tóm lại để làm gì:</strong> ${formatInlineMd(purposeText)}</div>` : ""}
+        ${plainText && plainText !== purposeText ? `<div class="it-pop-row"><strong>🧠 Hiểu đơn giản:</strong> ${formatInlineMd(plainText)}</div>` : ""}
+        ${analogyText ? `<div class="it-pop-row"><strong>🏠 Ví dụ đời thường:</strong> ${formatInlineMd(analogyText)}</div>` : ""}
+        ${inAppText ? `<div class="it-pop-row"><strong>🎯 Trong App Ghi Âm:</strong><div class="it-pop-inapp">${formatInlineMd(inAppText)}</div></div>` : ""}
       </div>
       ${targetTab ? `
         <div class="it-pop-foot">
@@ -148,9 +152,9 @@
     `;
     pop.classList.remove("hidden");
     const rect = anchorEl.getBoundingClientRect();
-    const popW = Math.min(410, window.innerWidth - 24);
+    const popW = Math.min(440, window.innerWidth - 24);
     pop.style.width = popW + "px";
-    const popH = pop.offsetHeight || 250;
+    const popH = Math.min(pop.offsetHeight || 280, window.innerHeight - 24);
     let left = rect.left;
     if (left + popW > window.innerWidth - 12) left = window.innerWidth - popW - 12;
     if (left < 12) left = 12;
@@ -262,7 +266,7 @@
 
   async function fetchReportDoc() {
     if (cachedDoc) return cachedDoc;
-    const res = await fetch(`${REPORT_FILE.url}?v=20261229v18`, { cache: "no-cache" });
+    const res = await fetch(`${REPORT_FILE.url}?v=20261229v19`, { cache: "no-cache" });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     cachedDoc = parseDrawioXml(await res.text());
     return cachedDoc;
@@ -517,11 +521,12 @@
     const filtered = IT_DICT.filter(e => {
       if (dictCatFilter !== "ALL" && (e.cat || "Khác") !== dictCatFilter) return false;
       if (!q) return true;
-      return `${e.term} ${(e.aliases || []).join(" ")} ${e.cat || ""} ${e.plain || ""} ${e.analogy || ""} ${e.inApp || ""} ${e.essence || ""}`.toLowerCase().includes(q);
+      return `${e.term} ${(e.aliases || []).join(" ")} ${e.cat || ""} ${e.purpose || ""} ${e.plain || ""} ${e.analogy || ""} ${e.inApp || ""} ${e.essence || ""}`.toLowerCase().includes(q);
     });
     if (countEl) countEl.textContent = `${filtered.length} / ${IT_DICT.length} thuật ngữ`;
     gridEl.innerHTML = filtered.map(e => {
       const targetTab = resolveTermTargetTab(e);
+      const purposeText = e.purpose || "";
       const plainText = e.plain || e.essence || "";
       return `
         <div class="dict-card">
@@ -531,9 +536,10 @@
               <div class="it-pop-term" style="margin-top:4px;">${escapeHtml(e.term)}</div>
             </div>
             <div class="it-pop-body" style="margin-top:8px;">
-              <div class="it-pop-row"><strong>🧠 Bản chất:</strong> ${formatInlineMd(plainText)}</div>
-              ${e.analogy ? `<div class="it-pop-row"><strong>🏠 Đời thường:</strong> ${formatInlineMd(e.analogy)}</div>` : ""}
-              ${e.inApp ? `<div class="it-pop-row"><strong>🎯 Trong App Ghi Âm:</strong> ${formatInlineMd(e.inApp)}</div>` : ""}
+              ${purposeText ? `<div class="it-pop-purpose"><strong>💡 Tóm lại để làm gì:</strong> ${formatInlineMd(purposeText)}</div>` : ""}
+              ${plainText && plainText !== purposeText ? `<div class="it-pop-row"><strong>🧠 Hiểu đơn giản:</strong> ${formatInlineMd(plainText)}</div>` : ""}
+              ${e.analogy ? `<div class="it-pop-row"><strong>🏠 Ví dụ đời thường:</strong> ${formatInlineMd(e.analogy)}</div>` : ""}
+              ${e.inApp ? `<div class="it-pop-row"><strong>🎯 Trong App Ghi Âm:</strong><div class="it-pop-inapp">${formatInlineMd(e.inApp)}</div></div>` : ""}
             </div>
           </div>
           ${targetTab ? `
