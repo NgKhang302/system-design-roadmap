@@ -399,10 +399,19 @@
           <span class="t12-elem-idx">Ô / Luồng ${i + 1}</span>
           <h4 class="t12-elem-title">${fmtPlain(el.label)}</h4>
         </div>
-        <div class="t12-elem-quote"><strong>📝 Chữ thật trên hình:</strong> ${fmt(el.whatWritten)}</div>
-        <div class="t12-elem-explain"><strong>💡 Hiểu bản chất &amp; cách giải thích:</strong> ${fmt(el.explain)}</div>
+        <div class="t12-elem-quote"><strong>📝 Chữ gốc trên bản vẽ:</strong> ${fmt(el.whatWritten)}</div>
+        ${el.summary ? `<div class="t12-elem-summary"><strong>🎯 Tóm lại ô này làm cái gì:</strong> ${fmt(el.summary)}</div>` : ""}
+        ${el.flow ? `<div class="t12-elem-flow"><strong>➡️ Luồng chạy &amp; Mũi tên suy ra:</strong> ${fmt(el.flow)}</div>` : ""}
+        <div class="t12-elem-explain"><strong>💡 Hiểu sâu bản chất &amp; Tại sao viết vậy:</strong> ${fmt(el.explain)}</div>
       </div>
     `).join("");
+
+    const tldrHtml = tab.tldrFlow ? `
+      <div class="t12-tldr-box">
+        <div class="t12-tldr-kicker">🗺️ TÓM TẮT TOÀN TRANG TRONG 30 GIÂY · MẠCH SUY RA 1 DÒNG</div>
+        <div class="t12-tldr-chain">${fmt(tab.tldrFlow.chain)}</div>
+        <div class="t12-tldr-takeaway"><strong>✅ Chốt lại:</strong> ${fmt(tab.tldrFlow.takeaway)}</div>
+      </div>` : "";
 
     const tradeHtml = (tab.tradeoffs || []).map(tr => `
       <tr>
@@ -504,7 +513,7 @@
 
       <nav class="lesson-jump-bar" aria-label="Nhảy nhanh tới 5 bước học Tab">
         <button type="button" class="jump-pill js-t12-jump" data-target="t12Step1">🧱 1. Kiến thức nền (${(tab.foundations || []).length})</button>
-        <button type="button" class="jump-pill js-t12-jump" data-target="t12Step2">🔍 2. Chi tiết từng Ô/Bảng (${(tab.elements || []).length})</button>
+        <button type="button" class="jump-pill js-t12-jump" data-target="t12Step2">🔍 2. Tóm tắt &amp; Luồng từng Ô (${(tab.elements || []).length})</button>
         <button type="button" class="jump-pill js-t12-jump" data-target="t12Step3">⚖️ 3. Tại sao &amp; Trade-off</button>
         <button type="button" class="jump-pill js-t12-jump" data-target="t12Step4">🎙️ 4. Bị hỏi vặn (${(tab.qaDrills || []).length})</button>
         <button type="button" class="jump-pill js-t12-jump" data-target="t12Step5">🎯 5. Kiến thức cần đạt (${checksList.length})</button>
@@ -518,10 +527,11 @@
         ${dbmlHtml}
       </section>
 
-      <!-- BƯỚC 2: GIẢI THÍCH TỪNG Ô / BẢNG & MŨI TÊN THẬT TRÊN TAB -->
+      <!-- BƯỚC 2: TÓM TẮT TOÀN TRANG + GIẢI PHẪU 4 LỚP TỪNG Ô / BẢNG & MŨI TÊN -->
       <section id="t12Step2" class="l-card deepdive-card">
-        <div class="nhip-kicker">BƯỚC 2 · ĐỐI CHIẾU 1-ĐỐI-1 VỚI TỪNG CHỮ NHỎ NHẤT BẠN ĐANG VIẾT TRÊN ${esc(tab.tabCode.toUpperCase())}</div>
-        <h3 class="sec-title c-blue">🔍 Giải Phẫu Chi Tiết Từng Ô Khối / Từng Bảng &amp; Mũi Tên Trên Bản Vẽ Gốc</h3>
+        <div class="nhip-kicker">BƯỚC 2 · ĐỐI CHIẾU 1-ĐỐI-1: TÓM LẠI LÀM GÌ → LUỒNG CHẠY &amp; SUY RA → BẢN CHẤT (${esc(tab.tabCode.toUpperCase())})</div>
+        <h3 class="sec-title c-blue">🔍 Mạch Suy Ra Toàn Trang &amp; Giải Phẫu Từng Ô Khối / Từng Bảng</h3>
+        ${tldrHtml}
         <div class="t12-elem-list">${elemHtml}</div>
       </section>
 
