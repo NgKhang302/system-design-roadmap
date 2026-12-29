@@ -54,6 +54,17 @@
     b.setNote(statusKey(pageId), val);
   }
 
+  function getTabChecks(pageId) {
+    const b = window.SD_APP_BRIDGE;
+    return b && typeof b.getChecks === "function" ? b.getChecks(statusKey(pageId)) : [];
+  }
+
+  function setTabChecks(pageId, arr) {
+    const b = window.SD_APP_BRIDGE;
+    if (!b || typeof b.setChecks !== "function") return;
+    b.setChecks(statusKey(pageId), arr);
+  }
+
   function statusBadgeText(s) {
     if (s === "done") return "✅ Đã làm chủ";
     if (s === "doing") return "🟡 Đang học";
@@ -120,6 +131,7 @@
       ...(tab.elements || []).map(e => `${e.label} ${e.whatWritten} ${e.explain}`),
       ...(tab.tradeoffs || []).map(x => `${x.pick} ${x.skip} ${x.why}`),
       ...(tab.qaDrills || []).map(x => `${x.q} ${x.a}`),
+      ...(tab.masteryChecks || []),
       getTabNote(tab.pageId)
     ].join(" ").toLowerCase();
     return hay.includes(low);
@@ -169,7 +181,7 @@
 
       const tip = document.createElement("div");
       tip.className = "mq-tip";
-      tip.innerHTML = `<strong>🎯 Cách học chuẩn 12 Tab:</strong><br/>1. Bấm <strong>🌐 Mở Drive ↗</strong> để 2 cửa sổ song song.<br/>2. Đọc <strong>Bước 1 (Nền)</strong> để hiểu hết chữ trong Tab.<br/>3. Soi <strong>Bước 2 (Từng Ô)</strong> &amp; <strong>Bước 3 (Trade-off)</strong>.<br/>4. Tự trả lời <strong>Bước 4 (Bị hỏi vặn)</strong>!`;
+      tip.innerHTML = `<strong>🎯 Cách học chuẩn 12 Tab:</strong><br/>1. Bấm <strong>🌐 Mở Drive ↗</strong> để 2 cửa sổ song song.<br/>2. Đọc <strong>Bước 1 (Nền)</strong> để hiểu hết chữ trong Tab.<br/>3. Soi <strong>Bước 2 (Từng Ô)</strong> &amp; <strong>Bước 3 (Trade-off)</strong>.<br/>4. Vượt <strong>Bước 4 (Hỏi vặn)</strong> &amp; tick đủ <strong>Bước 5 (Kiến thức cần đạt)</strong> rồi mới sang Tab tiếp theo!`;
       nav.appendChild(tip);
     }
 
@@ -179,7 +191,7 @@
     banner.innerHTML = `
       <div class="t12-intro-left">
         <div class="t12-intro-kicker">🗺️ QUY TRÌNH THIẾT KẾ &amp; HỌC TRỰC QUAN 12 TAB CHUẨN (TAB 01 → TAB 12)</div>
-        <div class="t12-intro-text">Thứ tự <strong>Tab 01 → Tab 12</strong> trên Web và file Draw.io đã được xếp khớp <strong>100% đúng trình tự xây hệ thống thật</strong>: làm xong Tab trước mới có đầu vào dựng Tab sau. Kiến thức nền được gài <strong>ngay trong từng Tab</strong> — học tới Tab nào chắc nền đúng Tab đó!</div>
+        <div class="t12-intro-text">Thứ tự <strong>Tab 01 → Tab 12</strong> trên Web và file Draw.io đã được xếp khớp <strong>100% đúng trình tự xây hệ thống thật</strong>: làm xong Tab trước mới có đầu vào dựng Tab sau. Mỗi Tab có đủ <strong>Kiến thức nền → Từng ô/bảng → Trade-off → Hỏi vặn → Kiến thức cần đạt</strong> để học xong là tự giải thích được từ chi tiết nhỏ nhất tới toàn bộ hệ thống!</div>
       </div>
       <div class="t12-intro-actions">
         <a href="${driveUrl("p06_story")}" target="_blank" rel="noopener noreferrer" class="btn-ref btn-ref-drive">🌐 Mở Tab 01 Trên Drive ↗</a>
@@ -199,7 +211,7 @@
         <div style="font-size:13.4px; line-height:1.55; color:var(--text);">Một hệ thống thật không thể nhét hết vào 1 hình vẽ vì sẽ rối mù. Kỹ sư chuyên nghiệp dựng tuần tự qua <strong>5 chặng dây chuyền</strong> — đầu ra của chặng trước là nguyên liệu của chặng sau:</div>
         <div class="t12-why12-grid">
           <div class="t12-why12-step"><strong>1. Chốt Phạm Vi → Vẽ Khung (Tab 01 → 02)</strong>Tab 01 cắt rõ tính năng MVP → Tab 02 mới chọn đúng 9 khối hạ tầng vừa khít, không thừa rác.</div>
-          <div class="t12-why12-step"><strong>2. Chốt Dữ Liệu 19 Bảng (Tab 03 → 05)</strong>Có kho Postgres ở Tab 02 → Tab 03 chia 5 Cụm → Tab 04–05 chốt tên cột, Index, ENUM để luồng chạy bám vào.</div>
+          <div class="t12-why12-step"><strong>2. Chốt Dữ Liệu 19 Bảng (Tab 03 → 05)</strong>Có kho Postgres ở Tab 02 → Tab 03 chia 5 Cụm &amp; DBML → Tab 04–05 chốt từng cột của cả 19 bảng, Index &amp; 8 ENUM.</div>
           <div class="t12-why12-step"><strong>3. Vẽ Luồng Chạy &amp; Tự Cứu (Tab 06 → 07)</strong>Ghép 9 khối + 10 bảng cho chạy sống (Upload 202) → khóa 5 trạng thái &amp; Cron cứu kẹt &gt;15p.</div>
           <div class="t12-why12-step"><strong>4. Bọc Bảo Mật &amp; Offline (Tab 08 → 09)</strong>Khóa đăng nhập JWT/HMAC → dùng thẻ JWT đó vẽ rẽ nhánh IF/ELSE chống IDOR &amp; lưu SQLite khi mất 4G.</div>
           <div class="t12-why12-step"><strong>5. Zoom AI, Đặt Máy Thật &amp; Gom Tổng (Tab 10 → 12)</strong>Giải bài toán 8GB VRAM (Tab 10) → đặt lên 2 máy VPS + VPN (Tab 11) → gom thành Master Map 12 Task (Tab 12)!</div>
@@ -248,6 +260,8 @@
       visibleTabs.forEach(tab => {
         const s = getTabStatus(tab.pageId);
         const isNext = tab.pageId === nextPageId;
+        const totalChk = (tab.masteryChecks || []).length;
+        const doneChk = s === "done" ? totalChk : getTabChecks(tab.pageId).filter(i => i >= 0 && i < totalChk).length;
         const card = document.createElement("div");
         card.className = `t12-tab-card st-${s}${isNext ? " is-next" : ""}`;
         card.setAttribute("role", "button");
@@ -266,9 +280,10 @@
             ${tab.chain ? `<div class="t12-card-chain"><strong>➡️ Hỗ trợ Tab sau:</strong> ${fmtPlain(tab.chain.feedsTo)}</div>` : ""}
             <div class="t12-card-meta" style="margin-top:8px;">
               <span>🧱 ${(tab.foundations || []).length} kiến thức nền</span>
-              <span>🔍 ${(tab.elements || []).length} cụm ô/mũi tên</span>
+              <span>🔍 ${(tab.elements || []).length} mục chi tiết</span>
               <span>⚖️ ${(tab.tradeoffs || []).length} trade-off</span>
               <span>🎙️ ${(tab.qaDrills || []).length} câu hỏi vặn</span>
+              <span>🎯 Cần đạt: <strong>${doneChk}/${totalChk}</strong></span>
             </div>
           </div>
           <div class="t12-card-actions">
@@ -412,8 +427,33 @@
       </div>
     `).join("");
 
+    const checksList = tab.masteryChecks || [];
+    const savedChecked = new Set(
+      getTabStatus(tab.pageId) === "done"
+        ? checksList.map((_, i) => i)
+        : getTabChecks(tab.pageId).filter(i => i >= 0 && i < checksList.length)
+    );
+    const checksHtml = checksList.map((text, i) => {
+      const isChecked = savedChecked.has(i);
+      return `
+        <label class="check-row${isChecked ? " checked" : ""}" data-chk-idx="${i}">
+          <input type="checkbox" class="js-t12-chk" data-chk-idx="${i}" ${isChecked ? "checked" : ""} />
+          <span>${fmt(text)}</span>
+        </label>
+      `;
+    }).join("");
+
+    const dbmlHtml = tab.dbmlSample ? `
+      <div style="margin-top:16px;">
+        <div class="cmd-head">
+          <h4 class="sec-title c-purple" style="margin:0;">📐 Mẫu Cú Pháp DBML Chuẩn (Dán thẳng vào dbdiagram.io để tự vẽ &amp; xuất SQL)</h4>
+          <button type="button" id="t12CopyDbmlBtn" class="btn-copy-sm">📋 Copy DBML</button>
+        </div>
+        <pre class="code-box" id="t12DbmlCode">${esc(tab.dbmlSample)}</pre>
+      </div>` : "";
+
     const sqlBtnHtml = (tab.sqlTables && tab.sqlTables.length)
-      ? `<button type="button" id="t12OpenSqlBtn" class="btn-ref btn-ref-green">🗄️ Soi ${tab.sqlTables.length} Bảng SQL Liên Quan</button>`
+      ? `<button type="button" id="t12OpenSqlBtn" class="btn-ref btn-ref-green">🗄️ Soi ${tab.sqlTables.length} Bảng SQL &amp; 8 ENUM</button>`
       : "";
 
     const chainHtml = tab.chain ? `
@@ -451,7 +491,7 @@
         <div class="l-focus-box"><strong>🎯 Mục tiêu sau khi học xong trang này:</strong> ${fmtPlain(tab.oneLineGoal)}</div>
         ${chainHtml}
         <div class="quick-drive-bar">
-          <span class="quick-drive-label">📐 Mở song song bản vẽ thật rồi học từ Bước 1 → 4:</span>
+          <span class="quick-drive-label">📐 Mở song song bản vẽ thật rồi học từ Bước 1 → 5:</span>
           <a href="${driveUrl(tab.pageId)}" target="_blank" rel="noopener noreferrer" class="btn-ref btn-ref-drive">🌐 Mở Thẳng ${esc(tab.tabCode)} Trên Draw.io Drive ↗</a>
           <button type="button" id="t12PreviewModalBtn" class="btn-ref btn-ref-blue">📋 Xem Sơ Đồ Ngay Tại Đây</button>
           ${sqlBtnHtml}
@@ -462,11 +502,12 @@
         </div>
       </header>
 
-      <nav class="lesson-jump-bar" aria-label="Nhảy nhanh tới 4 bước học Tab">
+      <nav class="lesson-jump-bar" aria-label="Nhảy nhanh tới 5 bước học Tab">
         <button type="button" class="jump-pill js-t12-jump" data-target="t12Step1">🧱 1. Kiến thức nền (${(tab.foundations || []).length})</button>
-        <button type="button" class="jump-pill js-t12-jump" data-target="t12Step2">🔍 2. Từng Ô &amp; Mũi tên (${(tab.elements || []).length})</button>
+        <button type="button" class="jump-pill js-t12-jump" data-target="t12Step2">🔍 2. Chi tiết từng Ô/Bảng (${(tab.elements || []).length})</button>
         <button type="button" class="jump-pill js-t12-jump" data-target="t12Step3">⚖️ 3. Tại sao &amp; Trade-off</button>
-        <button type="button" class="jump-pill js-t12-jump" data-target="t12Step4">🎙️ 4. Bị hỏi vặn &amp; Chốt</button>
+        <button type="button" class="jump-pill js-t12-jump" data-target="t12Step4">🎙️ 4. Bị hỏi vặn (${(tab.qaDrills || []).length})</button>
+        <button type="button" class="jump-pill js-t12-jump" data-target="t12Step5">🎯 5. Kiến thức cần đạt (${checksList.length})</button>
       </nav>
 
       <!-- BƯỚC 1: KIẾN THỨC NỀN BẮT BUỘC TRONG ĐÚNG TAB NÀY -->
@@ -474,12 +515,13 @@
         <div class="nhip-kicker">BƯỚC 1 · NẮM CHẮC KIẾN THỨC NỀN CÓ XUẤT HIỆN TRONG ${esc(tab.tabCode.toUpperCase())} (ĐỌC TRƯỚC ĐỂ KHÔNG MÙ CHỮ)</div>
         <h3 class="sec-title c-cyan">🧱 Các Khái Niệm &amp; Thuật Ngữ Nền Phải Biết Cho Trang Này</h3>
         <div class="t12-found-grid">${foundHtml}</div>
+        ${dbmlHtml}
       </section>
 
-      <!-- BƯỚC 2: GIẢI THÍCH TỪNG Ô & MŨI TÊN THẬT TRÊN TAB -->
+      <!-- BƯỚC 2: GIẢI THÍCH TỪNG Ô / BẢNG & MŨI TÊN THẬT TRÊN TAB -->
       <section id="t12Step2" class="l-card deepdive-card">
-        <div class="nhip-kicker">BƯỚC 2 · ĐỐI CHIẾU 1-ĐỐI-1 VỚI CHỮ BẠN ĐANG VIẾT TRÊN ${esc(tab.tabCode.toUpperCase())}</div>
-        <h3 class="sec-title c-blue">🔍 Giải Thích Từng Ô Khối &amp; Từng Mũi Tên Trên Bản Vẽ Gốc</h3>
+        <div class="nhip-kicker">BƯỚC 2 · ĐỐI CHIẾU 1-ĐỐI-1 VỚI TỪNG CHỮ NHỎ NHẤT BẠN ĐANG VIẾT TRÊN ${esc(tab.tabCode.toUpperCase())}</div>
+        <h3 class="sec-title c-blue">🔍 Giải Phẫu Chi Tiết Từng Ô Khối / Từng Bảng &amp; Mũi Tên Trên Bản Vẽ Gốc</h3>
         <div class="t12-elem-list">${elemHtml}</div>
       </section>
 
@@ -503,7 +545,7 @@
         </div>
       </section>
 
-      <!-- BƯỚC 4: BỊ CHỈ TAY HỎI VẶN + AI COACH + GHI CHÚ -->
+      <!-- BƯỚC 4: BỊ CHỈ TAY HỎI VẶN + AI COACH -->
       <section id="t12Step4" class="l-card assign-card">
         <div class="nhip-kicker">BƯỚC 4 · THỬ THÁCH "BỊ CHỈ TAY HỎI VẶN" (NHÌN BẢN VẼ DRIVE &amp; TỰ TRẢ LỜI TRƯỚC KHI LẬT!)</div>
         <div class="assign-head">
@@ -511,9 +553,20 @@
           <button type="button" id="t12CopyAiQuizBtn" class="btn-ref btn-ref-gold">💬 Copy Prompt Nhờ AI Hỏi Xoáy Tab Này</button>
         </div>
         <div class="t12-qa-list">${qaHtml}</div>
+      </section>
+
+      <!-- BƯỚC 5: CỔNG KIẾN THỨC CẦN ĐẠT (MASTER GATE TRƯỚC KHI QUA TAB SAU) + GHI CHÚ -->
+      <section id="t12Step5" class="l-card gate-card">
+        <div class="nhip-kicker">BƯỚC 5 · CỔNG KIẾN THỨC CẦN ĐẠT (PHẢI TỰ GIẢI THÍCH TRÔI CHẢY ĐỦ CÁC MỤC NÀY RỒI MỚI SANG TAB TIẾP THEO!)</div>
+        <div class="gate-head">
+          <h3 class="sec-title c-green" style="margin:0;">🎯 Kiến Thức Cần Đạt Của ${esc(tab.tabCode)}</h3>
+          <span id="t12GateBadge" class="gate-badge">0 / ${checksList.length}</span>
+        </div>
+        <p style="font-size:13.2px; color:var(--text-muted); margin-bottom:12px;">Nhìn bản vẽ thật trên Drive (tắt chữ giải thích đi) — tiêu chí nào bạn <strong>tự chỉ tay nói lại trôi chảy được</strong> thì tick vào ô đó. Tick đủ 100% sẽ tự mở khóa nút sang Tab kế tiếp!</p>
+        <div class="checklist-wrap" id="t12CheckList">${checksHtml}</div>
 
         <div class="t12-note-wrap">
-          <div class="note-head" style="margin-top:16px;">
+          <div class="note-head" style="margin-top:18px;">
             <h4 class="sec-title c-gold" style="margin:0; font-size:14px;">📝 Ghi chú tự tóm tắt ${esc(tab.tabCode)} bằng lời của bạn</h4>
             <span id="t12SaveBadge" class="save-badge">Đã lưu tự động ✓</span>
           </div>
@@ -525,13 +578,74 @@
         <button type="button" id="t12PrevBtn" class="btn-nav" ${prevTab ? "" : "disabled"}>${prevTab ? `← Bước ${prevTab.step}: ${esc(prevTab.tabCode)}` : "← Bước đầu tiên"}</button>
         <div style="text-align:center;">
           <div class="l-prog-label">Bước ${tab.step} / ${TABS.length} · ${esc(tab.tabCode)}</div>
+          <div id="t12GateHint" class="gate-hint"></div>
         </div>
-        <button type="button" id="t12NextBtn" class="btn-nav btn-nav-primary">${nextTab ? `✅ Đã nắm &amp; Sang Bước ${nextTab.step}: ${esc(nextTab.tabCode)} →` : "🎓 Đánh dấu Hoàn Thành 12/12 Tab!"}</button>
+        <button type="button" id="t12NextBtn" class="btn-nav btn-nav-primary"></button>
       </footer>
     `;
 
+    function refreshGateUI(autoUpdateStatus) {
+      const checkedIndices = [];
+      main.querySelectorAll(".js-t12-chk").forEach(cb => {
+        const idxVal = Number(cb.dataset.chkIdx);
+        const row = cb.closest(".check-row");
+        if (cb.checked) {
+          checkedIndices.push(idxVal);
+          if (row) row.classList.add("checked");
+        } else {
+          if (row) row.classList.remove("checked");
+        }
+      });
+      const total = checksList.length;
+      const doneCnt = checkedIndices.length;
+      const allChecked = total === 0 || doneCnt === total;
+
+      if (autoUpdateStatus) {
+        setTabChecks(tab.pageId, checkedIndices);
+        if (allChecked) {
+          setTabStatus(tab.pageId, "done");
+        } else if (getTabStatus(tab.pageId) === "done") {
+          setTabStatus(tab.pageId, "doing");
+        }
+        syncTabStatusButtons(getTabStatus(tab.pageId));
+        renderTabSidebar();
+      }
+
+      const isUnlocked = allChecked || getTabStatus(tab.pageId) === "done";
+      const badge = document.getElementById("t12GateBadge");
+      const hint = document.getElementById("t12GateHint");
+      const nextBtn = document.getElementById("t12NextBtn");
+
+      if (badge) {
+        badge.textContent = isUnlocked ? `${total} / ${total} · ĐÃ ĐẠT ✓` : `${doneCnt} / ${total} tiêu chí`;
+        badge.className = "gate-badge" + (isUnlocked ? " passed" : "");
+      }
+      if (nextBtn) {
+        nextBtn.disabled = !isUnlocked;
+        if (isUnlocked) {
+          nextBtn.textContent = nextTab
+            ? `✅ Đã đạt & Sang Bước ${nextTab.step}: ${nextTab.tabCode} →`
+            : "🎓 Hoàn Thành 12/12 Tab System Design!";
+        } else {
+          nextBtn.textContent = nextTab
+            ? `🔒 Đạt ${doneCnt}/${total} để sang ${nextTab.tabCode}`
+            : `🔒 Đạt ${doneCnt}/${total} để tốt nghiệp`;
+        }
+      }
+      if (hint) {
+        if (isUnlocked) {
+          hint.textContent = "Đã mở khóa! Sẵn sàng chuyển sang bước tiếp theo.";
+          hint.className = "gate-hint ok";
+        } else {
+          hint.textContent = `Tick đủ ${total - doneCnt} tiêu chí còn lại ở Bước 5 (hoặc bấm "✅ Đã làm chủ") để đi tiếp.`;
+          hint.className = "gate-hint";
+        }
+      }
+    }
+
     syncTabStatusButtons(getTabStatus(tab.pageId));
     renderTabSidebar();
+    refreshGateUI(false);
 
     // Wire events
     document.getElementById("t12BackBtn").addEventListener("click", () => {
@@ -552,11 +666,35 @@
         if (window.SD_APP_BRIDGE) window.SD_APP_BRIDGE.openInspector("db", "p02_db_5c", tab.sqlTables || []);
       });
     }
+    const copyDbmlBtn = document.getElementById("t12CopyDbmlBtn");
+    if (copyDbmlBtn && tab.dbmlSample) {
+      copyDbmlBtn.addEventListener("click", () => {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(tab.dbmlSample).then(() => {
+            copyDbmlBtn.textContent = "✅ Đã Copy DBML!";
+            setTimeout(() => { copyDbmlBtn.textContent = "📋 Copy DBML"; }, 2000);
+          });
+        }
+      });
+    }
+    main.querySelectorAll(".js-t12-chk").forEach(cb => {
+      cb.addEventListener("change", () => refreshGateUI(true));
+    });
     main.querySelectorAll(".t12-st-btn").forEach(btn => {
       btn.addEventListener("click", () => {
-        setTabStatus(tab.pageId, btn.dataset.status);
-        syncTabStatusButtons(btn.dataset.status);
+        const stVal = btn.dataset.status;
+        setTabStatus(tab.pageId, stVal);
+        if (stVal === "done") {
+          const allIdx = checksList.map((_, i) => i);
+          setTabChecks(tab.pageId, allIdx);
+          main.querySelectorAll(".js-t12-chk").forEach(cb => { cb.checked = true; });
+        } else if (stVal === "todo") {
+          setTabChecks(tab.pageId, []);
+          main.querySelectorAll(".js-t12-chk").forEach(cb => { cb.checked = false; });
+        }
+        syncTabStatusButtons(stVal);
         renderTabSidebar();
+        refreshGateUI(false);
       });
     });
     main.querySelectorAll(".js-t12-jump").forEach(btn => {
@@ -592,8 +730,8 @@
         const userNote = noteEl ? noteEl.value.trim() : "";
         const msg = [
           `Mình vừa học xong **${tab.tabCode}: ${tab.title}** (Bước ${tab.step}/12) trên bản vẽ gốc Draw.io:`,
-          userNote ? `- Ghi chú tự tóm tắt của mình:\n${userNote}` : `- (Mình đã đọc xong Kiến thức nền, từng Ô/Mũi tên và Trade-off của ${tab.tabCode})`,
-          `- Nhờ bạn đóng vai Tech Lead/Giảng viên **chỉ tay hỏi xoáy mình TỪNG CÂU MỘT** về các ô, mũi tên, kiến thức nền và Trade-off trên đúng ${tab.tabCode} cho tới khi mình giải thích trôi chảy 100%!`
+          userNote ? `- Ghi chú tự tóm tắt của mình:\n${userNote}` : `- (Mình đã đọc xong Kiến thức nền, từng Ô/Bảng và Trade-off của ${tab.tabCode})`,
+          `- Nhờ bạn đóng vai Tech Lead/Giảng viên **chỉ tay hỏi xoáy mình TỪNG CÂU MỘT** theo đúng bộ ${checksList.length} tiêu chí Kiến thức cần đạt của ${tab.tabCode} cho tới khi mình giải thích trôi chảy 100%!`
         ].join("\n");
         if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(msg).then(() => {
@@ -609,7 +747,9 @@
       if (prevTab) location.hash = `#tab/${prevTab.pageId}`;
     });
     document.getElementById("t12NextBtn").addEventListener("click", () => {
+      if (document.getElementById("t12NextBtn").disabled) return;
       setTabStatus(tab.pageId, "done");
+      setTabChecks(tab.pageId, checksList.map((_, i) => i));
       syncTabStatusButtons("done");
       renderTabSidebar();
       if (nextTab) {

@@ -46,6 +46,46 @@
     ? new RegExp(`(?<![A-Za-z0-9_\\/\\-])(${IT_ALL_ALIASES.map(escapeRegex).join("|")})(?![A-Za-z0-9_])`, "g")
     : null;
 
+  // Map legacy learnAt lesson IDs in it-dictionary.js to our exact 12 Tabs (Tab 01 -> Tab 12)
+  const LEARN_ID_TO_TAB = {
+    c0_1: { pageId: "p06_story", label: "Tab 01 · Story Map & Phạm Vi MVP" },
+    c0_2: { pageId: "p01_arch", label: "Tab 02 · Architecture (9 Khối & 4 Trục)" },
+    c0_3: { pageId: "p00_master", label: "Tab 12 · Master Map (Tổng Hợp 12 Tab)" },
+    c0_4: { pageId: "p01_arch", label: "Tab 02 · Architecture (9 Khối & 4 Trục)" },
+    c0_arch: { pageId: "p01_arch", label: "Tab 02 · Architecture (9 Khối & 4 Trục)" },
+    c1_1: { pageId: "p01_arch", label: "Tab 02 · Architecture (9 Khối & 4 Trục)" },
+    c1_2: { pageId: "p01_arch", label: "Tab 02 · Architecture (Nginx & HTTPS)" },
+    c1_3: { pageId: "p01_arch", label: "Tab 02 · Architecture (FastAPI & REST)" },
+    c1_4: { pageId: "p01_arch", label: "Tab 02 · Architecture (3 Kho Dữ Liệu)" },
+    c1_5: { pageId: "p01_arch", label: "Tab 02 · Architecture (Modular Monolith)" },
+    c1_lab: { pageId: "p01_arch", label: "Tab 02 · Architecture (9 Khối & 4 Trục)" },
+    c2_1: { pageId: "p02_db_5c", label: "Tab 03 · DB Toàn Cảnh (5 Cụm · 19 Bảng)" },
+    c2_2: { pageId: "p02a_db_mvp", label: "Tab 04 · DB Schema MVP (10 Bảng Lõi)" },
+    c2_3: { pageId: "p02_db_5c", label: "Tab 03 · DB Toàn Cảnh (CASCADE / RESTRICT)" },
+    c2_4: { pageId: "p02b_db_ext", label: "Tab 05 · DB Mở Rộng (9 Bảng & 8 ENUM)" },
+    c3_1: { pageId: "p03a_seq_up", label: "Tab 06 · Sequence Upload 202 & AI" },
+    c3_2: { pageId: "p04_state", label: "Tab 07 · State Machine & Cron 5p" },
+    c3_3: { pageId: "p03a_seq_up", label: "Tab 06 · Sequence Upload 202 & ACID" },
+    c4_1: { pageId: "p03b_seq_auth", label: "Tab 08 · Sequence Auth JWT & HMAC" },
+    c4_2: { pageId: "p03b_seq_auth", label: "Tab 08 · Sequence Thanh Toán Webhook" },
+    c4_3: { pageId: "p07_flow", label: "Tab 09 · Flowchart Offline 4G & IDOR" },
+    c5_1: { pageId: "p05_dflow", label: "Tab 10 · Data Flow 4 Trạm AI & 8GB VRAM" },
+    c5_2: { pageId: "p05_dflow", label: "Tab 10 · Data Flow AI (Pydantic & Prompt)" },
+    c6_1: { pageId: "p08_deploy", label: "Tab 11 · Deployment VPS Docker & VPN" },
+    c6_2: { pageId: "p08_deploy", label: "Tab 11 · Deployment (Backup & Giám sát)" },
+    s01: { pageId: "p01_arch", label: "Tab 02 · Architecture (9 Khối)" },
+    s02: { pageId: "p08_deploy", label: "Tab 11 · Deployment VPS" },
+    s03: { pageId: "p01_arch", label: "Tab 02 · Architecture (Redis)" },
+    s04: { pageId: "p02a_db_mvp", label: "Tab 04 · DB Schema MVP" },
+    s06: { pageId: "p08_deploy", label: "Tab 11 · Deployment & Monitoring" },
+    s07: { pageId: "p05_dflow", label: "Tab 10 · Data Flow AI" }
+  };
+
+  function resolveTermTargetTab(entry) {
+    if (!entry || !entry.learnAt || !entry.learnAt.id) return null;
+    return LEARN_ID_TO_TAB[entry.learnAt.id] || null;
+  }
+
   function linkifyItTermsInHtml(html) {
     if (!IT_TERM_REGEX || !html) return html;
     const parts = html.split(/(<[^>]+>)/g);
@@ -64,7 +104,7 @@
         const key = IT_ALIAS_TO_KEY[match.toLowerCase()];
         if (!key) return match;
         const entry = IT_DICT_BY_KEY[key];
-        const tip = escapeHtml(`${entry.term}: ${entry.plain}`);
+        const tip = escapeHtml(`${entry.term}: ${entry.essence || entry.cat || ""}`);
         return `<button type="button" class="it-inline-term" data-it-key="${escapeHtml(key)}" title="${tip}">${match}</button>`;
       });
     }
@@ -84,23 +124,32 @@
     const entry = IT_DICT_BY_KEY[key];
     const pop = document.getElementById("itTermPopover");
     if (!entry || !pop || !anchorEl) return;
+    const targetTab = resolveTermTargetTab(entry);
+    const aliasesHtml = (entry.aliases && entry.aliases.length > 1)
+      ? `<div style="font-size:11.5px; color:#94a3b8; margin-top:6px;">Tên gọi khác: <code>${escapeHtml(entry.aliases.join(" · "))}</code></div>`
+      : "";
     pop.innerHTML = `
       <div class="it-pop-head">
         <div>
+          <div class="it-pop-term">${escapeHtml(entry.term)}</div>
           <span class="it-pop-cat">${escapeHtml(entry.cat || "Thuật ngữ IT")}</span>
-          <div class="it-pop-title">${escapeHtml(entry.term)}</div>
         </div>
         <button type="button" class="it-pop-close" aria-label="Đóng">&times;</button>
       </div>
-      <div class="it-pop-row"><strong>🧠 Bản chất:</strong> ${formatInlineMd(entry.plain)}</div>
-      <div class="it-pop-row"><strong>🏠 Đời thường:</strong> ${formatInlineMd(entry.analogy)}</div>
-      <div class="it-pop-row"><strong>🎯 Trong App Ghi Âm:</strong> ${formatInlineMd(entry.inApp)}</div>
+      <div class="it-pop-body">
+        ${formatInlineMd(entry.essence || "Chưa có mô tả.")}
+        ${aliasesHtml}
+      </div>
+      ${targetTab ? `
+        <div class="it-pop-foot">
+          <button type="button" class="it-pop-jump js-jump-tab" data-page-id="${escapeHtml(targetTab.pageId)}">📖 Học sâu tại ${escapeHtml(targetTab.label)} →</button>
+        </div>` : ""}
     `;
     pop.classList.remove("hidden");
     const rect = anchorEl.getBoundingClientRect();
-    const popW = Math.min(380, window.innerWidth - 24);
+    const popW = Math.min(390, window.innerWidth - 24);
     pop.style.width = popW + "px";
-    const popH = pop.offsetHeight || 220;
+    const popH = pop.offsetHeight || 200;
     let left = rect.left;
     if (left + popW > window.innerWidth - 12) left = window.innerWidth - popW - 12;
     if (left < 12) left = 12;
@@ -212,7 +261,7 @@
 
   async function fetchReportDoc() {
     if (cachedDoc) return cachedDoc;
-    const res = await fetch(`${REPORT_FILE.url}?v=20261229v11`, { cache: "no-cache" });
+    const res = await fetch(`${REPORT_FILE.url}?v=20261229v12`, { cache: "no-cache" });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     cachedDoc = parseDrawioXml(await res.text());
     return cachedDoc;
@@ -413,32 +462,79 @@
     clearDrawioTimeout();
     body.classList.remove("mode-live-drawio");
     const hlSet = new Set(highlightTables);
+
+    const enumsHtml = (refs.enums && refs.enums.length) ? `
+      <div class="sql-group-block" style="margin-bottom:20px;">
+        <div class="db-group-head" style="border-left-color:var(--purple);">
+          <h4 style="color:#d8b4fe;">🏷️ 8 Kiểu ENUM Khóa Cứng Trong PostgreSQL (database/001_schema.sql)</h4>
+          <p>Dùng chung cho toàn bộ 19 bảng để chặn tuyệt đối lỗi gõ sai chính tả trạng thái/loại dữ liệu.</p>
+        </div>
+        <div class="sql-grid">
+          ${refs.enums.map(en => `
+            <div class="sql-card">
+              <div class="sql-card-title" style="color:#d8b4fe;">ENUM ${escapeHtml(en.name)}</div>
+              <pre>VALUES: ${en.values.map(v => `'${escapeHtml(v)}'`).join(" | ")}\n-- ${escapeHtml(en.use)}</pre>
+            </div>
+          `).join("")}
+        </div>
+      </div>
+    ` : "";
+
     const groupsHtml = (refs.dbGroups || []).map(g => {
       const cardsHtml = g.tables.map(tName => {
         const tbl = refs.tables[tName];
         if (!tbl) return "";
+        const sqlText = typeof tbl === "string" ? tbl : (tbl.sql || "");
         const isHL = hlSet.has(tName);
         return `
           <div class="sql-card ${isHL ? "highlight" : ""}">
-            <div class="sql-card-head">
-              <span class="sql-tname">${escapeHtml(tName)}</span>
-              ${isHL ? `<span class="sql-hl-badge">★ Liên quan Tab đang học</span>` : ""}
+            <div class="sql-card-title" style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+              <span>public.${escapeHtml(tName)}</span>
+              ${isHL ? `<span style="font-size:11px;color:#fde047;background:rgba(251,191,36,0.16);border:1px solid rgba(251,191,36,0.45);padding:1px 8px;border-radius:999px;">★ Liên quan Tab đang học</span>` : ""}
             </div>
-            <div class="sql-role">${escapeHtml(tbl.role || "")}</div>
-            <pre class="sql-code">${escapeHtml(tbl.sql || "")}</pre>
+            <pre>${escapeHtml(sqlText)}</pre>
           </div>
         `;
       }).join("");
       return `
-        <div class="sql-group-block">
-          <h4 class="sql-group-title">${escapeHtml(g.name)}</h4>
+        <div class="sql-group-block" style="margin-bottom:20px;">
+          <div class="db-group-head">
+            <h4>${escapeHtml(g.name)}</h4>
+            ${g.desc ? `<p>${escapeHtml(g.desc)}</p>` : ""}
+          </div>
           <div class="sql-grid">${cardsHtml}</div>
         </div>
       `;
     }).join("");
-    body.innerHTML = `<div class="sql-wrap">${groupsHtml}</div>`;
+    body.innerHTML = `<div class="sql-wrap">${enumsHtml}${groupsHtml}</div>`;
     const firstHL = body.querySelector(".sql-card.highlight");
     if (firstHL) requestAnimationFrame(() => firstHL.scrollIntoView({ behavior: "smooth", block: "center" }));
+  }
+
+  function renderDictCardsOnly(gridEl, countEl) {
+    const q = dictSearchTerm.toLowerCase();
+    const filtered = IT_DICT.filter(e => {
+      if (dictCatFilter !== "ALL" && (e.cat || "Khác") !== dictCatFilter) return false;
+      if (!q) return true;
+      return `${e.term} ${(e.aliases || []).join(" ")} ${e.cat || ""} ${e.essence || ""}`.toLowerCase().includes(q);
+    });
+    if (countEl) countEl.textContent = `${filtered.length} / ${IT_DICT.length} thuật ngữ`;
+    gridEl.innerHTML = filtered.map(e => {
+      const targetTab = resolveTermTargetTab(e);
+      return `
+        <div class="dict-card">
+          <div class="dict-card-head">
+            <div class="it-pop-term">${escapeHtml(e.term)}</div>
+            <span class="it-pop-cat">${escapeHtml(e.cat || "Thuật ngữ IT")}</span>
+          </div>
+          <div class="it-pop-body" style="margin-top:8px;">${formatInlineMd(e.essence || "")}</div>
+          ${targetTab ? `
+            <div class="it-pop-foot">
+              <button type="button" class="it-pop-jump js-jump-tab" data-page-id="${escapeHtml(targetTab.pageId)}">📖 Học sâu tại ${escapeHtml(targetTab.label)} →</button>
+            </div>` : ""}
+        </div>
+      `;
+    }).join("") || `<div class="dict-empty">Không tìm thấy từ khóa "${escapeHtml(dictSearchTerm)}".</div>`;
   }
 
   function renderDictModal(body) {
@@ -446,37 +542,36 @@
     clearDrawioTimeout();
     body.classList.remove("mode-live-drawio");
     const cats = ["ALL", ...new Set(IT_DICT.map(e => e.cat || "Khác"))];
-    const q = dictSearchTerm.toLowerCase();
-    const filtered = IT_DICT.filter(e => {
-      if (dictCatFilter !== "ALL" && (e.cat || "Khác") !== dictCatFilter) return false;
-      if (!q) return true;
-      return `${e.term} ${(e.aliases || []).join(" ")} ${e.plain} ${e.analogy} ${e.inApp}`.toLowerCase().includes(q);
-    });
     body.innerHTML = `
-      <div class="dict-modal-top">
-        <input id="dictModalSearch" class="search-box" type="text" placeholder="Tra nhanh 135 từ IT (VD: JWT, ACID, VRAM, Nginx, WireGuard...)" value="${escapeHtml(dictSearchTerm)}" />
-        <div class="dict-cat-pills">
-          ${cats.map(c => `<button type="button" class="ref-tab-pill ${c === dictCatFilter ? "active" : ""}" data-cat="${escapeHtml(c)}">${c === "ALL" ? `Tất cả (${IT_DICT.length})` : escapeHtml(c)}</button>`).join("")}
+      <div class="dict-modal-head">
+        <div>
+          <strong>📖 Từ Điển Thuật Ngữ IT (${IT_DICT.length} từ · Giải thích bằng tiếng Việt đời thường)</strong>
+          <p id="dictCountLabel">Bấm bất kỳ từ gạch chân nào trên bài học hoặc tra nhanh ngay tại đây.</p>
         </div>
+        <input id="dictModalSearch" class="dict-search-input" type="text" placeholder="Tra nhanh (VD: SQLite, JWT, ACID, VRAM, Nginx, WireGuard...)" value="${escapeHtml(dictSearchTerm)}" />
       </div>
-      <div class="dict-modal-grid">
-        ${filtered.map(e => `
-          <div class="dict-card">
-            <div class="dict-card-cat">${escapeHtml(e.cat || "")}</div>
-            <div class="dict-card-term">${escapeHtml(e.term)}</div>
-            <div class="dict-card-row"><strong>🧠 Bản chất:</strong> ${formatInlineMd(e.plain)}</div>
-            <div class="dict-card-row"><strong>🏠 Đời thường:</strong> ${formatInlineMd(e.analogy)}</div>
-            <div class="dict-card-row"><strong>🎯 App Ghi Âm:</strong> ${formatInlineMd(e.inApp)}</div>
-          </div>
-        `).join("") || `<div class="rm-empty-search">Không tìm thấy từ khóa "${escapeHtml(dictSearchTerm)}".</div>`}
+      <div class="ref-tab-pills" id="dictCatPills" style="margin-bottom:14px;">
+        ${cats.map(c => `<button type="button" class="ref-tab-pill ${c === dictCatFilter ? "active" : ""}" data-cat="${escapeHtml(c)}">${c === "ALL" ? `Tất cả (${IT_DICT.length})` : escapeHtml(c)}</button>`).join("")}
       </div>
+      <div class="dict-modal-grid" id="dictModalGrid"></div>
     `;
+    const gridEl = document.getElementById("dictModalGrid");
+    const countEl = document.getElementById("dictCountLabel");
+    renderDictCardsOnly(gridEl, countEl);
+
     const inp = document.getElementById("dictModalSearch");
     if (inp) {
-      inp.addEventListener("input", ev => { dictSearchTerm = ev.target.value.trim(); renderDictModal(body); });
+      inp.addEventListener("input", ev => {
+        dictSearchTerm = ev.target.value.trim();
+        renderDictCardsOnly(gridEl, countEl);
+      });
     }
-    body.querySelectorAll(".dict-cat-pills .ref-tab-pill").forEach(btn => {
-      btn.addEventListener("click", () => { dictCatFilter = btn.dataset.cat; renderDictModal(body); });
+    body.querySelectorAll("#dictCatPills .ref-tab-pill").forEach(btn => {
+      btn.addEventListener("click", () => {
+        dictCatFilter = btn.dataset.cat;
+        body.querySelectorAll("#dictCatPills .ref-tab-pill").forEach(b => b.classList.toggle("active", b === btn));
+        renderDictCardsOnly(gridEl, countEl);
+      });
     });
   }
 
@@ -522,6 +617,15 @@
   });
 
   document.addEventListener("click", e => {
+    const jumpTabBtn = e.target.closest(".js-jump-tab");
+    if (jumpTabBtn) {
+      e.stopPropagation();
+      const pid = jumpTabBtn.dataset.pageId;
+      hideItPopover();
+      if (modalOpen) closeInspector();
+      if (pid) location.hash = `#tab/${pid}`;
+      return;
+    }
     const inlineBtn = e.target.closest(".it-inline-term");
     if (inlineBtn) { e.stopPropagation(); showItPopover(inlineBtn.dataset.itKey, inlineBtn); return; }
     if (e.target.closest(".it-pop-close")) { hideItPopover(); return; }
@@ -578,6 +682,8 @@
     setStatus: (id, val) => { state.status[id] = val; saveState(); },
     getNote: (id) => state.notes[id] || "",
     setNote: (id, val) => { state.notes[id] = val; saveState(); },
+    getChecks: (id) => Array.isArray(state.checks[id]) ? state.checks[id] : [],
+    setChecks: (id, arr) => { state.checks[id] = Array.isArray(arr) ? arr : []; saveState(); },
     openInspector,
     goHomeToTabs12: navigateToMap
   };

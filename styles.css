@@ -2713,3 +2713,22 @@ summary:focus-visible,
   letter-spacing: 0.03em;
   margin-bottom: 4px;
 }
+.dict-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  padding: 13px 15px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.dict-card:hover {
+  border-color: rgba(251, 191, 36, 0.5);
+}
+.dict-card-head {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+}
+
