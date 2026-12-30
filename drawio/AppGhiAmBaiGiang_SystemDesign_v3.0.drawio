@@ -195,19 +195,19 @@
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
-        <mxCell id="c5_z1" value="CỤM 1: TÀI KHOẢN, THIẾT BỊ &amp; MÔN HỌC (4 BẢNG — CH.2 / MVP)" style="rounded=1;arcSize=4;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=16;spacingTop=10;fillColor=#1e222a;strokeColor=#475569;strokeWidth=1.5;dashed=1;dashPattern=6 4;fontColor=#94a3b8;fontSize=12;fontStyle=1;fontFamily=Helvetica;shadow=0;" vertex="1" parent="1">
+        <mxCell id="c5_z1" value="NHÓM CHỨC NĂNG 1 · ĐĂNG NHẬP, THIẾT BỊ &amp; MÔN HỌC (4 BẢNG — MVP · CASCADE)" style="rounded=1;arcSize=4;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=16;spacingTop=10;fillColor=#1e222a;strokeColor=#475569;strokeWidth=1.5;dashed=1;dashPattern=6 4;fontColor=#94a3b8;fontSize=12;fontStyle=1;fontFamily=Helvetica;shadow=0;" vertex="1" parent="1">
           <mxGeometry x="520" y="102" width="1480" height="390" as="geometry" />
         </mxCell>
-        <mxCell id="c5_z2" value="CỤM 2: TRÁI TIM GHI ÂM &amp; 4 TAB KẾT QUẢ AI (6 BẢNG — CH.2 / MVP)" style="rounded=1;arcSize=4;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=16;spacingTop=10;fillColor=#1e222a;strokeColor=#475569;strokeWidth=1.5;dashed=1;dashPattern=6 4;fontColor=#94a3b8;fontSize=12;fontStyle=1;fontFamily=Helvetica;shadow=0;" vertex="1" parent="1">
+        <mxCell id="c5_z2" value="NHÓM CHỨC NĂNG 2 · THU ÂM &amp; 4 TAB KẾT QUẢ AI (6 BẢNG — TRÁI TIM MVP · CASCADE)" style="rounded=1;arcSize=4;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=16;spacingTop=10;fillColor=#1e222a;strokeColor=#475569;strokeWidth=1.5;dashed=1;dashPattern=6 4;fontColor=#94a3b8;fontSize=12;fontStyle=1;fontFamily=Helvetica;shadow=0;" vertex="1" parent="1">
           <mxGeometry x="40" y="530" width="1960" height="520" as="geometry" />
         </mxCell>
-        <mxCell id="c5_z3" value="CỤM 3: SLIDE BÀI GIẢNG PDF (2 BẢNG — GĐ 2)" style="rounded=1;arcSize=4;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=16;spacingTop=10;fillColor=#1e222a;strokeColor=#475569;strokeWidth=1.5;dashed=1;dashPattern=6 4;fontColor=#94a3b8;fontSize=12;fontStyle=1;fontFamily=Helvetica;shadow=0;" vertex="1" parent="1">
+        <mxCell id="c5_z3" value="NHÓM CHỨC NĂNG 3 · ĐÍNH KÈM SLIDE PDF BÀI GIẢNG (2 BẢNG — GĐ 2 · SET NULL)" style="rounded=1;arcSize=4;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=16;spacingTop=10;fillColor=#1e222a;strokeColor=#475569;strokeWidth=1.5;dashed=1;dashPattern=6 4;fontColor=#94a3b8;fontSize=12;fontStyle=1;fontFamily=Helvetica;shadow=0;" vertex="1" parent="1">
           <mxGeometry x="40" y="1090" width="470" height="590" as="geometry" />
         </mxCell>
-        <mxCell id="c5_z4" value="CỤM 4: ÔN THI THỬ RAG &amp; NHẮC ÔN TẬP (4 BẢNG — GĐ 3)" style="rounded=1;arcSize=4;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=16;spacingTop=10;fillColor=#1e222a;strokeColor=#475569;strokeWidth=1.5;dashed=1;dashPattern=6 4;fontColor=#94a3b8;fontSize=12;fontStyle=1;fontFamily=Helvetica;shadow=0;" vertex="1" parent="1">
+        <mxCell id="c5_z4" value="NHÓM CHỨC NĂNG 4 · THI THỬ CUỐI KỲ &amp; NHẮC ÔN TẬP (4 BẢNG — GĐ 3 · SET NULL)" style="rounded=1;arcSize=4;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=16;spacingTop=10;fillColor=#1e222a;strokeColor=#475569;strokeWidth=1.5;dashed=1;dashPattern=6 4;fontColor=#94a3b8;fontSize=12;fontStyle=1;fontFamily=Helvetica;shadow=0;" vertex="1" parent="1">
           <mxGeometry x="550" y="1090" width="1450" height="590" as="geometry" />
         </mxCell>
-        <mxCell id="c5_z5" value="CỤM 5: THANH TOÁN &amp; GÓI VIP — ON DELETE RESTRICT (3 BẢNG — GĐ 4)" style="rounded=1;arcSize=4;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=16;spacingTop=10;fillColor=#1e222a;strokeColor=#475569;strokeWidth=1.5;dashed=1;dashPattern=6 4;fontColor=#94a3b8;fontSize=12;fontStyle=1;fontFamily=Helvetica;shadow=0;" vertex="1" parent="1">
+        <mxCell id="c5_z5" value="NHÓM CHỨC NĂNG 5 · THANH TOÁN &amp; GÓI VIP (3 BẢNG — GĐ 4 · ON DELETE RESTRICT)" style="rounded=1;arcSize=4;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=16;spacingTop=10;fillColor=#1e222a;strokeColor=#475569;strokeWidth=1.5;dashed=1;dashPattern=6 4;fontColor=#94a3b8;fontSize=12;fontStyle=1;fontFamily=Helvetica;shadow=0;" vertex="1" parent="1">
           <mxGeometry x="2040" y="102" width="520" height="1578" as="geometry" />
         </mxCell>
         <mxCell id="c5e_1" value="1→N" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#22c55e;strokeWidth=1.8;endArrow=classic;endFill=1;fontColor=#f8fafc;fontSize=10;fontStyle=1;fontFamily=Helvetica;labelBackgroundColor=#181818;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="c5_users" target="c5_dev">

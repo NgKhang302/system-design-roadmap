@@ -5,8 +5,8 @@ window.getGDriveTabUrl = function (pageId) {
 };
 
 // ============================================================================
-// TRUNG TÂM HỌC & GIẢI THÍCH 1-ĐỐI-1 TRỌN BỘ 12 TAB BẢN CHÍNH (v21)
-// Văn phong tự nhiên, tách rõ từng chức năng đánh số — đồng bộ 100% với v3.0.drawio!
+// TRUNG TÂM HỌC & GIẢI THÍCH 1-ĐỐI-1 TRỌN BỘ 12 TAB BẢN CHÍNH (v22)
+// Tab 03 nâng cấp tư duy nắm ý theo 5 Nhóm Chức Năng (Kiến thức nền → 5 Nhóm Thực thể & Quan hệ)!
 // ============================================================================
 
 window.MASTER_12TABS_STAGES = [
@@ -405,43 +405,48 @@ window.MASTER_12TABS = [
         "term": "Ngôn ngữ **DBML** (`dbdiagram.io` — Cách kỹ sư vẽ & chia nhóm bảng nhanh)",
         "plain": "Thay vì vẽ tay từng hình chữ nhật dễ sai, kỹ sư viết file **DBML** (Database Markup Language) cực ngắn: khai báo `Table`, `Enum`, `Indexes`, và quan hệ `Ref: con.fk > cha.id [delete: cascade]` rồi thả vào `dbdiagram.io` để tự sinh sơ đồ ERD kéo thành 5 cụm + bấm 1 nút xuất ra file `001_schema.sql` chuẩn PostgreSQL!",
         "whyHere": "Chính là quy trình thực tế đã tạo ra file `001_schema.sql` và sơ đồ 5 cụm trên Tab 03–05!"
+      },
+      {
+        "term": "Tư duy giải thích ERD theo Chức năng (Khung nắm ý 3 bước — không học vẹt)",
+        "plain": "Khi giải thích sơ đồ 19 bảng, đừng đọc tên từng bảng rời rạc. Hãy gom theo **từng Chức năng thật** và nhớ đúng **3 ý neo**:\n• **Ý 1 — Chức năng:** Sinh viên đang làm việc gì trên App?\n• **Ý 2 — Thực thể (Bảng):** Việc đó cần tạo những bảng nào để lưu dữ liệu?\n• **Ý 3 — Quan hệ & Luật xóa:** Các bảng nối nhau `1-1`, `1-N` hay `N-N` (tại sao?), và khi xóa bảng cha thì bảng con dùng `CASCADE`, `SET NULL` hay `RESTRICT`?",
+        "whyHere": "Nắm chắc 7 nền tảng ở trên rồi ghép vào khung 3 ý này, bạn chỉ cần nhìn lướt 5 khung màu trên Tab 03 là tự bật lời giải thích mượt mà bằng chính suy nghĩ của mình!"
       }
     ],
     "elements": [
       {
-        "label": "Cụm 1 · Danh tính, Thiết bị & Môn học (4 bảng — MVP: Task 02, 03)",
-        "whatWritten": "`users` → `user_devices` (1-N) · `users` → `subjects` (1-N) → `subject_keywords` (1-N). Luật xóa: `CASCADE`.",
-        "explain": "Module `auth/` làm chủ `users` & `user_devices`; Module `subjects/` làm chủ `subjects` & `subject_keywords`. Lưu gốc tài khoản, điện thoại nhận Push FCM, danh sách môn theo kỳ và từ điển chuyên ngành mớm cho AI.",
-        "summary": "Gốc định danh toàn hệ thống: biết AI đang dùng app, họ dùng chiếc điện thoại nào nhận chuông và họ đang học những môn nào + từ khóa gì.",
-        "flow": "`users` (1) → `user_devices` (N) [nhận Push FCM] · `users` (1) → `subjects` (N) → `subject_keywords` (N) [mớm từ khóa cho Trạm 2 AI] ⇒ Đầu vào bắt buộc cho Cụm 2!"
+        "label": "Nhóm Chức Năng 1 · Đăng Nhập, Nhận Chuông & Quản Lý Môn Học (4 bảng — MVP · Task 02–03)",
+        "whatWritten": "🧱 **4 Thực thể (Bảng) sinh ra:** `users` (Sinh viên) · `user_devices` (Điện thoại) · `subjects` (Môn học) · `subject_keywords` (Từ khó chuyên ngành).\n🔗 **3 Mối quan hệ cần nhớ:**\n1. `users` **`1 — N`** `user_devices`: 1 sinh viên đăng nhập được trên nhiều điện thoại/máy tính bảng để nhận chuông `FCM`.\n2. `users` **`1 — N`** `subjects`: 1 sinh viên học nhiều môn theo kỳ (vừa phân loại bài, vừa làm chốt kiểm quyền chủ sở hữu chống `IDOR`).\n3. `subjects` **`1 — N`** `subject_keywords`: 1 môn có nhiều thuật ngữ tiếng Anh/chuyên ngành khó mớm trước cho Trạm 2 AI nghe chuẩn.",
+        "summary": "Chức năng định danh & chuẩn bị đầu kỳ: biết AI đang dùng App, bắn chuông về máy nào, học những môn gì và có những từ chuyên ngành nào.",
+        "flow": "`users` (Gốc) → đẻ ra `user_devices` (`1-N`, nhận chuông `FCM`) & `subjects` (`1-N`, danh sách môn) → `subjects` đẻ ra `subject_keywords` (`1-N`, từ điển môn) · Luật xóa: **`ON DELETE CASCADE`**.",
+        "explain": "**Điểm nắm ý để tự giải thích:**\n• **Tại sao tách `user_devices` riêng khỏi `users`?** Vì 1 sinh viên có thể dùng cả điện thoại lẫn máy tính bảng (`1-N`), nhét 1 cột `push_token` vào `users` sẽ bị đè mất máy cũ!\n• **Tại sao dùng `CASCADE`?** Khi xóa 1 môn học (hay xóa tài khoản chưa có giao dịch), toàn bộ từ khóa/thiết bị ăn theo tự dọn sạch không để lại dữ liệu mồ côi.\n• **Module làm chủ:** `auth/` giữ `users` + `user_devices`; `subjects/` giữ `subjects` + `subject_keywords`."
       },
       {
-        "label": "Cụm 2 · Ghi âm & 4 Đầu ra AI (6 bảng — TRÁI TIM MVP: Task 04–07)",
-        "whatWritten": "`recordings` ở trung tâm nối ra: `transcript_lines` (1-N), `ai_outputs` (1-1), `recording_questions` (1-N), `flagged_segments` (1-N) và từ `transcript_lines` nối ra `transcript_reports` (1-N). Luật xóa: `CASCADE`.",
-        "explain": "Module `recordings/` làm chủ. Tách riêng 4 bảng kết quả AI giúp App tải từng Tab cực nhẹ, chạm chữ tua loa chính xác từng câu (`transcript_lines`), tô vàng đoạn ồn (`flagged_segments`) và thu nhận báo lỗi từng dòng (`transcript_reports`).",
-        "summary": "Trái tim của toàn bộ MVP: lưu phiếu bài ghi âm ở giữa và tách sạch 4 bảng kết quả AI + 1 bảng báo lỗi để tải nhanh từng Tab & tua loa chuẩn mili-giây.",
-        "flow": "`subjects` (1) → `recordings` (N, giữ `status` & `audio_url`) → GPU Worker ghi 1 ACID Transaction vào 4 bảng (`transcript_lines`, `ai_outputs`, `recording_questions`, `flagged_segments`) → User báo lỗi từng câu ghi vào `transcript_reports`."
+        "label": "Nhóm Chức Năng 2 · Thu Âm Giảng Đường & AI Sinh 4 Tab Học Bài (6 bảng — TRÁI TIM MVP · Task 04–07)",
+        "whatWritten": "🧱 **6 Thực thể (Bảng) sinh ra:** `recordings` (Buổi ghi âm — trung tâm) + 4 bảng kết quả AI (`ai_outputs`, `transcript_lines`, `recording_questions`, `flagged_segments`) + 1 bảng phản hồi (`transcript_reports`).\n🔗 **6 Mối quan hệ cần nhớ:**\n1. `subjects` **`1 — N`** `recordings`: 1 môn có nhiều buổi ghi âm (Buổi 1, 2, 3...).\n2. `recordings` **`1 — 1`** `ai_outputs` (`UNIQUE`): 1 buổi chỉ có đúng 1 bộ 3 Tab (Tóm tắt, Chi tiết, `Mindmap`).\n3. `recordings` **`1 — N`** `transcript_lines`: 1 buổi tách thành hàng trăm câu kèm mốc mili-giây để chạm chữ tua loa.\n4. `recordings` **`1 — N`** `recording_questions`: 1 buổi sinh 5–10 câu hỏi ôn tập (Tab 4).\n5. `recordings` **`1 — N`** `flagged_segments`: 1 buổi có nhiều đoạn ồn/mờ được tô vàng nhắc nghe lại.\n6. `transcript_lines` **`1 — N`** `transcript_reports` (& nối `users`): 1 câu chữ có thể bị sinh viên bấm báo nghe sai.",
+        "summary": "Trái tim của bản MVP: quản lý phiếu buổi ghi âm ở trung tâm và tách gọn 4 bảng đầu ra AI + 1 bảng báo lỗi để App tải siêu nhẹ và tua loa chính xác từng giây.",
+        "flow": "`subjects` (`1`) → `recordings` (`N`, giữ trạng thái & link `MinIO`) → GPU Worker ghi 1 gói `ACID` vào 4 bảng kết quả AI (`1-1` & `1-N`) → SV bấm báo sai lưu `transcript_reports` · Luật xóa: **`ON DELETE CASCADE`**.",
+        "explain": "**Điểm nắm ý để tự giải thích:**\n• **Tại sao `recordings` nối `1-1` với `ai_outputs` mà không gộp chung 1 bảng?** Vì màn hình danh sách buổi học tải liên tục rất nhẹ, chỉ cần tên buổi & trạng thái; tách phần chữ tóm tắt + `Mindmap` nặng sang `ai_outputs` giúp App mở danh sách nhanh gấp nhiều lần!\n• **Tại sao tách riêng `transcript_lines` (`1-N`) thay vì lưu 1 cục chữ dài?** Để mỗi câu có đúng mốc `start_time_seconds` / `end_time_seconds`, chạm vào dòng nào loa tua ngay đúng câu đó.\n• **Tại sao dùng `CASCADE`?** Xóa 1 buổi ghi âm thì toàn bộ câu chữ, 4 Tab, đoạn tô vàng và báo lỗi của buổi đó sạch bong theo cùng 1 lượt."
       },
       {
-        "label": "Cụm 3 · Slide PDF Bài Giảng (2 bảng — GĐ 2)",
-        "whatWritten": "`slides` (1-N với `recordings`) → `slide_pages` (1-N với `slides`, và `matched_segment_id` → `transcript_lines` dùng **`SET NULL`**).",
-        "explain": "Khớp từng trang slide PDF với đúng câu giảng. Nhờ `SET NULL`, nếu sinh viên bấm chạy lại AI làm mới `transcript_lines`, file slide PDF đã upload không bị xóa oan!",
-        "summary": "Cụm mở rộng GĐ 2 lưu file Slide PDF của thầy cô và gắn từng trang PDF vào đúng câu giảng tương ứng.",
-        "flow": "`recordings` (1) → `slides` (N) → `slide_pages` (N, giữ `matched_segment_id` → `transcript_lines` bằng `SET NULL`) ⇒ Chạy lại AI làm mới câu giảng cũng không làm mất trang Slide!"
+        "label": "Nhóm Chức Năng 3 · Đính Kèm Slide PDF Khớp Từng Câu Giảng (2 bảng — GĐ 2)",
+        "whatWritten": "🧱 **2 Thực thể (Bảng) sinh ra:** `slides` (File Slide PDF của buổi học) · `slide_pages` (Từng trang slide đã khớp mốc giảng).\n🔗 **3 Mối quan hệ cần nhớ:**\n1. `recordings` **`1 — N`** `slides` (`CASCADE`): 1 buổi học thầy cô có thể phát 1 hoặc nhiều file PDF.\n2. `slides` **`1 — N`** `slide_pages` (`CASCADE`): 1 file PDF gồm nhiều trang (Trang 1, 2, 3...).\n3. `transcript_lines` **`1 — N`** `slide_pages` (**`SET NULL`** qua `matched_segment_id`): Gắn mỗi trang PDF khớp với đúng câu thầy đang giảng.",
+        "summary": "Chức năng mở rộng GĐ 2: cho sinh viên tải file Slide PDF thầy cô phát và tự động đồng bộ từng trang Slide theo đúng giọng giảng.",
+        "flow": "`recordings` (`1`) → `slides` (`N`, lưu link PDF trên `MinIO`) → `slide_pages` (`N`, trỏ `matched_segment_id` → `transcript_lines` bằng **`SET NULL`**).",
+        "explain": "**Điểm nắm ý để tự giải thích:**\n• **Tại sao đường nối sang `transcript_lines` lại dùng `SET NULL` thay vì `CASCADE`?** Hãy hình dung sinh viên bấm chạy lại AI làm mới toàn bộ câu chép lời (`transcript_lines` cũ bị xóa đi tạo lại). Nếu dùng `CASCADE`, các trang slide đã tải lên sẽ bay màu theo! Dùng **`SET NULL`** giữ nguyên trang slide, chỉ đặt mốc khớp về trống (`NULL`) để ghép lại!"
       },
       {
-        "label": "Cụm 4 · Thi Thử RAG & Lặp Lại Ngắt Quãng (4 bảng — GĐ 3)",
-        "whatWritten": "`exams` (thuộc `subjects`) → `exam_questions` (`source_recording_id` → `recordings` dùng **`SET NULL`**), `exam_results`, `question_responses`.",
-        "explain": "Tổng hợp nhiều buổi học trong cùng 1 môn thành đề thi thử cuối kỳ; theo dõi từng lần trả lời đúng/sai kèm mốc `next_review_at` để Cron 6AM nhắc ôn lại đúng câu hay quên.",
-        "summary": "Cụm mở rộng GĐ 3 gom kiến thức nhiều buổi học trong cùng 1 môn để sinh đề thi thử cuối kỳ và tự lên lịch nhắc ôn câu hay sai.",
-        "flow": "`subjects` (1) → `exams` (N) → `exam_questions` (N, trỏ `source_recording_id` bằng `SET NULL`) → SV thi sinh `exam_results` & `question_responses` (`next_review_at`) ⇒ Cron 6AM quét nhắc ôn!"
+        "label": "Nhóm Chức Năng 4 · Thi Thử Cuối Kỳ & Nhắc Ôn Câu Hay Sai (4 bảng — GĐ 3)",
+        "whatWritten": "🧱 **4 Thực thể (Bảng) sinh ra:** `exams` (Bộ đề thi thử cả môn) · `exam_questions` (Từng câu trong đề) · `exam_results` (Lịch sử điểm thi) · `question_responses` (Sổ nhật ký đúng/sai & lịch nhắc ôn).\n🔗 **4 Mối quan hệ cần nhớ:**\n1. `subjects` **`1 — N`** `exams` (`CASCADE`): 1 môn học tạo được nhiều đề thi thử tổng hợp cả kỳ.\n2. `exams` **`1 — N`** `exam_questions` (`CASCADE`) & `recordings` **`1 — N`** `exam_questions` (**`SET NULL`**): 1 đề có 50 câu, mỗi câu ghi chú lấy từ buổi học nào.\n3. `exams` & `users` **`1 — N`** `exam_results` (`CASCADE`): 1 sinh viên có thể làm đi làm lại nhiều lần, mỗi lần lưu điểm & chương yếu.\n4. `question_responses` nối **`N — 1`** tới `users`, `recording_questions`, `exam_questions`, `exam_results`: Gom mọi lượt trả lời đúng/sai để tính ngày nhắc ôn `next_review_at`.",
+        "summary": "Chức năng mở rộng GĐ 3: gom kiến thức cả học kỳ (qua `Qdrant` `RAG`) sinh đề thi thử 50 câu, chấm điểm chỉ ra chương yếu và 6h sáng nhắc ôn lại đúng câu hay quên.",
+        "flow": "`subjects` (`1`) → `exams` (`N`) → `exam_questions` (`N`, trỏ buổi gốc bằng **`SET NULL`**) → SV thi lưu `exam_results` + từng câu đúng/sai vào `question_responses` (`next_review_at`) → `Cron` 6AM nhắc ôn!",
+        "explain": "**Điểm nắm ý để tự giải thích:**\n• **Tại sao `exam_questions.source_recording_id` dùng `SET NULL`?** Để nếu sinh viên lỡ xóa 1 buổi ghi âm cũ cho nhẹ máy, bộ đề thi thử 50 câu đã tạo vẫn còn nguyên vẹn câu hỏi, không bị hổng đề!\n• **Tại sao cần bảng `question_responses` riêng?** Vì câu hỏi có thể đến từ 2 nguồn (ôn 1 buổi `recording_questions` HOẶC thi thử cả môn `exam_questions`) — gom chung vào 1 sổ nhật ký giúp thuật toán `Spaced Repetition` chỉ cần quét đúng 1 bảng vào 6h sáng."
       },
       {
-        "label": "Cụm 5 · Thanh Toán & Gói VIP (3 bảng — GĐ 4 · `ON DELETE RESTRICT`)",
-        "whatWritten": "`orders` (chứng từ tiền bạc) → `subscriptions` (1-1 qua `order_id UQ`) → `subscription_members` (N-N với `users`). Luật xóa với `users` & `orders`: **`RESTRICT`**.",
-        "explain": "Khóa chặt kế toán: cấm xóa vĩnh viễn user hoặc hóa đơn khi đã có giao dịch thật; tách riêng hóa đơn, gói quyền và thành viên gói nhóm 4 người.",
-        "summary": "Cụm mở rộng GĐ 4 quản lý trọn vòng tiền bạc & quyền VIP — khóa cứng bằng `ON DELETE RESTRICT` để kế toán không bao giờ mất hóa đơn.",
-        "flow": "`users` tạo `orders` (hóa đơn tiền thật) → Webhook xác nhận sinh `subscriptions` (1-1 qua `order_id UQ`) → Gói nhóm 399k thêm tối đa 4 bạn vào `subscription_members` (N-N) ⇒ Xóa user chỉ được Xóa mềm `deactivated_at`!"
+        "label": "Nhóm Chức Năng 5 · Mua Gói VIP Cá Nhân (149k) & Gói Nhóm 4 Bạn (399k) (3 bảng — GĐ 4 · RESTRICT)",
+        "whatWritten": "🧱 **3 Thực thể (Bảng) sinh ra:** `orders` (Hóa đơn tiền thật) · `subscriptions` (Quyền VIP đang còn hạn) · `subscription_members` (Danh sách thành viên dùng chung Gói Nhóm).\n🔗 **3 Mối quan hệ cần nhớ:**\n1. `users` **`1 — N`** `orders` (**`RESTRICT`**): 1 sinh viên có thể mua nhiều hóa đơn qua các học kỳ.\n2. `orders` **`1 — 1`** `subscriptions` (**`RESTRICT`** · `order_id UNIQUE`): 1 hóa đơn trả tiền xong sinh đúng 1 gói VIP.\n3. `subscriptions` **`N — N`** `users` → **Tách bảng trung gian** `subscription_members` (Khóa chính kép `subscription_id + user_id`): 1 Gói Nhóm 399k có tối đa 4 bạn dùng chung, và 1 bạn có thể tham gia gói ở nhiều kỳ khác nhau.",
+        "summary": "Chức năng mở rộng GĐ 4: quản lý trọn vòng tiền bạc (`MoMo`/`VNPay`) và phân quyền VIP cá nhân / nhóm 4 người với luật bảo vệ sổ kế toán nghiêm ngặt nhất.",
+        "flow": "`users` tạo `orders` (hóa đơn `RESTRICT`) → `Webhook` `HMAC` chốt tiền sinh `subscriptions` (`1-1`, `order_id UNIQUE`) → Gói nhóm thêm tối đa 4 bạn vào `subscription_members` (`N-N`).",
+        "explain": "**Điểm nắm ý để tự giải thích (hay bị hỏi vặn nhất!):**\n• **Tại sao tách riêng `orders` và `subscriptions` (`1-1`)?** `orders` là tờ hóa đơn kế toán (số tiền, mã giao dịch `MoMo`), còn `subscriptions` là thẻ quyền VIP (ngày bắt đầu, ngày hết hạn, trạng thái còn hiệu lực). Khóa `order_id UNIQUE` chặn luôn lỗi `Webhook` bắn đúp sinh ra 2 gói VIP!\n• **Tại sao có bảng `subscription_members`?** Vì Gói Nhóm 399k là quan hệ nhiều-nhiều (`N-N`: 1 gói có 4 sinh viên, 1 sinh viên có thể tham gia nhiều gói qua các kỳ) — trong `SQL` bắt buộc tách bảng trung gian để lưu.\n• **Tại sao Cụm 5 dùng `ON DELETE RESTRICT`?** Dính đến tiền thật tuyệt đối CẤM xóa cứng user hay hóa đơn! Nếu khách muốn đóng tài khoản, chỉ **Xóa mềm** (`deactivated_at`) để còn chứng từ đối soát."
       }
     ],
     "tradeoffs": [
@@ -481,15 +486,15 @@ window.MASTER_12TABS = [
       }
     ],
     "masteryChecks": [
-      "Giải thích trôi chảy Thực thể/Bảng/Dòng/Cột/`NULL`, Khóa chính `PK`, Khóa ngoại `FK`, và 3 quan hệ `1-1` / `1-N` / `N-N` (vì sao `subscription_members` phải tách bảng trung gian).",
-      "Lấy được ví dụ thật ngay trong App Ghi Âm cho chuẩn hóa `1NF` (`subject_keywords`), `3NF` (`recordings` không lặp `user_id`).",
-      "Kể đủ tên 5 Cụm (19 bảng) trên Tab 03, phân biệt rõ 10 bảng MVP (Cụm 1–2) vs 9 bảng Mở rộng (Cụm 3–5).",
-      "Giải thích chính xác khi nào dùng `CASCADE` vs `SET NULL` vs `RESTRICT` + kết hợp Xóa mềm `deactivated_at`.",
-      "Đọc hiểu & viết lại được 1 đoạn DBML cơ bản (`Table`, `Enum`, `[pk/unique/not null]`, `Indexes`, `Ref: > [delete: cascade]`)."
+      "Nắm vững 8 kiến thức nền (PK/FK, 1-1/1-N/N-N, 1NF–3NF, CASCADE/SET NULL/RESTRICT, Xóa mềm, DBML & khung tư duy 3 bước).",
+      "Nhìn Tab 03 có thể tự giải thích trôi chảy cả **5 Nhóm Chức Năng** theo đúng mạch: Chức năng gì → Đẻ ra bảng nào → Nối nhau ra sao (không cần đọc thuộc lòng).",
+      "Giải thích rõ được **tại sao tách `ai_outputs` (`1-1`) khỏi `recordings`** và **tại sao tách `subscription_members` (`N-N`)** cho Gói Nhóm 399k.",
+      "Giải thích chính xác lý do chọn **3 luật xóa khác nhau**: `CASCADE` (Cụm 1–2), `SET NULL` (`slide_pages` & `exam_questions`), và `RESTRICT` + Xóa mềm (Cụm 5 tiền bạc).",
+      "Đọc và viết lại được 1 đoạn **DBML** ngắn gọn mô tả bảng + khóa ngoại + `TableGroup` để dán lên `dbdiagram.io`."
     ],
     "tldrFlow": {
-      "chain": "Cụm 1 (Tài khoản & Môn · 4 bảng MVP) → Cụm 2 (Ghi âm & 4 Tab AI · 6 bảng TRÁI TIM MVP) → Tỏa ra 3 Cụm mở rộng: Cụm 3 (Slide · SET NULL) · Cụm 4 (Thi thử · 4 bảng) · Cụm 5 (Tiền bạc VIP · RESTRICT)",
-      "takeaway": "Tóm lại Tab 03 giúp bạn nắm quy hoạch toàn cảnh 19 bảng chia 5 cụm sở hữu theo module và chốt 3 luật xóa dữ liệu (`CASCADE` học tập · `SET NULL` liên kết phụ · `RESTRICT` tiền bạc) trước khi soi từng cột!"
+      "chain": "Bước 1: Học chắc 8 kiến thức nền (Bảng/PK/FK → 1-1/1-N/N-N → 3NF → CASCADE/SET NULL/RESTRICT) → Bước 2: Tư duy 19 bảng theo đúng 5 Nhóm Chức Năng (① Tài khoản & Môn · ② Thu âm & 4 Tab AI · ③ Slide PDF · ④ Thi thử & Nhắc ôn · ⑤ Tiền & Gói VIP)",
+      "takeaway": "Cách nắm ý để TỰ GIẢI THÍCH được mọi cụm ERD bằng lời của mình (không học vẹt): Với mỗi Nhóm chức năng, chỉ cần nhớ đúng 3 gạch đầu dòng — ① Chức năng này làm gì? → ② Đẻ ra những Thực thể (bảng) nào? → ③ Nối nhau kiểu 1-1 / 1-N / N-N & Luật xóa là gì + Tại sao?"
     }
   },
   {
