@@ -5,8 +5,8 @@ window.getGDriveTabUrl = function (pageId) {
 };
 
 // ============================================================================
-// TRUNG TÂM HỌC & GIẢI THÍCH 1-ĐỐI-1 TRỌN BỘ 12 TAB BẢN CHÍNH (v22)
-// Tab 03 nâng cấp tư duy nắm ý theo 5 Nhóm Chức Năng (Kiến thức nền → 5 Nhóm Thực thể & Quan hệ)!
+// TRUNG TÂM HỌC & GIẢI THÍCH 1-ĐỐI-1 TRỌN BỘ 12 TAB BẢN CHÍNH (v23)
+// Đồng bộ 100% 6 Cụm Nghiệp Vụ (19 Bảng · 8 ENUM) theo bản gốc dbdiagram.io!
 // ============================================================================
 
 window.MASTER_12TABS_STAGES = [
@@ -23,8 +23,8 @@ window.MASTER_12TABS_STAGES = [
   {
     "id": "st2",
     "code": "CHẶNG 2",
-    "title": "Dữ Liệu & Database (5 Cụm · 19 Bảng)",
-    "desc": "Hiểu tại sao chia 5 cụm, giải thích được từng bảng, từng kiểu dữ liệu & luật xóa.",
+    "title": "Dữ Liệu & Database (6 Cụm · 19 Bảng · 8 ENUM)",
+    "desc": "Hiểu tại sao chia đúng 6 cụm nghiệp vụ (khớp dbdiagram.io), giải thích từng bảng, quan hệ 1-1/1-N/N-N & luật xóa.",
     "tabs": [
       "p02_db_5c",
       "p02a_db_mvp",
@@ -289,7 +289,7 @@ window.MASTER_12TABS = [
       },
       {
         "label": "Khối 7 · MinIO (:9000) · Khối 8 · PostgreSQL 16 (:5432) · Khối 9 · Dịch vụ ngoài",
-        "whatWritten": "**Khối 7 · Kho Chứa File MinIO [Task 01, 04, 07]:**\n1. Lưu kín: Toàn bộ file `.m4a` cất trong `bucket` riêng `'ghiam-audio'`, người ngoài không tự mở link được.\n2. Tua loa tức thì: Backend ký link tạm sống 60p (`Presigned URL`) cho App tua thẳng tới đúng giây (`HTTP Range`).\n🔧 **Công cụ:** `MinIO` (chuẩn `S3`) · Cổng kín `:9000` · `minio_data`.\n\n**Khối 8 · Kho Bảng PostgreSQL 16 [Task 01–07]:**\n1. Lưu đủ 5 nhóm dữ liệu chữ & số (**19 Bảng** & `8 ENUM`) · 2. Ghi trọn gói an toàn `ACID Transaction`.\n🔧 **Công cụ:** `PostgreSQL` 16 · Cổng kín `:5432` · `asyncpg` · `Alembic` · `pg_data`.\n\n**Khối 9 · Dịch Vụ Đối Tác Bên Ngoài:**\n🔧 **Công cụ:** `Firebase FCM` (MVP · Chuông báo) · `Qdrant` `:6333` (GĐ 3 · Thi thử `Vector DB`) · `MoMo`/`VNPay` `HMAC` (GĐ 4) · `HTTPS` `TLS 1.3`.",
+        "whatWritten": "**Khối 7 · Kho Chứa File MinIO [Task 01, 04, 07]:**\n1. Lưu kín: Toàn bộ file `.m4a` cất trong `bucket` riêng `'ghiam-audio'`, người ngoài không tự mở link được.\n2. Tua loa tức thì: Backend ký link tạm sống 60p (`Presigned URL`) cho App tua thẳng tới đúng giây (`HTTP Range`).\n🔧 **Công cụ:** `MinIO` (chuẩn `S3`) · Cổng kín `:9000` · `minio_data`.\n\n**Khối 8 · Kho Bảng PostgreSQL 16 [Task 01–07]:**\n1. Lưu đủ 6 cụm dữ liệu chữ & số (**19 Bảng** & `8 ENUM`) · 2. Ghi trọn gói an toàn `ACID Transaction`.\n🔧 **Công cụ:** `PostgreSQL` 16 · Cổng kín `:5432` · `asyncpg` · `Alembic` · `pg_data`.\n\n**Khối 9 · Dịch Vụ Đối Tác Bên Ngoài:**\n🔧 **Công cụ:** `Firebase FCM` (MVP · Chuông báo) · `Qdrant` `:6333` (GĐ 3 · Thi thử `Vector DB`) · `MoMo`/`VNPay` `HMAC` (GĐ 4) · `HTTPS` `TLS 1.3`.",
         "explain": "Vùng lưu trữ kín trong mạng nội bộ Docker. Chỉ có FCM là MVP dùng ngay để báo chuông khi AI xong.",
         "summary": "Mỗi loại dữ liệu đặt đúng kho chuyên dụng: chữ số quan hệ chặt vào `PostgreSQL`, file âm thanh nặng vào `MinIO`, và tận dụng dịch vụ sẵn có (`FCM`, `Qdrant`, `MoMo`) thay vì tự làm lại từ đầu.",
         "flow": "Dữ liệu bảng/ACID → Khối 8 (Postgres) · File `.m4a`/PDF nặng → Khối 7 (MinIO phát tua loa qua HTTP Range) · Thông báo/Thi thử/Tiền bạc → Khối 9 (MVP chỉ bật FCM!)."
@@ -348,14 +348,14 @@ window.MASTER_12TABS = [
     "pageId": "p02_db_5c",
     "chain": {
       "fromTab": "Nhận Khối 8 (PostgreSQL) & ranh giới 4–5 module từ **Tab 02 (Architecture)**.",
-      "whyNeed": "Trước khi sa lầy vào hàng trăm tên cột, phải nắm chắc nền tảng thiết kế CSDL quan hệ (Thực thể, PK/FK, 1-1/1-N/N-N, Chuẩn hóa 1NF–3NF, DBML, Luật xóa CASCADE/RESTRICT) và nhìn toàn cảnh 19 bảng chia 5 cụm sở hữu.",
+      "whyNeed": "Trước khi sa lầy vào hàng trăm tên cột, phải nắm chắc nền tảng thiết kế CSDL quan hệ (Thực thể, PK/FK, 1-1/1-N/N-N, Chuẩn hóa 1NF–3NF, DBML, Luật xóa CASCADE/RESTRICT) và nhìn toàn cảnh 19 bảng chia 6 cụm sở hữu.",
       "feedsTo": "Làm bản đồ mẹ để phóng to chi tiết từng cột & Index ở **Tab 04 (10 bảng MVP)** và **Tab 05 (9 bảng Mở rộng & 8 ENUM)**."
     },
     "stageId": "st2",
     "tabCode": "Tab 03",
-    "title": "DB Toàn Cảnh — Tư Duy Thiết Kế CSDL, 5 Cụm (19 Bảng) & Cú Pháp DBML",
-    "oneLineGoal": "Tự thiết kế & giải thích được TẠI SAO dự án có đúng 19 bảng chia 5 cụm, các chuẩn 1NF–3NF, luật xóa CASCADE/SET NULL/RESTRICT, và đọc/viết được cú pháp DBML vẽ ERD.",
-    "diagramType": "Conceptual ERD / Clustered Domain Map (Bản đồ phân vùng 5 Cụm sở hữu dữ liệu)",
+    "title": "DB Toàn Cảnh — Tư Duy Thiết Kế CSDL, 6 Cụm Nghiệp Vụ (19 Bảng) & Code DBML Chuẩn",
+    "oneLineGoal": "Tự thiết kế & giải thích được TẠI SAO dự án có đúng 19 bảng chia 6 cụm, các chuẩn 1NF–3NF, luật xóa CASCADE/SET NULL/RESTRICT, và đọc/viết được cú pháp DBML vẽ ERD.",
+    "diagramType": "Conceptual ERD / Clustered Domain Map (Bản đồ phân vùng 6 Cụm sở hữu dữ liệu)",
     "howToRead": "Đọc từ **Cụm 1 (Tài khoản & Môn học)** → sang **Cụm 2 (Bài ghi âm & AI — TRÁI TIM Ở GIỮA)** → tỏa ra 3 cụm mở rộng: **Cụm 3 (Slide PDF)**, **Cụm 4 (Thi thử & Ôn tập)**, **Cụm 5 (Tiền bạc VIP)**. Để ý nhãn **MVP (10 bảng)** vs **GĐ 2–4 (9 bảng)** và ký hiệu đường nối chân chim (`1` vs `N`)!",
     "sqlTables": [
       "users",
@@ -369,7 +369,7 @@ window.MASTER_12TABS = [
       "flagged_segments",
       "transcript_reports"
     ],
-    "dbmlSample": "// Cú pháp DBML chuẩn chạy trực tiếp trên dbdiagram.io (trích từ App Ghi Âm AI)\nEnum recording_status {\n  uploading\n  queued\n  processing\n  done\n  failed\n}\n\nTable users {\n  id uuid [pk, default: `gen_random_uuid()`]\n  email varchar [unique, not null]\n  password_hash varchar [not null]\n  full_name varchar [not null]\n  deactivated_at timestamptz // NULL = đang hoạt động · Có ngày = đã xóa mềm\n}\n\nTable subjects {\n  id uuid [pk, default: `gen_random_uuid()`]\n  user_id uuid [not null]\n  name varchar [not null]\n  Indexes { (user_id) } // Postgres KHÔNG tự tạo index cho FK!\n}\n\nTable recordings {\n  id uuid [pk, default: `gen_random_uuid()`]\n  subject_id uuid [not null]\n  recording_number int\n  status recording_status [not null, default: 'uploading']\n  updated_at timestamptz [not null, default: `now()`]\n  Indexes {\n    (subject_id, recording_number) [unique] // Cấm trùng số buổi trong cùng 1 môn\n    (status, updated_at)                    // Tăng tốc Cron 5p quét bài kẹt >15p\n  }\n}\n\n// Ký hiệu quan hệ: > nghĩa là Nhiều-1 (N bên trái, 1 bên phải) · - là 1-1\nRef: subjects.user_id > users.id [delete: cascade]\nRef: recordings.subject_id > subjects.id [delete: cascade]",
+    "dbmlSample": "// ============================================================================\n// DỰ ÁN: APP GHI ÂM BÀI GIẢNG AI — DATABASE SCHEMA (CHUẨN 3NF - 19 BẢNG)\n// Cấu trúc: 8 Kiểu Enum cố định & 6 Cụm Nghiệp Vụ (Chuẩn 0 Warning dbdiagram.io)\n// ============================================================================\n\n// PHẦN 0: 8 KIỂU ENUM CỐ ĐỊNH\nenum recording_status { uploading queued processing done failed }\nenum question_type { mcq essay }\nenum plan_type { month semester year group }\nenum subscription_status { active canceled }\nenum order_status { pending paid failed }\nenum payment_gateway { momo vnpay }\nenum question_source { recording_question exam_question }\nenum content_type { giang_bai hop_nhom hoi_dap hon_hop }\n\n// CỤM 1: ĐỊNH DANH KHÁCH HÀNG & THIẾT BỊ (2 BẢNG — MVP · auth/)\nTable users {\n  id uuid [pk, default: `gen_random_uuid()`]\n  email varchar [unique, not null]\n  password_hash varchar [not null]\n  full_name varchar [not null]\n  created_at timestamptz [default: `now()`]\n  deactivated_at timestamptz\n}\nTable user_devices {\n  id uuid [pk, default: `gen_random_uuid()`]\n  user_id uuid [not null]\n  push_token varchar [unique, not null]\n  platform varchar [not null]\n  created_at timestamptz [default: `now()`]\n  indexes { user_id }\n}\nRef: user_devices.user_id > users.id [delete: cascade]\n\n// CỤM 2: MÔN HỌC & TỪ ĐIỂN CHUYÊN NGÀNH AI (2 BẢNG — MVP · subjects/)\nTable subjects {\n  id uuid [pk, default: `gen_random_uuid()`]\n  user_id uuid [not null]\n  name varchar [not null]\n  semester varchar\n  created_at timestamptz [default: `now()`]\n  indexes { user_id }\n}\nRef: subjects.user_id > users.id [delete: cascade]\n\nTable subject_keywords {\n  id uuid [pk, default: `gen_random_uuid()`]\n  subject_id uuid [not null]\n  term varchar [not null]\n  frequency int [not null, default: 1]\n  indexes { (subject_id, term) [unique] }\n}\nRef: subject_keywords.subject_id > subjects.id [delete: cascade]\n\n// CỤM 3: BÀI GIẢNG AI CORE — TRỌNG TÂM SINH NỘI DUNG (6 BẢNG — TRÁI TIM MVP · recordings/)\n// (Lưu ý: file 001_schema.sql khi lên MVP bổ sung thêm 4 cột vận hành vào recordings:\n//  title, client_uuid [UQ], error_message, updated_at + INDEX (status, updated_at))\nTable recordings {\n  id uuid [pk, default: `gen_random_uuid()`]\n  subject_id uuid [not null]\n  recording_number int\n  recorded_at timestamptz\n  audio_url varchar\n  duration_seconds int\n  status recording_status [not null, default: 'uploading']\n  share_token varchar [unique]\n  created_at timestamptz [default: `now()`]\n  indexes { (subject_id, recording_number) [unique] }\n}\nRef: recordings.subject_id > subjects.id [delete: cascade]\n\nTable transcript_lines {\n  id uuid [pk, default: `gen_random_uuid()`]\n  recording_id uuid [not null]\n  order_index int [not null]\n  start_time_seconds decimal(10,3) [not null]\n  end_time_seconds decimal(10,3) [not null]\n  text text [not null]\n  indexes { (recording_id, order_index) [unique] }\n}\nRef: transcript_lines.recording_id > recordings.id [delete: cascade]\n\nTable ai_outputs {\n  id uuid [pk, default: `gen_random_uuid()`]\n  recording_id uuid [unique, not null]\n  content_type content_type\n  summary_text text\n  detail_text text\n  mindmap_json jsonb\n  created_at timestamptz [default: `now()`]\n}\nRef: recordings.id - ai_outputs.recording_id [delete: cascade]\n\nTable recording_questions {\n  id uuid [pk, default: `gen_random_uuid()`]\n  recording_id uuid [not null]\n  question_text text [not null]\n  question_type question_type [not null]\n  options_json jsonb\n  correct_answer text\n  created_at timestamptz [default: `now()`]\n  indexes { recording_id }\n}\nRef: recording_questions.recording_id > recordings.id [delete: cascade]\n\nTable flagged_segments {\n  id uuid [pk, default: `gen_random_uuid()`]\n  recording_id uuid [not null]\n  start_time_seconds decimal(10,3) [not null]\n  end_time_seconds decimal(10,3) [not null]\n  reason text\n  is_resolved boolean [not null, default: false]\n  created_at timestamptz [default: `now()`]\n  indexes { recording_id }\n}\nRef: flagged_segments.recording_id > recordings.id [delete: cascade]\n\nTable transcript_reports {\n  id uuid [pk, default: `gen_random_uuid()`]\n  transcript_line_id uuid [not null]\n  reported_by_user_id uuid [not null]\n  note text\n  created_at timestamptz [default: `now()`]\n  indexes { transcript_line_id\n            reported_by_user_id }\n}\nRef: transcript_reports.transcript_line_id > transcript_lines.id [delete: cascade]\nRef: transcript_reports.reported_by_user_id > users.id [delete: cascade]\n\n// CỤM 4: TÀI LIỆU SLIDE BÀI GIẢNG (2 BẢNG — GĐ 2)\nTable slides {\n  id uuid [pk, default: `gen_random_uuid()`]\n  recording_id uuid [not null]\n  file_url varchar [not null]\n  uploaded_at timestamptz [default: `now()`]\n  indexes { recording_id }\n}\nRef: slides.recording_id > recordings.id [delete: cascade]\n\nTable slide_pages {\n  id uuid [pk, default: `gen_random_uuid()`]\n  slide_id uuid [not null]\n  page_number int [not null]\n  matched_segment_id uuid\n  indexes { (slide_id, page_number) [unique]\n            matched_segment_id }\n}\nRef: slide_pages.slide_id > slides.id [delete: cascade]\nRef: slide_pages.matched_segment_id >? transcript_lines.id [delete: set null]\n\n// CỤM 5: KẾ TOÁN VIP & DÒNG TIỀN (3 BẢNG — GĐ 4 · ON DELETE RESTRICT)\nTable orders {\n  id uuid [pk, default: `gen_random_uuid()`]\n  user_id uuid [not null]\n  plan_type plan_type [not null]\n  amount decimal(12,0) [not null]\n  gateway payment_gateway [not null]\n  transaction_id varchar [unique]\n  status order_status [not null, default: 'pending']\n  created_at timestamptz [default: `now()`]\n  indexes { user_id }\n}\nRef: orders.user_id > users.id [delete: restrict]\n\nTable subscriptions {\n  id uuid [pk, default: `gen_random_uuid()`]\n  owner_user_id uuid [not null]\n  order_id uuid [unique, not null]\n  plan_type plan_type [not null]\n  start_date date\n  end_date date\n  status subscription_status [not null, default: 'active']\n  created_at timestamptz [default: `now()`]\n  indexes { owner_user_id }\n}\nRef: subscriptions.owner_user_id > users.id [delete: restrict]\nRef: orders.id - subscriptions.order_id [delete: restrict]\n\nTable subscription_members {\n  subscription_id uuid [not null]\n  user_id uuid [not null]\n  joined_at timestamptz [default: `now()`]\n  indexes { (subscription_id, user_id) [pk]\n            user_id }\n}\nRef: subscription_members.subscription_id > subscriptions.id [delete: cascade]\nRef: subscription_members.user_id > users.id [delete: cascade]\n\n// CỤM 6: PHÒNG THI THỬ RAG & NHẮC ÔN NGẮT QUÃNG (4 BẢNG — GĐ 3)\nTable exams {\n  id uuid [pk, default: `gen_random_uuid()`]\n  subject_id uuid [not null]\n  created_at timestamptz [default: `now()`]\n  indexes { subject_id }\n}\nRef: exams.subject_id > subjects.id [delete: cascade]\n\nTable exam_questions {\n  id uuid [pk, default: `gen_random_uuid()`]\n  exam_id uuid [not null]\n  source_recording_id uuid\n  question_text text [not null]\n  question_type question_type [not null]\n  options_json jsonb\n  correct_answer text\n  indexes { exam_id\n            source_recording_id }\n}\nRef: exam_questions.exam_id > exams.id [delete: cascade]\nRef: exam_questions.source_recording_id >? recordings.id [delete: set null]\n\nTable exam_results {\n  id uuid [pk, default: `gen_random_uuid()`]\n  exam_id uuid [not null]\n  user_id uuid [not null]\n  score decimal(5,2)\n  weak_chapters_json jsonb\n  taken_at timestamptz [default: `now()`]\n  indexes { (user_id, exam_id)\n            exam_id }\n}\nRef: exam_results.exam_id > exams.id [delete: cascade]\nRef: exam_results.user_id > users.id [delete: cascade]\n\nTable question_responses {\n  id uuid [pk, default: `gen_random_uuid()`]\n  user_id uuid [not null]\n  source_type question_source [not null]\n  recording_question_id uuid\n  exam_question_id uuid\n  exam_result_id uuid\n  is_correct boolean\n  answered_at timestamptz [default: `now()`]\n  next_review_at timestamptz\n  indexes { (user_id, next_review_at)\n            next_review_at\n            recording_question_id\n            exam_question_id\n            exam_result_id }\n}\nRef: question_responses.user_id > users.id [delete: cascade]\nRef: question_responses.recording_question_id >? recording_questions.id [delete: cascade]\nRef: question_responses.exam_question_id >? exam_questions.id [delete: cascade]\nRef: question_responses.exam_result_id >? exam_results.id [delete: cascade]",
     "foundations": [
       {
         "term": "Thực thể (Entity) · Bảng (Table) · Dòng (Row) · Cột (Column) · Giá trị `NULL`",
@@ -403,8 +403,8 @@ window.MASTER_12TABS = [
       },
       {
         "term": "Ngôn ngữ **DBML** (`dbdiagram.io` — Cách kỹ sư vẽ & chia nhóm bảng nhanh)",
-        "plain": "Thay vì vẽ tay từng hình chữ nhật dễ sai, kỹ sư viết file **DBML** (Database Markup Language) cực ngắn: khai báo `Table`, `Enum`, `Indexes`, và quan hệ `Ref: con.fk > cha.id [delete: cascade]` rồi thả vào `dbdiagram.io` để tự sinh sơ đồ ERD kéo thành 5 cụm + bấm 1 nút xuất ra file `001_schema.sql` chuẩn PostgreSQL!",
-        "whyHere": "Chính là quy trình thực tế đã tạo ra file `001_schema.sql` và sơ đồ 5 cụm trên Tab 03–05!"
+        "plain": "Thay vì vẽ tay từng hình chữ nhật dễ sai, kỹ sư viết file **DBML** (Database Markup Language) cực ngắn: khai báo `Table`, `Enum`, `Indexes`, và quan hệ `Ref: con.fk > cha.id [delete: cascade]` rồi thả vào `dbdiagram.io` để tự sinh sơ đồ ERD kéo thành 6 cụm + bấm 1 nút xuất ra file `001_schema.sql` chuẩn PostgreSQL!",
+        "whyHere": "Chính là quy trình thực tế đã tạo ra file `001_schema.sql` và sơ đồ 6 cụm trên Tab 03–05!"
       },
       {
         "term": "Tư duy giải thích ERD theo Chức năng (Khung nắm ý 3 bước — không học vẹt)",
@@ -414,46 +414,53 @@ window.MASTER_12TABS = [
     ],
     "elements": [
       {
-        "label": "Nhóm Chức Năng 1 · Đăng Nhập, Nhận Chuông & Quản Lý Môn Học (4 bảng — MVP · Task 02–03)",
-        "whatWritten": "🧱 **4 Thực thể (Bảng) sinh ra:** `users` (Sinh viên) · `user_devices` (Điện thoại) · `subjects` (Môn học) · `subject_keywords` (Từ khó chuyên ngành).\n🔗 **3 Mối quan hệ cần nhớ:**\n1. `users` **`1 — N`** `user_devices`: 1 sinh viên đăng nhập được trên nhiều điện thoại/máy tính bảng để nhận chuông `FCM`.\n2. `users` **`1 — N`** `subjects`: 1 sinh viên học nhiều môn theo kỳ (vừa phân loại bài, vừa làm chốt kiểm quyền chủ sở hữu chống `IDOR`).\n3. `subjects` **`1 — N`** `subject_keywords`: 1 môn có nhiều thuật ngữ tiếng Anh/chuyên ngành khó mớm trước cho Trạm 2 AI nghe chuẩn.",
-        "summary": "Chức năng định danh & chuẩn bị đầu kỳ: biết AI đang dùng App, bắn chuông về máy nào, học những môn gì và có những từ chuyên ngành nào.",
-        "flow": "`users` (Gốc) → đẻ ra `user_devices` (`1-N`, nhận chuông `FCM`) & `subjects` (`1-N`, danh sách môn) → `subjects` đẻ ra `subject_keywords` (`1-N`, từ điển môn) · Luật xóa: **`ON DELETE CASCADE`**.",
-        "explain": "**Điểm nắm ý để tự giải thích:**\n• **Tại sao tách `user_devices` riêng khỏi `users`?** Vì 1 sinh viên có thể dùng cả điện thoại lẫn máy tính bảng (`1-N`), nhét 1 cột `push_token` vào `users` sẽ bị đè mất máy cũ!\n• **Tại sao dùng `CASCADE`?** Khi xóa 1 môn học (hay xóa tài khoản chưa có giao dịch), toàn bộ từ khóa/thiết bị ăn theo tự dọn sạch không để lại dữ liệu mồ côi.\n• **Module làm chủ:** `auth/` giữ `users` + `user_devices`; `subjects/` giữ `subjects` + `subject_keywords`."
+        "label": "Cụm 1 · Định Danh Khách Hàng & Thiết Bị (2 bảng — MVP · Module `auth/` · Task 02)",
+        "whatWritten": "🧱 **2 Thực thể (Bảng) sinh ra:** `users` (Hồ sơ sinh viên, Xóa mềm qua `deactivated_at`) · `user_devices` (Thiết bị nhận chuông `FCM`).\n🔗 **Mối quan hệ cần nhớ:**\n• `users` **`1 — N`** `user_devices` (`ON DELETE CASCADE`): 1 sinh viên có thể đăng nhập trên nhiều thiết bị (điện thoại Android, iPad...) để nhận chuông thông báo `FCM`.",
+        "summary": "Chức năng tài khoản & nhận thông báo: quản lý danh tính sinh viên và biết AI làm xong thì bắn chuông về những chiếc điện thoại nào.",
+        "flow": "`users` (bảng gốc toàn hệ thống, nằm trên cùng bản vẽ) → `user_devices` (`1-N`, `UNIQUE push_token` chống trùng) · Luật xóa: **`ON DELETE CASCADE`**.",
+        "explain": "**Điểm nắm ý để tự giải thích:**\n• **Tại sao tách riêng `user_devices` khỏi `users`?** Vì 1 sinh viên có thể dùng nhiều máy cùng lúc (`1-N`); nếu nhét 1 cột `push_token` vào `users`, mở máy mới sẽ đè mất máy cũ!\n• **Tại sao tách Cụm 1 riêng với Cụm 2?** Khớp 1-1 với kiến trúc `Modular Monolith`: ngăn `auth/` chỉ quản lý người dùng & thiết bị, không đụng sang môn học."
       },
       {
-        "label": "Nhóm Chức Năng 2 · Thu Âm Giảng Đường & AI Sinh 4 Tab Học Bài (6 bảng — TRÁI TIM MVP · Task 04–07)",
-        "whatWritten": "🧱 **6 Thực thể (Bảng) sinh ra:** `recordings` (Buổi ghi âm — trung tâm) + 4 bảng kết quả AI (`ai_outputs`, `transcript_lines`, `recording_questions`, `flagged_segments`) + 1 bảng phản hồi (`transcript_reports`).\n🔗 **6 Mối quan hệ cần nhớ:**\n1. `subjects` **`1 — N`** `recordings`: 1 môn có nhiều buổi ghi âm (Buổi 1, 2, 3...).\n2. `recordings` **`1 — 1`** `ai_outputs` (`UNIQUE`): 1 buổi chỉ có đúng 1 bộ 3 Tab (Tóm tắt, Chi tiết, `Mindmap`).\n3. `recordings` **`1 — N`** `transcript_lines`: 1 buổi tách thành hàng trăm câu kèm mốc mili-giây để chạm chữ tua loa.\n4. `recordings` **`1 — N`** `recording_questions`: 1 buổi sinh 5–10 câu hỏi ôn tập (Tab 4).\n5. `recordings` **`1 — N`** `flagged_segments`: 1 buổi có nhiều đoạn ồn/mờ được tô vàng nhắc nghe lại.\n6. `transcript_lines` **`1 — N`** `transcript_reports` (& nối `users`): 1 câu chữ có thể bị sinh viên bấm báo nghe sai.",
-        "summary": "Trái tim của bản MVP: quản lý phiếu buổi ghi âm ở trung tâm và tách gọn 4 bảng đầu ra AI + 1 bảng báo lỗi để App tải siêu nhẹ và tua loa chính xác từng giây.",
-        "flow": "`subjects` (`1`) → `recordings` (`N`, giữ trạng thái & link `MinIO`) → GPU Worker ghi 1 gói `ACID` vào 4 bảng kết quả AI (`1-1` & `1-N`) → SV bấm báo sai lưu `transcript_reports` · Luật xóa: **`ON DELETE CASCADE`**.",
-        "explain": "**Điểm nắm ý để tự giải thích:**\n• **Tại sao `recordings` nối `1-1` với `ai_outputs` mà không gộp chung 1 bảng?** Vì màn hình danh sách buổi học tải liên tục rất nhẹ, chỉ cần tên buổi & trạng thái; tách phần chữ tóm tắt + `Mindmap` nặng sang `ai_outputs` giúp App mở danh sách nhanh gấp nhiều lần!\n• **Tại sao tách riêng `transcript_lines` (`1-N`) thay vì lưu 1 cục chữ dài?** Để mỗi câu có đúng mốc `start_time_seconds` / `end_time_seconds`, chạm vào dòng nào loa tua ngay đúng câu đó.\n• **Tại sao dùng `CASCADE`?** Xóa 1 buổi ghi âm thì toàn bộ câu chữ, 4 Tab, đoạn tô vàng và báo lỗi của buổi đó sạch bong theo cùng 1 lượt."
+        "label": "Cụm 2 · Môn Học & Từ Điển Chuyên Ngành AI (2 bảng — MVP · Module `subjects/` · Task 03)",
+        "whatWritten": "🧱 **2 Thực thể (Bảng) sinh ra:** `subjects` (Danh mục môn học theo kỳ) · `subject_keywords` (Từ điển thuật ngữ chuyên ngành của từng môn).\n🔗 **2 Mối quan hệ cần nhớ:**\n1. `users` **`1 — N`** `subjects` (`CASCADE`): 1 sinh viên học nhiều môn theo học kỳ — đây cũng là chốt kiểm tra chủ sở hữu chống xem trộm `IDOR`.\n2. `subjects` **`1 — N`** `subject_keywords` (`CASCADE` · `UNIQUE (subject_id, term)`): 1 môn có nhiều thuật ngữ khó (VD: `Backpropagation`, `PostgreSQL`) mớm vào `initial_prompt` cho Trạm 2 `PhoWhisper` nghe chuẩn.",
+        "summary": "Chức năng tổ chức môn học đầu kỳ & nuôi bộ từ điển thuật ngữ riêng từng môn giúp AI nghe giọng Việt xen tiếng Anh cực chuẩn.",
+        "flow": "`users` (`1`) → `subjects` (`N`, phân loại bài & chốt quyền `IDOR`) → `subject_keywords` (`N`, mớm từ khó cho `PhoWhisper`) · Luật xóa: **`ON DELETE CASCADE`**.",
+        "explain": "**Điểm nắm ý để tự giải thích:**\n• **Tại sao cần bảng `subject_keywords` riêng thay vì nhét vào 1 chuỗi trong `subjects`?** Để đạt chuẩn `1NF`, đếm được tần suất xuất hiện (`frequency`) và khóa `UNIQUE (subject_id, term)` chống trùng từ khóa.\n• **Module làm chủ:** Ngăn `subjects/` trong Backend quản lý trọn 2 bảng này."
       },
       {
-        "label": "Nhóm Chức Năng 3 · Đính Kèm Slide PDF Khớp Từng Câu Giảng (2 bảng — GĐ 2)",
-        "whatWritten": "🧱 **2 Thực thể (Bảng) sinh ra:** `slides` (File Slide PDF của buổi học) · `slide_pages` (Từng trang slide đã khớp mốc giảng).\n🔗 **3 Mối quan hệ cần nhớ:**\n1. `recordings` **`1 — N`** `slides` (`CASCADE`): 1 buổi học thầy cô có thể phát 1 hoặc nhiều file PDF.\n2. `slides` **`1 — N`** `slide_pages` (`CASCADE`): 1 file PDF gồm nhiều trang (Trang 1, 2, 3...).\n3. `transcript_lines` **`1 — N`** `slide_pages` (**`SET NULL`** qua `matched_segment_id`): Gắn mỗi trang PDF khớp với đúng câu thầy đang giảng.",
-        "summary": "Chức năng mở rộng GĐ 2: cho sinh viên tải file Slide PDF thầy cô phát và tự động đồng bộ từng trang Slide theo đúng giọng giảng.",
-        "flow": "`recordings` (`1`) → `slides` (`N`, lưu link PDF trên `MinIO`) → `slide_pages` (`N`, trỏ `matched_segment_id` → `transcript_lines` bằng **`SET NULL`**).",
-        "explain": "**Điểm nắm ý để tự giải thích:**\n• **Tại sao đường nối sang `transcript_lines` lại dùng `SET NULL` thay vì `CASCADE`?** Hãy hình dung sinh viên bấm chạy lại AI làm mới toàn bộ câu chép lời (`transcript_lines` cũ bị xóa đi tạo lại). Nếu dùng `CASCADE`, các trang slide đã tải lên sẽ bay màu theo! Dùng **`SET NULL`** giữ nguyên trang slide, chỉ đặt mốc khớp về trống (`NULL`) để ghép lại!"
+        "label": "Cụm 3 · Bài Giảng AI Core — Trọng Tâm Sinh Nội Dung (6 bảng — TRÁI TIM MVP · Module `recordings/` · Task 04–07)",
+        "whatWritten": "🧱 **6 Thực thể (Bảng) sinh ra:** `recordings` (Buổi ghi âm — nằm giữa trên cùng) + hàng 4 bảng kết quả AI dàn ngang ngay dưới (`transcript_lines`, `ai_outputs`, `recording_questions`, `flagged_segments`) + `transcript_reports` (báo lỗi nghe sai).\n🔗 **6 Mối quan hệ cần nhớ:**\n1. `subjects` **`1 — N`** `recordings` (`CASCADE`): 1 môn có nhiều buổi ghi âm (đánh số `recording_number` không trùng).\n2. `recordings` **`1 — 1`** `ai_outputs` (`CASCADE` · `recording_id UNIQUE`): 1 buổi có đúng 1 bộ 3 Tab (Tóm tắt, Chi tiết, `Mindmap` `JSONB`).\n3. `recordings` **`1 — N`** `transcript_lines` (`CASCADE`): 1 buổi 90p tách thành hàng trăm câu kèm mốc mili-giây `decimal(10,3)` để chạm chữ tua loa.\n4. `recordings` **`1 — N`** `recording_questions` (`CASCADE`): 1 buổi sinh 5–10 câu ôn tập (Tab 4).\n5. `recordings` **`1 — N`** `flagged_segments` (`CASCADE`): 1 buổi có nhiều đoạn ồn/mờ cần tô vàng nhắc nghe lại.\n6. `transcript_lines` **`1 — N`** `transcript_reports` (& nối `users`): SV báo dòng chữ bóc sai để cải thiện từ điển AI.",
+        "summary": "Xưởng sản xuất tri thức — trái tim của toàn bộ bản MVP: nhận 1 file ghi âm ở bảng `recordings` trung tâm rồi tỏa ra 4 bảng kết quả AI + 1 bảng báo lỗi.",
+        "flow": "`subjects` (`1`) → `recordings` (`N`, trung tâm) → GPU Worker ghi 1 gói `ACID` xuống 4 bảng đầu ra AI dàn ngang (`1-1` & `1-N`) → từ `transcript_lines` rẽ xuống `transcript_reports` · Luật xóa: **`ON DELETE CASCADE`**.",
+        "explain": "**Điểm nắm ý để tự giải thích:**\n• **Tại sao `recordings` nối `1-1` với `ai_outputs` mà không gộp chung?** Màn hình danh sách buổi học tải liên tục rất nhẹ — tách phần chữ tóm tắt & `Mindmap` nặng sang `ai_outputs` giúp App load nhanh gấp nhiều lần!\n• **Tại sao tách từng câu vào `transcript_lines` (`1-N`)?** Để mỗi câu mang đúng mốc `start_time_seconds` / `end_time_seconds` giúp chạm chữ tua loa tức thì.\n• **Mẹo nhớ bố cục ảnh:** `recordings` ở giữa trên → 4 bảng AI dàn ngang hàng ngay dưới → `transcript_reports` nằm ngay dưới `transcript_lines`!"
       },
       {
-        "label": "Nhóm Chức Năng 4 · Thi Thử Cuối Kỳ & Nhắc Ôn Câu Hay Sai (4 bảng — GĐ 3)",
-        "whatWritten": "🧱 **4 Thực thể (Bảng) sinh ra:** `exams` (Bộ đề thi thử cả môn) · `exam_questions` (Từng câu trong đề) · `exam_results` (Lịch sử điểm thi) · `question_responses` (Sổ nhật ký đúng/sai & lịch nhắc ôn).\n🔗 **4 Mối quan hệ cần nhớ:**\n1. `subjects` **`1 — N`** `exams` (`CASCADE`): 1 môn học tạo được nhiều đề thi thử tổng hợp cả kỳ.\n2. `exams` **`1 — N`** `exam_questions` (`CASCADE`) & `recordings` **`1 — N`** `exam_questions` (**`SET NULL`**): 1 đề có 50 câu, mỗi câu ghi chú lấy từ buổi học nào.\n3. `exams` & `users` **`1 — N`** `exam_results` (`CASCADE`): 1 sinh viên có thể làm đi làm lại nhiều lần, mỗi lần lưu điểm & chương yếu.\n4. `question_responses` nối **`N — 1`** tới `users`, `recording_questions`, `exam_questions`, `exam_results`: Gom mọi lượt trả lời đúng/sai để tính ngày nhắc ôn `next_review_at`.",
-        "summary": "Chức năng mở rộng GĐ 3: gom kiến thức cả học kỳ (qua `Qdrant` `RAG`) sinh đề thi thử 50 câu, chấm điểm chỉ ra chương yếu và 6h sáng nhắc ôn lại đúng câu hay quên.",
-        "flow": "`subjects` (`1`) → `exams` (`N`) → `exam_questions` (`N`, trỏ buổi gốc bằng **`SET NULL`**) → SV thi lưu `exam_results` + từng câu đúng/sai vào `question_responses` (`next_review_at`) → `Cron` 6AM nhắc ôn!",
-        "explain": "**Điểm nắm ý để tự giải thích:**\n• **Tại sao `exam_questions.source_recording_id` dùng `SET NULL`?** Để nếu sinh viên lỡ xóa 1 buổi ghi âm cũ cho nhẹ máy, bộ đề thi thử 50 câu đã tạo vẫn còn nguyên vẹn câu hỏi, không bị hổng đề!\n• **Tại sao cần bảng `question_responses` riêng?** Vì câu hỏi có thể đến từ 2 nguồn (ôn 1 buổi `recording_questions` HOẶC thi thử cả môn `exam_questions`) — gom chung vào 1 sổ nhật ký giúp thuật toán `Spaced Repetition` chỉ cần quét đúng 1 bảng vào 6h sáng."
+        "label": "Cụm 4 · Tài Liệu Slide Bài Giảng PDF (2 bảng — GĐ 2 · `SET NULL`)",
+        "whatWritten": "🧱 **2 Thực thể (Bảng) sinh ra:** `slides` (File PDF thầy phát đính kèm buổi học) · `slide_pages` (Từng trang slide đã cắt & khớp mốc câu giảng).\n🔗 **3 Mối quan hệ cần nhớ:**\n1. `recordings` **`1 — N`** `slides` (`CASCADE`): 1 buổi học có thể đính kèm nhiều file Slide PDF.\n2. `slides` **`1 — N`** `slide_pages` (`CASCADE` · `UNIQUE (slide_id, page_number)`): 1 file Slide gồm nhiều trang 1, 2, 3...\n3. `transcript_lines` **`1 — N`** `slide_pages` (**`ON DELETE SET NULL`** qua `matched_segment_id` · ký hiệu `>?` trong `DBML`): Khớp từng trang slide với đúng câu thầy đang giảng.",
+        "summary": "Chức năng mở rộng GĐ 2 (nằm gọn góc dưới-trái ngay dưới `transcript_lines`): lưu Slide PDF của thầy cô và lật trang khớp đúng câu giảng.",
+        "flow": "`recordings` (`1`) → `slides` (`N`) → `slide_pages` (`N`, nối ngược lên `transcript_lines` bằng **`SET NULL`**).",
+        "explain": "**Điểm nắm ý để tự giải thích:**\n• **Tại sao `matched_segment_id` dùng `>?` (cho phép `NULL`) và `ON DELETE SET NULL`?** Nếu sinh viên bấm chạy lại AI tạo bộ `transcript_lines` mới, các trang slide đã tải lên vẫn nguyên vẹn (chỉ đặt mốc khớp về `NULL` để ghép lại, không bao giờ bị xóa oan!)."
       },
       {
-        "label": "Nhóm Chức Năng 5 · Mua Gói VIP Cá Nhân (149k) & Gói Nhóm 4 Bạn (399k) (3 bảng — GĐ 4 · RESTRICT)",
-        "whatWritten": "🧱 **3 Thực thể (Bảng) sinh ra:** `orders` (Hóa đơn tiền thật) · `subscriptions` (Quyền VIP đang còn hạn) · `subscription_members` (Danh sách thành viên dùng chung Gói Nhóm).\n🔗 **3 Mối quan hệ cần nhớ:**\n1. `users` **`1 — N`** `orders` (**`RESTRICT`**): 1 sinh viên có thể mua nhiều hóa đơn qua các học kỳ.\n2. `orders` **`1 — 1`** `subscriptions` (**`RESTRICT`** · `order_id UNIQUE`): 1 hóa đơn trả tiền xong sinh đúng 1 gói VIP.\n3. `subscriptions` **`N — N`** `users` → **Tách bảng trung gian** `subscription_members` (Khóa chính kép `subscription_id + user_id`): 1 Gói Nhóm 399k có tối đa 4 bạn dùng chung, và 1 bạn có thể tham gia gói ở nhiều kỳ khác nhau.",
-        "summary": "Chức năng mở rộng GĐ 4: quản lý trọn vòng tiền bạc (`MoMo`/`VNPay`) và phân quyền VIP cá nhân / nhóm 4 người với luật bảo vệ sổ kế toán nghiêm ngặt nhất.",
-        "flow": "`users` tạo `orders` (hóa đơn `RESTRICT`) → `Webhook` `HMAC` chốt tiền sinh `subscriptions` (`1-1`, `order_id UNIQUE`) → Gói nhóm thêm tối đa 4 bạn vào `subscription_members` (`N-N`).",
-        "explain": "**Điểm nắm ý để tự giải thích (hay bị hỏi vặn nhất!):**\n• **Tại sao tách riêng `orders` và `subscriptions` (`1-1`)?** `orders` là tờ hóa đơn kế toán (số tiền, mã giao dịch `MoMo`), còn `subscriptions` là thẻ quyền VIP (ngày bắt đầu, ngày hết hạn, trạng thái còn hiệu lực). Khóa `order_id UNIQUE` chặn luôn lỗi `Webhook` bắn đúp sinh ra 2 gói VIP!\n• **Tại sao có bảng `subscription_members`?** Vì Gói Nhóm 399k là quan hệ nhiều-nhiều (`N-N`: 1 gói có 4 sinh viên, 1 sinh viên có thể tham gia nhiều gói qua các kỳ) — trong `SQL` bắt buộc tách bảng trung gian để lưu.\n• **Tại sao Cụm 5 dùng `ON DELETE RESTRICT`?** Dính đến tiền thật tuyệt đối CẤM xóa cứng user hay hóa đơn! Nếu khách muốn đóng tài khoản, chỉ **Xóa mềm** (`deactivated_at`) để còn chứng từ đối soát."
+        "label": "Cụm 5 · Kế Toán VIP & Dòng Tiền (3 bảng — GĐ 4 · `ON DELETE RESTRICT`)",
+        "whatWritten": "🧱 **3 Thực thể (Bảng) sinh ra (xếp dọc riêng ở Cột Phải sát `users`):** `orders` (Hóa đơn tiền thật) · `subscriptions` (Hợp đồng gói VIP đang hiệu lực) · `subscription_members` (Thành viên Gói Nhóm 399k).\n🔗 **3 Mối quan hệ cần nhớ:**\n1. `users` **`1 — N`** `orders` (**`ON DELETE RESTRICT`**): 1 sinh viên có thể mua nhiều hóa đơn qua các kỳ (`decimal(12,0)` chống sai số tiền VND).\n2. `orders` **`1 — 1`** `subscriptions` (**`ON DELETE RESTRICT`** · `order_id UNIQUE`): 1 hóa đơn trả tiền xong sinh đúng 1 gói VIP.\n3. `subscriptions` **`N — N`** `users` → **Tách bảng trung gian** `subscription_members` (Khóa chính kép `subscription_id + user_id` · `CASCADE`): 1 Gói Nhóm 399k có tối đa 4 bạn dùng chung (mua trước mời sau).",
+        "summary": "Sổ cái tài chính `ACID` ở GĐ 4: đối soát `Webhook` `MoMo`/`VNPay`, tách bạch hóa đơn khỏi quyền VIP và hỗ trợ Gói Nhóm 4 sinh viên.",
+        "flow": "`users` → `orders` (`RESTRICT`) → `subscriptions` (`1-1`, `order_id UNIQUE`, `RESTRICT`) → `subscription_members` (`N-N`, tối đa 4 bạn) · Xóa user chỉ được **Xóa mềm** `deactivated_at`!",
+        "explain": "**Điểm nắm ý để tự giải thích (hay bị hỏi vặn nhất!):**\n• **Tại sao tách riêng `orders` và `subscriptions` (`1-1`)?** `orders` là tờ hóa đơn kế toán (`amount`, `transaction_id`), còn `subscriptions` là thẻ quyền VIP (`start_date`, `end_date`). Khóa `order_id UNIQUE` chặn luôn `Webhook` bắn đúp sinh 2 gói!\n• **Tại sao Cụm 5 dùng `ON DELETE RESTRICT`?** Dính đến tiền thật tuyệt đối CẤM xóa cứng tài khoản hay hóa đơn — bảo toàn 100% chứng từ kế toán!\n• **Tại sao có bảng `subscription_members`?** Vì Gói Nhóm là quan hệ `N-N` giữa `subscriptions` và `users` nên bắt buộc tách bảng trung gian có Khóa chính kép."
+      },
+      {
+        "label": "Cụm 6 · Phòng Thi Thử RAG & Nhắc Ôn Ngắt Quãng (4 bảng — GĐ 3 · `SET NULL`)",
+        "whatWritten": "🧱 **4 Thực thể (Bảng) sinh ra (nằm gọn dưới-giữa bản vẽ):** `exams` (Đề thi thử tổng hợp cả môn) · `exam_questions` (Ngân hàng 40–60 câu trong đề) · `exam_results` (Điểm chấm & chương yếu `weak_chapters_json`) · `question_responses` (Nhật ký trả lời đúng/sai & lịch nhắc ôn `next_review_at`).\n🔗 **4 Mối quan hệ cần nhớ:**\n1. `subjects` **`1 — N`** `exams` (`CASCADE`): 1 môn học sinh được nhiều đợt đề thi thử từ 10–15 buổi học (`Qdrant` `RAG`).\n2. `exams` **`1 — N`** `exam_questions` (`CASCADE`) & `recordings` **`1 — N`** `exam_questions` (**`SET NULL`** qua `source_recording_id` `>?`): Ghi dấu câu hỏi trích từ buổi nào.\n3. `exams` & `users` **`1 — N`** `exam_results` (`CASCADE`): 1 sinh viên có thể thi thử nhiều lần, lưu điểm `decimal(5,2)` & chương yếu.\n4. `question_responses` nối **`N — 1`** tới `users`, `recording_questions` (`>?`), `exam_questions` (`>?`), `exam_results` (`>?`): Gom chung mọi lượt làm bài để `Cron` 6AM quét `next_review_at` nhắc ôn.",
+        "summary": "Chức năng mở rộng GĐ 3: tổng hợp 10–15 buổi học thành đề thi thử `RAG`, chỉ điểm chương yếu và tự nhắc ôn lại câu hay sai lúc 6h sáng (`Spaced Repetition`).",
+        "flow": "`subjects` (`1`) → `exams` (`N`) → `exam_questions` (`N`, trỏ `recordings` bằng **`SET NULL`**) & `exam_results` (`N`) → dồn mọi lượt trả lời vào `question_responses` (`next_review_at`) → `Cron` 6AM nhắc ôn!",
+        "explain": "**Điểm nắm ý để tự giải thích:**\n• **Tại sao `exam_questions.source_recording_id` dùng `SET NULL`?** Để lỡ sinh viên xóa 1 buổi ghi âm cũ cho nhẹ dung lượng thì bộ đề thi thử đã tạo vẫn còn nguyên vẹn câu hỏi!\n• **Tại sao `question_responses` có 2 khóa ngoại đều cho phép `NULL` (`recording_question_id` & `exam_question_id`)?** Vì sinh viên có thể trả lời câu hỏi từ 1 trong 2 nguồn (ôn 1 buổi lẻ HOẶC thi thử cả môn) — cột `source_type` (`ENUM`) sẽ chỉ rõ dòng đó đến từ nguồn nào."
       }
     ],
     "tradeoffs": [
       {
         "pick": "Thiết kế sẵn trọn 19 bảng (SQL-First qua DBML) ngay từ ngày đầu, MVP code trước 10 bảng Cụm 1–2",
         "skip": "Chỉ tạo 4–5 bảng tạm, tới GĐ 2–4 mới đập đi sửa lại khóa ngoại",
-        "why": "Tạo sẵn 9 bảng rỗng tốn 0MB RAM, nhưng chốt ranh giới 5 cụm rõ ràng từ Task 01 và tránh migration vỡ khóa ngoại sau này."
+        "why": "Tạo sẵn 9 bảng rỗng tốn 0MB RAM, nhưng chốt ranh giới 6 cụm rõ ràng từ Task 01 và tránh migration vỡ khóa ngoại sau này."
       },
       {
         "pick": "Tách `transcript_lines` thành nhiều dòng con (1-N) thay vì gộp thành 1 cột `text` trong `ai_outputs`",
@@ -468,13 +475,13 @@ window.MASTER_12TABS = [
     ],
     "ifMissing": [
       "Quên `RESTRICT` ở Cụm 5 → xóa 1 tài khoản làm bay luôn hóa đơn doanh thu, lệch sổ đối soát ngân hàng.",
-      "Không chia 5 cụm sở hữu theo module → sau này code Backend các module chọc SQL lẫn lộn vào bảng nhau, sửa 1 chỗ hỏng 5 chỗ.",
+      "Không chia 6 cụm sở hữu theo module → sau này code Backend các module chọc SQL lẫn lộn vào bảng nhau, sửa 1 chỗ hỏng 5 chỗ.",
       "Không tách bảng theo 1NF–3NF → nhét danh sách từ khóa hoặc câu hỏi thành chuỗi text rời rạc, không lọc/thống kê/chấm điểm được."
     ],
     "qaDrills": [
       {
-        "q": "Tại sao hệ thống cần tới 19 bảng chia 5 cụm? MVP bạn có phải code hết cả 19 bảng không?",
-        "a": "19 bảng chia đúng 5 cụm nghiệp vụ rõ ranh giới (1. Tài khoản/Môn · 2. Ghi âm/AI · 3. Slide · 4. Thi thử · 5. Tiền bạc VIP). Ở MVP mình chạy `001_schema.sql` tạo sẵn khung 19 bảng cho chuẩn từ đầu, nhưng chỉ code trên đúng 10 bảng Cụm 1 & Cụm 2 — 9 bảng còn lại để sẵn cho GĐ 2–4."
+        "q": "Tại sao hệ thống cần tới 19 bảng chia 6 cụm? MVP bạn có phải code hết cả 19 bảng không?",
+        "a": "19 bảng chia đúng 6 cụm nghiệp vụ rõ ranh giới (1. Tài khoản/Môn · 2. Ghi âm/AI · 3. Slide · 4. Thi thử · 5. Tiền bạc VIP). Ở MVP mình chạy `001_schema.sql` tạo sẵn khung 19 bảng cho chuẩn từ đầu, nhưng chỉ code trên đúng 10 bảng Cụm 1 & Cụm 2 — 9 bảng còn lại để sẵn cho GĐ 2–4."
       },
       {
         "q": "Giải thích vì sao `recordings` dùng `ON DELETE CASCADE`, `slide_pages.matched_segment_id` dùng `SET NULL`, còn `orders` lại bắt buộc dùng `RESTRICT`?",
@@ -486,28 +493,29 @@ window.MASTER_12TABS = [
       }
     ],
     "masteryChecks": [
-      "Nắm vững 8 kiến thức nền (PK/FK, 1-1/1-N/N-N, 1NF–3NF, CASCADE/SET NULL/RESTRICT, Xóa mềm, DBML & khung tư duy 3 bước).",
-      "Nhìn Tab 03 có thể tự giải thích trôi chảy cả **5 Nhóm Chức Năng** theo đúng mạch: Chức năng gì → Đẻ ra bảng nào → Nối nhau ra sao (không cần đọc thuộc lòng).",
+      "Nắm vững 8 kiến thức nền (Bảng/PK/FK, 1-1/1-N/N-N, 1NF–3NF, CASCADE/SET NULL/RESTRICT, Xóa mềm, DBML & khung tư duy 3 bước).",
+      "Nhìn Tab 03 có thể tự giải thích trôi chảy cả **6 Cụm Nghiệp Vụ** (khớp 100% ảnh `dbdiagram.io`): ① Định danh · ② Môn học · ③ AI Core · ④ Slide PDF · ⑤ Kế toán VIP · ⑥ Thi thử RAG.",
       "Giải thích rõ được **tại sao tách `ai_outputs` (`1-1`) khỏi `recordings`** và **tại sao tách `subscription_members` (`N-N`)** cho Gói Nhóm 399k.",
-      "Giải thích chính xác lý do chọn **3 luật xóa khác nhau**: `CASCADE` (Cụm 1–2), `SET NULL` (`slide_pages` & `exam_questions`), và `RESTRICT` + Xóa mềm (Cụm 5 tiền bạc).",
-      "Đọc và viết lại được 1 đoạn **DBML** ngắn gọn mô tả bảng + khóa ngoại + `TableGroup` để dán lên `dbdiagram.io`."
+      "Giải thích chính xác lý do chọn **3 luật xóa khác nhau**: `CASCADE` (Cụm 1–3), `SET NULL` (`slide_pages` & `exam_questions`), và `RESTRICT` + Xóa mềm (Cụm 5 tiền bạc).",
+      "Copy được trọn bộ code **DBML 19 bảng · 8 ENUM** dán lên `dbdiagram.io` chạy 0 Warning và hiểu rõ các ký hiệu `>`, `-`, `>?`."
     ],
     "tldrFlow": {
-      "chain": "Bước 1: Học chắc 8 kiến thức nền (Bảng/PK/FK → 1-1/1-N/N-N → 3NF → CASCADE/SET NULL/RESTRICT) → Bước 2: Tư duy 19 bảng theo đúng 5 Nhóm Chức Năng (① Tài khoản & Môn · ② Thu âm & 4 Tab AI · ③ Slide PDF · ④ Thi thử & Nhắc ôn · ⑤ Tiền & Gói VIP)",
-      "takeaway": "Cách nắm ý để TỰ GIẢI THÍCH được mọi cụm ERD bằng lời của mình (không học vẹt): Với mỗi Nhóm chức năng, chỉ cần nhớ đúng 3 gạch đầu dòng — ① Chức năng này làm gì? → ② Đẻ ra những Thực thể (bảng) nào? → ③ Nối nhau kiểu 1-1 / 1-N / N-N & Luật xóa là gì + Tại sao?"
-    }
+      "chain": "Bước 1: Nắm chắc 8 kiến thức nền (Bảng/PK/FK → 1-1/1-N/N-N → 3NF → CASCADE/SET NULL/RESTRICT → DBML) → Bước 2: Tư duy 19 bảng theo đúng 6 Cụm bản gốc dbdiagram.io (① Định danh & Thiết bị · ② Môn học & Từ điển · ③ Bài giảng AI Core · ④ Slide PDF · ⑤ Kế toán VIP · ⑥ Thi thử RAG & Nhắc ôn)",
+      "takeaway": "Cách nắm ý để TỰ GIẢI THÍCH được cả 6 cụm ERD bằng lời của mình (không học vẹt): Với mỗi Cụm, chỉ cần nhớ đúng 3 ý neo — ① Chức năng này làm gì? → ② Đẻ ra những Thực thể (bảng) nào? → ③ Nối nhau kiểu 1-1 / 1-N / N-N & Luật xóa là gì + Tại sao?"
+    },
+    "shortTitle": "DB Toàn Cảnh (6 Cụm · 19 Bảng)"
   },
   {
     "step": 4,
     "pageId": "p02a_db_mvp",
     "chain": {
-      "fromTab": "Phóng to cận cảnh **Cụm 1 (4 bảng)** & **Cụm 2 (6 bảng)** từ **Tab 03 (DB Toàn Cảnh 5 Cụm)**.",
+      "fromTab": "Phóng to cận cảnh **Cụm 1 (4 bảng)** & **Cụm 2 (6 bảng)** từ **Tab 03 (DB Toàn Cảnh 6 Cụm)**.",
       "whyNeed": "Chốt chính xác 100% từng tên cột, kiểu dữ liệu (`uuid`, `varchar`, `text`, `int`, `decimal(10,3)`, `boolean`, `jsonb`, `timestamptz`, `ENUM`), ràng buộc (`PK/FK/UQ/NN`) và từng dòng `INDEX` khớp file `database/001_schema.sql`.",
       "feedsTo": "Cung cấp đúng tên bảng/cột thật (`recordings.status`, `recordings.updated_at`, `client_uuid`, `user_devices.push_token`, `ai_outputs`...) cho **Tab 06–10** viết luồng chạy không bị mơ hồ!"
     },
     "stageId": "st2",
     "tabCode": "Tab 04",
-    "title": "DB Schema MVP — Giải Phẫu Chi Tiết Từng Cột Của Cả 10 Bảng Lõi",
+    "title": "DB Schema MVP — Giải Phẫu Chi Tiết Cụm 1, Cụm 2 & Cụm 3 (10 Bảng Lõi)",
     "oneLineGoal": "Chỉ vào BẤT KỲ bảng, cột, ký hiệu `[PK/FK/UQ/NN]`, kiểu dữ liệu hay dòng `INDEX` nào trong 10 bảng MVP đều giải thích vanh vách nó dùng để làm gì!",
     "diagramType": "Physical ERD (Sơ đồ vật lý chi tiết 10 bảng MVP khớp 100% file `database/001_schema.sql`)",
     "howToRead": "Soi từng hộp bảng từ **Bảng 1 (`users`) → Bảng 10 (`transcript_reports`)**: đọc 4 ký hiệu chuẩn **`[PK]`** (Khóa chính), **`[FK]`** (Khóa ngoại), **`[UQ]`** (Cấm trùng), **`[NN]`** (Bắt buộc có giá trị), và dòng **`INDEX:`** ở đáy hộp. Bấm nút **🗄️ Soi 10 Bảng SQL** ở trên để đối chiếu trực tiếp mã `CREATE TABLE` thật!",
@@ -547,70 +555,70 @@ window.MASTER_12TABS = [
     ],
     "elements": [
       {
-        "label": "Bảng 1/10 · `public.users` (Cụm 1 · Module `auth/` làm chủ)",
+        "label": "Bảng 1/10 · `public.users` (Cụm 1 · Định danh · Module `auth/`)",
         "whatWritten": "`id [PK] uuid` · `email [UQ,NN] varchar` · `password_hash [NN] varchar` · `full_name [NN] varchar` · `created_at timestamptz DEFAULT now()` · `deactivated_at timestamptz`.",
         "explain": "Gốc tài khoản sinh viên. `email [UQ]` chặn đăng ký trùng (Backend chuẩn hóa `.lower().strip()` trước). `password_hash` chỉ lưu chuỗi băm **Argon2id**, cấm tuyệt đối lưu mật khẩu thô. `deactivated_at` mặc định `NULL` (= đang sống); khi user xóa tài khoản chỉ điền ngày giờ (Xóa mềm) để giữ toàn vẹn hóa đơn Cụm 5.",
         "summary": "Lưu tài khoản sinh viên, mật khẩu đã băm 1 chiều Argon2id và dấu mốc Xóa mềm `deactivated_at`.",
         "flow": "Đăng ký (`email.lower().strip()`) → Băm `password_hash` bằng Argon2id → `INSERT users` (`deactivated_at = NULL`) → Login kiểm tra `deactivated_at IS NULL` ⇒ Cấp thẻ JWT cho toàn hệ thống!"
       },
       {
-        "label": "Bảng 2/10 · `public.user_devices` (Cụm 1 · Module `auth/` làm chủ)",
+        "label": "Bảng 2/10 · `public.user_devices` (Cụm 1 · Thiết bị FCM · Module `auth/`)",
         "whatWritten": "`id [PK] uuid` · `user_id [FK→users,NN] uuid` · `push_token [UQ,NN] varchar` · `platform [NN] varchar` · `created_at timestamptz` · `INDEX (user_id)` · `ON DELETE CASCADE`.",
         "explain": "Lưu mã nhận thông báo đẩy Firebase FCM của từng điện thoại (`platform = 'android'/'ios'`). Nhờ `push_token [UQ]`, khi user mở app lại hoặc bạn mượn máy đăng nhập nick khác, Backend chạy `INSERT ... ON CONFLICT (push_token) DO UPDATE` để đổi chủ sở hữu êm ái mà không nổ lỗi trùng hay gửi 2 chuông cùng lúc. `INDEX (user_id)` giúp Worker tìm cực nhanh tất cả thiết bị của chủ bài để bắn FCM!",
         "summary": "Lưu mã nhận thông báo đẩy Firebase FCM của từng điện thoại để biết AI xong thì bắn chuông về máy nào.",
         "flow": "App vừa đăng nhập xong → Gửi `push_token` + `platform` → `INSERT ... ON CONFLICT (push_token) DO UPDATE` → AI xong tra `INDEX(user_id)` lấy toàn bộ thiết bị của chủ bài để bắn Push FCM!"
       },
       {
-        "label": "Bảng 3/10 · `public.subjects` (Cụm 1 · Module `subjects/` làm chủ)",
+        "label": "Bảng 3/10 · `public.subjects` (Cụm 2 · Môn học · Module `subjects/`)",
         "whatWritten": "`id [PK] uuid` · `user_id [FK→users,NN] uuid` · `name [NN] varchar` · `semester varchar` · `created_at timestamptz` · `INDEX (user_id)` · `ON DELETE CASCADE`.",
         "explain": "Lưu danh sách môn học theo kỳ của từng sinh viên (VD: `name='Hệ Điều Hành'`, `semester='HK1 2026'` — cho phép `NULL` nếu SV không muốn ghi kỳ). `INDEX (user_id)` giúp màn hình Trang chủ tải danh sách môn của đúng sinh viên trong vài mili-giây và hỗ trợ kiểm tra quyền chủ môn chống IDOR.",
         "summary": "Lưu cây môn học theo từng sinh viên — vừa phân loại bài giảng, vừa là mốc kiểm tra quyền chính chủ chống IDOR.",
         "flow": "SV tạo môn (`name`, `semester`) → Gắn `user_id` từ thẻ JWT → Trang chủ lọc cực nhanh qua `INDEX(user_id)` → Mọi API ghi âm đều `JOIN subjects` kiểm `subjects.user_id == current_user.id`!"
       },
       {
-        "label": "Bảng 4/10 · `public.subject_keywords` (Cụm 1 · Module `subjects/` làm chủ)",
+        "label": "Bảng 4/10 · `public.subject_keywords` (Cụm 2 · Từ điển AI · Module `subjects/`)",
         "whatWritten": "`id [PK] uuid` · `subject_id [FK→subjects,NN] uuid` · `term [NN] varchar` · `frequency [NN] int DEFAULT 1` · `UNIQUE INDEX (subject_id, term)` · `ON DELETE CASCADE`.",
         "explain": "Từ điển thuật ngữ chuyên ngành của từng môn (VD: `'Deadlock'`, `'Semaphore'`) — Trạm 2 PhoWhisper lấy nạp vào `initial_prompt` để nghe chuẩn tiếng Anh xen Việt. `frequency` đếm số lần xuất hiện để ưu tiên từ quan trọng nhất nếu từ điển dài. `UNIQUE INDEX (subject_id, term)` chặn thêm trùng từ trong cùng 1 môn.",
         "summary": "Từ điển thuật ngữ chuyên ngành riêng của từng môn giúp Trạm 2 AI nghe chuẩn các từ tiếng Anh / thuật ngữ khó.",
         "flow": "SV nhập từ khóa (`term`) → Khóa trùng trong cùng môn bằng `UNIQUE(subject_id, term)` → Khi GPU Worker chạy bài mới, kéo list `term` ưu tiên theo `frequency` nạp vào `initial_prompt` của PhoWhisper!"
       },
       {
-        "label": "Bảng 5/10 · `public.recordings` (Cụm 2 · TRÁI TIM MVP · Module `recordings/` làm chủ)",
+        "label": "Bảng 5/10 · `public.recordings` (Cụm 3 · TRÁI TIM MVP · Module `recordings/`)",
         "whatWritten": "`id [PK] uuid` · `subject_id [FK→subjects,NN] uuid` · `title varchar` · `recording_number int` · `recorded_at timestamptz` · `audio_url varchar` · `duration_seconds int` · `status [NN] recording_status DEFAULT 'uploading'` · `client_uuid [UQ] uuid` · `error_message text` · `share_token [UQ] varchar` · `created_at timestamptz` · `updated_at [NN] timestamptz` · `UNIQUE INDEX (subject_id, recording_number)` · `INDEX (status, updated_at)`.",
         "explain": "Mọi cột đều có lý do sống còn:\n• `title` & `recording_number`: Tên buổi (VD: **'Buổi 3: Con trỏ'**) và số buổi tự tăng `MAX+1` không trùng nhờ `UNIQUE(subject_id, recording_number)`.\n• `recorded_at` vs `created_at` vs `updated_at`: `recorded_at` là giờ thu thật ở giảng đường (lúc mất 4G); `created_at` là giờ tạo dòng DB; **`updated_at`** cập nhật khi đổi trạng thái sang `processing` để Cron 5p tính chuẩn mốc kẹt `> 15p` nhờ `INDEX (status, updated_at)`!\n• `audio_url` & `duration_seconds`: Đường dẫn object trên MinIO & tổng độ dài giây (dùng kiểm Pydantic chặn AI bịa giây vượt bài).\n• `status`: ENUM 5 giá trị khóa State Machine.\n• `client_uuid [UQ]`: Mã do App điện thoại tự sinh chống nộp đúp khi Offline SQLite đồng bộ lại.\n• `error_message`: Lưu nguyên nhân lỗi khi `status='failed'` để debug & hiển thị thân thiện.\n• `share_token [UQ]`: Mã ngẫu nhiên bí mật để sẵn cho GĐ 2 chia sẻ Web.",
         "summary": "Bảng trung tâm số 1 của toàn bộ MVP: điều khiển vòng đời 5 trạng thái, chống nộp đúp Offline, lưu link MinIO và nuôi Cron cứu hộ `>15p`.",
         "flow": "App gửi file kèm `client_uuid [UQ]` → `INSERT recordings(status='uploading', recording_number=MAX+1)` → Lên MinIO & Redis đổi `'queued'` → GPU bốc việc đổi `'processing'` + cập nhật `updated_at` → Xong đổi `'done'` (lỗi đổi `'failed'` + ghi `error_message`; kẹt `>15p` Cron quét bằng `INDEX(status, updated_at)` cứu về `'failed'`)."
       },
       {
-        "label": "Bảng 6/10 · `public.transcript_lines` (Cụm 2 · Module `recordings/` · Quan hệ 1-N)",
+        "label": "Bảng 6/10 · `public.transcript_lines` (Cụm 3 · AI Core · Quan hệ 1-N)",
         "whatWritten": "`id [PK] uuid` · `recording_id [FK→recordings,NN] uuid` · `order_index [NN] int` · `start_time_seconds [NN] decimal(10,3)` · `end_time_seconds [NN] decimal(10,3)` · `text [NN] text` · `UNIQUE INDEX (recording_id, order_index)`.",
         "explain": "Lưu từng câu nói đã bóc băng và dọn sạch từ đệm. `order_index` sắp thứ tự câu `0, 1, 2...` không bao giờ lộn xộn nhờ `UNIQUE INDEX (recording_id, order_index)`. `start_time_seconds` & `end_time_seconds` dùng `decimal(10,3)` để chạm bất kỳ dòng chữ nào là tua loa chính xác từng mili-giây!",
         "summary": "Lưu từng câu nói đã bóc băng và dọn từ đệm kèm mốc mili-giây chính xác để chạm chữ là loa tua đúng câu đó.",
         "flow": "Trạm 1–3 sinh mảng câu kèm `[start, end]` `decimal(10,3)` → Ghi hàng loạt vào `transcript_lines` theo thứ tự `order_index` (`UNIQUE(recording_id, order_index)`) → App bấm dòng `k` ⇒ Tua MinIO `HTTP Range` tới đúng `start_time_seconds`!"
       },
       {
-        "label": "Bảng 7/10 · `public.ai_outputs` (Cụm 2 · Module `recordings/` · Quan hệ 1-1)",
+        "label": "Bảng 7/10 · `public.ai_outputs` (Cụm 3 · AI Core · Quan hệ 1-1)",
         "whatWritten": "`id [PK] uuid` · `recording_id [FK→recordings,UQ,NN] uuid` · `content_type content_type (ENUM)` · `summary_text text` · `detail_text text` · `mindmap_json jsonb` · `created_at timestamptz`.",
         "explain": "Chứa 3 trong 4 Tab học tập (**Tóm tắt** = `summary_text`, **Chi tiết** = `detail_text`, **Sơ đồ tư duy** = `mindmap_json` kiểu `jsonb`). Ràng buộc **`recording_id [UQ]`** ép cứng quan hệ **1-1** (1 buổi ghi âm chỉ có ĐÚNG 1 bản tổng hợp AI). `content_type` cho biết Trạm 4 phân loại đây là bài giảng, họp nhóm, hỏi đáp hay hỗn hợp.",
         "summary": "Lưu gọn 3 trong 4 Tab học tập (Tóm tắt, Chi tiết, Mindmap JSONB) theo quan hệ chặt 1-1 với mỗi buổi ghi âm.",
         "flow": "Trạm 4 Prompt V5 sinh JSON → Pydantic kiểm duyệt → `INSERT ai_outputs` (khóa `recording_id [UQ]` đảm bảo 1 buổi chỉ có ĐÚNG 1 bản tóm tắt) ⇒ App tải 1 phát hiện ngay 3 Tab học!"
       },
       {
-        "label": "Bảng 8/10 · `public.recording_questions` (Cụm 2 · Module `recordings/` · Quan hệ 1-N)",
+        "label": "Bảng 8/10 · `public.recording_questions` (Cụm 3 · AI Core · Quan hệ 1-N)",
         "whatWritten": "`id [PK] uuid` · `recording_id [FK→recordings,NN] uuid` · `question_text [NN] text` · `question_type [NN] question_type (ENUM)` · `options_json jsonb` · `correct_answer text` · `created_at timestamptz` · `INDEX (recording_id)`.",
         "explain": "Chứa Tab thứ 4 (5–10 câu hỏi ôn tập ngay sau buổi học). Nếu `question_type = 'mcq'` (trắc nghiệm) thì `options_json` lưu mảng 4 lựa chọn `[\"A...\", \"B...\", \"C...\", \"D...\"]`; nếu `'essay'` (tự luận) thì `options_json = NULL` và `correct_answer` chứa dàn ý đáp án chuẩn.",
         "summary": "Lưu Tab thứ 4 gồm 5–10 câu hỏi ôn tập (trắc nghiệm `mcq` có 4 lựa chọn `options_json` hoặc tự luận `essay`) cho mỗi buổi học.",
         "flow": "Trạm 4 sinh danh sách câu hỏi → Ghi 1-N vào `recording_questions` (`INDEX(recording_id)`) → App hiển thị Tab 4 cho sinh viên luyện ngay sau giờ học (GĐ 3 nối sang `question_responses` nhắc ôn)."
       },
       {
-        "label": "Bảng 9/10 · `public.flagged_segments` (Cụm 2 · Module `recordings/` · Quan hệ 1-N)",
+        "label": "Bảng 9/10 · `public.flagged_segments` (Cụm 3 · AI Core · Quan hệ 1-N)",
         "whatWritten": "`id [PK] uuid` · `recording_id [FK→recordings,NN] uuid` · `start_time_seconds [NN] decimal(10,3)` · `end_time_seconds [NN] decimal(10,3)` · `reason text` · `is_resolved [NN] boolean DEFAULT false` · `created_at timestamptz` · `INDEX (recording_id)`.",
         "explain": "Lưu các đoạn âm thanh bị ồn/mất tiếng (Lỗi Mức B, C từ Trạm 4) để giao diện App tô nền vàng cảnh báo kèm lý do (`reason`: VD **'Tiếng quạt lớn / thầy nói nhỏ'**). Khi sinh viên bấm nghe lại xong và xác nhận đã hiểu, App đổi `is_resolved = true`.",
         "summary": "Đánh dấu chính xác các đoạn âm thanh bị ồn/mất tiếng (Lỗi Mức B, C) để App tô nền vàng nhắc sinh viên bấm nghe lại thay vì để AI đoán mò.",
         "flow": "Trạm 4 thấy đoạn nghe mờ → Ghi `[start, end]` + `reason` (`is_resolved = false`) → App tô vàng đúng đoạn đó → SV bấm nghe lại hiểu rồi thì tick đổi `is_resolved = true`!"
       },
       {
-        "label": "Bảng 10/10 · `public.transcript_reports` (Cụm 2 · Module `recordings/` · Quan hệ 1-N)",
+        "label": "Bảng 10/10 · `public.transcript_reports` (Cụm 3 · Báo lỗi · Quan hệ 1-N)",
         "whatWritten": "`id [PK] uuid` · `transcript_line_id [FK→transcript_lines,NN] uuid` · `reported_by_user_id [FK→users,NN] uuid` · `note text` · `created_at timestamptz` · `INDEX (transcript_line_id)` · `INDEX (reported_by_user_id)`.",
         "explain": "Khi sinh viên phát hiện 1 dòng AI nghe sai (VD: nghe `'Docker'` thành **'Đọc cơ'**), bấm nút **[Báo sai]** sẽ ghi đúng `transcript_line_id` + ai báo + ghi chú sửa lại (`note`). Hai FK Index giúp tra cứu nhanh cả theo dòng chữ lẫn theo người báo.",
         "summary": "Ghi nhận phản hồi của sinh viên khi phát hiện 1 dòng chữ cụ thể bị AI nghe sai, làm dữ liệu cải thiện độ chính xác về sau.",
@@ -668,7 +676,8 @@ window.MASTER_12TABS = [
     "tldrFlow": {
       "chain": "users → user_devices & subjects → subject_keywords → recordings (TRUNG TÂM: status, updated_at, client_uuid) → [transcript_lines · ai_outputs (1-1) · recording_questions · flagged_segments] → transcript_reports",
       "takeaway": "Tóm lại Tab 04 phóng to toàn bộ 10 bảng bạn PHẢI CODE ở MVP — từng cột, kiểu dữ liệu, `[PK/FK/UQ/NN]` và từng dòng `INDEX` khớp 100% file `database/001_schema.sql`!"
-    }
+    },
+    "shortTitle": "DB Schema MVP (Cụm 1–3 · 10 Bảng)"
   },
   {
     "step": 5,
@@ -680,7 +689,7 @@ window.MASTER_12TABS = [
     },
     "stageId": "st2",
     "tabCode": "Tab 05",
-    "title": "DB Schema Mở Rộng — Giải Phẫu 9 Bảng (GĐ 2–4) & Trọn Bộ 8 Kiểu ENUM",
+    "title": "DB Schema Mở Rộng — Giải Phẫu Cụm 4, Cụm 5, Cụm 6 (9 Bảng GĐ 2–4) & 8 Kiểu ENUM",
     "oneLineGoal": "Giải thích tường tận từng bảng trong 9 bảng mở rộng (Slide, Thi thử, Tiền bạc VIP) và liệt kê đúng công dụng + từng giá trị của cả 8 kiểu ENUM.",
     "diagramType": "Physical ERD (3 Cụm bảng mở rộng 11→19 + Bảng liệt kê đầy đủ 8 PostgreSQL ENUM)",
     "howToRead": "Tab này tách riêng **9 bảng chưa code ở MVP** thành 3 cột: **Cụm 3: Slide PDF (GĐ 2)** · **Cụm 4: Thi thử & Ôn tập (GĐ 3)** · **Cụm 5: Tiền bạc VIP (GĐ 4)**, kèm khung **8 kiểu ENUM** dùng chung cho toàn bộ 19 bảng.",
@@ -719,70 +728,70 @@ window.MASTER_12TABS = [
     ],
     "elements": [
       {
-        "label": "Bảng 11/19 · `public.slides` (Cụm 3 · Slide PDF — GĐ 2)",
+        "label": "Bảng 11/19 · `public.slides` (Cụm 4 · Slide PDF — GĐ 2)",
         "whatWritten": "`id [PK] uuid` · `recording_id [FK→recordings,NN] uuid` · `file_url [NN] varchar` · `uploaded_at timestamptz` · `INDEX (recording_id)` · `ON DELETE CASCADE`.",
         "explain": "Lưu file Slide PDF của thầy cô (object lưu trên MinIO, DB chỉ giữ `file_url`) gắn với buổi ghi âm tương ứng. 1 buổi có thể đính nhiều file PDF (VD: Chương 3a & Chương 3b).",
         "summary": "Lưu danh sách file Slide PDF (đường dẫn `file_url` trên MinIO) mà sinh viên tải kèm vào 1 buổi ghi âm ở GĐ 2.",
         "flow": "SV tải PDF vào buổi học → Cất file PDF lên MinIO → Ghi `slides(recording_id, file_url)` ⇒ Bóc tách từng trang đưa xuống bảng `slide_pages`!"
       },
       {
-        "label": "Bảng 12/19 · `public.slide_pages` (Cụm 3 · Slide PDF — GĐ 2)",
+        "label": "Bảng 12/19 · `public.slide_pages` (Cụm 4 · Slide PDF — GĐ 2)",
         "whatWritten": "`id [PK] uuid` · `slide_id [FK→slides,NN] uuid` · `page_number [NN] int` · `matched_segment_id [FK→transcript_lines] uuid` · `UNIQUE INDEX (slide_id, page_number)` · `INDEX (matched_segment_id)`.",
         "explain": "Mỗi trang PDF lưu 1 dòng (`UNIQUE` cấm trùng số trang trong cùng file). Cột `matched_segment_id` nối tới đúng câu thầy giảng ở `transcript_lines` bằng luật **`ON DELETE SET NULL`** — nếu AI chạy lại làm mới transcript thì trang slide vẫn còn nguyên!",
         "summary": "Lưu từng trang Slide PDF (`page_number`) và ghép liên kết tới câu thầy giảng tương ứng ở `transcript_lines`.",
         "flow": "Tách PDF thành trang 1, 2, 3... (`UNIQUE(slide_id, page_number)`) → AI khớp `matched_segment_id → transcript_lines` (`ON DELETE SET NULL`) ⇒ SV bấm trang 12 là loa tua đúng lúc thầy giảng trang 12!"
       },
       {
-        "label": "Bảng 13/19 · `public.exams` (Cụm 4 · Thi thử RAG — GĐ 3)",
-        "whatWritten": "`id [PK] uuid` · `subject_id [FK→subjects,NN] uuid` · `created_at timestamptz` · `INDEX (subject_id)` · `ON DELETE CASCADE`.",
-        "explain": "Mỗi lần sinh viên bấm 'Tạo đề thi thử cuối kỳ' cho 1 môn (Qdrant gom kiến thức từ nhiều buổi ghi âm của môn đó) sẽ sinh 1 dòng đại diện cho bộ đề trong bảng `exams`.",
-        "summary": "Bảng đại diện cho mỗi bộ đề thi thử cuối kỳ được AI tạo ra từ nhiều buổi giảng của cùng 1 môn học (GĐ 3).",
-        "flow": "SV chọn Môn & bấm **[Tạo đề thi thử]** → Qdrant rút 20–30 đoạn trọng tâm → Tạo 1 dòng `exams(subject_id)` ⇒ Chứa 50 câu hỏi con trong `exam_questions`."
-      },
-      {
-        "label": "Bảng 14/19 · `public.exam_questions` (Cụm 4 · Thi thử RAG — GĐ 3)",
-        "whatWritten": "`id [PK] uuid` · `exam_id [FK→exams,NN] uuid` · `source_recording_id [FK→recordings] uuid` · `question_text [NN] text` · `question_type [NN] question_type` · `options_json jsonb` · `correct_answer text` · `INDEX (exam_id)` · `INDEX (source_recording_id)`.",
-        "explain": "Chứa từng câu hỏi (VD: 50 câu) của đề thi thử. Cột `source_recording_id` nhớ câu này trích từ buổi học nào (để làm xong báo 'bạn yếu Buổi 4 & Buổi 7') và dùng **`ON DELETE SET NULL`** để nếu user xóa buổi học cũ thì đề thi đã tạo vẫn giữ nguyên câu hỏi.",
-        "summary": "Chứa từng câu hỏi trong bộ đề thi thử, kèm dấu vết câu đó trích từ buổi ghi âm nào (`source_recording_id`).",
-        "flow": "AI sinh 50 câu hỏi → Ghi vào `exam_questions(exam_id, source_recording_id [SET NULL])` ⇒ Nếu SV xóa buổi ghi âm cũ thì bộ đề thi thử đã tạo vẫn sống nguyên vẹn!"
-      },
-      {
-        "label": "Bảng 15/19 · `public.exam_results` (Cụm 4 · Thi thử RAG — GĐ 3)",
-        "whatWritten": "`id [PK] uuid` · `exam_id [FK→exams,NN] uuid` · `user_id [FK→users,NN] uuid` · `score decimal(5,2)` · `weak_chapters_json jsonb` · `taken_at timestamptz` · `INDEX (user_id, exam_id)` · `INDEX (exam_id)`.",
-        "explain": "Lưu lịch sử các lần sinh viên bấm làm bài thi thử (`score` kiểu `decimal(5,2)` VD `8.50`, và `weak_chapters_json` liệt kê những chương/buổi trả lời sai nhiều nhất để ôn gấp).",
-        "summary": "Lưu điểm số từng lần sinh viên làm đề thi thử (`decimal(5,2)`) và danh sách chương yếu cần ôn gấp (`weak_chapters_json`).",
-        "flow": "SV nộp bài thi thử → Server chấm điểm `score` + gom các buổi trả lời sai nhiều vào `weak_chapters_json` → Lưu `exam_results` (`INDEX(user_id, exam_id)`) ⇒ Hiện báo cáo điểm yếu ngay lập tức!"
-      },
-      {
-        "label": "Bảng 16/19 · `public.question_responses` (Cụm 4 · Lặp lại ngắt quãng — GĐ 3)",
-        "whatWritten": "`id [PK] uuid` · `user_id [FK→users,NN] uuid` · `source_type [NN] question_source` · `recording_question_id [FK]` · `exam_question_id [FK]` · `exam_result_id [FK]` · `is_correct boolean` · `answered_at timestamptz` · `next_review_at timestamptz` · `INDEX (user_id, next_review_at)` · `INDEX (next_review_at)`.",
-        "explain": "Lưu từng câu trả lời Đúng/Sai của sinh viên (dù làm từ câu ôn 1 buổi hay từ đề thi thử — phân biệt qua `source_type`). Cột **`next_review_at`** là ngày hẹn nhắc ôn theo thuật toán Spaced Repetition; Index kép `(user_id, next_review_at)` giúp Cron 6AM quét cực nhanh các câu tới hẹn ôn hôm nay!",
-        "summary": "Sổ nhật ký mọi câu sinh viên đã trả lời đúng/sai (từ cả 1 buổi lẫn đề thi thử) để thuật toán Spaced Repetition tính ngày nhắc ôn `next_review_at`.",
-        "flow": "SV trả lời 1 câu (`source_type` = `recording_question` hoặc `exam_question`) → Lưu `is_correct` + tính ngày hẹn `next_review_at` → Cron 6AM quét cực nhanh bằng `INDEX(user_id, next_review_at)` bắn thông báo nhắc ôn!"
-      },
-      {
-        "label": "Bảng 17/19 · `public.orders` (Cụm 5 · Thanh toán — GĐ 4 · `ON DELETE RESTRICT`)",
+        "label": "Bảng 13/19 · `public.orders` (Cụm 5 · Kế toán VIP — GĐ 4 · `ON DELETE RESTRICT`)",
         "whatWritten": "`id [PK] uuid` · `user_id [FK→users,NN] uuid` · `plan_type [NN] plan_type` · `amount [NN] decimal(12,0)` · `gateway [NN] payment_gateway` · `transaction_id [UQ] varchar` · `status [NN] order_status DEFAULT 'pending'` · `created_at timestamptz` · `INDEX (user_id)`.",
         "explain": "Chứng từ hóa đơn thanh toán thật. `amount` do Server tự tra bảng giá (`149000`, `399000`). `transaction_id [UQ]` là Idempotency Key từ MoMo/VNPay chống ghi đúp giao dịch. `ON DELETE RESTRICT` cấm tuyệt đối xóa user khi đã có hóa đơn.",
         "summary": "Bảng chứng từ hóa đơn thanh toán thật qua MoMo/VNPay — khóa `decimal(12,0)`, `transaction_id UQ` và `ON DELETE RESTRICT`.",
         "flow": "SV chọn gói → Server tự tra giá chuẩn `149000/399000` → Tạo `orders(status='pending')` → Webhook MoMo khớp HMAC cập nhật `'paid'` (`WHERE status='pending'`) ⇒ Kế toán đối soát chuẩn tới từng đồng!"
       },
       {
-        "label": "Bảng 18/19 · `public.subscriptions` (Cụm 5 · Gói VIP — GĐ 4 · `ON DELETE RESTRICT`)",
+        "label": "Bảng 14/19 · `public.subscriptions` (Cụm 5 · Gói VIP 1-1 — GĐ 4 · `ON DELETE RESTRICT`)",
         "whatWritten": "`id [PK] uuid` · `owner_user_id [FK→users,NN] uuid` · `order_id [FK→orders,UQ,NN] uuid` · `plan_type [NN] plan_type` · `start_date date` · `end_date date` · `status [NN] subscription_status DEFAULT 'active'` · `created_at timestamptz` · `INDEX (owner_user_id)`.",
         "explain": "Quyền VIP đang có hiệu lực, tách riêng khỏi hóa đơn `orders`. Nhờ **`order_id [UQ]`** (1-1), 1 hóa đơn trả tiền chỉ có thể sinh ra ĐÚNG 1 gói quyền VIP — chặn triệt để lỗi cộng đúp 2 gói từ 1 lần chuyển khoản!",
         "summary": "Lưu quyền VIP đang hiệu lực (tách riêng khỏi hóa đơn `orders`) — khóa chặt 1 hóa đơn chỉ sinh đúng 1 gói nhờ `order_id [UQ]`.",
         "flow": "Ngay trong ACID Transaction sau khi `orders` thành `'paid'` → `INSERT subscriptions(owner_user_id, order_id UQ, start_date, end_date, status='active')` ⇒ Chặn tuyệt đối lỗi mở đúp 2 gói!"
       },
       {
-        "label": "Bảng 19/19 · `public.subscription_members` (Cụm 5 · Gói Nhóm N-N — GĐ 4)",
+        "label": "Bảng 15/19 · `public.subscription_members` (Cụm 5 · Gói Nhóm N-N — GĐ 4)",
         "whatWritten": "`subscription_id [PK,FK→subscriptions,NN] uuid` · `user_id [PK,FK→users,NN] uuid` · `joined_at timestamptz` · `PRIMARY KEY (subscription_id, user_id)` · `INDEX (user_id)`.",
         "explain": "Bảng trung gian tách quan hệ `N-N` phục vụ Gói Nhóm 399k (1 trưởng nhóm mua, mời tối đa 3 bạn khác = 4 người dùng chung). Khóa chính kép `(subscription_id, user_id)` ngăn 1 bạn tham gia trùng 2 lần vào cùng gói; `INDEX (user_id)` giúp Backend kiểm tra cực nhanh 'user này có đang ở trong gói VIP nhóm nào không?'.",
         "summary": "Bảng trung gian tách quan hệ N-N cho Gói Nhóm 399k (tối đa 4 sinh viên dùng chung 1 gói VIP).",
         "flow": "Trưởng nhóm mua `subscriptions(plan_type='group')` → Mời tối đa 3 bạn → `INSERT subscription_members` với Khóa chính kép `(subscription_id, user_id)` ⇒ Cấm 1 bạn tham gia trùng 2 lần và tra quyền VIP cực nhanh qua `INDEX(user_id)`!"
       },
       {
-        "label": "Trọn Bộ 8 Kiểu PostgreSQL ENUM Dùng Chung Toàn Dự Án (`001_schema.sql`)",
+        "label": "Bảng 16/19 · `public.exams` (Cụm 6 · Phòng Thi Thử RAG — GĐ 3)",
+        "whatWritten": "`id [PK] uuid` · `subject_id [FK→subjects,NN] uuid` · `created_at timestamptz` · `INDEX (subject_id)` · `ON DELETE CASCADE`.",
+        "explain": "Mỗi lần sinh viên bấm 'Tạo đề thi thử cuối kỳ' cho 1 môn (Qdrant gom kiến thức từ nhiều buổi ghi âm của môn đó) sẽ sinh 1 dòng đại diện cho bộ đề trong bảng `exams`.",
+        "summary": "Bảng đại diện cho mỗi bộ đề thi thử cuối kỳ được AI tạo ra từ nhiều buổi giảng của cùng 1 môn học (GĐ 3).",
+        "flow": "SV chọn Môn & bấm **[Tạo đề thi thử]** → Qdrant rút 20–30 đoạn trọng tâm → Tạo 1 dòng `exams(subject_id)` ⇒ Chứa 50 câu hỏi con trong `exam_questions`."
+      },
+      {
+        "label": "Bảng 17/19 · `public.exam_questions` (Cụm 6 · Phòng Thi Thử RAG — GĐ 3)",
+        "whatWritten": "`id [PK] uuid` · `exam_id [FK→exams,NN] uuid` · `source_recording_id [FK→recordings] uuid` · `question_text [NN] text` · `question_type [NN] question_type` · `options_json jsonb` · `correct_answer text` · `INDEX (exam_id)` · `INDEX (source_recording_id)`.",
+        "explain": "Chứa từng câu hỏi (VD: 50 câu) của đề thi thử. Cột `source_recording_id` nhớ câu này trích từ buổi học nào (để làm xong báo 'bạn yếu Buổi 4 & Buổi 7') và dùng **`ON DELETE SET NULL`** để nếu user xóa buổi học cũ thì đề thi đã tạo vẫn giữ nguyên câu hỏi.",
+        "summary": "Chứa từng câu hỏi trong bộ đề thi thử, kèm dấu vết câu đó trích từ buổi ghi âm nào (`source_recording_id`).",
+        "flow": "AI sinh 50 câu hỏi → Ghi vào `exam_questions(exam_id, source_recording_id [SET NULL])` ⇒ Nếu SV xóa buổi ghi âm cũ thì bộ đề thi thử đã tạo vẫn sống nguyên vẹn!"
+      },
+      {
+        "label": "Bảng 18/19 · `public.exam_results` (Cụm 6 · Kết quả & Chương yếu — GĐ 3)",
+        "whatWritten": "`id [PK] uuid` · `exam_id [FK→exams,NN] uuid` · `user_id [FK→users,NN] uuid` · `score decimal(5,2)` · `weak_chapters_json jsonb` · `taken_at timestamptz` · `INDEX (user_id, exam_id)` · `INDEX (exam_id)`.",
+        "explain": "Lưu lịch sử các lần sinh viên bấm làm bài thi thử (`score` kiểu `decimal(5,2)` VD `8.50`, và `weak_chapters_json` liệt kê những chương/buổi trả lời sai nhiều nhất để ôn gấp).",
+        "summary": "Lưu điểm số từng lần sinh viên làm đề thi thử (`decimal(5,2)`) và danh sách chương yếu cần ôn gấp (`weak_chapters_json`).",
+        "flow": "SV nộp bài thi thử → Server chấm điểm `score` + gom các buổi trả lời sai nhiều vào `weak_chapters_json` → Lưu `exam_results` (`INDEX(user_id, exam_id)`) ⇒ Hiện báo cáo điểm yếu ngay lập tức!"
+      },
+      {
+        "label": "Bảng 19/19 · `public.question_responses` (Cụm 6 · Nhắc ôn 6AM — GĐ 3)",
+        "whatWritten": "`id [PK] uuid` · `user_id [FK→users,NN] uuid` · `source_type [NN] question_source` · `recording_question_id [FK]` · `exam_question_id [FK]` · `exam_result_id [FK]` · `is_correct boolean` · `answered_at timestamptz` · `next_review_at timestamptz` · `INDEX (user_id, next_review_at)` · `INDEX (next_review_at)`.",
+        "explain": "Lưu từng câu trả lời Đúng/Sai của sinh viên (dù làm từ câu ôn 1 buổi hay từ đề thi thử — phân biệt qua `source_type`). Cột **`next_review_at`** là ngày hẹn nhắc ôn theo thuật toán Spaced Repetition; Index kép `(user_id, next_review_at)` giúp Cron 6AM quét cực nhanh các câu tới hẹn ôn hôm nay!",
+        "summary": "Sổ nhật ký mọi câu sinh viên đã trả lời đúng/sai (từ cả 1 buổi lẫn đề thi thử) để thuật toán Spaced Repetition tính ngày nhắc ôn `next_review_at`.",
+        "flow": "SV trả lời 1 câu (`source_type` = `recording_question` hoặc `exam_question`) → Lưu `is_correct` + tính ngày hẹn `next_review_at` → Cron 6AM quét cực nhanh bằng `INDEX(user_id, next_review_at)` bắn thông báo nhắc ôn!"
+      },
+      {
+        "label": "Phần 0 · Trọn Bộ 8 Kiểu PostgreSQL ENUM Dùng Chung Toàn Dự Án (`001_schema.sql`)",
         "whatWritten": "1. `recording_status`: `uploading | queued | processing | done | failed` (MVP).\n2. `content_type`: `giang_bai | hop_nhom | hoi_dap | hon_hop` (MVP).\n3. `question_type`: `mcq | essay` (MVP + GĐ 3).\n4. `question_source`: `recording_question | exam_question` (GĐ 3).\n5. `plan_type`: `month | semester | year | group` (GĐ 4).\n6. `order_status`: `pending | paid | failed` (GĐ 4).\n7. `payment_gateway`: `momo | vnpay` (GĐ 4).\n8. `subscription_status`: `active | canceled` (GĐ 4).",
         "explain": "3 ENUM đầu dùng ngay ở MVP; 5 ENUM sau khóa sẵn từ điển cho GĐ 3–4. Đặt ENUM ngay ở tầng DB đảm bảo cả Backend Python, GPU Worker và SQL tay đều nói cùng một ngôn ngữ, không bao giờ có dữ liệu rác lọt vào!",
         "summary": "8 bộ danh sách giá trị cố định (ENUM) khóa ngay tầng PostgreSQL để cả Backend, Worker lẫn SQL tay không bao giờ ghi sai chính tả trạng thái.",
@@ -830,12 +839,13 @@ window.MASTER_12TABS = [
       "Giải thích được mạch hoạt động của 4 bảng Cụm 4 (`exams` → `exam_questions` → `exam_results` → `question_responses`) và tác dụng của Index kép `(user_id, next_review_at)`.",
       "Giải thích được vì sao Cụm 5 phải tách 3 bảng (`orders` → `subscriptions` → `subscription_members`) thay vì 1 cột `is_vip`, kèm `decimal(12,0)`, `transaction_id UQ`, `order_id UQ`, và Khóa chính kép.",
       "Đọc và nêu đúng công dụng của trọn bộ **8 kiểu ENUM** (phân biệt rõ 3 ENUM dùng ngay MVP vs 5 ENUM dùng ở GĐ 3–4).",
-      "Tổng kết được trọn bức tranh **5 Cụm · 19 Bảng · 8 ENUM** để sẵn sàng bước sang Chặng 3 (cho 10 bảng MVP chạy sống trong Sequence & State Machine!)."
+      "Tổng kết được trọn bức tranh **6 Cụm · 19 Bảng · 8 ENUM** để sẵn sàng bước sang Chặng 3 (cho 10 bảng MVP chạy sống trong Sequence & State Machine!)."
     ],
     "tldrFlow": {
       "chain": "Cụm 3 Slide PDF (slides → slide_pages [SET NULL]) · Cụm 4 Thi thử RAG (exams → exam_questions → exam_results → question_responses [Index nhắc ôn 6AM]) · Cụm 5 Tiền bạc VIP (orders [RESTRICT] → subscriptions [1-1] → subscription_members [N-N]) + 8 ENUM khóa cứng",
       "takeaway": "Tóm lại Tab 05 chốt sẵn 9 bảng mở rộng GĐ 2–4 (chạy tạo khung rỗng từ Task 01 để sau không vỡ khóa ngoại) và trọn bộ 8 kiểu PostgreSQL ENUM cấm tuyệt đối dữ liệu sai chính tả!"
-    }
+    },
+    "shortTitle": "DB Schema Mở Rộng (Cụm 4–6 · 9 Bảng)"
   },
   {
     "step": 6,
@@ -1638,10 +1648,10 @@ window.MASTER_12TABS = [
       },
       {
         "label": "Tầng 3 · Dữ Liệu & Triển Khai (Tab 03 / Tab 04 / Tab 05 → Tab 11 Deployment)",
-        "whatWritten": "**Tầng 3 · Dữ Liệu 19 Bảng SQL & Hạ Tầng 2 Máy (`DATA & INFRA`):**\n1. **Tab 03 · DB Toàn Cảnh:** Bản đồ quan hệ 5 Cụm (19 Bảng) & luật xóa dữ liệu (`CASCADE` / `RESTRICT`).\n2. **Tab 04 · DB Schema MVP:** Soi chi tiết từng cột & khóa ngoại của 10 bảng bắt buộc code ở MVP.\n3. **Tab 05 · DB Schema Mở Rộng:** Khóa sẵn 9 bảng cho GĐ 2–4 & 8 kiểu `ENUM` để sau mở rộng không phải đập DB.\n4. **Tab 11 · Deployment:** Cách đóng gói 6 hộp Docker mạng kín trên VPS & nối hầm `WireGuard VPN` về máy GPU tại nhà.",
+        "whatWritten": "**Tầng 3 · Dữ Liệu 19 Bảng SQL & Hạ Tầng 2 Máy (`DATA & INFRA`):**\n1. **Tab 03 · DB Toàn Cảnh:** Bản đồ quan hệ 6 Cụm (19 Bảng) & luật xóa dữ liệu (`CASCADE` / `RESTRICT`).\n2. **Tab 04 · DB Schema MVP:** Soi chi tiết từng cột & khóa ngoại của 10 bảng bắt buộc code ở MVP.\n3. **Tab 05 · DB Schema Mở Rộng:** Khóa sẵn 9 bảng cho GĐ 2–4 & 8 kiểu `ENUM` để sau mở rộng không phải đập DB.\n4. **Tab 11 · Deployment:** Cách đóng gói 6 hộp Docker mạng kín trên VPS & nối hầm `WireGuard VPN` về máy GPU tại nhà.",
         "explain": "Trả lời câu hỏi **LƯU DỮ LIỆU Ở ĐÂU & CHẠY TRÊN MÁY NÀO?**",
         "summary": "Góc nhìn Lưu trữ & Hạ tầng: nắm chắc mọi bảng SQL cần tạo trước khi code và cách bố trí các máy chủ chạy thực tế an toàn, tiết kiệm.",
-        "flow": "**Tab 03** (5 Cụm) → Phóng to **Tab 04** (10 bảng MVP) & **Tab 05** (9 bảng Mở rộng + 8 ENUM) · Song song **Tab 11** (6 Container VPS mạng kín + WireGuard VPN PC GPU) ⇒ Sẵn sàng đổ thẳng xuống Tầng 4!"
+        "flow": "**Tab 03** (6 Cụm) → Phóng to **Tab 04** (10 bảng MVP) & **Tab 05** (9 bảng Mở rộng + 8 ENUM) · Song song **Tab 11** (6 Container VPS mạng kín + WireGuard VPN PC GPU) ⇒ Sẵn sàng đổ thẳng xuống Tầng 4!"
       },
       {
         "label": "Tầng 4 · Ánh Xạ Sang 12 Task Code Thật (`BE → AI → FE → DEPLOY`)",
@@ -1665,7 +1675,7 @@ window.MASTER_12TABS = [
     "qaDrills": [
       {
         "q": "Thử thách tốt nghiệp: Nhìn vào Tab 12 Master Map và thuyết trình toàn bộ System Design của App Ghi Âm AI trong 2–3 phút theo đúng 4 Tầng!",
-        "a": "(1) Bài toán & MVP: Giúp SV thu âm nền 90p (rớt 4G lưu SQLite) → AI sinh 4 Tab chạm chữ tua loa (Tab 01, Tab 09). (2) Kiến trúc 4 Trục: Modular Monolith FastAPI + Redis Queue HTTP 202 + GPU Worker 4 Trạm xả 2GB VRAM qua subprocess + Cron VPS cứu kẹt >15p (Tab 02, Tab 06, Tab 07, Tab 08, Tab 10). (3) Dữ liệu & Hạ tầng: 19 bảng 5 cụm (CASCADE học tập, RESTRICT tiền bạc) chạy trên 2 máy Cloud VPS (6 container nội bộ kín) + PC GPU nhà qua WireGuard VPN với chi phí AI ~0đ (Tab 03–05, Tab 11). (4) Thi công gọn 12 Task `BE → AI → FE → DEPLOY`!"
+        "a": "(1) Bài toán & MVP: Giúp SV thu âm nền 90p (rớt 4G lưu SQLite) → AI sinh 4 Tab chạm chữ tua loa (Tab 01, Tab 09). (2) Kiến trúc 4 Trục: Modular Monolith FastAPI + Redis Queue HTTP 202 + GPU Worker 4 Trạm xả 2GB VRAM qua subprocess + Cron VPS cứu kẹt >15p (Tab 02, Tab 06, Tab 07, Tab 08, Tab 10). (3) Dữ liệu & Hạ tầng: 19 bảng 6 cụm (CASCADE học tập, RESTRICT tiền bạc) chạy trên 2 máy Cloud VPS (6 container nội bộ kín) + PC GPU nhà qua WireGuard VPN với chi phí AI ~0đ (Tab 03–05, Tab 11). (4) Thi công gọn 12 Task `BE → AI → FE → DEPLOY`!"
       },
       {
         "q": "Sắp bước vào Ngày 1 (`Task 01 → 04`), bạn cần mở đúng những Tab nào để đối chiếu khi code?",

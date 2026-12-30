@@ -1,5 +1,5 @@
 // ============================================================================
-// TỪ ĐIỂN THUẬT NGỮ IT CHO NGƯỜI MỚI BẮT ĐẦU (234 THUẬT NGỮ · v21)
+// TỪ ĐIỂN THUẬT NGỮ IT CHO NGƯỜI MỚI BẮT ĐẦU (234 THUẬT NGỮ · v23 · 6 Cụm DB)
 // Mỗi mục đủ 4 lớp dễ học: 💡 Tóm lại để làm gì · 🧠 Hiểu đơn giản · 🏠 Đời thường · 🎯 Trong App Ghi Âm
 // ============================================================================
 window.IT_DICTIONARY = [
@@ -91,7 +91,7 @@ window.IT_DICTIONARY = [
     "purpose": "Kho lưu trữ chính dạng bảng (như Excel siêu mạnh) giữ an toàn toàn bộ tài khoản, môn học và kết quả 4 Tab AI.",
     "tabTarget": {
       "pageId": "p02_db_5c",
-      "label": "Tab 03 · DB Toàn Cảnh (5 Cụm · 19 Bảng)"
+      "label": "Tab 03 · DB Toàn Cảnh (6 Cụm · 19 Bảng)"
     }
   },
   {
@@ -455,7 +455,7 @@ window.IT_DICTIONARY = [
     "cat": "Công cụ vẽ sơ đồ Database bằng chữ",
     "plain": "Công cụ Web chuyên dụng chuyển code mô tả bảng ngắn gọn (DBML) thành sơ đồ quan hệ ERD trực quan và xuất ra mã SQL chuẩn PostgreSQL.",
     "analogy": "Máy vẽ tự động: bạn chỉ cần gõ danh sách phòng và cửa nối, máy tự căn chỉnh sơ đồ mặt bằng đẹp mắt và in luôn bảng dự toán.",
-    "inApp": "Dùng để gõ DBML chia 5 Cụm 19 Bảng, kéo gọn trực quan rồi xuất thẳng ra file `database/001_schema.sql` (Tab 03).",
+    "inApp": "Dùng để gõ DBML chia 6 Cụm 19 Bảng, kéo gọn trực quan rồi xuất thẳng ra file `database/001_schema.sql` (Tab 03).",
     "essence": "Trang web miễn phí cho phép bạn gõ vài dòng mô tả bảng bằng cú pháp DBML, rồi nó tự vẽ ra sơ đồ Database đẹp mắt kèm đầy đủ đường dây nối giữa các bảng.",
     "purpose": "Gõ vài dòng chữ DBML là tự vẽ ngay sơ đồ quan hệ 19 bảng Database cực đẹp."
   },
@@ -1368,8 +1368,8 @@ window.IT_DICTIONARY = [
     "cat": "Tổ chức sơ đồ Database",
     "plain": "Từ khóa trong DBML giúp gom các bảng cùng miền nghiệp vụ vào chung một khung màu trực quan trên sơ đồ ERD.",
     "analogy": "Chia các ngăn hồ sơ trong công ty thành từng phòng ban rõ màu (Phòng Nhân sự, Phòng Sản xuất, Phòng Kế toán) để nhìn 1 giây hiểu ngay.",
-    "inApp": "Chia 19 bảng của dự án thành đúng **5 Cụm không gian** trên **Tab 03** khớp với ranh giới sở hữu từng module trong Modular Monolith.",
-    "essence": "Từ khóa trong DBML giúp đóng khung các bảng có cùng nghiệp vụ vào chung 1 cụm màu sắc (như 5 Cụm: Tài khoản, Học tập, AI, Thanh toán, Hệ thống) để nhìn sơ đồ 19 bảng không bị rối như mạng nhện.",
+    "inApp": "Chia 19 bảng của dự án thành đúng **6 Cụm không gian** trên **Tab 03** khớp với ranh giới sở hữu từng module trong Modular Monolith.",
+    "essence": "Từ khóa trong DBML giúp đóng khung các bảng có cùng nghiệp vụ vào chung 1 cụm màu sắc (như 6 Cụm: Tài khoản, Học tập, AI, Thanh toán, Hệ thống) để nhìn sơ đồ 19 bảng không bị rối như mạng nhện.",
     "learnAt": {
       "id": "c2_3",
       "label": "Bài 2.3: Chia 5 Cụm Bảng Bằng TableGroup"
@@ -2491,7 +2491,7 @@ window.IT_DICTIONARY = [
     "cat": "Phương pháp học hệ thống",
     "plain": "Phương pháp học và thiết kế đi từ bức tranh tổng thể (tòa nhà làm gì, gồm mấy khối) xuống dần chi tiết từng phòng, từng dòng code.",
     "analogy": "Xem bản đồ cả thành phố trước để biết hướng Đông-Tây, rồi mới phóng to vào từng con hẻm — không bao giờ bị lạc đường.",
-    "inApp": "Chính là mạch bố trí **Tab 01 → Tab 12** của dự án: từ Story Map → Architecture 9 khối → DB 5 Cụm → từng cột 19 bảng → từng luồng động & AI → Deployment!",
+    "inApp": "Chính là mạch bố trí **Tab 01 → Tab 12** của dự án: từ Story Map → Architecture 9 khối → DB 6 Cụm → từng cột 19 bảng → từng luồng động & AI → Deployment!",
     "essence": "Đứng nhìn tổng thể cả tòa nhà trước để biết từng phần nằm ở đâu và để làm gì, rồi mới mổ xẻ dần từng tầng — giúp nhớ bản chất lâu hơn hẳn so với học vẹt từng định nghĩa rời rạc.",
     "learnAt": {
       "id": "c0_1",
@@ -2682,7 +2682,7 @@ window.IT_DICTIONARY = [
     "purpose": "Thuật toán tự tính ngày nhắc ôn các câu sinh viên hay làm sai để nhớ sâu trước kỳ thi (GĐ 3).",
     "tabTarget": {
       "pageId": "p02b_db_ext",
-      "label": "Tab 05 · DB Mở Rộng (Cụm 4 · Ôn Tập)"
+      "label": "Tab 05 · DB Mở Rộng (Cụm 6 · Nhắc Ôn)"
     }
   },
   {
@@ -3152,7 +3152,7 @@ window.IT_DICTIONARY = [
     "cat": "Loại sơ đồ Database",
     "plain": "Sơ đồ thực thể – liên kết thể hiện toàn bộ các bảng, cột, khóa chính/khóa ngoại và đường nối quan hệ (`1-1`, `1-N`, `N-N`) của cơ sở dữ liệu.",
     "analogy": "Bản đồ phả hệ của dữ liệu: nhìn vào là biết bảng nào sinh ra bảng nào và nối với nhau bằng sợi dây cột nào.",
-    "inApp": "**Tab 03** là Conceptual ERD (toàn cảnh 5 Cụm), còn **Tab 04** & **Tab 05** là Physical ERD chi tiết từng cột & Index của cả 19 bảng.",
+    "inApp": "**Tab 03** là Conceptual ERD (toàn cảnh 6 Cụm), còn **Tab 04** & **Tab 05** là Physical ERD chi tiết từng cột & Index của cả 19 bảng.",
     "learnAt": {
       "id": "c2_1",
       "label": "Tab 03"
@@ -3470,12 +3470,12 @@ window.IT_DICTIONARY = [
   },
   {
     "key": "tbl_users",
-    "term": "Bảng users (Cụm 1 · MVP · auth/)",
+    "term": "Bảng users (Cụm 1 · Định danh · MVP · auth/)",
     "aliases": [
       "users",
       "public.users"
     ],
-    "cat": "Bảng DB (1/19 · MVP)",
+    "cat": "Bảng DB (1/19 · Cụm 1)",
     "plain": "Bảng gốc lưu thông tin tài khoản người dùng (`id`, `email UQ`, `password_hash Argon2id`, `full_name`, `created_at`, `deactivated_at`).",
     "analogy": "Sổ đăng ký thành viên chính của trường: mỗi sinh viên có đúng 1 mã UUID và 1 email duy nhất.",
     "inApp": "Module `auth/` làm chủ (`Task 02`, **Tab 04**). Khi xóa nick chỉ điền `deactivated_at` (Xóa mềm) để giữ nguyên hóa đơn Cụm 5 (`RESTRICT`).",
@@ -3488,12 +3488,12 @@ window.IT_DICTIONARY = [
   },
   {
     "key": "tbl_user_devices",
-    "term": "Bảng user_devices (Cụm 1 · MVP · auth/)",
+    "term": "Bảng user_devices (Cụm 1 · Thiết bị FCM · MVP · auth/)",
     "aliases": [
       "user_devices",
       "public.user_devices"
     ],
-    "cat": "Bảng DB (2/19 · MVP)",
+    "cat": "Bảng DB (2/19 · Cụm 1)",
     "plain": "Bảng lưu mã nhận thông báo đẩy Firebase FCM (`push_token UQ`, `platform`) gắn với từng thiết bị điện thoại của người dùng.",
     "analogy": "Danh bạ số điện thoại của từng sinh viên để khi bài AI làm xong biết phải rung chuông vào máy nào.",
     "inApp": "Module `auth/` làm chủ (`Task 02`, **Tab 04** & **Tab 08**). Ghi bằng `ON CONFLICT (push_token) DO UPDATE` để đổi tài khoản trên cùng máy không lỗi trùng.",
@@ -3506,12 +3506,12 @@ window.IT_DICTIONARY = [
   },
   {
     "key": "tbl_subjects",
-    "term": "Bảng subjects (Cụm 1 · MVP · subjects/)",
+    "term": "Bảng subjects (Cụm 2 · Môn học · MVP · subjects/)",
     "aliases": [
       "subjects",
       "public.subjects"
     ],
-    "cat": "Bảng DB (3/19 · MVP)",
+    "cat": "Bảng DB (3/19 · Cụm 2)",
     "plain": "Bảng lưu danh sách môn học theo kỳ (`id`, `user_id FK+IDX`, `name`, `semester`) thuộc sở hữu của từng sinh viên.",
     "analogy": "Các bìa kẹp hồ sơ phân theo từng môn học ('Giải tích 1', 'Hệ điều hành') trên giá sách cá nhân của sinh viên.",
     "inApp": "Module `subjects/` làm chủ (`Task 03`, **Tab 04**). Là chốt kiểm quyền chủ sở hữu (`subjects.user_id == current_user.id`) chặn lỗ hổng IDOR!",
@@ -3524,12 +3524,12 @@ window.IT_DICTIONARY = [
   },
   {
     "key": "tbl_subject_keywords",
-    "term": "Bảng subject_keywords (Cụm 1 · MVP · subjects/)",
+    "term": "Bảng subject_keywords (Cụm 2 · Từ điển AI · MVP · subjects/)",
     "aliases": [
       "subject_keywords",
       "public.subject_keywords"
     ],
-    "cat": "Bảng DB (4/19 · MVP)",
+    "cat": "Bảng DB (4/19 · Cụm 2)",
     "plain": "Bảng lưu từ điển thuật ngữ chuyên ngành của từng môn (`subject_id`, `term`, `frequency`) kèm `UNIQUE(subject_id, term)` cấm trùng trong cùng 1 môn.",
     "analogy": "Tờ danh sách từ vựng tiếng Anh/chuyên ngành của môn học đưa trước cho thư ký tốc ký đọc qua trước khi nghe băng.",
     "inApp": "Module `subjects/` làm chủ (`Task 03`, **Tab 04**). GPU Worker kéo nạp vào `initial_prompt` của Trạm 2 PhoWhisper để chép đúng từ khó (**Tab 10**).",
@@ -3542,12 +3542,12 @@ window.IT_DICTIONARY = [
   },
   {
     "key": "tbl_recordings",
-    "term": "Bảng recordings (Cụm 2 · TRÁI TIM MVP · recordings/)",
+    "term": "Bảng recordings (Cụm 3 · TRÁI TIM MVP · recordings/)",
     "aliases": [
       "recordings",
       "public.recordings"
     ],
-    "cat": "Bảng DB (5/19 · TRÁI TIM MVP)",
+    "cat": "Bảng DB (5/19 · Cụm 3)",
     "plain": "Bảng trung tâm lưu mỗi buổi ghi âm: link MinIO (`audio_url`), độ dài giây, trạng thái `status` (5 ENUM), `client_uuid UQ`, `updated_at`, `error_message`, `share_token UQ`.",
     "analogy": "Tờ phiếu hồ sơ gốc của mỗi buổi học — giữ đủ thông tin từ lúc vừa ghi âm xong, đang chờ AI cho tới khi hoàn thành 4 Tab.",
     "inApp": "Module `recordings/` làm chủ (`Task 04–08`, **Tab 04**, **Tab 06**, **Tab 07**). Có `INDEX(status, updated_at)` cho Cron 5p quét cứu kẹt `>15p`!",
@@ -3560,12 +3560,12 @@ window.IT_DICTIONARY = [
   },
   {
     "key": "tbl_transcript_lines",
-    "term": "Bảng transcript_lines (Cụm 2 · MVP · recordings/)",
+    "term": "Bảng transcript_lines (Cụm 3 · AI Core · MVP)",
     "aliases": [
       "transcript_lines",
       "public.transcript_lines"
     ],
-    "cat": "Bảng DB (6/19 · MVP)",
+    "cat": "Bảng DB (6/19 · Cụm 3)",
     "plain": "Bảng lưu từng dòng câu nói đã bóc băng và dọn sạch từ đệm theo thứ tự `order_index`, gắn chính xác mốc `start_time_seconds` và `end_time_seconds` kiểu `decimal(10,3)`.",
     "analogy": "Phụ đề có đánh dấu đúng từng mili-giây của cả buổi giảng 90 phút để bấm vào bất kỳ dòng nào là tua tới đúng câu đó.",
     "inApp": "Module `recordings/` làm chủ (**Tab 04**, **Tab 10**). Bị cắt sạch ở Server trong bộ lọc `Zero Raw Audio` khi chia sẻ link Web GĐ 2 (**Tab 09**).",
@@ -3578,12 +3578,12 @@ window.IT_DICTIONARY = [
   },
   {
     "key": "tbl_ai_outputs",
-    "term": "Bảng ai_outputs (Cụm 2 · MVP · Quan hệ 1-1)",
+    "term": "Bảng ai_outputs (Cụm 3 · AI Core · Quan hệ 1-1)",
     "aliases": [
       "ai_outputs",
       "public.ai_outputs"
     ],
-    "cat": "Bảng DB (7/19 · MVP)",
+    "cat": "Bảng DB (7/19 · Cụm 3)",
     "plain": "Bảng lưu gọn 3 trong 4 Tab kết quả AI (`summary_text`, `detail_text`, `mindmap_json jsonb`, `content_type`), ép quan hệ 1-1 bằng `recording_id [UQ]`.",
     "analogy": "Bản tổng hợp tài liệu ôn bài hoàn chỉnh của 1 buổi học — 1 buổi chỉ có đúng 1 bản tổng hợp duy nhất.",
     "inApp": "GPU Worker ghi cùng 3 bảng AI khác trong **1 ACID Transaction** (**Tab 04**, **Tab 06** `Task 07`).",
@@ -3596,12 +3596,12 @@ window.IT_DICTIONARY = [
   },
   {
     "key": "tbl_recording_questions",
-    "term": "Bảng recording_questions (Cụm 2 · MVP · recordings/)",
+    "term": "Bảng recording_questions (Cụm 3 · AI Core · MVP)",
     "aliases": [
       "recording_questions",
       "public.recording_questions"
     ],
-    "cat": "Bảng DB (8/19 · MVP)",
+    "cat": "Bảng DB (8/19 · Cụm 3)",
     "plain": "Bảng lưu Tab thứ 4 gồm 5–10 câu hỏi ôn tập sau buổi học (`question_text`, `question_type` `mcq`/`essay`, `options_json jsonb`, `correct_answer`).",
     "analogy": "Bộ bài tập trắc nghiệm & tự luận mini nằm cuối mỗi chương sách giáo khoa để tự kiểm tra ngay sau giờ học.",
     "inApp": "Sinh ra ở Trạm 4 AI (`Task 06–07`, **Tab 04**), hiển thị trên Tab 4 của App Mobile (`Task 11`) và được giữ lại trong link Web Share GĐ 2.",
@@ -3614,12 +3614,12 @@ window.IT_DICTIONARY = [
   },
   {
     "key": "tbl_flagged_segments",
-    "term": "Bảng flagged_segments (Cụm 2 · MVP · recordings/)",
+    "term": "Bảng flagged_segments (Cụm 3 · AI Core · MVP)",
     "aliases": [
       "flagged_segments",
       "public.flagged_segments"
     ],
-    "cat": "Bảng DB (9/19 · MVP)",
+    "cat": "Bảng DB (9/19 · Cụm 3)",
     "plain": "Bảng đánh dấu các đoạn âm thanh bị ồn/mất tiếng (`start_time_seconds`, `end_time_seconds`, `reason`, `is_resolved boolean`) để AI không đoán mò.",
     "analogy": "Bút dạ quang tô vàng chỗ ghi âm bị rè kèm giấy note 'Chỗ này tiếng quạt lớn, bạn bấm nghe lại nhé!'.",
     "inApp": "Sinh ra từ Lỗi Mức B, C ở Trạm 4 AI (**Tab 04**, **Tab 10**); sinh viên nghe lại xong tick đổi `is_resolved = true`.",
@@ -3632,12 +3632,12 @@ window.IT_DICTIONARY = [
   },
   {
     "key": "tbl_transcript_reports",
-    "term": "Bảng transcript_reports (Cụm 2 · MVP · recordings/)",
+    "term": "Bảng transcript_reports (Cụm 3 · Báo lỗi · MVP)",
     "aliases": [
       "transcript_reports",
       "public.transcript_reports"
     ],
-    "cat": "Bảng DB (10/19 · MVP)",
+    "cat": "Bảng DB (10/19 · Cụm 3)",
     "plain": "Bảng lưu báo lỗi của sinh viên gắn thẳng vào đúng dòng `transcript_line_id` bị AI nghe nhầm kèm ghi chú sửa `note`.",
     "analogy": "Hòm thư góp ý đính ngay bên cạnh từng dòng chữ sai để đội ngũ thu thập cải thiện độ chính xác AI.",
     "inApp": "Phục vụ nút **`[Báo sai]`** trên màn 4 Tab (`Task 07 & 11`, **Tab 04**) với 2 Index trên `transcript_line_id` và `reported_by_user_id`.",
@@ -3650,12 +3650,12 @@ window.IT_DICTIONARY = [
   },
   {
     "key": "tbl_slides",
-    "term": "Bảng slides (Cụm 3 · GĐ 2)",
+    "term": "Bảng slides (Cụm 4 · Slide PDF · GĐ 2)",
     "aliases": [
       "slides",
       "public.slides"
     ],
-    "cat": "Bảng DB (11/19 · GĐ 2)",
+    "cat": "Bảng DB (11/19 · Cụm 4)",
     "plain": "Bảng lưu thông tin file Slide PDF (`file_url` trên MinIO) đính kèm vào một buổi ghi âm (`recording_id FK`, `ON DELETE CASCADE`).",
     "analogy": "Kẹp thêm tập slide bài giảng của thầy cô vào cùng bìa hồ sơ của buổi học đó.",
     "inApp": "Tạo sẵn khung trong `001_schema.sql`, bắt đầu code tính năng ở **GĐ 2** (**Tab 05**).",
@@ -3668,12 +3668,12 @@ window.IT_DICTIONARY = [
   },
   {
     "key": "tbl_slide_pages",
-    "term": "Bảng slide_pages (Cụm 3 · GĐ 2)",
+    "term": "Bảng slide_pages (Cụm 4 · Slide PDF · GĐ 2)",
     "aliases": [
       "slide_pages",
       "public.slide_pages"
     ],
-    "cat": "Bảng DB (12/19 · GĐ 2)",
+    "cat": "Bảng DB (12/19 · Cụm 4)",
     "plain": "Bảng tách từng trang Slide PDF (`page_number`) và nối `matched_segment_id → transcript_lines` bằng **`ON DELETE SET NULL`**.",
     "analogy": "Đánh số từng trang slide rồi gắn ghi chú 'Trang 12 này thầy giảng ở phút thứ 34' — nếu chép lại lời giảng thì slide vẫn giữ nguyên.",
     "inApp": "Dùng ở **GĐ 2** (**Tab 03**, **Tab 05**) giúp sinh viên bấm xem trang slide nào loa tua đúng đoạn giảng trang đó!",
@@ -3686,12 +3686,12 @@ window.IT_DICTIONARY = [
   },
   {
     "key": "tbl_exams",
-    "term": "Bảng exams (Cụm 4 · GĐ 3)",
+    "term": "Bảng exams (Cụm 6 · Phòng Thi Thử RAG · GĐ 3)",
     "aliases": [
       "exams",
       "public.exams"
     ],
-    "cat": "Bảng DB (13/19 · GĐ 3)",
+    "cat": "Bảng DB (16/19 · Cụm 6)",
     "plain": "Bảng đại diện cho mỗi bộ đề thi thử cuối kỳ được AI tổng hợp từ nhiều buổi học của cùng 1 môn (`subject_id FK`).",
     "analogy": "Bìa đề thi thử tổng hợp cuối học kỳ của cả môn học.",
     "inApp": "Dùng ở **GĐ 3** kết hợp Qdrant Vector DB sinh đề thi thử 50 câu (**Tab 05**).",
@@ -3704,12 +3704,12 @@ window.IT_DICTIONARY = [
   },
   {
     "key": "tbl_exam_questions",
-    "term": "Bảng exam_questions (Cụm 4 · GĐ 3)",
+    "term": "Bảng exam_questions (Cụm 6 · Phòng Thi Thử RAG · GĐ 3)",
     "aliases": [
       "exam_questions",
       "public.exam_questions"
     ],
-    "cat": "Bảng DB (14/19 · GĐ 3)",
+    "cat": "Bảng DB (17/19 · Cụm 6)",
     "plain": "Bảng chứa từng câu hỏi trong đề thi thử, kèm `source_recording_id` (`ON DELETE SET NULL`) nhớ câu đó lấy từ buổi giảng nào.",
     "analogy": "Danh sách 50 câu hỏi trong đề thi kèm ghi chú cuối câu 'Nguồn: Buổi 4' để biết mình yếu chương nào.",
     "inApp": "Dùng ở **GĐ 3** (**Tab 05**): nhờ `SET NULL`, xóa buổi học cũ vẫn không làm hỏng đề thi đã tạo.",
@@ -3722,12 +3722,12 @@ window.IT_DICTIONARY = [
   },
   {
     "key": "tbl_exam_results",
-    "term": "Bảng exam_results (Cụm 4 · GĐ 3)",
+    "term": "Bảng exam_results (Cụm 6 · Kết quả & Chương yếu · GĐ 3)",
     "aliases": [
       "exam_results",
       "public.exam_results"
     ],
-    "cat": "Bảng DB (15/19 · GĐ 3)",
+    "cat": "Bảng DB (18/19 · Cụm 6)",
     "plain": "Bảng lưu điểm số mỗi lần làm bài thi thử (`score decimal(5,2)`) và danh sách chương hay sai (`weak_chapters_json jsonb`).",
     "analogy": "Phiếu báo điểm kèm nhận xét của thầy: 'Được 8.50 điểm — cần ôn kỹ lại Chương 3 & Chương 5'.",
     "inApp": "Dùng ở **GĐ 3** (**Tab 05**) có Composite Index `(user_id, exam_id)` tra lịch sử thi cực nhanh.",
@@ -3740,12 +3740,12 @@ window.IT_DICTIONARY = [
   },
   {
     "key": "tbl_question_responses",
-    "term": "Bảng question_responses (Cụm 4 · GĐ 3)",
+    "term": "Bảng question_responses (Cụm 6 · Nhắc ôn 6AM · GĐ 3)",
     "aliases": [
       "question_responses",
       "public.question_responses"
     ],
-    "cat": "Bảng DB (16/19 · GĐ 3)",
+    "cat": "Bảng DB (19/19 · Cụm 6)",
     "plain": "Bảng nhật ký từng câu sinh viên trả lời đúng/sai (từ cả câu ôn 1 buổi lẫn đề thi thử) kèm mốc hẹn ôn `next_review_at` và Index kép `(user_id, next_review_at)`.",
     "analogy": "Sổ theo dõi trí nhớ cá nhân ghi rõ từng câu bạn vừa làm sai và hẹn đúng ngày nào sẽ hỏi lại.",
     "inApp": "Nuôi thuật toán **Spaced Repetition** & Cron **6AM** nhắc ôn mỗi sáng ở **GĐ 3** (**Tab 05**).",
@@ -3758,12 +3758,12 @@ window.IT_DICTIONARY = [
   },
   {
     "key": "tbl_orders",
-    "term": "Bảng orders (Cụm 5 · GĐ 4 · RESTRICT)",
+    "term": "Bảng orders (Cụm 5 · Kế toán VIP · GĐ 4 · RESTRICT)",
     "aliases": [
       "orders",
       "public.orders"
     ],
-    "cat": "Bảng DB (17/19 · GĐ 4)",
+    "cat": "Bảng DB (13/19 · Cụm 5)",
     "plain": "Bảng chứng từ hóa đơn thanh toán (`plan_type`, `amount decimal(12,0)`, `gateway`, `transaction_id UQ`, `status`), khóa `ON DELETE RESTRICT` với `users`.",
     "analogy": "Cuốn hóa đơn đỏ kế toán — ghi chính xác từng đồng, có mã giao dịch ngân hàng chống ghi đúp và cấm tuyệt đối xé bỏ!",
     "inApp": "Dùng ở **GĐ 4** (**Tab 05**, **Tab 08**): Webhook MoMo/VNPay chỉ cập nhật khi `WHERE status='pending'` để chống cộng tiền 2 lần.",
@@ -3776,12 +3776,12 @@ window.IT_DICTIONARY = [
   },
   {
     "key": "tbl_subscriptions",
-    "term": "Bảng subscriptions (Cụm 5 · GĐ 4 · RESTRICT)",
+    "term": "Bảng subscriptions (Cụm 5 · Gói VIP 1-1 · GĐ 4 · RESTRICT)",
     "aliases": [
       "subscriptions",
       "public.subscriptions"
     ],
-    "cat": "Bảng DB (18/19 · GĐ 4)",
+    "cat": "Bảng DB (14/19 · Cụm 5)",
     "plain": "Bảng quản lý gói quyền VIP đang hiệu lực (`owner_user_id`, `order_id UQ` ép 1-1, `start_date`, `end_date`, `status`), tách riêng khỏi hóa đơn `orders`.",
     "analogy": "Tấm thẻ hội viên phòng gym ghi rõ ngày bắt đầu, ngày hết hạn và mã hóa đơn gốc đã mua.",
     "inApp": "Tạo ra trong cùng ACID Transaction với `orders` ở **Tab 08 Phần B** — nhờ `order_id [UQ]`, 1 hóa đơn không bao giờ mở nhầm 2 gói!",
@@ -3794,12 +3794,12 @@ window.IT_DICTIONARY = [
   },
   {
     "key": "tbl_subscription_members",
-    "term": "Bảng subscription_members (Cụm 5 · GĐ 4 · Bảng trung gian N-N)",
+    "term": "Bảng subscription_members (Cụm 5 · Gói Nhóm N-N · GĐ 4)",
     "aliases": [
       "subscription_members",
       "public.subscription_members"
     ],
-    "cat": "Bảng DB (19/19 · GĐ 4)",
+    "cat": "Bảng DB (15/19 · Cụm 5)",
     "plain": "Bảng trung gian tách quan hệ N-N cho Gói Nhóm 399k (tối đa 4 sinh viên), dùng Khóa chính kép `PRIMARY KEY (subscription_id, user_id)`.",
     "analogy": "Danh sách 4 người chung 1 thẻ gia đình Netflix — khóa chính kép cấm 1 người ghi tên trùng 2 lần vào cùng nhóm.",
     "inApp": "Dùng ở **GĐ 4** (**Tab 03**, **Tab 05**) có `INDEX(user_id)` kiểm nhanh sinh viên có đang hưởng VIP nhóm không.",

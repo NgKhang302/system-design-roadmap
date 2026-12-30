@@ -61,7 +61,7 @@
     c1_4: { pageId: "p01_arch", label: "Tab 02 · Architecture (3 Kho Dữ Liệu)" },
     c1_5: { pageId: "p01_arch", label: "Tab 02 · Architecture (Modular Monolith)" },
     c1_lab: { pageId: "p01_arch", label: "Tab 02 · Architecture (9 Khối & 4 Trục)" },
-    c2_1: { pageId: "p02_db_5c", label: "Tab 03 · DB Toàn Cảnh (5 Cụm · 19 Bảng)" },
+    c2_1: { pageId: "p02_db_5c", label: "Tab 03 · DB Toàn Cảnh (6 Cụm · 19 Bảng)" },
     c2_2: { pageId: "p02a_db_mvp", label: "Tab 04 · DB Schema MVP (10 Bảng Lõi)" },
     c2_3: { pageId: "p02_db_5c", label: "Tab 03 · DB Toàn Cảnh (CASCADE / RESTRICT)" },
     c2_4: { pageId: "p02b_db_ext", label: "Tab 05 · DB Mở Rộng (9 Bảng & 8 ENUM)" },
@@ -269,7 +269,7 @@
 
   async function fetchReportDoc() {
     if (cachedDoc) return cachedDoc;
-    const res = await fetch(`${REPORT_FILE.url}?v=20261230v22`, { cache: "no-cache" });
+    const res = await fetch(`${REPORT_FILE.url}?v=20261230v23`, { cache: "no-cache" });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     cachedDoc = parseDrawioXml(await res.text());
     return cachedDoc;

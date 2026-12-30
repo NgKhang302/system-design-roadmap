@@ -211,7 +211,7 @@
         <div style="font-size:13.4px; line-height:1.55; color:var(--text);">Một hệ thống thật không thể nhét hết vào 1 hình vẽ vì sẽ rối mù. Kỹ sư chuyên nghiệp dựng tuần tự qua <strong>5 chặng dây chuyền</strong> — đầu ra của chặng trước là nguyên liệu của chặng sau:</div>
         <div class="t12-why12-grid">
           <div class="t12-why12-step"><strong>1. Chốt Phạm Vi → Vẽ Khung (Tab 01 → 02)</strong>Tab 01 cắt rõ tính năng MVP → Tab 02 mới chọn đúng 9 khối hạ tầng vừa khít, không thừa rác.</div>
-          <div class="t12-why12-step"><strong>2. Chốt Dữ Liệu 19 Bảng (Tab 03 → 05)</strong>Có kho Postgres ở Tab 02 → Tab 03 chia 5 Cụm &amp; DBML → Tab 04–05 chốt từng cột của cả 19 bảng, Index &amp; 8 ENUM.</div>
+          <div class="t12-why12-step"><strong>2. Chốt Dữ Liệu 19 Bảng (Tab 03 → 05)</strong>Có kho Postgres ở Tab 02 → Tab 03 chia 6 Cụm &amp; DBML → Tab 04–05 chốt từng cột của cả 19 bảng, Index &amp; 8 ENUM.</div>
           <div class="t12-why12-step"><strong>3. Vẽ Luồng Chạy &amp; Tự Cứu (Tab 06 → 07)</strong>Ghép 9 khối + 10 bảng cho chạy sống (Upload 202) → khóa 5 trạng thái &amp; Cron cứu kẹt &gt;15p.</div>
           <div class="t12-why12-step"><strong>4. Bọc Bảo Mật &amp; Offline (Tab 08 → 09)</strong>Khóa đăng nhập JWT/HMAC → dùng thẻ JWT đó vẽ rẽ nhánh IF/ELSE chống IDOR &amp; lưu SQLite khi mất 4G.</div>
           <div class="t12-why12-step"><strong>5. Zoom AI, Đặt Máy Thật &amp; Gom Tổng (Tab 10 → 12)</strong>Giải bài toán 8GB VRAM (Tab 10) → đặt lên 2 máy VPS + VPN (Tab 11) → gom thành Master Map 12 Task (Tab 12)!</div>

@@ -1,4 +1,4 @@
-// Auto-synced from AppGhiAmBaiGiang_SystemDesign_v3.0.drawio (v18)
+// Auto-synced from AppGhiAmBaiGiang_SystemDesign_v3.0.drawio (v23 · 6 Cụm)
 window.REAL_PROJECT_REFS = {
   "tabs": {
     "p00_master": {
@@ -234,7 +234,7 @@ window.REAL_PROJECT_REFS = {
     },
     "p02_db_5c": {
       "id": "p02_db_5c",
-      "name": "03. DB Toàn Cảnh (5 Cụm · 19 Bảng)",
+      "name": "03. DB Toàn Cảnh (6 Cụm · 19 Bảng)",
       "items": [
         {
           "title": "public.users",
@@ -448,7 +448,7 @@ window.REAL_PROJECT_REFS = {
     },
     "p02a_db_mvp": {
       "id": "p02a_db_mvp",
-      "name": "04. DB Schema MVP (10 Bảng Lõi)",
+      "name": "04. DB Schema MVP (Cụm 1–3 · 10 Bảng)",
       "items": [
         {
           "title": "public.users",
@@ -568,7 +568,7 @@ window.REAL_PROJECT_REFS = {
     },
     "p02b_db_ext": {
       "id": "p02b_db_ext",
-      "name": "05. DB Schema Mở Rộng (9 Bảng GĐ 2–4)",
+      "name": "05. DB Schema Mở Rộng (Cụm 4–6 · 9 Bảng)",
       "items": [
         {
           "title": "public.slides",
@@ -1363,52 +1363,58 @@ window.REAL_PROJECT_REFS = {
   ],
   "dbGroups": [
     {
-      "name": "Cụm 1 (Trên-Giữa): Tài Khoản, Thiết Bị & Môn Học (4 bảng)",
-      "desc": "users, user_devices, subjects, subject_keywords — Gốc tài khoản & cây môn học.",
+      "name": "Cụm 1 · Định Danh Khách Hàng & Thiết Bị (2 bảng · MVP · auth/)",
+      "desc": "Quản trị tài khoản sinh viên (Xóa mềm deactivated_at) và mã thiết bị nhận chuông Firebase FCM.",
       "tables": [
         "users",
-        "user_devices",
+        "user_devices"
+      ]
+    },
+    {
+      "name": "Cụm 2 · Môn Học & Từ Điển Chuyên Ngành AI (2 bảng · MVP · subjects/)",
+      "desc": "Tổ chức danh mục môn học theo kỳ (chống IDOR) và lưu từ điển chuyên ngành mớm cho PhoWhisper.",
+      "tables": [
         "subjects",
         "subject_keywords"
       ]
     },
     {
-      "name": "Cụm 2 (Giữa): Trái Tim Ghi Âm & 4 Tab Kết Quả AI (6 bảng)",
-      "desc": "recordings, transcript_lines, transcript_reports, ai_outputs, recording_questions, flagged_segments.",
+      "name": "Cụm 3 · Bài Giảng AI Core — Trọng Tâm Sinh Nội Dung (6 bảng · TRÁI TIM MVP · recordings/)",
+      "desc": "Buổi ghi âm trung tâm (recordings) tỏa ra 4 bảng đầu ra AI (transcript_lines, ai_outputs, recording_questions, flagged_segments) + bảng báo lỗi.",
       "tables": [
         "recordings",
         "transcript_lines",
-        "transcript_reports",
         "ai_outputs",
         "recording_questions",
-        "flagged_segments"
+        "flagged_segments",
+        "transcript_reports"
       ]
     },
     {
-      "name": "Cụm 3 (Trái-Dưới): Slide PDF Bài Giảng (2 bảng — GĐ 2)",
-      "desc": "slides, slide_pages — Ghép trang slide thầy giảng theo mốc giây.",
+      "name": "Cụm 4 · Tài Liệu Slide Bài Giảng PDF (2 bảng · GĐ 2 · SET NULL)",
+      "desc": "Lưu file Slide PDF thầy phát và khớp từng trang với câu thầy giảng (SET NULL khi chạy lại AI).",
       "tables": [
         "slides",
         "slide_pages"
       ]
     },
     {
-      "name": "Cụm 4 (Dưới-Giữa): Ôn Thi Thử RAG & Nhắc Ôn Tập (4 bảng — GĐ 3)",
-      "desc": "exams, exam_questions, exam_results, question_responses.",
+      "name": "Cụm 5 · Kế Toán VIP & Dòng Tiền (3 bảng · GĐ 4 · ON DELETE RESTRICT)",
+      "desc": "Sổ cái hóa đơn MoMo/VNPay, hợp đồng gói VIP 1-1 và bảng trung gian N-N cho Gói Nhóm tối đa 4 sinh viên.",
+      "tables": [
+        "orders",
+        "subscriptions",
+        "subscription_members"
+      ]
+    },
+    {
+      "name": "Cụm 6 · Phòng Thi Thử RAG & Nhắc Ôn Ngắt Quãng (4 bảng · GĐ 3 · SET NULL)",
+      "desc": "Tổng hợp 10–15 buổi học sinh đề thi thử RAG, chấm chương yếu và lưu mốc nhắc ôn 6AM (Spaced Repetition).",
       "tables": [
         "exams",
         "exam_questions",
         "exam_results",
         "question_responses"
-      ]
-    },
-    {
-      "name": "Cụm 5 (Phải): Thanh Toán & Gói VIP — ON DELETE RESTRICT (3 bảng — GĐ 4)",
-      "desc": "orders, subscriptions, subscription_members (tối đa 4 bạn Gói Nhóm).",
-      "tables": [
-        "orders",
-        "subscriptions",
-        "subscription_members"
       ]
     }
   ]
