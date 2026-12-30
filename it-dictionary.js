@@ -1181,7 +1181,7 @@ window.IT_DICTIONARY = [
     "essence": "Bản thiết kế quy định rõ hệ thống có bao nhiêu bảng, mỗi bảng có những cột nào, kiểu dữ liệu gì và nối với nhau ra sao — giống 'bản vẽ khung ngăn tủ' trước khi bỏ đồ vào.",
     "learnAt": {
       "id": "c2_1",
-      "label": "Bài 2.1: Thiết Kế Bảng & Schema 5 Cụm"
+      "label": "Bài 2.1: Thiết Kế Bảng & Schema 6 Cụm"
     },
     "purpose": "Bản thiết kế khung xương quy định rõ Database có mấy bảng, mỗi bảng có những cột và luật nào."
   },
@@ -1372,7 +1372,7 @@ window.IT_DICTIONARY = [
     "essence": "Từ khóa trong DBML giúp đóng khung các bảng có cùng nghiệp vụ vào chung 1 cụm màu sắc (như 6 Cụm: Tài khoản, Học tập, AI, Thanh toán, Hệ thống) để nhìn sơ đồ 19 bảng không bị rối như mạng nhện.",
     "learnAt": {
       "id": "c2_3",
-      "label": "Bài 2.3: Chia 5 Cụm Bảng Bằng TableGroup"
+      "label": "Bài 2.3: Chia 6 Cụm Bảng Bằng TableGroup"
     },
     "purpose": "Gom các bảng cùng chức năng vào chung 1 khung màu trên bản vẽ cho dễ nhìn toàn cảnh."
   },

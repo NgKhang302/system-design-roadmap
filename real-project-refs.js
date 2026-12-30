@@ -70,11 +70,11 @@ window.REAL_PROJECT_REFS = {
           ]
         },
         {
-          "title": "Tab 03 · DB Toàn Cảnh (5 Cụm · 19 Bảng)",
+          "title": "Tab 03 · DB Toàn Cảnh (6 Cụm · 19 Bảng)",
           "bullets": [
-            "🎯 Mục đích: Bản đồ quy hoạch 5 cụm bảng & 3 luật xóa dữ liệu.",
+            "🎯 Mục đích: Bản đồ quy hoạch 6 cụm bảng & 3 luật xóa dữ liệu.",
             "Luật xóa: Bài học xóa theo (CASCADE) · Slide giữ lại (SET NULL) · Tiền cấm xóa (RESTRICT).",
-            "🔗 Bấm mở Tab 03 · Toàn cảnh 5 Cụm (19 Bảng) · Luật xóa CASCADE vs RESTRICT → Phóng to Tab 04 & 05"
+            "🔗 Bấm mở Tab 03 · Toàn cảnh 6 Cụm (19 Bảng) · Luật xóa CASCADE vs RESTRICT → Phóng to Tab 04 & 05"
           ]
         },
         {
