@@ -1,16 +1,31 @@
 // ============================================================================
-// UI ENGINE — THƯ VIỆN 17 CẤU TRÚC GỐC SYSTEM DESIGN (SYSTEM DESIGN 101 · v26)
-// Routes: #structures (Tổng quan 17 bài) & #struct/<id> (Trang học chi tiết + SVG)
+// UI ENGINE — THƯ VIỆN 17 CẤU TRÚC GỐC SYSTEM DESIGN (v27 CUỐN CHIẾU)
+// Routes:
+//   - #structures                (Tổng quan 17 bài — mặc định theo Lộ trình Cuốn Chiếu Tab 01 -> 11)
+//   - #struct/<id>               (Trang học Kiến Trúc Gốc + Bảng Ánh Xạ Áp Dụng vào App Ghi Âm)
+//   - #struct/<id>?from=<pageId> (Mở cuốn chiếu từ Bước 0 của 1 Tab -> có nút quay lại đúng Tab đó!)
 // ============================================================================
 (function () {
   const GROUPS = Array.isArray(window.SD_STRUCTURES_GROUPS) ? window.SD_STRUCTURES_GROUPS : [];
   const ITEMS = Array.isArray(window.SD_STRUCTURES) ? window.SD_STRUCTURES : [];
+  const ROLLING = Array.isArray(window.SD_ROLLING_PHASES) ? window.SD_ROLLING_PHASES : [];
+  const ITEM_BY_ID = Object.fromEntries(ITEMS.map(x => [x.id, x]));
+  const DRIVE_FILE_ID = "1-3HvZJdlGnU8xmN8QwV3MDZMwWJt5fn3";
+
+  let overviewMode = "rolling"; // "rolling" (Cuốn chiếu Tab 01->11) | "type" (7 Sơ đồ / 10 Kỹ thuật)
 
   function esc(s) {
     return window.SD_APP_BRIDGE ? window.SD_APP_BRIDGE.escapeHtml(s) : String(s || "");
   }
   function fmt(s) {
     return window.SD_APP_BRIDGE ? window.SD_APP_BRIDGE.formatRichMd(s) : String(s || "");
+  }
+  function driveUrl(pageId) {
+    return `https://app.diagrams.net/#G${DRIVE_FILE_ID}#${encodeURIComponent(JSON.stringify({ pageId }))}`;
+  }
+  function getTabMeta(pageId) {
+    const tabs = Array.isArray(window.MASTER_12TABS) ? window.MASTER_12TABS : [];
+    return tabs.find(t => t.pageId === pageId) || null;
   }
   function statusKey(id) {
     return "struct_" + id;
@@ -29,6 +44,46 @@
     return { done, total: ITEMS.length };
   };
 
+  window.getStructuresForTab = function (pageId) {
+    const map = window.TAB_STRUCTURES_MAP || {};
+    const ids = Array.isArray(map[pageId]) ? map[pageId] : [];
+    return ids.map(id => ITEM_BY_ID[id]).filter(Boolean).map(it => ({
+      ...it,
+      isDone: getStructStatus(it.id) === "done"
+    }));
+  };
+
+  function matchesStructSearch(it, q) {
+    if (!q) return true;
+    const appText = it.application
+      ? `${it.application.summary || ""} ${(it.application.mapping || []).map(m => m.orig + " " + m.ours).join(" ")} ${(it.application.adaptations || []).join(" ")}`
+      : (it.appliedIn || "");
+    const hay = `${it.code} ${it.primaryTab || ""} ${it.title} ${it.tagline} ${it.analogy || ""} ${it.whenToUse || ""} ${(it.anatomy || []).map(a => a.name + " " + a.desc).join(" ")} ${appText}`.toLowerCase();
+    return hay.includes(q);
+  }
+
+  function renderStructCard(it) {
+    const isDone = getStructStatus(it.id) === "done";
+    const mapCount = it.application && Array.isArray(it.application.mapping) ? it.application.mapping.length : 0;
+    return `
+      <article class="sd-card ${isDone ? "is-done" : ""}" data-struct-id="${esc(it.id)}">
+        <div class="sd-card-top">
+          <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+            <span class="sd-code-pill ${it.group === "grp_diagrams" ? "pill-cyan" : "pill-amber"}">${esc(it.code)}</span>
+            ${it.primaryTab ? `<span class="sd-tab-chip">Ghép vào ${esc(it.primaryTab)}</span>` : ""}
+          </div>
+          <span class="sd-st-badge ${isDone ? "st-done" : ""}">${isDone ? "✅ Đã nắm" : "⬜ Chưa học"}</span>
+        </div>
+        <h4 class="sd-card-title">${esc(it.title)}</h4>
+        <p class="sd-card-tag">${esc(it.tagline)}</p>
+        <div class="sd-card-foot">
+          <span class="sd-mini-meta">📐 SVG gốc · 🔬 ${(it.anatomy || []).length} ruột · 🔗 ${mapCount} ánh xạ áp dụng</span>
+          <button type="button" class="btn-ref btn-ref-blue js-open-struct" data-struct-id="${esc(it.id)}">Học Gốc → Áp Dụng</button>
+        </div>
+      </article>
+    `;
+  }
+
   window.renderStructuresOverview = function (searchTerm) {
     const root = document.getElementById("viewStructures");
     if (!root) return;
@@ -36,46 +91,53 @@
     const prog = window.getStructuresProgress();
     const pct = prog.total ? Math.round((prog.done / prog.total) * 100) : 0;
 
-    const groupsHtml = GROUPS.map(grp => {
-      const list = ITEMS.filter(it => {
-        if (it.group !== grp.id) return false;
-        if (!q) return true;
-        const hay = `${it.code} ${it.title} ${it.tagline} ${it.analogy || ""} ${it.whenToUse || ""} ${(it.anatomy || []).map(a => a.name + " " + a.desc).join(" ")}`.toLowerCase();
-        return hay.includes(q);
-      });
-      if (!list.length) return "";
-      const doneInGrp = list.filter(x => getStructStatus(x.id) === "done").length;
-      const cardsHtml = list.map(it => {
-        const isDone = getStructStatus(it.id) === "done";
+    let sectionsHtml = "";
+    if (overviewMode === "rolling") {
+      sectionsHtml = ROLLING.map(ph => {
+        const list = ph.ids.map(id => ITEM_BY_ID[id]).filter(it => it && matchesStructSearch(it, q));
+        if (!list.length) return "";
+        const doneInPh = list.filter(x => getStructStatus(x.id) === "done").length;
         return `
-          <article class="sd-card ${isDone ? "is-done" : ""}" data-struct-id="${esc(it.id)}">
-            <div class="sd-card-top">
-              <span class="sd-code-pill ${it.group === "grp_diagrams" ? "pill-cyan" : "pill-amber"}">${esc(it.code)}</span>
-              <span class="sd-st-badge ${isDone ? "st-done" : ""}">${isDone ? "✅ Đã nắm" : "⬜ Chưa học"}</span>
+          <section class="sd-group-block sd-rolling-block">
+            <div class="sd-group-head">
+              <div>
+                <div class="nhip-kicker">🔄 CUỐN CHIẾU TRƯỚC KHI HỌC ${esc(ph.tabCode.toUpperCase())}</div>
+                <h3>${esc(ph.tabCode)} · ${esc(ph.tabTitle)}</h3>
+                <p>Học chắc <strong>${list.length} kiến trúc gốc</strong> bên dưới trước → rồi bấm nút xanh nhảy thẳng sang <strong>${esc(ph.tabCode)}</strong> xem cách lắp ghép vào dự án!</p>
+              </div>
+              <div class="sd-group-head-right">
+                <span class="rm-ch-prog">${doneInPh}/${list.length} đã nắm</span>
+                <button type="button" class="btn-ref btn-ref-green js-jump-tab" data-page-id="${esc(ph.tabPageId)}">Áp dụng ở ${esc(ph.tabCode)} →</button>
+              </div>
             </div>
-            <h4 class="sd-card-title">${esc(it.title)}</h4>
-            <p class="sd-card-tag">${esc(it.tagline)}</p>
-            <div class="sd-card-foot">
-              <span class="sd-mini-meta">📐 Có sơ đồ SVG · 🔬 ${(it.anatomy || []).length} phần ruột · 💥 ${(it.pitfalls || []).length} bẫy</span>
-              <button type="button" class="btn-ref btn-ref-blue js-open-struct" data-struct-id="${esc(it.id)}">Học cấu trúc →</button>
-            </div>
-          </article>
+            <div class="sd-cards-grid">${list.map(renderStructCard).join("")}</div>
+          </section>
         `;
       }).join("");
-      return `
-        <section class="sd-group-block">
-          <div class="sd-group-head">
-            <div>
-              <div class="nhip-kicker">${esc(grp.code)}</div>
-              <h3>${esc(grp.title)}</h3>
-              <p>${esc(grp.desc)}</p>
+    } else {
+      sectionsHtml = GROUPS.map(grp => {
+        const list = ITEMS.filter(it => it.group === grp.id && matchesStructSearch(it, q));
+        if (!list.length) return "";
+        const doneInGrp = list.filter(x => getStructStatus(x.id) === "done").length;
+        return `
+          <section class="sd-group-block">
+            <div class="sd-group-head">
+              <div>
+                <div class="nhip-kicker">${esc(grp.code)}</div>
+                <h3>${esc(grp.title)}</h3>
+                <p>${esc(grp.desc)}</p>
+              </div>
+              <span class="rm-ch-prog">${doneInGrp}/${list.length} đã nắm</span>
             </div>
-            <span class="rm-ch-prog">${doneInGrp}/${list.length} đã nắm</span>
-          </div>
-          <div class="sd-cards-grid">${cardsHtml}</div>
-        </section>
-      `;
-    }).join("") || `<div class="rm-empty-search">Không tìm thấy cấu trúc nào khớp "${esc(searchTerm)}".</div>`;
+            <div class="sd-cards-grid">${list.map(renderStructCard).join("")}</div>
+          </section>
+        `;
+      }).join("");
+    }
+
+    if (!sectionsHtml) {
+      sectionsHtml = `<div class="rm-empty-search">Không tìm thấy cấu trúc nào khớp "${esc(searchTerm)}".</div>`;
+    }
 
     root.innerHTML = `
       <div class="sd-shell">
@@ -84,16 +146,27 @@
           <div class="sd-prog-chip">🧱 Tiến độ Cấu Trúc Gốc: <strong>${prog.done}/${prog.total}</strong> (${pct}%)</div>
         </div>
         <header class="sd-hero">
-          <div class="t12-intro-kicker">🧱 CHẶNG 0 · HỌC CẤU TRÚC GỐC TRƯỚC KHI GHÉP VÀO 12 TAB DRAW.IO</div>
+          <div class="t12-intro-kicker">🔄 HỌC CUỐN CHIẾU 2 TẦNG: NẮM KIẾN TRÚC GỐC THUẦN CHUẨN → LẮP GHÉP NGAY VÀO TỪNG TAB</div>
           <h2>Thư Viện 17 Cấu Trúc Gốc System Design (System Design 101)</h2>
-          <p>Học rõ <strong>cấu trúc bên trong &amp; cơ chế chạy thật</strong> của từng loại sơ đồ (Phần A) và từng viên gạch kỹ thuật như <strong>Cache, Reverse Proxy, Modular Monolith, Queue, B-Tree Index, JWT, AI 8GB VRAM &amp; Scale Triệu Người</strong> (Phần B). Hiểu chắc ruột ở đây → mở 12 Tab Draw.io thấy ngay cách lắp ghép vào App Ghi Âm AI!</p>
+          <p><strong>Cách học thông minh (không cần cày hết 17 bài trước!):</strong> Bạn cứ học cuốn chiếu từ <strong>Tab 01 → Tab 12</strong>. Tới Tab nào, mở đúng <strong>1–4 Cấu Trúc Gốc</strong> của Tab đó ngay tại Bước 0 (hoặc theo đúng thứ tự bên dưới) để nắm <strong>Sơ đồ Kiến trúc Gốc thuần chuẩn</strong> rồi xem <strong>Bảng Ánh Xạ 1-đối-1 cách áp dụng vào App Ghi Âm AI</strong>!</p>
+          <div class="sd-mode-switch" role="tablist" aria-label="Chế độ xem 17 cấu trúc">
+            <button type="button" class="sd-mode-btn ${overviewMode === "rolling" ? "active" : ""}" data-mode="rolling">🔄 Theo Lộ Trình Cuốn Chiếu (Tab 01 → 11 · Khuyên dùng)</button>
+            <button type="button" class="sd-mode-btn ${overviewMode === "type" ? "active" : ""}" data-mode="type">📚 Nhóm Theo Loại (7 Sơ Đồ · 10 Kỹ Thuật)</button>
+          </div>
         </header>
-        ${groupsHtml}
+        ${sectionsHtml}
       </div>
     `;
 
     const backBtn = document.getElementById("sdBackToMapBtn");
     if (backBtn) backBtn.addEventListener("click", () => { location.hash = "#map"; });
+
+    root.querySelectorAll(".sd-mode-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        overviewMode = btn.dataset.mode;
+        window.renderStructuresOverview(searchTerm);
+      });
+    });
 
     root.querySelectorAll(".js-open-struct").forEach(btn => {
       btn.addEventListener("click", ev => {
@@ -108,28 +181,35 @@
     });
   };
 
-  window.openStructureDetailView = function (structId) {
-    const item = ITEMS.find(x => x.id === structId) || ITEMS[0];
+  window.openStructureDetailView = function (structId, fromTabPageId) {
+    const item = ITEM_BY_ID[structId] || ITEMS[0];
     if (!item) return;
-    const idx = ITEMS.findIndex(x => x.id === item.id);
-    const prev = idx > 0 ? ITEMS[idx - 1] : null;
-    const next = idx < ITEMS.length - 1 ? ITEMS[idx + 1] : null;
+
+    // Order for Prev/Next follows Rolling Phase order so user flows smoothly!
+    const rollingOrder = ROLLING.flatMap(ph => ph.ids).map(id => ITEM_BY_ID[id]).filter(Boolean);
+    const orderedItems = rollingOrder.length === ITEMS.length ? rollingOrder : ITEMS;
+    const idx = orderedItems.findIndex(x => x.id === item.id);
+    const prev = idx > 0 ? orderedItems[idx - 1] : null;
+    const next = idx < orderedItems.length - 1 ? orderedItems[idx + 1] : null;
     const isDone = getStructStatus(item.id) === "done";
+    const fromTab = fromTabPageId ? getTabMeta(fromTabPageId) : null;
+    const primaryTabPageId = fromTab ? fromTab.pageId : (item.primaryPageId || (item.targetTabs && item.targetTabs[0] && item.targetTabs[0].pageId));
+    const primaryTabMeta = primaryTabPageId ? getTabMeta(primaryTabPageId) : null;
 
     const root = document.getElementById("viewStructures");
     if (!root) return;
 
-    const sidebarHtml = GROUPS.map(grp => {
-      const list = ITEMS.filter(x => x.group === grp.id);
+    const sidebarHtml = ROLLING.map(ph => {
+      const list = ph.ids.map(id => ITEM_BY_ID[id]).filter(Boolean);
       return `
         <div class="sb-group">
-          <div class="sb-group-title">${esc(grp.code)}</div>
+          <div class="sb-group-title">${esc(ph.tabCode)} · ${esc(ph.tabTitle.slice(0, 28))}</div>
           ${list.map(it => {
             const done = getStructStatus(it.id) === "done";
             return `
               <button type="button" class="sb-item ${it.id === item.id ? "active" : ""}" data-struct-id="${esc(it.id)}">
                 <span class="sb-dot">${done ? "✅" : "⬜"}</span>
-                <span><strong>${esc(it.code)}</strong> · ${esc(it.title.replace(/^Cấu Trúc\s+/i, "").slice(0, 36))}</span>
+                <span><strong>${esc(it.code)}</strong> · ${esc(it.title.replace(/^Cấu Trúc\s+/i, "").slice(0, 32))}</span>
               </button>
             `;
           }).join("")}
@@ -151,19 +231,46 @@
       </div>
     `).join("");
 
+    // PHẦN 4: Rich 1-to-1 Application Mapping + Engineering Adaptations
+    const app = item.application || null;
+    const mappingHtml = app && Array.isArray(app.mapping) ? `
+      <div class="sd-map-table" role="table" aria-label="Bảng ánh xạ từ Kiến trúc Gốc sang App Ghi Âm AI">
+        <div class="sd-map-head" role="row">
+          <div role="columnheader">🧱 Thành Phần Trong Kiến Trúc Gốc</div>
+          <div role="columnheader">🎯 Cách Áp Dụng Thật Trong App Ghi Âm AI</div>
+        </div>
+        ${app.mapping.map(row => `
+          <div class="sd-map-row" role="row">
+            <div class="sd-map-orig" role="cell">${fmt(row.orig)}</div>
+            <div class="sd-map-ours" role="cell">${fmt(row.ours)}</div>
+          </div>
+        `).join("")}
+      </div>
+    ` : "";
+
+    const adaptHtml = app && Array.isArray(app.adaptations) && app.adaptations.length ? `
+      <div class="sd-adapt-box">
+        <div class="sd-adapt-title">⚙️ Tinh Chỉnh Thực Tế Khi Lắp Vào Dự Án (Giữ nguyên · Tinh giản MVP · Khe mở rộng)</div>
+        <ul>${app.adaptations.map(ad => `<li>${fmt(ad)}</li>`).join("")}</ul>
+      </div>
+    ` : "";
+
     const jumpTabsHtml = (item.targetTabs || []).map(t =>
       `<button type="button" class="btn-ref btn-ref-green js-jump-tab" data-page-id="${esc(t.pageId)}">${esc(t.label)}</button>`
-    ).join("");
+    ).join("") + (primaryTabMeta ? `<a href="${driveUrl(primaryTabMeta.pageId)}" target="_blank" rel="noopener noreferrer" class="btn-ref btn-ref-drive">🌐 Mở ${esc(primaryTabMeta.tabCode)} Trên Drive Draw.io ↗</a>` : "");
 
     root.innerHTML = `
       <div class="view-lesson">
-        <aside class="lesson-sidebar" id="sdSidebar" aria-label="Danh sách 17 Cấu trúc gốc">
+        <aside class="lesson-sidebar" id="sdSidebar" aria-label="Lộ trình cuốn chiếu 17 Cấu trúc gốc">
           ${sidebarHtml}
         </aside>
         <div class="lesson-main">
           <div class="lesson-top-nav">
             <div class="lesson-top-left">
-              <button type="button" class="btn-back" id="sdBackOverviewBtn">← Danh sách 17 Cấu Trúc</button>
+              ${fromTab
+                ? `<button type="button" class="btn-ref btn-ref-green js-jump-tab" data-page-id="${esc(fromTab.pageId)}">← Quay lại áp dụng vào ${esc(fromTab.tabCode)}</button>`
+                : `<button type="button" class="btn-back" id="sdBackOverviewBtn">← Lộ trình 17 Cấu Trúc</button>`
+              }
               <button type="button" class="btn-back" id="sdBackMapBtn2">🗺️ 12 Tab Dự Án</button>
             </div>
             <div class="lesson-status-bar">
@@ -174,59 +281,66 @@
           </div>
 
           <header class="lesson-hero">
-            <div class="l-breadcrumb">${esc(item.group === "grp_diagrams" ? "PHẦN A · CẤU TRÚC BẢN VẼ" : "PHẦN B · CẤU TRÚC KỸ THUẬT LÕI")} · ${esc(item.code)} (${idx + 1}/${ITEMS.length})</div>
+            <div class="l-breadcrumb">🔄 CUỐN CHIẾU CHO ${esc((item.primaryTab || "DỰ ÁN").toUpperCase())} · ${esc(item.code)} (${idx + 1}/${orderedItems.length})</div>
             <h2>${esc(item.title)}</h2>
-            <div class="l-focus-box"><strong>🎯 Cốt lõi trong 1 câu:</strong> ${fmt(item.tagline)}</div>
+            <div class="l-focus-box"><strong>🎯 Bản chất kiến trúc gốc trong 1 câu:</strong> ${fmt(item.tagline)}</div>
             ${item.analogy ? `<div class="sd-analogy-box"><strong>🏠 Hình dung đời thường:</strong> ${fmt(item.analogy)}</div>` : ""}
-            ${item.whenToUse ? `<div class="sd-analogy-box"><strong>📌 Khi nào dùng loại sơ đồ này:</strong> ${fmt(item.whenToUse)}</div>` : ""}
+            ${item.whenToUse ? `<div class="sd-analogy-box"><strong>📌 Khi nào dùng trong mọi dự án:</strong> ${fmt(item.whenToUse)}</div>` : ""}
           </header>
 
           <section class="l-card">
-            <div class="nhip-kicker">PHẦN 1 · SƠ ĐỒ CẤU TRÚC &amp; LUỒNG CHẠY BÊN TRONG (VẼ CHUẨN CẤU TRÚC)</div>
-            <h3 class="sec-title c-cyan">📐 Sơ Đồ Minh Họa Cấu Trúc Trực Quan</h3>
+            <div class="nhip-kicker">PHẦN 1 · SƠ ĐỒ KIẾN TRÚC GỐC CHUẨN (100% THUẦN LÝ THUYẾT — DÙNG CHO MỌI DỰ ÁN &amp; PHỎNG VẤN)</div>
+            <h3 class="sec-title c-cyan">📐 Sơ Đồ Kiến Trúc Gốc Trực Quan</h3>
             <div class="sd-svg-stage">${item.svg}</div>
           </section>
 
           <section class="l-card">
-            <div class="nhip-kicker">PHẦN 2 · MỔ XẺ RUỘT BÊN TRONG (BẤM VÀO BẤT KỲ THUẬT NGỮ GẠCH CHÂN NÀO ĐỂ TRA TỪ ĐIỂN 234 TỪ)</div>
-            <h3 class="sec-title c-blue">🔬 Giải Phẫu Cấu Tạo &amp; Cơ Chế Hoạt Động</h3>
+            <div class="nhip-kicker">PHẦN 2 · MỔ XẺ RUỘT KIẾN TRÚC GỐC (BẤM TỪ GẠCH CHÂN ĐỂ TRA TỪ ĐIỂN 234 TỪ)</div>
+            <h3 class="sec-title c-blue">🔬 Giải Phẫu Cấu Tạo &amp; Cơ Chế Hoạt Động Gốc</h3>
             <div class="sd-anat-list">${anatomyHtml}</div>
           </section>
 
           <section class="l-card">
-            <div class="nhip-kicker">PHẦN 3 · LỖI CHẾT NGƯỜI / CĂN BỆNH KINH ĐIỂN &amp; CÁCH CHỮA</div>
-            <h3 class="sec-title c-rose">💥 Các Cái Bẫy Hay Bị Hỏi Vặn &amp; Cách Xử Lý Chuẩn</h3>
+            <div class="nhip-kicker">PHẦN 3 · LỖI CHẾT NGƯỜI / CĂN BỆNH KINH ĐIỂN &amp; CÁCH CHỮA CHUẨN</div>
+            <h3 class="sec-title c-rose">💥 Các Cái Bẫy Hay Bị Hỏi Vặn &amp; Cách Xử Lý Chuẩn Kỹ Sư</h3>
             <div class="sd-pit-list">${pitfallsHtml}</div>
           </section>
 
           <section class="l-card sd-apply-card">
-            <div class="nhip-kicker">PHẦN 4 · TỪ LÝ THUYẾT CẤU TRÚC → LẮP GHÉP VÀO APP GHI ÂM AI (DRAW.IO)</div>
-            <h3 class="sec-title c-green">🔗 Cấu Trúc Này Được Ứng Dụng Ở Đâu Trong Dự Án Của Bạn?</h3>
-            <p class="sd-apply-text">${fmt(item.appliedIn)}</p>
+            <div class="nhip-kicker">PHẦN 4 · TỪ KIẾN TRÚC GỐC ➔ CÁCH ÁP DỤNG &amp; TINH CHỈNH VÀO APP GHI ÂM AI</div>
+            <h3 class="sec-title c-green">🎯 Trình Bày Chi Tiết Cách Áp Dụng Vào Dự Án Của Bạn</h3>
+            <p class="sd-apply-text">${fmt(app ? app.summary : item.appliedIn)}</p>
+            ${mappingHtml}
+            ${adaptHtml}
             <div class="sd-apply-actions">${jumpTabsHtml}</div>
           </section>
 
           <footer class="lesson-footer">
             <div>
-              ${prev ? `<button type="button" class="btn-nav" id="sdPrevBtn">← ${esc(prev.code)}: ${esc(prev.title.replace(/^Cấu Trúc\s+/i, "").slice(0, 26))}</button>` : ""}
+              ${prev ? `<button type="button" class="btn-nav" id="sdPrevBtn">← ${esc(prev.code)} (${esc(prev.primaryTab || "")})</button>` : ""}
             </div>
-            <div>
-              ${next ? `<button type="button" class="btn-nav btn-nav-primary" id="sdNextBtn">Tiếp: ${esc(next.code)} →</button>` : `<button type="button" class="btn-nav btn-nav-primary" id="sdGo12TabsBtn">🗺️ Vào Ghép 12 Tab App Ghi Âm →</button>`}
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+              ${fromTab ? `<button type="button" class="btn-ref btn-ref-green js-jump-tab" data-page-id="${esc(fromTab.pageId)}">✅ Xong gốc → Quay lại ${esc(fromTab.tabCode)}</button>` : ""}
+              ${next ? `<button type="button" class="btn-nav btn-nav-primary" id="sdNextBtn">Cấu trúc tiếp: ${esc(next.code)} (${esc(next.primaryTab || "")}) →</button>` : `<button type="button" class="btn-nav btn-nav-primary" id="sdGo12TabsBtn">🗺️ Vào Ghép 12 Tab App Ghi Âm →</button>`}
             </div>
           </footer>
         </div>
       </div>
     `;
 
-    document.getElementById("sdBackOverviewBtn").addEventListener("click", () => { location.hash = "#structures"; });
+    const backOv = document.getElementById("sdBackOverviewBtn");
+    if (backOv) backOv.addEventListener("click", () => { location.hash = "#structures"; });
     document.getElementById("sdBackMapBtn2").addEventListener("click", () => { location.hash = "#map"; });
     document.getElementById("sdToggleDoneBtn").addEventListener("click", () => {
       const nextSt = getStructStatus(item.id) === "done" ? "todo" : "done";
       setStructStatus(item.id, nextSt);
-      window.openStructureDetailView(item.id);
+      window.openStructureDetailView(item.id, fromTabPageId);
     });
     root.querySelectorAll("#sdSidebar .sb-item").forEach(btn => {
-      btn.addEventListener("click", () => { location.hash = "#struct/" + btn.dataset.structId; });
+      btn.addEventListener("click", () => {
+        const suffix = fromTabPageId ? `?from=${encodeURIComponent(fromTabPageId)}` : "";
+        location.hash = "#struct/" + btn.dataset.structId + suffix;
+      });
     });
     if (prev) document.getElementById("sdPrevBtn").addEventListener("click", () => { location.hash = "#struct/" + prev.id; });
     if (next) document.getElementById("sdNextBtn").addEventListener("click", () => { location.hash = "#struct/" + next.id; });

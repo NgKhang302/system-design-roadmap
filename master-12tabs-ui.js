@@ -204,13 +204,13 @@
     structBanner.className = "t12-struct-banner";
     structBanner.innerHTML = `
       <div class="t12-struct-left">
-        <div class="t12-struct-kicker">🧱 CHẶNG 0 · HỌC CẤU TRÚC GỐC TRƯỚC KHI GHÉP 12 TAB (SYSTEM DESIGN 101)</div>
-        <div class="t12-struct-title">Hiểu Ruột 7 Cấu Trúc Sơ Đồ + 10 Cấu Trúc Kỹ Thuật Lõi (Có Sơ Đồ SVG Trực Quan)</div>
-        <div class="t12-struct-desc">Draw.io 12 Tab là <strong>bản ứng dụng đã lắp ghép</strong>. Mở khu này để học sâu <strong>cấu trúc bên trong &amp; 3 cái bẫy chết người</strong> của từng viên gạch gốc: <strong>Cache (4 tầng · Cache-Aside · Stampede)</strong> · Reverse Proxy &amp; Rate Limit · Modular Monolith · Message Queue · B-Tree Index &amp; ACID · Object Storage &amp; HTTP Range · JWT/HMAC · Mobile Offline · AI 8GB VRAM &amp; RAG · Scale Triệu Người!</div>
+        <div class="t12-struct-kicker">🔄 HỌC CUỐN CHIẾU 2 TẦNG · NẮM KIẾN TRÚC GỐC THUẦN CHUẨN → GHÉP NGAY VÀO TỪNG TAB</div>
+        <div class="t12-struct-title">Thư Viện 17 Cấu Trúc Gốc (7 Sơ Đồ + 10 Kỹ Thuật Lõi · Sơ Đồ SVG Gốc + Bảng Ánh Xạ Áp Dụng)</div>
+        <div class="t12-struct-desc"><strong>Không cần cày hết 17 bài trước!</strong> Bạn cứ mở từ <strong>Tab 01 → Tab 12</strong>: ngay <strong>Bước 0 đầu mỗi Tab</strong> sẽ tự nhắc đúng <strong>1–4 Kiến Trúc Gốc</strong> cần nắm trước (kèm sơ đồ chuẩn gốc thuần lý thuyết + bảng ánh xạ cách áp dụng vào App Ghi Âm), học xong bấm quay lại ghép ngay vào Tab đó!</div>
       </div>
       <div class="t12-struct-actions">
         <span class="sd-prog-chip">Đã nắm: <strong>${sp.done}/${sp.total}</strong></span>
-        <button type="button" class="btn-ref btn-ref-struct" id="mapOpenStructBtn">🧱 Mở 17 Cấu Trúc Gốc →</button>
+        <button type="button" class="btn-ref btn-ref-struct" id="mapOpenStructBtn">🧱 Lộ Trình 17 Cấu Trúc →</button>
       </div>
     `;
     container.appendChild(structBanner);
@@ -514,6 +514,28 @@
         </div>
       </div>` : "";
 
+    const step0Items = typeof window.getStructuresForTab === "function" ? window.getStructuresForTab(tab.pageId) : [];
+    const step0DoneCount = step0Items.filter(x => x.isDone).length;
+    const step0Html = step0Items.length ? `
+      <section id="t12Step0" class="l-card t12-step0-card">
+        <div class="nhip-kicker">🔄 BƯỚC 0 · HỌC CUỐN CHIẾU — NẮM ${step0Items.length} KIẾN TRÚC GỐC NÀY TRƯỚC KHI ĐỌC ${esc(tab.tabCode.toUpperCase())} (${step0DoneCount}/${step0Items.length} ĐÃ NẮM)</div>
+        <h3 class="sec-title c-gold">🧱 Kiến Trúc Gốc Thuần Chuẩn Làm Nền Cho Trang Này</h3>
+        <p class="t12-step0-intro">Học <strong>sơ đồ kiến trúc gốc thuần lý thuyết</strong> trước rồi xem bảng ánh xạ lắp vào <strong>${esc(tab.tabCode)}</strong> — bấm xong có nút quay thẳng lại trang này!</p>
+        <div class="t12-step0-grid">
+          ${step0Items.map(st => `
+            <div class="t12-step0-item ${st.isDone ? "is-done" : ""}">
+              <div class="t12-step0-top">
+                <span class="sd-code-pill ${st.group === "grp_diagrams" ? "pill-cyan" : "pill-amber"}">${esc(st.code)}</span>
+                <span class="sd-st-badge ${st.isDone ? "st-done" : ""}">${st.isDone ? "✅ Đã nắm" : "⬜ Học trước"}</span>
+              </div>
+              <div class="t12-step0-title">${esc(st.title)}</div>
+              <div class="t12-step0-tag">${esc(st.tagline)}</div>
+              <button type="button" class="btn-ref btn-ref-struct js-open-step0-struct" data-struct-id="${esc(st.id)}">📐 Học Kiến Trúc Gốc → Áp Dụng</button>
+            </div>
+          `).join("")}
+        </div>
+      </section>` : "";
+
     main.innerHTML = `
       <div class="lesson-top-nav">
         <div class="lesson-top-left">
@@ -533,7 +555,7 @@
         <div class="l-focus-box"><strong>🎯 Mục tiêu sau khi học xong trang này:</strong> ${fmt(tab.oneLineGoal)}</div>
         ${chainHtml}
         <div class="quick-drive-bar">
-          <span class="quick-drive-label">📐 Mở song song bản vẽ thật rồi học từ Bước 1 → 5:</span>
+          <span class="quick-drive-label">📐 Mở song song bản vẽ thật rồi học từ Bước 0 → 5:</span>
           <a href="${driveUrl(tab.pageId)}" target="_blank" rel="noopener noreferrer" class="btn-ref btn-ref-drive">🌐 Mở Thẳng ${esc(tab.tabCode)} Trên Draw.io Drive ↗</a>
           <button type="button" id="t12PreviewModalBtn" class="btn-ref btn-ref-blue">📋 Xem Sơ Đồ Ngay Tại Đây</button>
           ${sqlBtnHtml}
@@ -544,13 +566,16 @@
         </div>
       </header>
 
-      <nav class="lesson-jump-bar" aria-label="Nhảy nhanh tới 5 bước học Tab">
+      <nav class="lesson-jump-bar" aria-label="Nhảy nhanh tới các bước học Tab">
+        ${step0Items.length ? `<button type="button" class="jump-pill js-t12-jump" data-target="t12Step0">🔄 0. Kiến trúc gốc (${step0DoneCount}/${step0Items.length})</button>` : ""}
         <button type="button" class="jump-pill js-t12-jump" data-target="t12Step1">🧱 1. Kiến thức nền (${(tab.foundations || []).length})</button>
         <button type="button" class="jump-pill js-t12-jump" data-target="t12Step2">🔍 2. Tóm tắt &amp; Luồng từng Ô (${(tab.elements || []).length})</button>
         <button type="button" class="jump-pill js-t12-jump" data-target="t12Step3">⚖️ 3. Công nghệ &amp; Trade-off (${(tab.tradeoffs || []).length})</button>
         <button type="button" class="jump-pill js-t12-jump" data-target="t12Step4">🎙️ 4. Bị hỏi vặn (${(tab.qaDrills || []).length})</button>
         <button type="button" class="jump-pill js-t12-jump" data-target="t12Step5">🎯 5. Kiến thức cần đạt (${checksList.length})</button>
       </nav>
+
+      ${step0Html}
 
       <!-- BƯỚC 1: KIẾN THỨC NỀN BẮT BUỘC TRONG ĐÚNG TAB NÀY -->
       <section id="t12Step1" class="l-card">
@@ -735,6 +760,11 @@
       btn.addEventListener("click", () => {
         const el = document.getElementById(btn.dataset.target);
         if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    });
+    main.querySelectorAll(".js-open-step0-struct").forEach(btn => {
+      btn.addEventListener("click", () => {
+        location.hash = `#struct/${btn.dataset.structId}?from=${encodeURIComponent(tab.pageId)}`;
       });
     });
     main.querySelectorAll(".js-flip-qa").forEach(btn => {

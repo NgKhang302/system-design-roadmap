@@ -216,13 +216,13 @@
     if (typeof window.renderTabs12Map === "function") window.renderTabs12Map(searchTerm);
   }
 
-  function showStructures(structId) {
+  function showStructures(structId, fromTabPageId) {
     hideItPopover();
     hideAllMainViews();
     const vs = document.getElementById("viewStructures");
     if (vs) vs.classList.remove("hidden");
     if (structId && typeof window.openStructureDetailView === "function") {
-      window.openStructureDetailView(structId);
+      window.openStructureDetailView(structId, fromTabPageId || null);
     } else if (typeof window.renderStructuresOverview === "function") {
       window.renderStructuresOverview(searchTerm);
     }
@@ -241,9 +241,16 @@
       if (vs) vs.classList.add("hidden");
       window.openTabStudyView(h.replace("#tab/", ""));
     } else if (h === "#structures") {
-      showStructures(null);
+      showStructures(null, null);
     } else if (h.startsWith("#struct/")) {
-      showStructures(h.replace("#struct/", ""));
+      const rest = h.replace("#struct/", "");
+      const [sid, qs] = rest.split("?");
+      let fromTab = null;
+      if (qs) {
+        const m = qs.match(/(?:^|&)from=([^&]+)/);
+        if (m) fromTab = decodeURIComponent(m[1]);
+      }
+      showStructures(sid, fromTab);
     } else {
       showMap();
     }
@@ -294,7 +301,7 @@
 
   async function fetchReportDoc() {
     if (cachedDoc) return cachedDoc;
-    const res = await fetch(`${REPORT_FILE.url}?v=20261230v26`, { cache: "no-cache" });
+    const res = await fetch(`${REPORT_FILE.url}?v=20261230v27`, { cache: "no-cache" });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     cachedDoc = parseDrawioXml(await res.text());
     return cachedDoc;
