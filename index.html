@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>App Ghi Âm AI — Học &amp; Giải Thích Trọn 12 Tab System Design (01 → 12)</title>
-  <link rel="stylesheet" href="styles.css?v=20261230v25" />
+  <link rel="stylesheet" href="styles.css?v=20261230v26" />
 </head>
 <body>
   <header class="topbar">
@@ -18,6 +18,7 @@
       </div>
 
       <div class="topbar-actions">
+        <button id="openStructuresBtn" class="btn-ghost btn-ghost-struct" type="button" title="Học 7 Cấu trúc Sơ đồ + 10 Cấu trúc Kỹ thuật Lõi (Cache, Queue, B-Tree, JWT, Scale...)">🧱 Cấu Trúc Gốc (17)</button>
         <button id="openReportBtn" class="btn-ghost btn-ghost-accent" type="button" title="Mở trực tiếp 12 Tab Draw.io ngay trên web">📋 Xem 12 Tab Draw.io</button>
         <button id="openSqlBtn" class="btn-ghost" type="button" title="Tra nhanh 6 Cụm · 19 Bảng SQL thật">🗄️ 19 Bảng SQL</button>
         <button id="openDictBtn" class="btn-ghost btn-ghost-dict" type="button" title="Tra cứu nhanh 234 thuật ngữ IT &amp; 19 bảng DB bằng tiếng Việt đời thường">📖 Từ Điển IT (234)</button>
@@ -69,6 +70,9 @@
     <article class="lesson-main" id="tabStudyMain"></article>
   </main>
 
+  <!-- VIEW 3: 17 CORE SYSTEM DESIGN STRUCTURES (SYSTEM DESIGN 101) -->
+  <main id="viewStructures" class="hidden"></main>
+
   <!-- LIVE INTERACTIVE 12-TAB DRAW.IO, 19-TABLE SQL & IT DICTIONARY MODAL -->
   <div id="refBackdrop" class="modal-backdrop hidden"></div>
   <section id="refModal" class="ref-modal hidden" role="dialog" aria-modal="true" aria-label="Xem Sơ Đồ 12 Tab, 19 Bảng SQL và Từ Điển IT" aria-hidden="true">
@@ -86,10 +90,12 @@
   <!-- INLINE CLICKABLE IT TERM POPOVER -->
   <div id="itTermPopover" class="it-popover hidden" role="dialog" aria-label="Giải nghĩa nhanh thuật ngữ IT"></div>
 
-  <script src="real-project-refs.js?v=20261230v25"></script>
-  <script src="master-12tabs.js?v=20261230v25"></script>
-  <script src="it-dictionary.js?v=20261230v25"></script>
-  <script src="master-12tabs-ui.js?v=20261230v25"></script>
-  <script src="app.js?v=20261230v25"></script>
+  <script src="real-project-refs.js?v=20261230v26"></script>
+  <script src="master-12tabs.js?v=20261230v26"></script>
+  <script src="it-dictionary.js?v=20261230v26"></script>
+  <script src="structures-data.js?v=20261230v26"></script>
+  <script src="structures-ui.js?v=20261230v26"></script>
+  <script src="master-12tabs-ui.js?v=20261230v26"></script>
+  <script src="app.js?v=20261230v26"></script>
 </body>
 </html>

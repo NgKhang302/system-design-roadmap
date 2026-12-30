@@ -199,6 +199,24 @@
     `;
     container.appendChild(banner);
 
+    const sp = typeof window.getStructuresProgress === "function" ? window.getStructuresProgress() : { done: 0, total: 17 };
+    const structBanner = document.createElement("div");
+    structBanner.className = "t12-struct-banner";
+    structBanner.innerHTML = `
+      <div class="t12-struct-left">
+        <div class="t12-struct-kicker">🧱 CHẶNG 0 · HỌC CẤU TRÚC GỐC TRƯỚC KHI GHÉP 12 TAB (SYSTEM DESIGN 101)</div>
+        <div class="t12-struct-title">Hiểu Ruột 7 Cấu Trúc Sơ Đồ + 10 Cấu Trúc Kỹ Thuật Lõi (Có Sơ Đồ SVG Trực Quan)</div>
+        <div class="t12-struct-desc">Draw.io 12 Tab là <strong>bản ứng dụng đã lắp ghép</strong>. Mở khu này để học sâu <strong>cấu trúc bên trong &amp; 3 cái bẫy chết người</strong> của từng viên gạch gốc: <strong>Cache (4 tầng · Cache-Aside · Stampede)</strong> · Reverse Proxy &amp; Rate Limit · Modular Monolith · Message Queue · B-Tree Index &amp; ACID · Object Storage &amp; HTTP Range · JWT/HMAC · Mobile Offline · AI 8GB VRAM &amp; RAG · Scale Triệu Người!</div>
+      </div>
+      <div class="t12-struct-actions">
+        <span class="sd-prog-chip">Đã nắm: <strong>${sp.done}/${sp.total}</strong></span>
+        <button type="button" class="btn-ref btn-ref-struct" id="mapOpenStructBtn">🧱 Mở 17 Cấu Trúc Gốc →</button>
+      </div>
+    `;
+    container.appendChild(structBanner);
+    const mapStructBtn = structBanner.querySelector("#mapOpenStructBtn");
+    if (mapStructBtn) mapStructBtn.addEventListener("click", () => { location.hash = "#structures"; });
+
     const why12 = document.createElement("details");
     why12.className = "t12-why12-box";
     why12.open = !searchTerm;
@@ -371,6 +389,8 @@
     activeTabPageId = tab.pageId;
 
     document.getElementById("viewMap").classList.add("hidden");
+    const vs = document.getElementById("viewStructures");
+    if (vs) vs.classList.add("hidden");
     const view = document.getElementById("viewTabStudy");
     view.classList.remove("hidden");
 

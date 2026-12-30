@@ -201,12 +201,31 @@
       : `https://app.diagrams.net/#G1-3HvZJdlGnU8xmN8QwV3MDZMwWJt5fn3#%7B%22pageId%22%3A%22${encodeURIComponent(pageId || "p06_story")}%22%7D`;
   }
 
-  // ===== ROUTING (#map & #tab/<pageId>) =====
+  // ===== ROUTING (#map · #tab/<pageId> · #structures · #struct/<id>) =====
+  function hideAllMainViews() {
+    document.getElementById("viewMap").classList.add("hidden");
+    document.getElementById("viewTabStudy").classList.add("hidden");
+    const vs = document.getElementById("viewStructures");
+    if (vs) vs.classList.add("hidden");
+  }
+
   function showMap() {
     hideItPopover();
-    document.getElementById("viewTabStudy").classList.add("hidden");
+    hideAllMainViews();
     document.getElementById("viewMap").classList.remove("hidden");
     if (typeof window.renderTabs12Map === "function") window.renderTabs12Map(searchTerm);
+  }
+
+  function showStructures(structId) {
+    hideItPopover();
+    hideAllMainViews();
+    const vs = document.getElementById("viewStructures");
+    if (vs) vs.classList.remove("hidden");
+    if (structId && typeof window.openStructureDetailView === "function") {
+      window.openStructureDetailView(structId);
+    } else if (typeof window.renderStructuresOverview === "function") {
+      window.renderStructuresOverview(searchTerm);
+    }
   }
 
   function navigateToMap() {
@@ -218,7 +237,13 @@
     const h = location.hash || "#map";
     if (h.startsWith("#tab/") && typeof window.openTabStudyView === "function") {
       hideItPopover();
+      const vs = document.getElementById("viewStructures");
+      if (vs) vs.classList.add("hidden");
       window.openTabStudyView(h.replace("#tab/", ""));
+    } else if (h === "#structures") {
+      showStructures(null);
+    } else if (h.startsWith("#struct/")) {
+      showStructures(h.replace("#struct/", ""));
     } else {
       showMap();
     }
@@ -269,7 +294,7 @@
 
   async function fetchReportDoc() {
     if (cachedDoc) return cachedDoc;
-    const res = await fetch(`${REPORT_FILE.url}?v=20261230v25`, { cache: "no-cache" });
+    const res = await fetch(`${REPORT_FILE.url}?v=20261230v26`, { cache: "no-cache" });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     cachedDoc = parseDrawioXml(await res.text());
     return cachedDoc;
@@ -617,6 +642,8 @@
     if (next) location.hash = `#tab/${next.pageId}`;
   });
   document.getElementById("openReportBtn").addEventListener("click", () => openInspector("report", activeReportTabId, []));
+  const openStructBtn = document.getElementById("openStructuresBtn");
+  if (openStructBtn) openStructBtn.addEventListener("click", () => { location.hash = "#structures"; });
   document.getElementById("openSqlBtn").addEventListener("click", () => openInspector("db", "p02_db_5c", []));
   document.getElementById("openDictBtn").addEventListener("click", () => openInspector("dict", null, []));
   document.getElementById("closeRefModal").addEventListener("click", closeInspector);
@@ -658,7 +685,11 @@
     searchTerm = val.trim();
     searchInput.value = val;
     if (clearSearchBtn) clearSearchBtn.classList.toggle("hidden", !searchTerm);
-    if (typeof window.renderTabs12Map === "function") window.renderTabs12Map(searchTerm);
+    if (location.hash === "#structures" && typeof window.renderStructuresOverview === "function") {
+      window.renderStructuresOverview(searchTerm);
+    } else if (typeof window.renderTabs12Map === "function") {
+      window.renderTabs12Map(searchTerm);
+    }
   }
   searchInput.addEventListener("input", e => setSearchTerm(e.target.value));
   if (clearSearchBtn) clearSearchBtn.addEventListener("click", () => { setSearchTerm(""); searchInput.focus(); });
