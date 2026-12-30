@@ -4714,7 +4714,7 @@ window.IT_DICTIONARY = [
     "purpose": "Chặn tức thì các ID giả mạo không tồn tại trước khi chúng đâm xuyên xuống Database (trị Cache Penetration).",
     "plain": "Một mảng bit siêu nhỏ trên RAM giúp trả lời cực nhanh 2 đáp án: **'Chắc chắn KHÔNG có'** (chặn luôn trong 0.01ms) hoặc **'Có thể có'** (cho đi kiểm tiếp trong Cache/DB).",
     "analogy": "Danh sách kiểm nhanh ở cổng: tên không có trong danh sách thì quay đầu về ngay, không cần làm phiền ban tổ chức bên trong.",
-    "inApp": "Kiến thức chuẩn System Design 101 giúp bảo vệ API tra cứu ở quy mô lớn (Học tại **Cấu Trúc 03 · Cache**).",
+    "inApp": "Kiến thức nền System Design chuẩn giúp bảo vệ API tra cứu ở quy mô lớn (Học tại **Cấu Trúc 03 · Cache**).",
     "tabTarget": {
       "pageId": "p01_arch",
       "label": "Tab 02 · Architecture"

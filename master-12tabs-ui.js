@@ -185,62 +185,101 @@
       nav.appendChild(tip);
     }
 
-    // 2. Top guide banner + 3-step beginner study flow
-    const banner = document.createElement("div");
-    banner.className = "t12-intro-banner";
-    banner.innerHTML = `
-      <div class="t12-intro-left">
-        <div class="t12-intro-kicker">🧭 HƯỚNG DẪN TỰ HỌC 3 BƯỚC CHO NGƯỜI MỚI (TAB 01 → TAB 12)</div>
-        <div class="t12-3steps-strip">
-          <div class="t12-3step-pill"><strong>Bước A · Học Cuốn Chiếu:</strong> Mở lần lượt từ <strong>Tab 01 → 12</strong>, đọc <strong>Bước 0</strong> đầu trang để nắm Kiến trúc gốc thuần chuẩn trước.</div>
-          <div class="t12-3step-pill"><strong>Bước B · Bấm Từ Là Hiểu:</strong> Gặp từ IT nào chưa rõ cứ bấm thẳng vào từ gạch chân để mở giải nghĩa 4 tầng bằng ví dụ đời thường.</div>
-          <div class="t12-3step-pill"><strong>Bước C · Ghép &amp; Chốt:</strong> Mở song song Drive Draw.io, tự trả lời câu hỏi vặn &amp; tick đủ <strong>Kiến thức cần đạt</strong> rồi mới qua Tab sau!</div>
-        </div>
-      </div>
-      <div class="t12-intro-actions">
-        <a href="${driveUrl("p06_story")}" target="_blank" rel="noopener noreferrer" class="btn-ref btn-ref-drive">🌐 Mở Tab 01 Trên Drive ↗</a>
-      </div>
-    `;
-    container.appendChild(banner);
+    // Helper: check if a roadmap step (struct or tab) is done & build its hash
+    function isRoadmapStepDone(step) {
+      if (step.type === "struct") {
+        const b = window.SD_APP_BRIDGE;
+        return b ? b.getStatus("struct_" + step.id) === "done" : false;
+      }
+      return getTabStatus(step.id) === "done";
+    }
+    function roadmapStepHash(step) {
+      if (step.type === "struct") {
+        return step.fromTab ? `#struct/${step.id}?from=${encodeURIComponent(step.fromTab)}` : `#struct/${step.id}`;
+      }
+      return `#tab/${step.id}`;
+    }
 
-    const sp = typeof window.getStructuresProgress === "function" ? window.getStructuresProgress() : { done: 0, total: 17 };
-    const structBanner = document.createElement("div");
-    structBanner.className = "t12-struct-banner";
-    structBanner.innerHTML = `
-      <div class="t12-struct-left">
-        <div class="t12-struct-kicker">🔄 HỌC CUỐN CHIẾU 2 TẦNG · NẮM KIẾN TRÚC GỐC THUẦN CHUẨN → GHÉP NGAY VÀO TỪNG TAB</div>
-        <div class="t12-struct-title">Thư Viện 17 Cấu Trúc Gốc (7 Sơ Đồ + 10 Kỹ Thuật Lõi · Sơ Đồ SVG Có Mũi Tên + Bảng Ánh Xạ Áp Dụng)</div>
-        <div class="t12-struct-desc"><strong>Không cần cày hết 17 bài trước!</strong> Bạn cứ mở từ <strong>Tab 01 → Tab 12</strong>: ngay <strong>Bước 0 đầu mỗi Tab</strong> sẽ tự nhắc đúng <strong>1–4 Kiến Trúc Gốc</strong> cần nắm trước (gồm nỗi đau gốc → sơ đồ mũi tên song ngữ → dẫn đọc từng bước → bảng ánh xạ vào App Ghi Âm → tự kiểm tra 10 giây), học xong bấm quay lại ghép ngay!</div>
-      </div>
-      <div class="t12-struct-actions">
-        <span class="sd-prog-chip">Đã nắm: <strong>${sp.done}/${sp.total}</strong></span>
-        <button type="button" class="btn-ref btn-ref-struct" id="mapOpenStructBtn">🧱 Lộ Trình 17 Cấu Trúc →</button>
-      </div>
-    `;
-    container.appendChild(structBanner);
-    const mapStructBtn = structBanner.querySelector("#mapOpenStructBtn");
-    if (mapStructBtn) mapStructBtn.addEventListener("click", () => { location.hash = "#structures"; });
+    const ROADMAP = Array.isArray(window.SD_LEARNING_ROADMAP) ? window.SD_LEARNING_ROADMAP : [];
+    const flatSteps = ROADMAP.flatMap(ch => ch.steps || []);
+    const doneStepsTotal = flatSteps.filter(isRoadmapStepDone).length;
+    const totalStepsAll = flatSteps.length;
+    const rmPct = totalStepsAll ? Math.round((doneStepsTotal / totalStepsAll) * 100) : 0;
+    const firstTodoStep = flatSteps.find(st => !isRoadmapStepDone(st)) || flatSteps[0] || null;
 
-    const why12 = document.createElement("details");
-    why12.className = "t12-why12-box";
-    why12.open = !searchTerm;
-    why12.innerHTML = `
-      <summary>
-        <span>🔗 Tại sao phải dựng đủ 12 Tab &amp; Tab này hỗ trợ gì cho Tab kia? (Đọc 30 giây để thấy mạch logic)</span>
-        <span style="font-size:12px; color:#94a3b8;">Thu gọn / Mở ▾</span>
-      </summary>
-      <div class="t12-why12-body">
-        <div style="font-size:13.4px; line-height:1.55; color:var(--text);">Một hệ thống thật không thể nhét hết vào 1 hình vẽ vì sẽ rối mù. Kỹ sư chuyên nghiệp dựng tuần tự qua <strong>5 chặng dây chuyền</strong> — đầu ra của chặng trước là nguyên liệu của chặng sau:</div>
-        <div class="t12-why12-grid">
-          <div class="t12-why12-step"><strong>1. Chốt Phạm Vi → Vẽ Khung (Tab 01 → 02)</strong>Tab 01 cắt rõ tính năng MVP → Tab 02 mới chọn đúng 9 khối hạ tầng vừa khít, không thừa rác.</div>
-          <div class="t12-why12-step"><strong>2. Chốt Dữ Liệu 19 Bảng (Tab 03 → 05)</strong>Có kho Postgres ở Tab 02 → Tab 03 chia 6 Cụm &amp; DBML → Tab 04–05 chốt từng cột của cả 19 bảng, Index &amp; 8 ENUM.</div>
-          <div class="t12-why12-step"><strong>3. Vẽ Luồng Chạy &amp; Tự Cứu (Tab 06 → 07)</strong>Ghép 9 khối + 10 bảng cho chạy sống (Upload 202) → khóa 5 trạng thái &amp; Cron cứu kẹt &gt;15p.</div>
-          <div class="t12-why12-step"><strong>4. Bọc Bảo Mật &amp; Offline (Tab 08 → 09)</strong>Khóa đăng nhập JWT/HMAC → dùng thẻ JWT đó vẽ rẽ nhánh IF/ELSE chống IDOR &amp; lưu SQLite khi mất 4G.</div>
-          <div class="t12-why12-step"><strong>5. Zoom AI, Đặt Máy Thật &amp; Gom Tổng (Tab 10 → 12)</strong>Giải bài toán 8GB VRAM (Tab 10) → đặt lên 2 máy VPS + VPN (Tab 11) → gom thành Master Map 12 Task (Tab 12)!</div>
+    window.getNextRoadmapHash = function () {
+      if (firstTodoStep) return roadmapStepHash(firstTodoStep);
+      return "#tab/p06_story";
+    };
+
+    // 2. Unified Interactive 5-Stage Standard System Design Roadmap (Auto-ticks as you learn!)
+    if (ROADMAP.length && !searchTerm) {
+      const rmPanel = document.createElement("section");
+      rmPanel.id = "sdRoadmapTracker";
+      rmPanel.className = "t12-roadmap-panel";
+
+      const stagesHtml = ROADMAP.map(ch => {
+        const stList = ch.steps || [];
+        const stDoneCount = stList.filter(isRoadmapStepDone).length;
+        const chComplete = stList.length > 0 && stDoneCount === stList.length;
+
+        const pillsHtml = stList.map((step, sIdx) => {
+          const done = isRoadmapStepDone(step);
+          const isNextStep = firstTodoStep && firstTodoStep.type === step.type && firstTodoStep.id === step.id;
+          const icon = done ? "✅" : (isNextStep ? "👉" : (step.type === "struct" ? "🧱" : "📘"));
+          const kindCls = step.type === "struct" ? "rm-pill-struct" : "rm-pill-tab";
+          const stateCls = done ? "is-done" : (isNextStep ? "is-next" : "");
+          const arrow = sIdx < stList.length - 1 ? `<span class="rm-step-arrow" aria-hidden="true">→</span>` : "";
+          return `<button type="button" class="rm-step-pill ${kindCls} ${stateCls}" data-hash="${esc(roadmapStepHash(step))}" title="${done ? "Đã xong" : "Bấm để học ngay"}"><span>${icon}</span><span>${esc(step.label)}</span></button>${arrow}`;
+        }).join("");
+
+        return `
+          <div class="rm-stage-row ${chComplete ? "is-complete" : ""}">
+            <div class="rm-stage-top">
+              <div class="rm-stage-left">
+                <span class="rm-stage-badge ${chComplete ? "is-complete" : ""}">${chComplete ? "✓ " : ""}${esc(ch.code)}</span>
+                <strong class="rm-stage-title">${esc(ch.title)}</strong>
+                <span class="rm-stage-time">⏱️ ${esc(ch.time)}</span>
+              </div>
+              <span class="rm-stage-prog ${chComplete ? "is-complete" : ""}">${chComplete ? "✅ XONG CHẶNG" : `${stDoneCount}/${stList.length} bước`}</span>
+            </div>
+            <div class="rm-steps-trail">${pillsHtml}</div>
+            <div class="rm-stage-gate"><strong>🎯 Cổng qua ${esc(ch.code)}:</strong> ${esc(ch.gate)}</div>
+          </div>
+        `;
+      }).join("");
+
+      rmPanel.innerHTML = `
+        <div class="rm-panel-head">
+          <div class="rm-panel-head-left">
+            <div class="t12-intro-kicker">🗺️ LỘ TRÌNH HỌC SYSTEM DESIGN CHUẨN 5 CHẶNG · HỌC XONG BÀI NÀO = TỰ ĐỘNG TICK XONG BÀI ĐÓ</div>
+            <h3 class="rm-panel-title">Đi Trọn ${totalStepsAll} Bước (17 Kiến Trúc Gốc + 12 Tab Dự Án · Tổng ~6.5 Giờ)</h3>
+            <p class="rm-panel-sub">Cứ bấm theo đúng mũi tên từ trái sang phải: học <strong>🧱 Kiến trúc gốc</strong> (đánh dấu <em>Đã nắm</em>) → ghép ngay vào <strong>📘 Tab dự án</strong> (tick đủ <em>Kiến thức cần đạt</em>). Học xong bước nào ô đó <strong>tự động chuyển xanh ✅</strong> và mở bước kế tiếp!</p>
+          </div>
+          <div class="rm-panel-head-actions">
+            <div class="rm-panel-meter">
+              <span>Tiến độ trọn lộ trình: <strong>${doneStepsTotal}/${totalStepsAll} (${rmPct}%)</strong></span>
+              <div class="rm-meter-bar"><div class="rm-meter-fill" style="width:${rmPct}%"></div></div>
+            </div>
+            <div class="rm-panel-btns">
+              ${firstTodoStep ? `<button type="button" class="btn-ref btn-ref-green" id="rmNextStepBtn">👉 Học tiếp: ${esc(firstTodoStep.label)}</button>` : `<span class="rm-stage-prog is-complete">🎓 ĐÃ HOÀN THÀNH 100% LỘ TRÌNH!</span>`}
+              <button type="button" class="btn-ref btn-ref-struct" id="mapOpenStructBtn">🧱 17 Kiến Trúc Gốc</button>
+              <a href="${driveUrl("p06_story")}" target="_blank" rel="noopener noreferrer" class="btn-ref btn-ref-drive">🌐 Mở Drive Draw.io ↗</a>
+            </div>
+          </div>
         </div>
-      </div>
-    `;
-    container.appendChild(why12);
+        <div class="rm-stages-list">${stagesHtml}</div>
+      `;
+      container.appendChild(rmPanel);
+
+      const nextBtn = rmPanel.querySelector("#rmNextStepBtn");
+      if (nextBtn && firstTodoStep) nextBtn.addEventListener("click", () => { location.hash = roadmapStepHash(firstTodoStep); });
+      const mapStructBtn = rmPanel.querySelector("#mapOpenStructBtn");
+      if (mapStructBtn) mapStructBtn.addEventListener("click", () => { location.hash = "#structures"; });
+      rmPanel.querySelectorAll(".rm-step-pill").forEach(btn => {
+        btn.addEventListener("click", () => { location.hash = btn.dataset.hash; });
+      });
+    }
 
     // 3. Render 5 Stages × 12 Tab Cards
     const flow = document.createElement("div");

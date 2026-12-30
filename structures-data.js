@@ -1,11 +1,88 @@
 // ============================================================================
-// THƯ VIỆN 17 CẤU TRÚC GỐC SYSTEM DESIGN (SYSTEM DESIGN 101 · v28 NGƯỜI MỚI DỄ HỌC)
+// THƯ VIỆN 17 CẤU TRÚC GỐC SYSTEM DESIGN (v29 LỘ TRÌNH 5 CHẶNG TỰ ĐỘNG TICK)
 // NGUYÊN TẮC TÁCH BẠCH 2 TẦNG:
 //   - PHẦN 1..3: 100% KIẾN TRÚC GỐC THUẦN CHUẨN (Nỗi đau gốc -> SVG có mũi tên rõ hướng
 //                & nhãn song ngữ dễ hiểu -> Dẫn mắt đọc từng bước -> Mổ xẻ ruột -> Bẫy & Cách chữa)
 //   - PHẦN 4:    CÁCH ÁP DỤNG (Bảng ánh xạ 1-1 Gốc -> App Ghi Âm + Tinh chỉnh MVP)
 //   - PHẦN 5:    TỰ KIỂM TRA NHỚ 10 GIÂY (Lật đáp án trước khi quay lại áp dụng vào Tab!)
 // ============================================================================
+
+window.SD_LEARNING_ROADMAP = [
+  {
+    id: "st1",
+    code: "CHẶNG 1",
+    time: "~1.5 giờ",
+    title: "Khung Hệ Thống, Cửa Biên & Cache Nền",
+    gate: "Tự vẽ nháp được 3 vùng / 9 khối và giải thích vì sao chọn Modular Monolith + Push FCM + Redis thay vì Microservices/WebSocket.",
+    steps: [
+      { type: "struct", id: "sd_story",        fromTab: "p06_story", label: "Sơ đồ Story Map" },
+      { type: "tab",    id: "p06_story",                              label: "Tab 01 · Story Map" },
+      { type: "struct", id: "sd_c4",           fromTab: "p01_arch",  label: "Sơ đồ C4 (3 Vùng)" },
+      { type: "struct", id: "tech_proxy_rt",   fromTab: "p01_arch",  label: "Proxy · TLS · Rate Limit · Real-time" },
+      { type: "struct", id: "tech_backend_mod",fromTab: "p01_arch",  label: "Modular Monolith · 3 Tầng" },
+      { type: "struct", id: "tech_cache",      fromTab: "p01_arch",  label: "Cache 4 Tầng · 3 Căn bệnh" },
+      { type: "tab",    id: "p01_arch",                               label: "Tab 02 · Kiến Trúc 9 Khối" }
+    ]
+  },
+  {
+    id: "st2",
+    code: "CHẶNG 2",
+    time: "~1.5 giờ",
+    title: "Thiết Kế Dữ Liệu 3NF & Ruột PostgreSQL",
+    gate: "Thuyết trình trôi chảy 6 Cụm DB, 3 luật xóa (CASCADE / SET NULL / RESTRICT) và vì sao Index kép (status, updated_at) phải đặt status trước.",
+    steps: [
+      { type: "struct", id: "sd_erd",          fromTab: "p02_db_5c",   label: "Sơ đồ ERD · 3NF · DBML" },
+      { type: "tab",    id: "p02_db_5c",                                label: "Tab 03 · DB 6 Cụm (19 Bảng)" },
+      { type: "struct", id: "tech_db_btree",   fromTab: "p02a_db_mvp", label: "Ruột DB: B-Tree · WAL · ACID · Row Lock" },
+      { type: "tab",    id: "p02a_db_mvp",                              label: "Tab 04 · 10 Bảng MVP" },
+      { type: "tab",    id: "p02b_db_ext",                              label: "Tab 05 · 9 Bảng Mở Rộng & 8 ENUM" }
+    ]
+  },
+  {
+    id: "st3",
+    code: "CHẶNG 3",
+    time: "~1 giờ",
+    title: "Luồng Bất Đồng Bộ, Hàng Đợi & Tự Cứu Hộ",
+    gate: "Trả lời gọn: (1) Sao không nhét file 15MB vào Redis? (2) Sao tua phút 70 phát ngay bằng HTTP 206? (3) PC GPU sập nguồn ai cứu bài kẹt?",
+    steps: [
+      { type: "struct", id: "sd_seq",          fromTab: "p03a_seq_up", label: "Sơ đồ Sequence (Sync/Async)" },
+      { type: "struct", id: "tech_queue",      fromTab: "p03a_seq_up", label: "Message Queue · Worker · DLQ" },
+      { type: "struct", id: "tech_obj_range",  fromTab: "p03a_seq_up", label: "Object Storage · Presigned · HTTP 206" },
+      { type: "tab",    id: "p03a_seq_up",                              label: "Tab 06 · Luồng Upload 202 & Tua Loa" },
+      { type: "struct", id: "sd_state",        fromTab: "p04_state",   label: "Sơ đồ State Machine & Cứu Kẹt" },
+      { type: "tab",    id: "p04_state",                                label: "Tab 07 · 5 Trạng Thái & Cron 5p" }
+    ]
+  },
+  {
+    id: "st4",
+    code: "CHẶNG 4",
+    time: "~1 giờ",
+    title: "Bảo Mật 4 Lớp & Mobile Offline-First",
+    gate: "Phân biệt rõ Base64 vs Hash vs HMAC, 401 vs 403 (IDOR), và giải thích vì sao cần Foreground Service + SQLite + Jitter + client_uuid.",
+    steps: [
+      { type: "struct", id: "tech_auth_sec",   fromTab: "p03b_seq_auth", label: "JWT · Argon2 · IDOR · HMAC" },
+      { type: "tab",    id: "p03b_seq_auth",                              label: "Tab 08 · Auth JWT & Thanh Toán HMAC" },
+      { type: "struct", id: "sd_flow",         fromTab: "p07_flow",      label: "Sơ đồ Flowchart IF/ELSE" },
+      { type: "struct", id: "tech_mobile_off", fromTab: "p07_flow",      label: "Mobile Offline · Backoff + Jitter" },
+      { type: "tab",    id: "p07_flow",                                   label: "Tab 09 · Lưu Đồ Offline 4G & IDOR" }
+    ]
+  },
+  {
+    id: "st5",
+    code: "CHẶNG 5",
+    time: "~1.5 giờ",
+    title: "Đường Ống AI 8GB, Hạ Tầng 2 Máy & Scale Triệu Người",
+    gate: "Nhìn duy nhất Tab 12 thuyết trình trôi chảy toàn bộ hệ thống trong 5 phút + giải thích cách nâng cấp từ 100 lên 100.000+ người dùng → Sẵn sàng code Task 01!",
+    steps: [
+      { type: "struct", id: "sd_pipe_dep",     fromTab: "p05_dflow",  label: "Sơ đồ Pipeline & Topology" },
+      { type: "struct", id: "tech_ai_rag",     fromTab: "p05_dflow",  label: "AI 8GB VRAM (Subprocess) & RAG" },
+      { type: "tab",    id: "p05_dflow",                               label: "Tab 10 · 4 Trạm AI & Xả 8GB VRAM" },
+      { type: "struct", id: "tech_infra_scale",fromTab: "p08_deploy", label: "Docker/VPN & 6 Viên Gạch Scale" },
+      { type: "tab",    id: "p08_deploy",                              label: "Tab 11 · Hạ Tầng 2 Máy VPS + VPN" },
+      { type: "tab",    id: "p00_master",                              label: "Tab 12 · Master Map 12 Task Code" }
+    ]
+  }
+];
 
 window.TAB_STRUCTURES_MAP = {
   p06_story:     ["sd_story"],
@@ -44,7 +121,7 @@ window.SD_STRUCTURES_GROUPS = [
   },
   {
     id: "grp_tech",
-    code: "PHẦN B · CẤU TRÚC KỸ THUẬT LÕI (SYSTEM DESIGN 101)",
+    code: "PHẦN B · CẤU TRÚC KỸ THUẬT LÕI",
     title: "10 Cấu Trúc Kỹ Thuật Lõi (Cache · Proxy · Queue · B-Tree · Auth · AI · Scale)",
     desc: "Sơ đồ kiến trúc gốc 100% thuần chuẩn (có mũi tên chỉ hướng & nhãn song ngữ dễ hiểu cho người mới), kèm bảng ánh xạ cách áp dụng vào App Ghi Âm AI."
   }
@@ -680,7 +757,7 @@ window.SD_STRUCTURES = [
     primaryPageId: "p01_arch",
     code: "CẤU TRÚC 03",
     title: "Cấu Trúc Cache Chuyên Sâu (4 Tầng · Cache-Aside · TTL/LRU & 3 Căn Bệnh)",
-    tagline: "Toàn bộ cấu trúc chuẩn của Caching trong System Design 101: 4 tầng bộ nhớ đệm, luồng Cache-Aside 5 bước, hạn giờ TTL/LRU và cách trị 3 căn bệnh kinh điển.",
+    tagline: "Toàn bộ cấu trúc chuẩn của Caching: 4 tầng bộ nhớ đệm, luồng Cache-Aside 5 bước, hạn giờ TTL/LRU và cách trị 3 căn bệnh kinh điển.",
     whyExists: "Đọc dữ liệu từ ổ cứng Database mất ~20–50ms và 1 máy DB chỉ chịu được vài nghìn lượt đọc/giây. Nếu 10.000 người cùng mở xem 1 bài giảng nổi tiếng, Database sẽ tắc nghẽn và chết cứng! **Cache trên RAM** trả kết quả trong ~1ms (nhanh gấp 20–50 lần) và gánh hộ 90% lượt đọc cho Database.",
     analogy: "Giống tủ lạnh mini đặt ngay cạnh bàn học (RAM Cache) để sẵn vài lon nước hay uống nhất, thay vì mỗi lần khát lại chạy xuống siêu thị tầng trệt (Database ổ cứng).",
     svg: `<svg viewBox="0 0 780 274" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cấu trúc chuẩn 4 tầng Cache và luồng Cache-Aside">
@@ -1192,7 +1269,7 @@ window.SD_STRUCTURES = [
         <marker id="m17_green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="#34d399"/></marker>
       </defs>
       <rect x="8" y="8" width="764" height="252" rx="12" fill="#0b1220" stroke="#334155"/>
-      <text x="24" y="31" fill="#fde68a" font-size="11" font-weight="700">KIẾN TRÚC MỞ RỘNG CHUẨN (HIGH-SCALE SYSTEM DESIGN 101 · 100 → 1.000.000+ USERS)</text>
+      <text x="24" y="31" fill="#fde68a" font-size="11" font-weight="700">KIẾN TRÚC MỞ RỘNG CHUẨN (HIGH-SCALE ARCHITECTURE · 100 → 1.000.000+ USERS)</text>
       <rect x="20" y="46" width="106" height="54" rx="8" fill="#0c2d48" stroke="#38bdf8"/><text x="73" y="70" fill="#f8fafc" font-size="10.5" font-weight="700" text-anchor="middle">1M Người dùng</text><text x="73" y="88" fill="#93c5fd" font-size="9.2" text-anchor="middle">Mobile &amp; Web</text>
       <line x1="126" y1="73" x2="150" y2="73" stroke="#38bdf8" stroke-width="2" marker-end="url(#m17_cyan)"/>
       <rect x="154" y="46" width="110" height="54" rx="8" fill="#1e1b38" stroke="#818cf8"/><text x="209" y="68" fill="#e0e7ff" font-size="10.5" font-weight="700" text-anchor="middle">1. Mạng CDN</text><text x="209" y="86" fill="#c7d2fe" font-size="9.2" text-anchor="middle">Gánh file tĩnh</text>

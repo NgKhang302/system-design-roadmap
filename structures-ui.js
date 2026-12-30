@@ -147,7 +147,7 @@
         </div>
         <header class="sd-hero">
           <div class="t12-intro-kicker">🔄 HỌC CUỐN CHIẾU 2 TẦNG: NẮM KIẾN TRÚC GỐC THUẦN CHUẨN → LẮP GHÉP NGAY VÀO TỪNG TAB</div>
-          <h2>Thư Viện 17 Cấu Trúc Gốc System Design (System Design 101)</h2>
+          <h2>Thư Viện 17 Cấu Trúc Gốc System Design (Chuẩn Gốc → Áp Dụng)</h2>
           <p><strong>Cách học thông minh (không cần cày hết 17 bài trước!):</strong> Bạn cứ học cuốn chiếu từ <strong>Tab 01 → Tab 12</strong>. Tới Tab nào, mở đúng <strong>1–4 Cấu Trúc Gốc</strong> của Tab đó ngay tại Bước 0 (hoặc theo đúng thứ tự bên dưới) để nắm <strong>Sơ đồ Kiến trúc Gốc thuần chuẩn</strong> rồi xem <strong>Bảng Ánh Xạ 1-đối-1 cách áp dụng vào App Ghi Âm AI</strong>!</p>
           <div class="sd-mode-switch" role="tablist" aria-label="Chế độ xem 17 cấu trúc">
             <button type="button" class="sd-mode-btn ${overviewMode === "rolling" ? "active" : ""}" data-mode="rolling">🔄 Theo Lộ Trình Cuốn Chiếu (Tab 01 → 11 · Khuyên dùng)</button>
@@ -348,13 +348,37 @@
               ${prev ? `<button type="button" class="btn-nav" id="sdPrevBtn">← ${esc(prev.code)} (${esc(prev.primaryTab || "")})</button>` : ""}
             </div>
             <div style="display:flex; gap:10px; flex-wrap:wrap;">
-              ${fromTab ? `<button type="button" class="btn-ref btn-ref-green js-jump-tab" data-page-id="${esc(fromTab.pageId)}">✅ Xong gốc → Quay lại ${esc(fromTab.tabCode)}</button>` : ""}
-              ${next ? `<button type="button" class="btn-nav btn-nav-primary" id="sdNextBtn">Cấu trúc tiếp: ${esc(next.code)} (${esc(next.primaryTab || "")}) →</button>` : `<button type="button" class="btn-nav btn-nav-primary" id="sdGo12TabsBtn">🗺️ Vào Ghép 12 Tab App Ghi Âm →</button>`}
+              <button type="button" class="btn-ref btn-ref-green" id="sdDoneAndNextBtn">✅ Đánh dấu XONG &amp; sang bước kế →</button>
+              ${fromTab ? `<button type="button" class="btn-nav js-jump-tab" data-page-id="${esc(fromTab.pageId)}">← Quay lại ${esc(fromTab.tabCode)}</button>` : ""}
             </div>
           </footer>
         </div>
       </div>
     `;
+
+    const rmFlat = (Array.isArray(window.SD_LEARNING_ROADMAP) ? window.SD_LEARNING_ROADMAP : []).flatMap(c => c.steps || []);
+    const rmIdx = rmFlat.findIndex(s => s.type === "struct" && s.id === item.id);
+    const nextRmStep = rmIdx >= 0 && rmIdx + 1 < rmFlat.length ? rmFlat[rmIdx + 1] : null;
+    const doneAndNextBtn = document.getElementById("sdDoneAndNextBtn");
+    if (doneAndNextBtn) {
+      if (nextRmStep) {
+        doneAndNextBtn.textContent = `✅ XONG bài này → Sang: ${nextRmStep.label}`;
+      } else {
+        doneAndNextBtn.textContent = "✅ Đánh dấu XONG & về Lộ Trình";
+      }
+      doneAndNextBtn.addEventListener("click", () => {
+        setStructStatus(item.id, "done");
+        if (nextRmStep) {
+          if (nextRmStep.type === "struct") {
+            location.hash = nextRmStep.fromTab ? `#struct/${nextRmStep.id}?from=${encodeURIComponent(nextRmStep.fromTab)}` : `#struct/${nextRmStep.id}`;
+          } else {
+            location.hash = `#tab/${nextRmStep.id}`;
+          }
+        } else {
+          location.hash = "#map";
+        }
+      });
+    }
 
     const backOv = document.getElementById("sdBackOverviewBtn");
     if (backOv) backOv.addEventListener("click", () => { location.hash = "#structures"; });
@@ -380,10 +404,6 @@
       });
     });
     if (prev) document.getElementById("sdPrevBtn").addEventListener("click", () => { location.hash = "#struct/" + prev.id; });
-    if (next) document.getElementById("sdNextBtn").addEventListener("click", () => { location.hash = "#struct/" + next.id; });
-    const go12 = document.getElementById("sdGo12TabsBtn");
-    if (go12) go12.addEventListener("click", () => { location.hash = "#tab/p06_story"; });
-
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 })();

@@ -301,7 +301,7 @@
 
   async function fetchReportDoc() {
     if (cachedDoc) return cachedDoc;
-    const res = await fetch(`${REPORT_FILE.url}?v=20261230v28`, { cache: "no-cache" });
+    const res = await fetch(`${REPORT_FILE.url}?v=20261230v29`, { cache: "no-cache" });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     cachedDoc = parseDrawioXml(await res.text());
     return cachedDoc;
@@ -645,6 +645,10 @@
   goHomeBtn.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); navigateToMap(); } });
 
   document.getElementById("resumeLearnBtn").addEventListener("click", () => {
+    if (typeof window.getNextRoadmapHash === "function") {
+      location.hash = window.getNextRoadmapHash();
+      return;
+    }
     const next = typeof window.getNextTabs12Target === "function" ? window.getNextTabs12Target() : null;
     if (next) location.hash = `#tab/${next.pageId}`;
   });

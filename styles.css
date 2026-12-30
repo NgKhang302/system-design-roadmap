@@ -3188,6 +3188,204 @@ summary:focus-visible,
   line-height: 1.5;
   color: #cbd5e1;
 }
+/* ==========================================================
+   INTERACTIVE 5-STAGE 29-STEP ROADMAP TRACKER (v29)
+   ========================================================== */
+.t12-roadmap-panel {
+  background: linear-gradient(135deg, rgba(15, 23, 42, 0.92), rgba(30, 41, 59, 0.78));
+  border: 1px solid rgba(56, 189, 248, 0.36);
+  border-radius: 15px;
+  padding: 18px 20px;
+  margin-bottom: 18px;
+  box-shadow: 0 8px 28px rgba(2, 6, 23, 0.35);
+}
+.rm-panel-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 18px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+  padding-bottom: 14px;
+  border-bottom: 1px dashed rgba(148, 163, 184, 0.25);
+}
+.rm-panel-head-left {
+  flex: 1;
+  min-width: 260px;
+}
+.rm-panel-title {
+  margin: 4px 0 6px;
+  font-size: 18px;
+  font-weight: 800;
+  color: #f8fafc;
+}
+.rm-panel-sub {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.56;
+  color: #cbd5e1;
+}
+.rm-panel-head-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 240px;
+}
+.rm-panel-meter {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 12.6px;
+  color: #e2e8f0;
+}
+.rm-meter-bar {
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.9);
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  overflow: hidden;
+}
+.rm-meter-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #38bdf8, #34d399);
+  border-radius: 999px;
+  transition: width 0.25s ease;
+}
+.rm-panel-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.rm-stages-list {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+.rm-stage-row {
+  background: rgba(11, 18, 32, 0.72);
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  border-radius: 11px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+.rm-stage-row.is-complete {
+  border-color: rgba(52, 211, 153, 0.55);
+  background: rgba(6, 78, 59, 0.16);
+}
+.rm-stage-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.rm-stage-left {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex-wrap: wrap;
+}
+.rm-stage-badge {
+  font-size: 11px;
+  font-weight: 800;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(56, 189, 248, 0.16);
+  border: 1px solid rgba(56, 189, 248, 0.42);
+  color: #7dd3fc;
+}
+.rm-stage-badge.is-complete {
+  background: rgba(52, 211, 153, 0.2);
+  border-color: rgba(52, 211, 153, 0.55);
+  color: #86efac;
+}
+.rm-stage-title {
+  font-size: 14px;
+  color: #f8fafc;
+}
+.rm-stage-time {
+  font-size: 11.8px;
+  color: #94a3b8;
+  font-weight: 600;
+}
+.rm-stage-prog {
+  font-size: 11.8px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(30, 41, 59, 0.85);
+  color: #cbd5e1;
+  border: 1px solid rgba(148, 163, 184, 0.25);
+}
+.rm-stage-prog.is-complete {
+  background: rgba(16, 185, 129, 0.2);
+  border-color: rgba(52, 211, 153, 0.55);
+  color: #a7f3d0;
+}
+.rm-steps-trail {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.rm-step-arrow {
+  color: #64748b;
+  font-size: 12px;
+  font-weight: 700;
+  user-select: none;
+}
+.rm-step-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  background: rgba(15, 23, 42, 0.86);
+  color: #e2e8f0;
+  transition: transform 0.12s ease, border-color 0.14s ease, background 0.14s ease;
+}
+.rm-step-pill:hover {
+  transform: translateY(-1px);
+  border-color: #38bdf8;
+  color: #ffffff;
+}
+.rm-pill-struct {
+  border-color: rgba(251, 191, 36, 0.35);
+  background: rgba(251, 191, 36, 0.08);
+  color: #fde68a;
+}
+.rm-pill-tab {
+  border-color: rgba(56, 189, 248, 0.38);
+  background: rgba(56, 189, 248, 0.1);
+  color: #bae6fd;
+}
+.rm-step-pill.is-next {
+  border-color: #38bdf8;
+  box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.24);
+  background: rgba(14, 165, 233, 0.22);
+  color: #ffffff;
+}
+.rm-step-pill.is-done {
+  border-color: rgba(52, 211, 153, 0.55);
+  background: rgba(16, 185, 129, 0.18);
+  color: #a7f3d0;
+}
+.rm-stage-gate {
+  font-size: 12.4px;
+  line-height: 1.5;
+  color: #94a3b8;
+  padding-top: 6px;
+  border-top: 1px dashed rgba(148, 163, 184, 0.18);
+}
+.rm-stage-gate strong {
+  color: #cbd5e1;
+}
 @media (max-width: 780px) {
   .t12-struct-banner {
     flex-direction: column;
@@ -3201,5 +3399,8 @@ summary:focus-visible,
   .sd-map-row {
     grid-template-columns: 1fr;
     gap: 6px;
+  }
+  .rm-panel-head {
+    flex-direction: column;
   }
 }
