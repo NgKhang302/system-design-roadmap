@@ -237,7 +237,7 @@ window.REAL_PROJECT_REFS = {
       "name": "03. DB Toàn Cảnh (6 Cụm · 19 Bảng)",
       "items": [
         {
-          "title": "public.users",
+          "title": "users",
           "bullets": [
             "id [PK] uuid",
             "email [UQ,NN] varchar",
@@ -248,7 +248,7 @@ window.REAL_PROJECT_REFS = {
           ]
         },
         {
-          "title": "public.user_devices",
+          "title": "user_devices",
           "bullets": [
             "id [PK] uuid",
             "user_id [FK,NN] uuid",
@@ -258,7 +258,7 @@ window.REAL_PROJECT_REFS = {
           ]
         },
         {
-          "title": "public.subjects",
+          "title": "subjects",
           "bullets": [
             "id [PK] uuid",
             "user_id [FK,NN] uuid",
@@ -268,7 +268,7 @@ window.REAL_PROJECT_REFS = {
           ]
         },
         {
-          "title": "public.subject_keywords",
+          "title": "subject_keywords",
           "bullets": [
             "id [PK] uuid",
             "subject_id [FK,NN] uuid",
@@ -277,7 +277,7 @@ window.REAL_PROJECT_REFS = {
           ]
         },
         {
-          "title": "public.recordings",
+          "title": "recordings",
           "bullets": [
             "id [PK] uuid",
             "subject_id [FK,NN] uuid",
@@ -291,7 +291,7 @@ window.REAL_PROJECT_REFS = {
           ]
         },
         {
-          "title": "public.transcript_lines",
+          "title": "transcript_lines",
           "bullets": [
             "id [PK] uuid",
             "recording_id [FK,NN] uuid",
@@ -302,7 +302,7 @@ window.REAL_PROJECT_REFS = {
           ]
         },
         {
-          "title": "public.ai_outputs",
+          "title": "ai_outputs",
           "bullets": [
             "id [PK] uuid",
             "recording_id [FK,UQ,NN] uuid",
@@ -314,7 +314,7 @@ window.REAL_PROJECT_REFS = {
           ]
         },
         {
-          "title": "public.recording_questions",
+          "title": "recording_questions",
           "bullets": [
             "id [PK] uuid",
             "recording_id [FK,NN] uuid",
@@ -326,7 +326,7 @@ window.REAL_PROJECT_REFS = {
           ]
         },
         {
-          "title": "public.flagged_segments",
+          "title": "flagged_segments",
           "bullets": [
             "id [PK] uuid",
             "recording_id [FK,NN] uuid",
@@ -338,7 +338,7 @@ window.REAL_PROJECT_REFS = {
           ]
         },
         {
-          "title": "public.transcript_reports",
+          "title": "transcript_reports",
           "bullets": [
             "id [PK] uuid",
             "transcript_line_id [FK,NN] uuid",
@@ -348,7 +348,7 @@ window.REAL_PROJECT_REFS = {
           ]
         },
         {
-          "title": "public.slides",
+          "title": "slides",
           "bullets": [
             "id [PK] uuid",
             "recording_id [FK,NN] uuid",
@@ -357,7 +357,7 @@ window.REAL_PROJECT_REFS = {
           ]
         },
         {
-          "title": "public.slide_pages",
+          "title": "slide_pages",
           "bullets": [
             "id [PK] uuid",
             "slide_id [FK,NN] uuid",
@@ -366,7 +366,7 @@ window.REAL_PROJECT_REFS = {
           ]
         },
         {
-          "title": "public.exams",
+          "title": "exams",
           "bullets": [
             "id [PK] uuid",
             "subject_id [FK,NN] uuid",
@@ -374,7 +374,7 @@ window.REAL_PROJECT_REFS = {
           ]
         },
         {
-          "title": "public.exam_questions",
+          "title": "exam_questions",
           "bullets": [
             "id [PK] uuid",
             "exam_id [FK,NN] uuid",
@@ -386,7 +386,7 @@ window.REAL_PROJECT_REFS = {
           ]
         },
         {
-          "title": "public.exam_results",
+          "title": "exam_results",
           "bullets": [
             "id [PK] uuid",
             "exam_id [FK,NN] uuid",
@@ -397,7 +397,7 @@ window.REAL_PROJECT_REFS = {
           ]
         },
         {
-          "title": "public.question_responses",
+          "title": "question_responses",
           "bullets": [
             "id [PK] uuid",
             "user_id [FK,NN] uuid",
@@ -411,7 +411,7 @@ window.REAL_PROJECT_REFS = {
           ]
         },
         {
-          "title": "public.orders",
+          "title": "orders",
           "bullets": [
             "id [PK] uuid",
             "user_id [FK,NN] uuid",
@@ -424,7 +424,7 @@ window.REAL_PROJECT_REFS = {
           ]
         },
         {
-          "title": "public.subscriptions",
+          "title": "subscriptions",
           "bullets": [
             "id [PK] uuid",
             "owner_user_id [FK,NN] uuid",
@@ -437,7 +437,7 @@ window.REAL_PROJECT_REFS = {
           ]
         },
         {
-          "title": "public.subscription_members",
+          "title": "subscription_members",
           "bullets": [
             "subscription_id [FK,NN] uuid",
             "user_id [FK,NN] uuid",
@@ -451,7 +451,7 @@ window.REAL_PROJECT_REFS = {
       "name": "04. DB Schema MVP (Cụm 1–3 · 10 Bảng)",
       "items": [
         {
-          "title": "public.users",
+          "title": "users",
           "bullets": [
             "id [PK] uuid",
             "email [UQ, NN] varchar",
@@ -462,7 +462,7 @@ window.REAL_PROJECT_REFS = {
           ]
         },
         {
-          "title": "public.user_devices",
+          "title": "user_devices",
           "bullets": [
             "id [PK] uuid",
             "user_id [FK, NN] uuid → users.id",
@@ -473,7 +473,7 @@ window.REAL_PROJECT_REFS = {
           ]
         },
         {
-          "title": "public.subjects",
+          "title": "subjects",
           "bullets": [
             "id [PK] uuid",
             "user_id [FK, NN] uuid → users.id",
@@ -484,7 +484,7 @@ window.REAL_PROJECT_REFS = {
           ]
         },
         {
-          "title": "public.subject_keywords",
+          "title": "subject_keywords",
           "bullets": [
             "id [PK] uuid",
             "subject_id [FK, NN] uuid → subjects.id",
@@ -494,7 +494,7 @@ window.REAL_PROJECT_REFS = {
           ]
         },
         {
-          "title": "public.recordings",
+          "title": "recordings",
           "bullets": [
             "id [PK] uuid",
             "subject_id [FK, NN] uuid → subjects.id",
@@ -509,7 +509,7 @@ window.REAL_PROJECT_REFS = {
           ]
         },
         {
-          "title": "public.transcript_lines",
+          "title": "transcript_lines",
           "bullets": [
             "id [PK] uuid",
             "recording_id [FK, NN] uuid → recordings.id",
@@ -521,7 +521,7 @@ window.REAL_PROJECT_REFS = {
           ]
         },
         {
-          "title": "public.transcript_reports",
+          "title": "transcript_reports",
           "bullets": [
             "id [PK] uuid",
             "transcript_line_id [FK] uuid",
@@ -531,7 +531,7 @@ window.REAL_PROJECT_REFS = {
           ]
         },
         {
-          "title": "public.ai_outputs",
+          "title": "ai_outputs",
           "bullets": [
             "id [PK] uuid",
             "recording_id [FK, UQ, NN] uuid → recordings.id (1-1)",
@@ -543,7 +543,7 @@ window.REAL_PROJECT_REFS = {
           ]
         },
         {
-          "title": "public.recording_questions",
+          "title": "recording_questions",
           "bullets": [
             "id [PK] uuid",
             "recording_id [FK, NN] uuid → recordings.id",
@@ -555,7 +555,7 @@ window.REAL_PROJECT_REFS = {
           ]
         },
         {
-          "title": "public.flagged_segments",
+          "title": "flagged_segments",
           "bullets": [
             "id [PK] uuid",
             "recording_id [FK, NN] uuid → recordings.id",
@@ -571,7 +571,7 @@ window.REAL_PROJECT_REFS = {
       "name": "05. DB Schema Mở Rộng (Cụm 4–6 · 9 Bảng)",
       "items": [
         {
-          "title": "public.slides",
+          "title": "slides",
           "bullets": [
             "id [PK] uuid",
             "recording_id [FK, NN] uuid → recordings.id",
@@ -580,7 +580,7 @@ window.REAL_PROJECT_REFS = {
           ]
         },
         {
-          "title": "public.slide_pages",
+          "title": "slide_pages",
           "bullets": [
             "id [PK] uuid",
             "slide_id [FK, NN] uuid → slides.id",
@@ -604,7 +604,7 @@ window.REAL_PROJECT_REFS = {
           ]
         },
         {
-          "title": "public.exams",
+          "title": "exams",
           "bullets": [
             "id [PK] uuid",
             "subject_id [FK, NN] uuid → subjects.id (CASCADE)",
@@ -612,7 +612,7 @@ window.REAL_PROJECT_REFS = {
           ]
         },
         {
-          "title": "public.exam_questions",
+          "title": "exam_questions",
           "bullets": [
             "id [PK] uuid",
             "exam_id [FK, NN] uuid → exams.id",
@@ -624,7 +624,7 @@ window.REAL_PROJECT_REFS = {
           ]
         },
         {
-          "title": "public.exam_results",
+          "title": "exam_results",
           "bullets": [
             "id [PK] uuid",
             "exam_id [FK, NN] uuid → exams.id",
@@ -635,7 +635,7 @@ window.REAL_PROJECT_REFS = {
           ]
         },
         {
-          "title": "public.question_responses",
+          "title": "question_responses",
           "bullets": [
             "id [PK] uuid",
             "user_id [FK, NN] uuid → users.id",
@@ -649,7 +649,7 @@ window.REAL_PROJECT_REFS = {
           ]
         },
         {
-          "title": "public.orders",
+          "title": "orders",
           "bullets": [
             "id [PK] uuid",
             "user_id [FK, NN] uuid → users.id (RESTRICT)",
@@ -662,7 +662,7 @@ window.REAL_PROJECT_REFS = {
           ]
         },
         {
-          "title": "public.subscriptions",
+          "title": "subscriptions",
           "bullets": [
             "id [PK] uuid",
             "owner_user_id [FK, NN] uuid → users.id (RESTRICT)",
@@ -674,7 +674,7 @@ window.REAL_PROJECT_REFS = {
           ]
         },
         {
-          "title": "public.subscription_members",
+          "title": "subscription_members",
           "bullets": [
             "subscription_id [PK, FK] uuid → subscriptions.id",
             "user_id [PK, FK] uuid → users.id",
