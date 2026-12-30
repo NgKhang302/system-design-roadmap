@@ -395,7 +395,7 @@ window.IT_DICTIONARY = [
     "cat": "Kho tìm kiếm theo ý nghĩa cho AI",
     "plain": "Khác với tìm kiếm chữ bình thường phải gõ đúng y từng từ, **Vector DB** hiểu ý nghĩa của câu nói — nên hỏi *'nguyên lý hoạt động của RAM'* vẫn tìm ra đúng đoạn thầy giảng về bộ nhớ tạm.",
     "analogy": "Thủ thư thông thái hiểu ý bạn hỏi: dù bạn không nhớ đúng từ khóa trong sách, họ vẫn rút ra ngay đúng 20 trang giảng liên quan nhất.",
-    "inApp": "• Chưa bật ở MVP để tiết kiệm RAM cho VPS; mở từ **GĐ 3** ở cổng nội bộ `:6333` phục vụ tính năng **Thi thử 50 câu cả môn** (Tab 02 & Tab 11).",
+    "inApp": "• Chưa bật ở MVP để tiết kiệm RAM cho VPS; mở từ **GĐ 3** ở cổng nội bộ `:6333` phục vụ tính năng **Thi thử 40–60 câu cả môn** (Tab 02 & Tab 11).",
     "essence": "Kho dữ liệu chuyên biệt lưu các đoạn văn bản dưới dạng dãy số tọa độ (vector) để AI tìm nhanh những đoạn bài giảng có nội dung gần nghĩa nhất với câu hỏi của sinh viên (dùng cho tính năng Hỏi-Đáp AI sau MVP).",
     "learnAt": {
       "id": "c5_2",
@@ -1528,13 +1528,13 @@ window.IT_DICTIONARY = [
     "cat": "Tự động hóa định kỳ",
     "plain": "Là trình hẹn giờ tự động chạy ngầm 24/7 trên máy chủ (trong Python ta dùng thư viện `APScheduler`). Bạn cài lịch sẵn 1 lần, tới đúng giờ là nó tự dậy làm việc rồi đi ngủ tiếp.",
     "analogy": "Chiếc đồng hồ báo thức tự động của tòa nhà: cứ 5 phút bảo vệ đi tuần 1 vòng kiểm tra cửa, 2h sáng tự khóa sổ sao lưu.",
-    "inApp": "• Chạy riêng trong hộp `ghiam_scheduler` trên VPS:\n• **Mỗi 5 phút:** Cứu bài AI kẹt quá 15p (khi PC GPU nhà cúp điện) về `'failed'`.\n• **2h sáng:** Sao lưu 19 bảng DB (`pg_dump`) · **6h sáng:** Nhắc ôn tập (GĐ 3).",
+    "inApp": "• Chạy riêng trong hộp `ghiam_scheduler` trên VPS:\n• **Mỗi 5 phút:** Cứu bài AI kẹt quá 15p (khi PC GPU nhà cúp điện) về `'failed'`.\n• **Hàng đêm:** Dọn audio Free `>30 ngày` (MinIO) · **2h sáng:** Sao lưu 19 bảng DB (`pg_dump`) · **8:00 AM:** Nhắc ôn tập (GĐ 3).",
     "essence": "Bộ đồng hồ báo thức chạy ngầm trên máy chủ (VD: cứ đúng 5 phút tự thức dậy 1 lần) để quét xem có bài AI nào bị treo do cúp điện hay mất mạng không rồi tự động cứu hộ chạy lại.",
     "learnAt": {
       "id": "c3_3",
       "label": "Bài 3.3: Tự Cứu Hộ Bằng Cron Rescue Trên VPS"
     },
-    "purpose": "Tự động chạy các việc định kỳ theo đồng hồ (5 phút cứu bài kẹt, 2h sáng sao lưu DB, 6h sáng nhắc ôn) mà không cần người bấm.",
+    "purpose": "Tự động chạy các việc định kỳ theo đồng hồ (5 phút cứu bài kẹt, 2h sáng sao lưu DB, 8:00 AM nhắc ôn) mà không cần người bấm.",
     "tabTarget": {
       "pageId": "p04_state",
       "label": "Tab 07 · State Machine & Cron 5p"
@@ -1899,7 +1899,7 @@ window.IT_DICTIONARY = [
     "cat": "Kiến trúc AI Hỏi-Đáp",
     "plain": "Retrieval-Augmented Generation — kỹ thuật truy tìm các đoạn tài liệu thật liên quan nhất trước rồi kẹp vào Prompt cho LLM đọc và trả lời bám sát nguồn.",
     "analogy": "Thi đề mở được mang đúng 5 trang vở ghi chép liên quan nhất vào phòng: trả lời chuẩn xác theo lời thầy giảng chứ không bịa bừa.",
-    "inApp": "Tính năng **GĐ 3 (sau MVP)**: dùng **Qdrant Vector DB** kéo 20–30 đoạn trọng tâm từ nhiều buổi giảng của 1 môn để AI tạo đề thi thử cuối kỳ 50 câu (Tab 01, Tab 05).",
+    "inApp": "Tính năng **GĐ 3 (sau MVP)**: dùng **Qdrant Vector DB** kéo 20–30 đoạn trọng tâm từ nhiều buổi giảng của 1 môn để AI tạo đề thi thử cuối kỳ 40–60 câu (Tab 01, Tab 05).",
     "essence": "Kỹ thuật tìm đúng các đoạn bài giảng thật trong kho (như Qdrant) rồi nhét kèm vào câu hỏi cho AI đọc trước khi trả lời — giúp AI trả lời bám sát lời thầy giảng, không tự bịa kiến thức sai.",
     "learnAt": {
       "id": "c5_2",
@@ -2452,7 +2452,7 @@ window.IT_DICTIONARY = [
     "cat": "Kiểm soát quyền hạn",
     "plain": "Role-Based Access Control — cơ chế kiểm soát quyền truy cập dựa trên vai trò người dùng (`Free`, `VIP`, `Admin`) thay vì viết if/else rời rạc từng người.",
     "analogy": "Thẻ ra vào tòa nhà chia theo màu: Thẻ Xanh vào sảnh thường, Thẻ Vàng vào phòng VIP, Thẻ Đỏ vào phòng máy chủ.",
-    "inApp": "Kiểm tra quyền gói **Free vs VIP** (làn Queue ưu tiên, thi thử RAG 50 câu, hạn lưu audio 30 ngày) kết hợp kiểm quyền chủ sở hữu chống IDOR (Tab 01, Tab 09).",
+    "inApp": "Kiểm tra quyền gói **Free vs VIP** (làn Queue ưu tiên, thi thử RAG 40–60 câu, hạn lưu audio 30 ngày) kết hợp kiểm quyền chủ sở hữu chống IDOR (Tab 01, Tab 09).",
     "essence": "Chia người dùng theo vai trò (`Sinh viên Free`, `Sinh viên VIP`, `Admin`) và gắn quyền rõ ràng cho từng vai trò — ai không có quyền thì bị máy chủ chặn ngay từ cửa.",
     "learnAt": {
       "id": "c4_1",
@@ -2590,7 +2590,7 @@ window.IT_DICTIONARY = [
     "cat": "Tổ chức code bên trong (Trục 4)",
     "plain": "• **Tầng 1 (`router`):** Tiếp khách nhận yêu cầu & trả kết quả.\n• **Tầng 2 (`service`):** Bộ não xử lý luật nghiệp vụ.\n• **Tầng 3 (`repo`):** Thủ kho chuyên chạy câu lệnh đọc/ghi Database.",
     "analogy": "Dây chuyền 3 khâu rõ vai: Lễ tân tiếp khách → Chuyên viên thẩm định luật → Thủ kho lấy sổ; không để lễ tân tự thò tay vào kho.",
-    "inApp": "• Áp dụng nhất quán trong cả 5 module của `backend/app/` — AI hay người đọc vào đều biết chính xác logic nào nằm ở file nào (Tab 02).",
+    "inApp": "• Áp dụng nhất quán trong cả 4 module MVP (`auth`, `subjects`, `recordings`, `system`) của `backend/app/` — AI hay người đọc vào đều biết chính xác logic nào nằm ở file nào (Tab 02).",
     "essence": "Chia code bên trong mỗi module thẳng 3 tầng từ trên xuống: **Giao diện API (router) → Logic nghiệp vụ (service) → Truy cập dữ liệu (repository)**. Gọn gàng, cực kỳ hợp MVP!",
     "learnAt": {
       "id": "c0_arch",
@@ -2673,7 +2673,7 @@ window.IT_DICTIONARY = [
     "cat": "Thuật toán học tập (GĐ 3)",
     "plain": "Thuật toán khoa học tự tính thời điểm tối ưu để nhắc ôn lại đúng câu bạn hay làm sai (VD: sau 1 ngày → 3 ngày → 7 ngày) ngay trước lúc não sắp quên.",
     "analogy": "Gia sư thông minh nhớ rõ bài nào bạn hay sai để đúng 3 hôm sau gọi dậy hỏi lại bài đó, còn bài thuộc rồi thì không làm phiền.",
-    "inApp": "Dùng ở **GĐ 3** (**Tab 01**, **Tab 05**): lưu ngày hẹn ôn ở cột `question_responses.next_review_at` để Cron **6AM** tự bắn thông báo nhắc học.",
+    "inApp": "Dùng ở **GĐ 3** (**Tab 01**, **Tab 05**): lưu ngày hẹn ôn ở cột `question_responses.next_review_at` để Cron **8:00 AM** tự bắn thông báo nhắc học.",
     "learnAt": {
       "id": "c2_4",
       "label": "Tab 05"
@@ -3458,14 +3458,14 @@ window.IT_DICTIONARY = [
       "audio_url"
     ],
     "cat": "Cột trọng yếu trong 19 Bảng",
-    "plain": "`client_uuid` chống nộp đúp Offline · `updated_at` cho Cron đo mốc kẹt `>15p` · `recorded_at` lưu giờ thu gốc · `deactivated_at` khóa mềm user · `share_token` link chia sẻ Web · `push_token` mã nhận FCM · `error_message` ghi lý do lỗi · `next_review_at` hẹn ôn 6AM.",
+    "plain": "`client_uuid` chống nộp đúp Offline · `updated_at` cho Cron đo mốc kẹt `>15p` · `recorded_at` lưu giờ thu gốc · `deactivated_at` khóa mềm user · `share_token` link chia sẻ Web · `push_token` mã nhận FCM · `error_message` ghi lý do lỗi · `next_review_at` hẹn ôn 8:00 AM.",
     "analogy": "Mỗi cột giống 1 con tem nghiệp vụ sống còn trên hồ sơ — thiếu 1 cột là hỏng hẳn 1 tính năng tự bảo vệ của hệ thống!",
     "inApp": "Được giải thích chi tiết từng cột ngay trên **Tab 04** (10 bảng MVP) & **Tab 05** (9 bảng Mở rộng).",
     "learnAt": {
       "id": "c2_2",
       "label": "Tab 04"
     },
-    "essence": "`client_uuid` chống nộp đúp Offline · `updated_at` cho Cron đo mốc kẹt `>15p` · `recorded_at` lưu giờ thu gốc · `deactivated_at` khóa mềm user · `share_token` link chia sẻ Web · `push_token` mã nhận FCM · `error_message` ghi lý do lỗi · `next_review_at` hẹn ôn 6AM.",
+    "essence": "`client_uuid` chống nộp đúp Offline · `updated_at` cho Cron đo mốc kẹt `>15p` · `recorded_at` lưu giờ thu gốc · `deactivated_at` khóa mềm user · `share_token` link chia sẻ Web · `push_token` mã nhận FCM · `error_message` ghi lý do lỗi · `next_review_at` hẹn ôn 8:00 AM.",
     "purpose": "`client_uuid` chống nộp đúp Offline · `updated_at` cho Cron đo mốc kẹt `>15p` · `recorded_at` lưu giờ thu gốc · `deactivated_at` khóa mềm user · `share_token` l."
   },
   {
@@ -3694,7 +3694,7 @@ window.IT_DICTIONARY = [
     "cat": "Bảng DB (16/19 · Cụm 6)",
     "plain": "Bảng đại diện cho mỗi bộ đề thi thử cuối kỳ được AI tổng hợp từ nhiều buổi học của cùng 1 môn (`subject_id FK`).",
     "analogy": "Bìa đề thi thử tổng hợp cuối học kỳ của cả môn học.",
-    "inApp": "Dùng ở **GĐ 3** kết hợp Qdrant Vector DB sinh đề thi thử 50 câu (**Tab 05**).",
+    "inApp": "Dùng ở **GĐ 3** kết hợp Qdrant Vector DB sinh đề thi thử 40–60 câu (**Tab 05**).",
     "learnAt": {
       "id": "c2_4",
       "label": "Tab 05"
@@ -3711,7 +3711,7 @@ window.IT_DICTIONARY = [
     ],
     "cat": "Bảng DB (17/19 · Cụm 6)",
     "plain": "Bảng chứa từng câu hỏi trong đề thi thử, kèm `source_recording_id` (`ON DELETE SET NULL`) nhớ câu đó lấy từ buổi giảng nào.",
-    "analogy": "Danh sách 50 câu hỏi trong đề thi kèm ghi chú cuối câu 'Nguồn: Buổi 4' để biết mình yếu chương nào.",
+    "analogy": "Danh sách 40–60 câu hỏi trong đề thi kèm ghi chú cuối câu 'Nguồn: Buổi 4' để biết mình yếu chương nào.",
     "inApp": "Dùng ở **GĐ 3** (**Tab 05**): nhờ `SET NULL`, xóa buổi học cũ vẫn không làm hỏng đề thi đã tạo.",
     "learnAt": {
       "id": "c2_4",
@@ -3740,7 +3740,7 @@ window.IT_DICTIONARY = [
   },
   {
     "key": "tbl_question_responses",
-    "term": "Bảng question_responses (Cụm 6 · Nhắc ôn 6AM · GĐ 3)",
+    "term": "Bảng question_responses (Cụm 6 · Nhắc ôn 8:00 AM · GĐ 3)",
     "aliases": [
       "question_responses",
       "question_responses"
@@ -3748,13 +3748,13 @@ window.IT_DICTIONARY = [
     "cat": "Bảng DB (19/19 · Cụm 6)",
     "plain": "Bảng nhật ký từng câu sinh viên trả lời đúng/sai (từ cả câu ôn 1 buổi lẫn đề thi thử) kèm mốc hẹn ôn `next_review_at` và Index kép `(user_id, next_review_at)`.",
     "analogy": "Sổ theo dõi trí nhớ cá nhân ghi rõ từng câu bạn vừa làm sai và hẹn đúng ngày nào sẽ hỏi lại.",
-    "inApp": "Nuôi thuật toán **Spaced Repetition** & Cron **6AM** nhắc ôn mỗi sáng ở **GĐ 3** (**Tab 05**).",
+    "inApp": "Nuôi thuật toán **Spaced Repetition** & Cron **8:00 AM** nhắc ôn mỗi sáng ở **GĐ 3** (**Tab 05**).",
     "learnAt": {
       "id": "c2_4",
       "label": "Tab 05"
     },
     "essence": "Bảng nhật ký từng câu sinh viên trả lời đúng/sai (từ cả câu ôn 1 buổi lẫn đề thi thử) kèm mốc hẹn ôn `next_review_at` và Index kép `(user_id, next_review_at)`.",
-    "purpose": "Lưu lịch sử đúng/sai từng câu sinh viên đã làm để tự lên lịch nhắc ôn 6h sáng (GĐ 3)."
+    "purpose": "Lưu lịch sử đúng/sai từng câu sinh viên đã làm để tự lên lịch nhắc ôn 8:00 AM (GĐ 3)."
   },
   {
     "key": "tbl_orders",
@@ -3937,7 +3937,7 @@ window.IT_DICTIONARY = [
     "cat": "Cổng nội bộ Vector DB",
     "plain": "**`6333`** là số cổng REST API mặc định của kho tìm kiếm ngữ nghĩa **Qdrant Vector DB**.",
     "analogy": "Cửa phòng tra cứu sách thông minh phục vụ riêng cho tính năng thi thử RAG ở Giai đoạn 3.",
-    "inApp": "Container `ghiam_qdrant` (`:6333`) chưa bật ở MVP — chỉ bật từ **GĐ 3** để sinh đề thi thử 50 câu (**Tab 02**, **Tab 11**).",
+    "inApp": "Container `ghiam_qdrant` (`:6333`) chưa bật ở MVP — chỉ bật từ **GĐ 3** để sinh đề thi thử 40–60 câu (**Tab 02**, **Tab 11**).",
     "learnAt": {
       "id": "c6_1",
       "label": "Tab 11"
@@ -4272,7 +4272,7 @@ window.IT_DICTIONARY = [
       "APScheduler"
     ],
     "cat": "Tự động hóa định kỳ",
-    "purpose": "Chạy các công việc lặp lại tự động theo đồng hồ ngay bằng code Python (5 phút cứu bài kẹt, 6h sáng nhắc ôn) mà không cần cài thêm phần mềm nặng.",
+    "purpose": "Chạy các công việc lặp lại tự động theo đồng hồ ngay bằng code Python (5 phút cứu bài kẹt, 8:00 AM nhắc ôn) mà không cần cài thêm phần mềm nặng.",
     "plain": "**Advanced Python Scheduler** là thư viện Python gọn nhẹ giúp hẹn giờ chạy hàm code theo chu kỳ cố định (mỗi 5 phút, mỗi ngày lúc 2h sáng...) giống như Cron của Linux nhưng viết chung trong dự án Backend.",
     "analogy": "Giống đồng hồ báo thức nhiều khung giờ đặt ngay trong phòng điều khiển: cứ đúng 5 phút tự kiểm tra cứu bài treo một lần.",
     "inApp": "• Chạy độc lập trong hộp `ghiam_scheduler` trên VPS 24/7 (`Task 08` & `Task 12` · Tab 07 & Tab 11).",
@@ -4413,7 +4413,7 @@ window.IT_DICTIONARY = [
     "purpose": "Quy định rõ mỗi file trong 1 tính năng Backend chỉ làm đúng 1 việc duy nhất để code sạch, dễ sửa và AI không viết lẫn lộn vào nhau.",
     "plain": "• **`router` (Lễ tân):** Nhận yêu cầu HTTP, kiểm khuôn dữ liệu đầu vào rồi trả JSON.\n• **`service` (Bộ não):** Xử lý luật nghiệp vụ (kiểm chủ bài, gọi MinIO, thả phiếu Redis).\n• **`repo` (Thủ kho):** Chỉ chạy câu lệnh đọc/ghi PostgreSQL.\n• **`platform/` (Đồ dùng chung):** Nơi đặt chung kết nối DB, Redis, MinIO, cấu hình & bảo mật JWT.",
     "analogy": "Giống nhà hàng chuyên nghiệp: Lễ tân (`router`) đón khách → Bếp trưởng (`service`) nấu món → Thủ kho (`repo`) lấy nguyên liệu; còn điện nước dùng chung cả quán nằm ở `platform/`.",
-    "inApp": "• Cấu trúc bắt buộc cho cả 5 ngăn (`auth`, `subjects`, `recordings`, `notifications`, `scheduler`) trong `backend/app/` (Tab 02 & Tab 12).",
+    "inApp": "• Cấu trúc bắt buộc cho cả 4 ngăn MVP (`auth`, `subjects`, `recordings`, `system`) trong `backend/app/` (Tab 02 & Tab 12).",
     "tabTarget": {
       "pageId": "p01_arch",
       "label": "Tab 02 · Architecture (4 Trục Kiến Trúc)"
@@ -4498,7 +4498,7 @@ window.IT_DICTIONARY = [
     "purpose": "Biến các đoạn bài giảng thành dãy số đại diện cho 'ý nghĩa' để AI tìm đúng 20–30 đoạn trọng tâm nhất của cả môn học khi tạo đề thi thử.",
     "plain": "Tìm kiếm thường chỉ tìm chữ giống hệt (gõ *'bộ nhớ tạm'* sẽ không ra đoạn có chữ *'RAM'*). **Vector DB** (như `Qdrant`) chuyển câu nói thành tọa độ ý nghĩa — câu nào cùng ý thì đứng gần nhau, tìm cực chuẩn!",
     "analogy": "Giống thủ thư hiểu nội dung sách: bạn hỏi *'sách dạy cách nhớ bài lâu'* là họ lấy ngay cuốn *'Spaced Repetition'* dù tên sách khác hẳn từ bạn gõ.",
-    "inApp": "• Dành riêng cho **GĐ 3 (Thi thử 50 câu cả môn)** với hộp `ghiam_qdrant (:6333)` — chưa bật ở MVP để tiết kiệm RAM VPS (Tab 02 & Tab 11).",
+    "inApp": "• Dành riêng cho **GĐ 3 (Thi thử 40–60 câu cả môn)** với hộp `ghiam_qdrant (:6333)` — chưa bật ở MVP để tiết kiệm RAM VPS (Tab 02 & Tab 11).",
     "tabTarget": {
       "pageId": "p08_deploy",
       "label": "Tab 11 · Deployment (Hộp 7 · Qdrant GĐ 3)"
@@ -4962,7 +4962,7 @@ window.IT_DICTIONARY = [
     "purpose": "Luật vàng khi thiết kế Index nhiều cột `(A, B)`: cột hay lọc bằng dấu `=` luôn phải đặt bên TRÁI trước.",
     "plain": "Với Index `(status, updated_at)`, DB sắp theo `status` trước rồi mới tới `updated_at`. Câu `WHERE status='processing' AND updated_at < ...` dùng được Index siêu nhanh, còn lọc mỗi `updated_at` thì không dùng được!",
     "analogy": "Danh bạ sắp theo `(Họ, Tên)`: tìm người họ Nguyễn tên An rất nhanh, nhưng chỉ biết tên 'An' mà không biết Họ thì phải lật cả cuốn.",
-    "inApp": "Áp dụng cho 2 Index kép sống còn: `(status, updated_at)` cứu bài kẹt 5p và `(user_id, next_review_at)` nhắc ôn 6h sáng (**Tab 04 & Tab 05**).",
+    "inApp": "Áp dụng cho 2 Index kép sống còn: `(status, updated_at)` cứu bài kẹt 5p và `(user_id, next_review_at)` nhắc ôn 8:00 AM (**Tab 04 & Tab 05**).",
     "tabTarget": {
       "pageId": "p02a_db_mvp",
       "label": "Tab 04 · DB Schema MVP"

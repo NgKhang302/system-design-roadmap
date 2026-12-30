@@ -58,7 +58,7 @@ window.SD_LEARNING_ROADMAP = [
     code: "CHẶNG 4",
     time: "~1 giờ",
     title: "Bảo Mật 4 Lớp & Mobile Offline-First",
-    gate: "Phân biệt rõ Base64 vs Hash vs HMAC, 401 vs 403 (IDOR), và giải thích vì sao cần Foreground Service + SQLite + Jitter + client_uuid.",
+    gate: "Phân biệt rõ Base64 vs Hash vs HMAC, 401 vs 403 (IDOR), và giải thích vì sao cần Foreground Service + SQLite + Backoff + client_uuid.",
     steps: [
       { type: "struct", id: "tech_auth_sec",   fromTab: "p03b_seq_auth", label: "JWT · Argon2 · IDOR · HMAC" },
       { type: "tab",    id: "p03b_seq_auth",                              label: "Tab 08 · Auth JWT & Thanh Toán HMAC" },
@@ -182,10 +182,10 @@ window.SD_STRUCTURES = [
         { orig: "Backbone (4 bước thời gian)", ours: "4 Cột của sinh viên: **① Đầu kỳ** (Tạo môn & từ điển) → **② Trong lớp** (Thu âm nền 90p + Bookmark) → **③ Sau lớp** (AI bóc băng 4 Tab + Tua loa) → **④ Cuối kỳ / Mở rộng** (Thi thử RAG + Mua gói VIP)." },
         { orig: "Slice 1 (MVP Khép kín)", ours: "Giữ trọn 3 cột đầu ở mức tối giản: **Auth JWT + Môn học + Ghi âm Offline SQLite + AI 4 Trạm + Xem 4 Tab & Tua loa** — khớp đúng 12 Task MVP." },
         { orig: "Thẻ Rủi ro kỹ thuật số 1", ours: "Tô đỏ ô **Ghi âm nền 90 phút trên Android + Mất 4G giữa giảng đường** để ưu tiên xử lý bằng Foreground Service + SQLite ở Task 10." },
-        { orig: "Slice 2 & 3 (Dưới đường cắt đỏ)", ours: "Đẩy thẳng **Slide PDF (GĐ 2), Web Share (GĐ 2), Thi thử RAG Qdrant (GĐ 3), MoMo/VNPay VIP & iOS (GĐ 4)** xuống dưới vạch đỏ — cấm code trước khi xong 12 Task!" }
+        { orig: "Slice 2 & 3 (Dưới đường cắt đỏ)", ours: "Đẩy thẳng **Slide PDF & Web Share & iOS (GĐ 2–3), Thi thử RAG Qdrant (GĐ 3), MoMo/VNPay VIP (GĐ 4)** xuống dưới vạch đỏ — cấm code trước khi xong 12 Task!" }
       ],
       adaptations: [
-        "**Cắt bớt gì cho 1 người làm MVP?** Bỏ hoàn toàn Web App & iOS trong bản 1.0, chỉ tập trung 1 app Android Expo để ra mắt trong 3 ngày.",
+        "**Cắt bớt gì cho 1 người làm MVP?** Bỏ hoàn toàn Web App & iOS trong bản 1.0, chỉ tập trung 1 app Android Expo để ra mắt nhanh trong 6–8 tuần.",
         "**Giữ khe mở rộng gì?** Tuy cắt tính năng GĐ 2–4 khỏi code MVP, ta vẫn thiết kế sẵn 9 bảng phụ trong Database (Tab 05) để sau này bật lên không phải đập đi xây lại."
       ]
     },
@@ -252,9 +252,9 @@ window.SD_STRUCTURES = [
     application: {
       summary: "Lắp đúng khung **3 Vùng C4 chuẩn** vào **Tab 02 · Architecture**, ta có trọn vẹn **9 Khối hạ tầng thật** của App Ghi Âm AI:",
       mapping: [
-        { orig: "Vùng 1 · Người dùng & Cổng gác", ours: "**Khối 1:** App Android (Expo TS + SQLite Offline) · **Khối 2:** Web Share (GĐ 2) · **Khối 3:** Nginx Reverse Proxy (`HTTPS :443` + Rate Limit 100MB)." },
-        { orig: "Vùng 2 · API + Hàng đợi + Worker", ours: "**Khối 4:** FastAPI Modular Monolith (`:8000`) + Cron cứu hộ 5p · **Khối 5:** Redis 7 AOF (`:6379`) · **Khối 8:** PC GPU Worker 8GB VRAM (nối qua WireGuard VPN)." },
-        { orig: "Vùng 3 · DB + Kho tệp + Đối tác", ours: "**Khối 6:** PostgreSQL 16 (6 Cụm · 19 Bảng) · **Khối 7:** MinIO chuẩn S3 (lưu `.m4a`/PDF) · **Khối 9:** Firebase FCM + LLM API + MoMo/VNPay (GĐ 4)." }
+        { orig: "Vùng 1 · Người dùng & Cổng gác", ours: "**Khối 1:** App Android (Expo TS + SQLite Offline) · **Khối 2:** Web Share (GĐ 2) · **Khối 3:** Nginx Reverse Proxy (`HTTPS :443` + Rate Limit + Max Upload 100MB)." },
+        { orig: "Vùng 2 · API + Hàng đợi + Worker", ours: "**Khối 4:** FastAPI Modular Monolith (`:8000`) + Cron cứu hộ 5p · **Khối 5:** Redis 7 AOF (`:6379`) · **Khối 6:** PC GPU Worker 8GB VRAM (nối qua WireGuard VPN)." },
+        { orig: "Vùng 3 · DB + Kho tệp + Đối tác", ours: "**Khối 7:** MinIO chuẩn S3 (lưu `.m4a`/PDF) · **Khối 8:** PostgreSQL 16 (6 Cụm · 19 Bảng) · **Khối 9:** Firebase FCM + LLM API Trạm 4 + Qdrant (GĐ 3) + MoMo/VNPay (GĐ 4)." }
       ],
       adaptations: [
         "**Tách biệt rạch ròi MVP vs GĐ 2–4:** Khối nào chạy ngay ở MVP vẽ **viền liền đậm**, khối làm sau (Web Share, Qdrant, MoMo) vẽ **viền nét đứt** để không bao giờ code nhầm sang phần mở rộng.",
@@ -404,8 +404,8 @@ window.SD_STRUCTURES = [
     application: {
       summary: "Cấu trúc Sequence Diagram chuẩn được áp dụng ở **2 luồng xương sống** của App Ghi Âm AI:",
       mapping: [
-        { orig: "Tab 06 · Luồng Upload & AI (12 bước)", ours: "**Pha Sync (Bước 1–4):** App gửi file `.m4a` → FastAPI cất MinIO + lưu Postgres + `LPUSH` Redis → trả ngay **`HTTP 202 < 1s`**. **Pha Async (Bước 5–10):** PC GPU kéo `BRPOP` chạy 4 Trạm AI → `COMMIT` 1 lượt + bắn Push FCM. **Pha Đọc (Bước 11–12):** Xin Presigned URL → tua loa `HTTP 206`." },
-        { orig: "Tab 08 · Luồng Auth & Thanh toán", ours: "**Nửa trên:** Đăng nhập `Argon2id` → cấp `Access JWT (15p) + Refresh (Redis TTL)`. **Nửa dưới:** Thanh toán MoMo/VNPay dùng khung `ALT` kiểm chữ ký `HMAC-SHA256` — `[Sai chữ ký]` chặn `403`, `[Đúng chữ ký]` mở VIP trong `ACID Transaction`." }
+        { orig: "Tab 06 · Luồng Upload & AI (12 bước)", ours: "**Pha Sync (Bước 1–5):** App gửi file `.m4a` → FastAPI cất MinIO + lưu Postgres (`uploading`) + `LPUSH` Redis + đổi `queued` → trả ngay **`HTTP 202 < 1s`**. **Pha Async (Bước 6–9):** PC GPU kéo `BRPOP` chạy 4 Trạm AI → `COMMIT` 4 bảng (`done`) + bắn Push FCM (hoặc `8b/9b` lỗi → `failed` + FCM). **Pha Đọc (Bước 10–12):** Mở bài → xin Presigned URL → tua loa `HTTP 206`." },
+        { orig: "Tab 08 · Luồng Auth & Thanh toán", ours: "**Nửa trên:** Đăng nhập `Argon2id` → cấp `Access JWT (15–30p) + Refresh (Redis TTL)`. **Nửa dưới:** Thanh toán MoMo/VNPay dùng khung `ALT` kiểm chữ ký `HMAC-SHA256` — `[Sai chữ ký]` chặn `400 Bad Request`, `[Đúng chữ ký]` mở VIP (`orders` + `subscriptions` + `subscription_members`) trong `ACID Transaction`." }
       ],
       adaptations: [
         "**Đánh số liên tục 1 → 12 từ trên xuống:** Giúp khi code Task 04–07, bạn cứ dò từng số trên Sequence là viết khớp từng dòng code `router → service → repo → worker`."
@@ -527,11 +527,11 @@ window.SD_STRUCTURES = [
     application: {
       summary: "Ta dùng Flowchart chuẩn vẽ **2 thuật toán rẽ nhánh sống còn nhất ở Tab 09**:",
       mapping: [
-        { orig: "Lưu đồ A · Đồng bộ Offline khi mất 4G", ours: "Nén `.m4a` → lưu ngay vào SQLite máy → Hình thoi `[Có mạng không?]` → **Có:** gửi kèm `client_uuid` → chờ `HTTP 202` mới xóa nháp · **Không/Lỗi:** giãn `10s → 30s → 2p` tự gửi bù." },
-        { orig: "Lưu đồ B · Khiên Bảo Mật Chống IDOR & Zero Raw Audio", ours: "Hình thoi 1 `[JWT hợp lệ?]` (Sai → `401`) → Hình thoi 2 `[Đúng chủ bài user_id?]` (Sai → `403 IDOR`) → Hình thoi 3 `[Đủ quyền chia sẻ Web Share?]` → chỉ xuất chữ/tóm tắt, **tuyệt đối chặn file ghi âm thô**." }
+        { orig: "Lưu đồ A · Đồng bộ Offline khi mất 4G", ours: "Nén `.m4a` (~15MB) → Hình thoi 1 `[Có Wi-Fi/4G?]` (**Không:** cất tạm vào SQLite `pending_uploads` chờ có sóng tự đẩy bù · **Có:** gửi ngay kèm `client_uuid`) → Hình thoi 2 `[Server trả HTTP 202?]` (**Lỗi mạng/5xx:** giữ nguyên file, giãn `10s → 30s → 2p` thử lại · **202 OK:** mới xóa file tạm / bản nháp SQLite nếu có!)." },
+        { orig: "Lưu đồ B · Khiên Bảo Mật Chống IDOR & Zero Raw Audio", ours: "Hình thoi 0 `[Gọi qua cổng API nào?]` tách 2 nhánh song song: **① Nhánh App (`/recordings/{id}`):** Hình thoi `[JWT hợp lệ & đúng chủ môn?]` (Sai → chặn `401/403` diệt IDOR · Đúng → trả đủ 4 Tab + `transcript_lines` + Presigned URL 60p) · **② Nhánh Web công khai (`/share/{token}` · GĐ 2, không cần JWT):** Hình thoi `[Mã share_token có tồn tại?]` (Không → `404` + Nginx Rate Limit · Có → Bộ lọc **Zero Raw Audio** chỉ `SELECT ai_outputs & recording_questions`, cắt sạch 100% cả `audio_url` lẫn `transcript_lines`!)." }
       ],
       adaptations: [
-        "**Chuyển thẳng từ Hình thoi → Test phá hoại (`Break-It Test`):** Mỗi nhánh `SAI` màu đỏ trên Tab 09 chính là 1 bài test `pytest` bắt buộc phải viết ở Chặng 3 của Task 03, Task 04 và Task 10!"
+        "**Chuyển thẳng từ Hình thoi → Test phá hoại (`Break-It Test`):** Mỗi nhánh `SAI` màu đỏ trên Tab 09 chính là 1 bài test `pytest` bắt buộc phải viết ở Chặng 3 của Task 03, Task 04, Task 07 và Task 10!"
       ]
     },
     quickCheck: {
@@ -591,11 +591,11 @@ window.SD_STRUCTURES = [
     application: {
       summary: "Một cấu trúc vẽ chuẩn nhưng phục vụ trọn **2 Tab cuối kỹ thuật (Tab 10 & Tab 11)** của App Ghi Âm AI:",
       mapping: [
-        { orig: "Data Flow Pipeline (Tab 10)", ours: "File `.m4a` → **Trạm 1** Silero VAD (Offset Map) → **Trạm 2** PhoWhisper `subprocess` → **Trạm 3** Qwen2.5-7B 4-bit sửa thuật ngữ → **Trạm 4** LLM V5 + **Pydantic Validator** → `COMMIT` 4 bảng Postgres + `finally` xóa `/tmp`." },
+        { orig: "Data Flow Pipeline (Tab 10)", ours: "File `.m4a` → **Trạm 1** Silero VAD (Offset Map) → **Trạm 2** PhoWhisper `subprocess` → **Trạm 3** Qwen2.5-7B 4-bit dọn từ đệm & sửa thuật ngữ → **Trạm 4** LLM V5 + **Pydantic Validator** → `COMMIT` 4 bảng Postgres + `finally` xóa `/tmp`." },
         { orig: "Deployment Trust Zones (Tab 11)", ours: "**Zone 1:** Điện thoại 4G → **Zone 2:** Cloud VPS 24/7 chạy Docker kín (`Nginx :443` là cửa duy nhất; `Postgres`, `Redis`, `MinIO` khóa nội bộ + 3 Volume `pg_data`, `redis_data`, `minio_data`) → **Zone 3:** PC GPU nhà chủ động mở đường hầm **WireGuard VPN (`UDP :51820`)** vượt rào CGNAT!" }
       ],
       adaptations: [
-        "**Tối ưu chi phí 0 đồng GPU:** Thay vì thuê server GPU đám mây tốn 10–15 triệu/tháng, ta ghép mô hình **Hybrid Cloud + Home PC GPU qua WireGuard VPN** vẫn giữ an toàn như mạng nội bộ công ty."
+        "**Tối ưu chi phí 0 đồng GPU:** Thay vì thuê server GPU đám mây tốn hàng triệu đồng mỗi tháng, ta ghép mô hình **Hybrid Cloud + Home PC GPU qua WireGuard VPN** vẫn giữ an toàn như mạng nội bộ công ty."
       ]
     },
     quickCheck: {
@@ -730,7 +730,7 @@ window.SD_STRUCTURES = [
       { trap: "Tách thành Microservices quá sớm khi đội chỉ có 1–3 người", fix: "Modular Monolith giữ sẵn ranh giới sạch hệt Microservices — khi nào 1 ngăn thực sự quá tải mới nhấc đúng thư mục đó tách ra server riêng!" }
     ],
     application: {
-      summary: "Lắp nguyên khuôn Modular Monolith + 3 tầng vào thư mục `backend/app/` của **App Ghi Âm AI (Tab 02 & Task 01–04)**:",
+      summary: "Lắp nguyên khuôn Modular Monolith + 3 tầng vào thư mục `backend/app/` của **App Ghi Âm AI (Tab 02 & Task 01–04, 07–08)**:",
       mapping: [
         { orig: "4 Ngăn nghiệp vụ MVP", ours: "`auth/` (chủ `users`, `user_devices`) · `subjects/` (chủ `subjects`, `subject_keywords`) · `recordings/` (chủ 6 bảng AI Core) · `system/` (`/health` + `scheduler.py`)." },
         { orig: "Shared Platform Layer", ours: "`backend/app/platform/`: `config.py`, `database.py`, `redis.py`, `storage.py`, `security.py`, `exceptions.py`, `logger.py`." },
@@ -885,7 +885,7 @@ window.SD_STRUCTURES = [
     application: {
       summary: "Lắp nguyên mô hình Producer → Queue → Consumer vào trục **Upload & Xử lý AI (Tab 06 & Tab 07)** của App Ghi Âm AI:",
       mapping: [
-        { orig: "Producer (Đẩy phiếu + Trả 202)", ours: "**FastAPI `POST /api/v1/recordings`** cất file `.m4a` vào MinIO, ghi phiếu `status='queued'` vào Postgres, đẩy JSON siêu nhẹ (`{recording_id}`) bằng **`LPUSH`** rồi trả ngay **`HTTP 202 < 1s`**." },
+        { orig: "Producer (Đẩy phiếu + Trả 202)", ours: "**FastAPI `POST /api/v1/recordings/upload`** cất file `.m4a` vào MinIO, ghi phiếu `status='uploading'` vào Postgres, đẩy JSON siêu nhẹ (`{recording_id, audio_url, subject_id}`) bằng **`LPUSH`**, cập nhật `status='queued'` rồi trả ngay **`HTTP 202 < 1s`**." },
         { orig: "Message Broker (Hàng đợi bền đĩa)", ours: "**Redis 7 bật `appendonly yes` (AOF)** để lỡ VPS khởi động lại không bay mất hàng chờ của sinh viên. GĐ 1 dùng 1 hàng FIFO; GĐ 4 thêm 1 hàng ưu tiên `queue:vip` rút trước!" },
         { orig: "Consumer (Rảnh mới kéo việc)", ours: "**PC GPU Worker** dùng lệnh **`BRPOP`** (chặn chờ không tốn CPU) — chỉ rút đúng 1 bài để không bao giờ tràn trần **8GB VRAM**." },
         { orig: "DLQ / Timeout Rescue", ours: "**Cron `ghiam_scheduler` trên VPS** mỗi 5 phút quét các bài `processing > 15p` kéo về `failed` để sinh viên bấm `[Thử lại]` an toàn." }
@@ -955,9 +955,9 @@ window.SD_STRUCTURES = [
     application: {
       summary: "Áp dụng trực tiếp cơ chế B-Tree, WAL, ACID và Row Lock vào **19 Bảng PostgreSQL 16 (Tab 04 & Tab 05)** của App Ghi Âm AI:",
       mapping: [
-        { orig: "Đánh Index cho Khóa ngoại (`FK`)", ours: "Đánh tường minh `INDEX(user_id)` trên `subjects`, `user_devices`, `orders`; `INDEX(subject_id)` trên `recordings`; `INDEX(recording_id)` trên `recording_questions` & `flagged_segments`." },
-        { orig: "Index Kép chuẩn `Leftmost Prefix`", ours: "① `INDEX(status, updated_at)` trên `recordings` cho Cron 5p quét bài `processing > 15p` trong ~1ms · ② `INDEX(user_id, next_review_at)` trên `question_responses` cho Cron 6h sáng nhắc ôn tập!" },
-        { orig: "ACID Transaction (`Atomicity`)", ours: "Ở **Task 07**, GPU Worker lưu đồng thời `transcript_lines` + `ai_outputs` + `recording_questions` + đổi `recordings.status='done'` trong **đúng 1 Transaction** — lỗi giữa chừng `ROLLBACK` sạch không sinh bài nửa vời!" },
+        { orig: "Đánh Index cho Khóa ngoại (`FK`)", ours: "Đánh tường minh `INDEX(user_id)` trên `subjects`, `user_devices`, `orders`; `UNIQUE INDEX(subject_id, recording_number)` trên `recordings` (vừa chống trùng buổi vừa tra nhanh theo `subject_id` nhờ Leftmost Prefix); `INDEX(recording_id)` trên `recording_questions` & `flagged_segments`." },
+        { orig: "Index Kép chuẩn `Leftmost Prefix`", ours: "① `INDEX(status, updated_at)` trên `recordings` cho Cron 5p quét bài `processing > 15p` trong ~1ms · ② `INDEX(user_id, next_review_at)` trên `question_responses` cho Cron 8:00 AM nhắc ôn tập!" },
+        { orig: "ACID Transaction (`Atomicity`)", ours: "Ở **Task 07**, GPU Worker lưu đồng thời cả 4 bảng `transcript_lines` + `ai_outputs` + `recording_questions` + `flagged_segments` + đổi `recordings.status='done'` trong **đúng 1 Transaction** — lỗi giữa chừng `ROLLBACK` sạch không sinh bài nửa vời!" },
         { orig: "`Row Lock` chống bắn đúp", ours: "Ở GĐ 4 Thanh toán MoMo/VNPay: `UPDATE orders SET status='paid' WHERE id=$1 AND status='pending'` — 2 Webhook tới cùng 1 mili-giây vẫn chỉ mở đúng 1 hợp đồng VIP!" }
       ],
       adaptations: [
@@ -1089,15 +1089,15 @@ window.SD_STRUCTURES = [
       { trap: "Tin lời App báo 'Em đã thanh toán xong' mà không kiểm Webhook", fix: "Mọi giao dịch tiền thật chỉ được tin tín hiệu **Server-to-Server Webhook** có chữ ký `HMAC-SHA256` khớp số tiền và khóa dòng `WHERE status='pending'`." }
     ],
     application: {
-      summary: "Lắp đủ 4 lớp khiên bảo mật chuẩn vào **Task 02, Task 03 (Tab 08 & Tab 09)** của App Ghi Âm AI:",
+      summary: "Lắp đủ 4 lớp khiên bảo mật chuẩn vào **Task 02, Task 03, Task 04 & Task 07 (Tab 08 & Tab 09)** của App Ghi Âm AI:",
       mapping: [
         { orig: "Lớp 1 · Băm mật khẩu (`Argon2id`)", ours: "Module `auth/` băm mật khẩu bằng `Argon2id` cất vào `users.password_hash`; chuẩn hóa `email.lower().strip()` và luôn trả lỗi chung `'Sai email hoặc mật khẩu'` để chống dò email." },
         { orig: "Lớp 2 · Access + Refresh Token", ours: "Cấp **`Access JWT (15–30p)`** + **`Refresh Token` lưu Redis kèm TTL** (giữ sạch 19 bảng SQL không phải đẻ thêm bảng `refresh_tokens`!). Trên Android cất vào **`Expo SecureStore`**." },
-        { orig: "Lớp 3 · Chống IDOR ở mọi API", ours: "Mọi câu SQL trong `subjects/` và `recordings/` bắt buộc kẹp **`AND user_id = current_user.id`** lấy từ JWT — cấm tuyệt đối tin `user_id` do client tự gửi lên!" },
+        { orig: "Lớp 3 · Chống IDOR ở mọi API", ours: "Mọi câu SQL trong `subjects/` kẹp **`AND user_id = current_user.id`**, còn trong `recordings/` bắt buộc `JOIN subjects` kẹp **`AND subjects.user_id = current_user.id`** lấy từ JWT — cấm tuyệt đối tin `user_id` do client tự gửi lên!" },
         { orig: "Lớp 4 · HMAC Webhook (GĐ 4)", ours: "Đối soát MoMo/VNPay ở Tab 08 kiểm đủ 3 điều kiện: ① Chữ ký `HMAC-SHA256`, ② Đúng `amount` gói cước, ③ `WHERE status='pending'` trong 1 ACID Transaction." }
       ],
       adaptations: [
-        "**Chính sách riêng tư riêng của dự án (`Zero Raw Audio`):** Khi mở Web Share ở GĐ 2, link công khai `share_token` chỉ trả Tóm tắt/Mindmap/Transcript chữ — tuyệt đối KHÔNG cấp Presigned URL file giọng nói thầy cô!"
+        "**Chính sách riêng tư riêng của dự án (`Zero Raw Audio`):** Khi mở Web Share ở GĐ 2, link công khai `share_token` chỉ `SELECT ai_outputs` (Tóm tắt, Chi tiết, Mindmap) & `recording_questions` — **cắt sạch 100% cả `audio_url` (không cấp Presigned URL) lẫn `transcript_lines` (lời giảng thô)** ngay tại Server!"
       ]
     },
     quickCheck: {
@@ -1150,7 +1150,7 @@ window.SD_STRUCTURES = [
     anatomy: [
       { name: "1. Android `Foreground Service` chống `Doze Mode`", desc: "Hệ điều hành di động có **`Doze Mode`** tự đóng băng ứng dụng chạy nền sau vài phút để tiết kiệm pin. Khai báo **`Foreground Service`** (hiện thông báo ghim trên thanh trạng thái) báo hệ điều hành cấm giết tiến trình." },
       { name: "2. Luật `Write-Before-Send` với SQLite Cục bộ", desc: "**LUÔN ghi xong file + bản ghi hàng chờ vào SQLite trên máy TRƯỚC**, sau đó mới thử upload — và **CHỈ xóa bản nháp SAU KHI Server chốt ACK (`HTTP 202`)**." },
-      { name: "3. Thuật toán `Exponential Backoff` + `Jitter` & `Idempotency Key`", desc: "Mỗi lần gửi lỗi, tăng gấp đôi thời gian chờ kèm chút số ngẫu nhiên (**`Jitter`**) để tránh hàng trăm thiết bị đập vào Server cùng 1 giây; gắn mã **`UUID`** duy nhất chống tạo bản ghi trùng." }
+      { name: "3. Thuật toán `Exponential Backoff` + `Jitter` & `Idempotency Key`", desc: "Mỗi lần gửi lỗi, tăng dần thời gian chờ theo cấp số nhân (có thể cộng thêm chút số ngẫu nhiên **`Jitter`** khi nhiều thiết bị) để tránh hàng trăm thiết bị đập vào Server cùng 1 giây; gắn mã **`UUID`** duy nhất chống tạo bản ghi trùng." }
     ],
     pitfalls: [
       { trap: "Chỉ test tính năng chạy nền trên máy ảo PC (Emulator)", fix: "Máy ảo không siết pin gắt như điện thoại thật (Xiaomi/Samsung/Oppo) — bắt buộc test chạy thật trên máy cầm tay và khóa màn hình!" }
@@ -1159,8 +1159,8 @@ window.SD_STRUCTURES = [
       summary: "Lắp nguyên khuôn Mobile Offline-First vào **Task 10 (Ứng dụng Android Expo TS · Tab 01 & Tab 09)**:",
       mapping: [
         { orig: "Foreground Service", ours: "Khai báo quyền `FOREGROUND_SERVICE_MICROPHONE` trên Android kèm thông báo ghim `'Đang ghi âm bài giảng...'` để thu bền suốt **90 phút** kể cả khi sinh viên tắt màn hình." },
-        { orig: "Write-Before-Send (Local SQLite)", ours: "Khi bấm Dừng, App nén ngay thành `.m4a` (~15MB) và lưu 1 dòng vào bảng `pending_uploads` của **`expo-sqlite`** kèm `client_uuid` + danh sách mốc giờ Bookmark." },
-        { orig: "Sync Engine (Backoff + Jitter)", ours: "Mất sóng giảng đường → App báo *'Đã lưu an toàn trên máy'*. Khi ra ngoài có 4G/Wi-Fi, tự thử gửi lại theo bậc **`10s → 30s → 2p` (+ Jitter)** cho đến khi nhận **`HTTP 202`** mới xóa nháp!" }
+        { orig: "Đệm SQLite Offline (Tab 07 & Tab 09)", ours: "Khi bấm Dừng, App nén ngay thành `.m4a` (~15MB) + chốt `recorded_at` & `client_uuid`; nếu giảng đường mất 4G thì cất ngay vào bảng `pending_uploads` của **`expo-sqlite`** kèm danh sách mốc Bookmark (đổ vào `flagged_segments`)!" },
+        { orig: "Sync Engine (Backoff + Jitter)", ours: "Mất sóng giảng đường → App báo *'Đã lưu an toàn trên máy'*. Khi ra ngoài có 4G/Wi-Fi, tự thử gửi lại theo bậc **`10s → 30s → 2p`** (`Exponential Backoff`, có thể mở rộng thêm `Jitter` khi lên hàng nghìn máy) cho đến khi nhận **`HTTP 202`** mới xóa file tạm / bản nháp SQLite!" }
       ],
       adaptations: [
         "**Tổ chức code Frontend sạch ngang Backend:** Chia `mobile/src/features/` (`auth/`, `subjects/`, `recording/`, `lecture-detail/`) **cấm import chéo**, còn SQLite helper & API client gom về `mobile/src/shared/`."
@@ -1230,11 +1230,11 @@ window.SD_STRUCTURES = [
       { trap: "Quên dọn file tạm trong `/tmp` khi Pipeline văng lỗi", fix: "Đặt lệnh xóa file tạm trong khối **`finally`** để dù thành công hay lỗi thì ổ cứng máy Worker không bao giờ bị đầy tràn." }
     ],
     application: {
-      summary: "Lắp chuẩn cô lập VRAM + Quantization + RAG vào **4 Trạm AI trên PC 8GB VRAM (Tab 10 & Task 05–06)** của App Ghi Âm AI:",
+      summary: "Lắp chuẩn cô lập VRAM + Quantization + RAG vào **4 Trạm AI trên PC 8GB VRAM (Tab 10 & Task 05–07)** của App Ghi Âm AI:",
       mapping: [
-        { orig: "Bước 1 · Tiền xử lý", ours: "**Trạm 1 · Silero VAD (~0.1GB):** Cắt bỏ đoạn im lặng giữa buổi giảng nhưng lưu **`Offset Map`** để cộng bù lại đúng mốc mili-giây gốc!" },
+        { orig: "Bước 1 · Tiền xử lý", ours: "**Trạm 1 · Silero VAD (~5MB CPU):** Cắt bỏ đoạn im lặng giữa buổi giảng nhưng lưu **`Offset Map`** để cộng bù lại đúng mốc mili-giây gốc!" },
         { orig: "Bước 2 · Model A (`INT8` + `Subprocess`)", ours: "**Trạm 2 · PhoWhisper (`faster-whisper int8`, ~2.0GB):** Chạy trong `subprocess` riêng bóc lời Việt–Anh kèm mốc thời gian, xong việc tắt tiến trình xả sạch VRAM về **`0GB`**!" },
-        { orig: "Bước 3 · Model B (`4-bit Quantization`)", ours: "**Trạm 3 · Qwen2.5-7B 4-bit (~5.7GB < 8GB):** Dùng danh sách từ vựng môn học (`subject_keywords`) sửa chữ nghe nhầm theo ID dòng ở `temperature=0.1` (cấm bịa thêm ý)." },
+        { orig: "Bước 3 · Model B (`4-bit Quantization`)", ours: "**Trạm 3 · Qwen2.5-7B 4-bit (~5.7GB < 8GB):** Lọc bỏ từ đệm ('ờ, à, thì, là'), thêm dấu câu & dùng `subject_keywords` sửa chữ nghe nhầm theo ID dòng ở `temperature=0.1` (giữ 100% mốc giây, cấm bịa thêm ý)." },
         { orig: "Bước 4 · Kiểm khuôn (`Schema Validator`)", ours: "**Trạm 4 · LLM API (`Prompt V5`) + `Pydantic`:** Cắt bài theo từng khúc ≤15p để không mờ chi tiết, sinh đủ 4 Tab (*Tóm tắt · Chi tiết · Mindmap JSON · Câu hỏi*), qua KCS `Pydantic` rồi `COMMIT` 1 lượt." },
         { orig: "Kiến trúc `RAG` (GĐ 3 — Thi thử)", ours: "Nhúng 10–15 buổi học của cả môn vào **Qdrant Vector DB** → khi sinh viên bấm *'Tạo đề thi thử'*, RAG rút Top 20–30 đoạn trọng tâm sinh đề kèm chỉ điểm chương yếu (`weak_chapters_json`)." }
       ],

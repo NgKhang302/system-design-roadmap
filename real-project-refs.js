@@ -1,9 +1,9 @@
-// Auto-synced from AppGhiAmBaiGiang_SystemDesign_v3.0.drawio (v23 · 6 Cụm)
+// Auto-synced from AppGhiAmBaiGiang_SystemDesign_v3.0.drawio & database/001_schema.sql (v31 · 6 Cụm · 19 Bảng · 8 ENUM)
 window.REAL_PROJECT_REFS = {
   "tabs": {
     "p00_master": {
       "id": "p00_master",
-      "name": "12. Master Map (Tổng Hợp 12 Tab → 12 Task)",
+      "name": "12. Master Map (Tổng Hợp 12 Tab)",
       "items": [
         {
           "title": "Tài Liệu Đề Bài: BRD / PRD (Notion)",
@@ -26,7 +26,7 @@ window.REAL_PROJECT_REFS = {
           "bullets": [
             "🎯 Mục đích: 2 sơ đồ rẽ nhánh Có/Không xử lý mất mạng & chặn xem trộm.",
             "Gồm: Lưu SQLite đẩy bù (Backoff) · Chặn xem trộm IDOR · Ẩn audio Web Share.",
-            "🔗 Bấm mở Tab 09 · Khóa 2 luật rẽ nhánh: Offline SQLite (Task 10) & Chống IDOR / Zero Raw Audio (Task 03, 07)"
+            "🔗 Bấm mở Tab 09 · Khóa 2 luật rẽ nhánh: Offline SQLite (Task 10) & Chống IDOR / Zero Raw Audio (Task 03, 04, 07)"
           ]
         },
         {
@@ -41,16 +41,7 @@ window.REAL_PROJECT_REFS = {
           "title": "Tab 06 · Sequence Upload 202 & AI",
           "bullets": [
             "🎯 Mục đích: Theo dõi từng bước từ lúc bấm Nộp bài tới khi chạm chữ nghe loa.",
-            "Điểm hay: Upload <1s trả 202 · AI ghi trọn 4 bảng (ACID) · Tua loa ngay lập tức.",
-            "🔧 Đối chiếu khi code Task 04–07, 11 · Upload HTTP 202 (<1s) → GPU AI → ACID 4 bảng → FCM → Tua loa"
-          ]
-        },
-        {
-          "title": "Tab 07 · State Machine (5 Trạng Thái)",
-          "bullets": [
-            "🎯 Mục đích: Khóa đường đi của bài ghi âm & tự cứu hộ khi PC GPU cúp điện.",
-            "Vòng đời: uploading → queued → processing → done / failed · Cron 5p & [Thử lại].",
-            "🔧 Đối chiếu khi code Task 04–08 · 5 trạng thái recordings · Quyền ghi FastAPI vs Worker · Cron 5p cứu kẹt"
+            "Điểm hay: Upload 🔧 Đối chiếu khi code Task 04–07, 11 · Upload HTTP 202 ("
           ]
         },
         {
@@ -59,6 +50,14 @@ window.REAL_PROJECT_REFS = {
             "🎯 Mục đích: Bảo vệ mật khẩu/tài khoản (MVP) & chống hack tiền VIP (GĐ 4).",
             "Chốt chặn: Mật khẩu Argon2 + thẻ JWT · Webhook MoMo khóa chữ ký HMAC.",
             "🔧 Đối chiếu khi code Task 02 + GĐ 4 · Login Argon2/JWT · Upsert /devices · Thanh toán Webhook HMAC"
+          ]
+        },
+        {
+          "title": "Tab 07 · State Machine (5 Trạng Thái)",
+          "bullets": [
+            "🎯 Mục đích: Khóa đường đi của bài ghi âm & tự cứu hộ khi PC GPU cúp điện.",
+            "Vòng đời: uploading → queued → processing → done / failed · Cron 5p & [Thử lại].",
+            "🔧 Đối chiếu khi code Task 04–08 · 5 trạng thái recordings · Quyền ghi FastAPI vs Worker · Cron 5p cứu kẹt"
           ]
         },
         {
@@ -102,37 +101,37 @@ window.REAL_PROJECT_REFS = {
           ]
         },
         {
-          "title": "CODE 1 · Hạ Tầng & Database [Task 01]",
+          "title": "CODE 1 · Hạ Tầng Nền & Database [Task 01]",
           "bullets": [
             "🎯 Mục đích: Dựng nền Docker 3 kho & tạo sẵn 19 bảng SQL.",
             "Làm gì: Viết docker-compose (Postgres, Redis, MinIO) + bơm 001_schema.sql + khung platform/.",
-            "🚀 Ngày 1 · Thư mục: database/ + docker-compose.yml · 3 kho Postgres/Redis/MinIO + 19 bảng SQL (Tab 04, 11)"
+            "🚀 Nhóm INFRA NỀN · Thư mục: database/ + docker-compose.yml · 3 kho + 19 bảng SQL (Tab 03–05, 11)"
           ]
         },
         {
           "title": "CODE 2 · Backend FastAPI [Task 02–04, 07–08]",
           "bullets": [
             "🎯 Mục đích: Viết bộ não API chia 3 tầng sạch (router → service → repo).",
-            "Ngày 1: Đăng nhập JWT, Môn học (chống IDOR), Upload file → MinIO + Redis (202).",
-            "Ngày 2: API mở 4 Tab + Link nghe 60p + Nút Thử lại + Cron cứu kẹt VPS.",
-            "🚀 Ngày 1–2 · Thư mục: backend/app/ (platform + 5 module) · Auth, Môn, Upload 202, 4 Tab, Cron (Tab 02, 06, 07, 08)"
+            "BE (02–04): Đăng nhập JWT, Môn học (chống IDOR), Upload file → MinIO + Redis (202).",
+            "AI/Ops (07–08): API mở 4 Tab + Link nghe 60p + Nút Thử lại + Cron cứu kẹt VPS.",
+            "🚀 Nhóm BE + AI/Ops · Thư mục: backend/app/ (platform + 4 module: auth, subjects, recordings, system) · Tab 02, 06–09"
           ]
         },
         {
-          "title": "CODE 3 · Máy Chạy 4 Trạm AI [Task 05–06]",
+          "title": "CODE 3 · Máy Chạy 4 Trạm AI [Task 05–07]",
           "bullets": [
             "🎯 Mục đích: Viết dây chuyền AI chạy trên PC GPU 8GB ở nhà.",
-            "Làm gì: Cắt im lặng → Chép lời (xả 2GB VRAM) → Dọn chữ Qwen → Sinh 4 Tab + Pydantic.",
-            "🚀 Ngày 2 · Thư mục: worker/ · 4 file step1_vad → step4_llm_main + schemas.py Pydantic (Tab 10)"
+            "Làm gì: Cắt im lặng → Chép lời (xả 2GB VRAM) → Dọn chữ Qwen → Sinh 4 Tab + Pydantic → Ghi 1 ACID 4 bảng.",
+            "🚀 Nhóm AI · Thư mục: worker/ · 4 file step1_vad → step4_llm_main + schemas.py Pydantic (Tab 10)"
           ]
         },
         {
           "title": "CODE 4 · App Android & Đưa Lên Mạng [Task 09–12]",
           "bullets": [
             "🎯 Mục đích: Làm giao diện điện thoại & deploy chạy thật bằng 4G.",
-            "App (09–11): Login, Môn học, Thu âm nền 90p + SQLite, Màn 4 Tab chạm chữ tua loa.",
-            "Deploy (12): Dựng cổng Nginx HTTPS :443 + 6 hộp VPS + Đường hầm WireGuard VPN.",
-            "🚀 Ngày 3 · Thư mục: mobile/ + deploy/ · App Android Expo 90p + SQLite + 4 Tab → Lên VPS Nginx/VPN (Tab 01, 09, 11)"
+            "FE (09–11): Login, Môn học, Thu âm nền 90p + SQLite, Màn 4 Tab chạm chữ tua loa.",
+            "INFRA PROD (12): Dựng cổng Nginx HTTPS :443 + 6 hộp VPS + Đường hầm WireGuard VPN.",
+            "🚀 Nhóm FE + INFRA PROD · Thư mục: mobile/ + infra/ · App Android Expo + VPS Nginx/VPN (Tab 01, 09, 11)"
           ]
         }
       ]
@@ -148,7 +147,7 @@ window.REAL_PROJECT_REFS = {
             "1. Thu âm 90p: Tắt màn hình không bị Android ngắt (Foreground Service), có nút đánh dấu đoạn khó (Bookmark).",
             "2. Chống mất file: Nén nhẹ ~15MB (.m4a); giảng đường mất 4G tự lưu tạm trong máy (SQLite), có sóng tự gửi.",
             "3. Xem & Tua loa: Nhận chuông báo (FCM) → mở 4 Tab, chạm vào chữ nào loa phát đúng giây đó.",
-            "🔧 Công cụ: React Native (Expo (TypeScript)) · Foreground Service · Nén .m4a · SQLite Offline · SecureStore JWT · Push FCM"
+            "🔧 Công cụ: React Native / Expo (TypeScript) · Foreground Service · Nén .m4a · SQLite Offline · SecureStore JWT · Push FCM"
           ]
         },
         {
@@ -174,11 +173,11 @@ window.REAL_PROJECT_REFS = {
           "title": "4. Bộ Não Backend (FastAPI + Cron VPS) [Task 01–04, 07–08]",
           "bullets": [
             "🎯 Mục đích: Tiếp mọi yêu cầu từ App (dưới 1 giây) & tự kiểm tra cứu bài bị treo 24/7.",
-            "1. Đăng nhập & Quyền: Kiểm mật khẩu (Argon2), cấp thẻ vào cửa (JWT) và chỉ cho mở đúng bài của mình (chống xem trộm IDOR).",
+            "1. Đăng nhập & Quyền: Kiểm mật khẩu (Argon2id), cấp thẻ vào cửa (JWT) và chỉ cho mở đúng bài của mình (chống xem trộm IDOR).",
             "2. Nhận file siêu nhanh: Cất .m4a vào MinIO, ghi phiếu Postgres, thả giấy hẹn vào Redis rồi trả ngay 'Đã nhận' (HTTP 202) để App không phải chờ.",
             "3. Mở 4 Tab & Sửa lỗi: Trả nội dung 4 Tab AI, cấp link nghe tạm 60 phút và xử lý nút [Thử lại] / [Báo sai].",
             "4. Tự cứu hộ mỗi 5 phút (Cron VPS): Gỡ bài bị kẹt quá 15p (khi PC GPU cúp điện) về 'Lỗi' để bấm chạy lại; tự xóa audio gói Free quá 30 ngày.",
-            "🔧 Công cụ: FastAPI + Uvicorn (:8000) · Modular Monolith (router→service→repo) · Argon2/JWT · HTTP 202 · APScheduler 5p"
+            "🔧 Công cụ: FastAPI + Uvicorn (:8000) · GET /api/v1/health · Modular Monolith (4 module) · Argon2id/JWT · HTTP 202 · APScheduler 5p"
           ]
         },
         {
@@ -212,22 +211,21 @@ window.REAL_PROJECT_REFS = {
           ]
         },
         {
-          "title": "8. Kho Bảng PostgreSQL 16 (19 Bảng Chuẩn) [Task 01–07]",
+          "title": "8. Kho Bảng PostgreSQL 16 (6 Cụm · 19 Bảng Chuẩn) [Task 01–07]",
           "bullets": [
             "🎯 Mục đích: Cuốn sổ cái lưu mọi dữ liệu chữ & số có quan hệ chặt chẽ với nhau.",
-            "1. Lưu đủ 5 nhóm: Tài khoản & Môn · Ghi âm & 4 Tab AI · Slide PDF · Thi thử · Hóa đơn & Gói VIP.",
+            "1. Lưu đủ 6 cụm: Định danh & Thiết bị · Môn học & Từ điển · Ghi âm & 4 Tab AI · Slide PDF · Kế toán VIP · Thi thử RAG & Nhắc ôn.",
             "2. Chống dữ liệu nửa vời: Ghi 4 bảng AI hoặc mở VIP theo gói 'được ăn cả ngã về không' (ACID Transaction).",
-            "🔧 Công cụ: PostgreSQL 16 · Cổng kín :5432 · 19 Bảng & 8 ENUM · asyncpg · Alembic Migration · ACID · Ổ đĩa pg_data"
+            "🔧 Công cụ: PostgreSQL 16 · Cổng kín :5432 · 6 Cụm · 19 Bảng & 8 ENUM · asyncpg · Alembic Migration · ACID · Ổ đĩa pg_data"
           ]
         },
         {
-          "title": "9. Dịch Vụ Đối Tác Bên Ngoài [MVP + GĐ 3–4]",
+          "title": "9. Dịch Vụ Đối Tác Ngoài & Mở Rộng [MVP + GĐ 3–4]",
           "bullets": [
-            "🎯 Mục đích: Dùng dịch vụ chuyên dụng sẵn có thay vì tự viết lại từ đầu.",
-            "1. Chuông báo (MVP · Task 07, 11): Firebase FCM của Google bắn thông báo đánh thức điện thoại ngay khi AI làm xong.",
-            "2. Tìm bài thi thử (GĐ 3): Kho Vector Qdrant (:6333) gom 20–30 đoạn giảng trọng tâm sinh đề 50 câu.",
-            "3. Thu tiền VIP (GĐ 4): MoMo / VNPay thu gói 149k rồi gọi ngầm Webhook có chữ ký HMAC-SHA256 mở gói.",
-            "🔧 Công cụ: Firebase FCM (MVP · Chuông báo) · Qdrant :6333 (GĐ 3 · Thi thử) · MoMo/VNPay HMAC (GĐ 4) · HTTPS TLS 1.3"
+            "🎯 Mục đích: Kết nối dịch vụ chuyên dụng sẵn có (FCM, LLM API, Ví) & kho Vector mở rộng ở GĐ 3.",
+            "1. Chuông báo & LLM Trạm 4 (MVP): Firebase FCM đánh thức điện thoại khi AI xong; LLM API chạy Prompt V5 sinh 4 Tab.",
+            "2. Thi thử & Thu tiền (GĐ 3–4): Kho Vector Qdrant nội bộ (:6333) gom 20–30 đoạn sinh đề 40–60 câu; MoMo/VNPay Webhook HMAC-SHA256.",
+            "🔧 Dịch vụ: Firebase FCM (MVP) · LLM API Trạm 4 (MVP) · Qdrant :6333 nội bộ (GĐ 3) · MoMo/VNPay HMAC (GĐ 4) · TLS 1.3"
           ]
         }
       ]
@@ -281,13 +279,17 @@ window.REAL_PROJECT_REFS = {
           "bullets": [
             "id [PK] uuid",
             "subject_id [FK,NN] uuid",
+            "title varchar",
             "recording_number int",
             "recorded_at timestamptz",
             "audio_url varchar",
             "duration_seconds int",
             "status [NN] recording_status",
+            "client_uuid [UQ] uuid",
+            "error_message text",
             "share_token [UQ] varchar",
-            "created_at timestamptz"
+            "created_at timestamptz",
+            "updated_at [NN] timestamptz"
           ]
         },
         {
@@ -342,7 +344,7 @@ window.REAL_PROJECT_REFS = {
           "bullets": [
             "id [PK] uuid",
             "transcript_line_id [FK,NN] uuid",
-            "reported_by_user_id [FK,NN] uuid",
+            "reported_by_user_id [FK,NN] uuid → users (CASCADE)",
             "note text",
             "created_at timestamptz"
           ]
@@ -390,7 +392,7 @@ window.REAL_PROJECT_REFS = {
           "bullets": [
             "id [PK] uuid",
             "exam_id [FK,NN] uuid",
-            "user_id [FK,NN] uuid",
+            "user_id [FK,NN] uuid → users (CASCADE)",
             "score decimal(5,2)",
             "weak_chapters_json jsonb",
             "taken_at timestamptz"
@@ -400,7 +402,7 @@ window.REAL_PROJECT_REFS = {
           "title": "question_responses",
           "bullets": [
             "id [PK] uuid",
-            "user_id [FK,NN] uuid",
+            "user_id [FK,NN] uuid → users (CASCADE)",
             "source_type [NN] question_source",
             "recording_question_id [FK] uuid",
             "exam_question_id [FK] uuid",
@@ -439,8 +441,8 @@ window.REAL_PROJECT_REFS = {
         {
           "title": "subscription_members",
           "bullets": [
-            "subscription_id [FK,NN] uuid",
-            "user_id [FK,NN] uuid",
+            "subscription_id [PK,FK,NN] uuid",
+            "user_id [PK,FK,NN] uuid",
             "joined_at timestamptz"
           ]
         }
@@ -497,15 +499,19 @@ window.REAL_PROJECT_REFS = {
           "title": "recordings",
           "bullets": [
             "id [PK] uuid",
-            "subject_id [FK, NN] uuid → subjects.id",
-            "recording_number int (số buổi MAX+1)",
+            "subject_id [FK,NN] uuid → subjects",
+            "title varchar",
+            "recording_number int (buổi MAX+1)",
             "recorded_at timestamptz (giờ thu gốc)",
-            "audio_url varchar (khoá MinIO)",
+            "audio_url varchar (object key MinIO)",
             "duration_seconds int",
-            "status [NN] recording_status",
+            "status [NN] recording_status ('uploading')",
+            "client_uuid [UQ] uuid (chống nộp đúp Offline)",
+            "error_message text (lý do failed)",
             "share_token [UQ] varchar (UUIDv4 share)",
             "created_at timestamptz",
-            "INDEX: uq_recordings (subject_id, recording_number)"
+            "updated_at [NN] timestamptz (Cron >15p)",
+            "INDEX: UNIQUE (subject_id, recording_number) · INDEX (status, updated_at)"
           ]
         },
         {
@@ -524,10 +530,11 @@ window.REAL_PROJECT_REFS = {
           "title": "transcript_reports",
           "bullets": [
             "id [PK] uuid",
-            "transcript_line_id [FK] uuid",
-            "reported_by_user_id [FK] uuid",
+            "transcript_line_id [FK,NN] uuid → lines",
+            "reported_by_user_id [FK,NN] uuid → users",
             "note text",
-            "created_at timestamptz"
+            "created_at timestamptz",
+            "INDEX: (transcript_line_id) · (reported_by_user_id)"
           ]
         },
         {
@@ -551,7 +558,8 @@ window.REAL_PROJECT_REFS = {
             "question_type [NN] question_type (mcq / essay)",
             "options_json jsonb (4 đáp án A/B/C/D)",
             "correct_answer text",
-            "created_at timestamptz"
+            "created_at timestamptz",
+            "INDEX: (recording_id)"
           ]
         },
         {
@@ -561,7 +569,10 @@ window.REAL_PROJECT_REFS = {
             "recording_id [FK, NN] uuid → recordings.id",
             "start_time_seconds [NN] decimal(10,3)",
             "end_time_seconds [NN] decimal(10,3)",
-            "reason text (lý do cần nghe đối chiếu)"
+            "reason text (lý do cần nghe đối chiếu)",
+            "is_resolved [NN] boolean (default false)",
+            "created_at timestamptz",
+            "INDEX: (recording_id)"
           ]
         }
       ]
@@ -576,7 +587,8 @@ window.REAL_PROJECT_REFS = {
             "id [PK] uuid",
             "recording_id [FK, NN] uuid → recordings.id",
             "file_url [NN] varchar (MinIO/S3)",
-            "uploaded_at timestamptz"
+            "uploaded_at timestamptz",
+            "INDEX: (recording_id)"
           ]
         },
         {
@@ -586,7 +598,7 @@ window.REAL_PROJECT_REFS = {
             "slide_id [FK, NN] uuid → slides.id",
             "page_number [NN] int",
             "matched_segment_id [FK] uuid → transcript_lines (SET NULL)",
-            "INDEX: uq_slide_pages (slide_id, page_number)"
+            "INDEX: UNIQUE (slide_id, page_number) · INDEX (matched_segment_id)"
           ]
         },
         {
@@ -608,7 +620,8 @@ window.REAL_PROJECT_REFS = {
           "bullets": [
             "id [PK] uuid",
             "subject_id [FK, NN] uuid → subjects.id (CASCADE)",
-            "created_at timestamptz"
+            "created_at timestamptz",
+            "INDEX: (subject_id)"
           ]
         },
         {
@@ -620,7 +633,8 @@ window.REAL_PROJECT_REFS = {
             "question_text [NN] text",
             "question_type [NN] question_type",
             "options_json jsonb",
-            "correct_answer text"
+            "correct_answer text",
+            "INDEX: (exam_id) · (source_recording_id)"
           ]
         },
         {
@@ -631,7 +645,8 @@ window.REAL_PROJECT_REFS = {
             "user_id [FK, NN] uuid → users.id",
             "score decimal(5,2)",
             "weak_chapters_json jsonb (chương yếu cần ôn)",
-            "taken_at timestamptz"
+            "taken_at timestamptz",
+            "INDEX: (user_id, exam_id) · (exam_id)"
           ]
         },
         {
@@ -644,8 +659,9 @@ window.REAL_PROJECT_REFS = {
             "exam_question_id [FK] uuid (nullable)",
             "exam_result_id [FK] uuid (nullable)",
             "is_correct boolean",
-            "next_review_at timestamptz (Cron 6AM quét)",
-            "INDEX: idx_responses_review (user_id, next_review_at)"
+            "answered_at timestamptz",
+            "next_review_at timestamptz (Cron 8:00 AM quét)",
+            "INDEX (5): (user_id, next_review_at) · (next_review_at) · (recording_question_id) · (exam_question_id) · (exam_result_id)"
           ]
         },
         {
@@ -658,7 +674,8 @@ window.REAL_PROJECT_REFS = {
             "gateway [NN] payment_gateway",
             "transaction_id [UQ] varchar (mã đối soát)",
             "status [NN] order_status (default 'pending')",
-            "created_at timestamptz"
+            "created_at timestamptz",
+            "INDEX: (user_id)"
           ]
         },
         {
@@ -670,7 +687,9 @@ window.REAL_PROJECT_REFS = {
             "plan_type [NN] plan_type",
             "start_date date",
             "end_date date (kiểm tra >= hôm nay)",
-            "status [NN] subscription_status"
+            "status [NN] subscription_status",
+            "created_at timestamptz",
+            "INDEX: (owner_user_id)"
           ]
         },
         {
@@ -679,7 +698,7 @@ window.REAL_PROJECT_REFS = {
             "subscription_id [PK, FK] uuid → subscriptions.id",
             "user_id [PK, FK] uuid → users.id",
             "joined_at timestamptz",
-            "INDEX: PK kép (subscription_id, user_id)"
+            "INDEX: PK kép (subscription_id, user_id) · INDEX (user_id)"
           ]
         }
       ]
@@ -689,49 +708,29 @@ window.REAL_PROJECT_REFS = {
       "name": "06. Sequence: Upload 202 & AI",
       "items": [
         {
-          "title": "1. App Mobile",
+          "title": "PHẦN 1 · Pha Đồng Bộ < 1s (HTTP 202)",
           "bullets": [
-            "React Native / Expo"
-          ]
-        },
-        {
-          "title": "2. FastAPI Backend",
-          "bullets": [
-            "Uvicorn :8000"
-          ]
-        },
-        {
-          "title": "3. MinIO & Postgres",
-          "bullets": [
-            "S3 :9000 / SQL :5432"
-          ]
-        },
-        {
-          "title": "4. Redis Queue",
-          "bullets": [
-            "FIFO List :6379"
-          ]
-        },
-        {
-          "title": "5. GPU Worker & FCM",
-          "bullets": [
-            "4 Trạm AI + Push"
-          ]
-        },
-        {
-          "title": "📋 Các Bước Tuần Tự (Sequence Steps)",
-          "bullets": [
-            "1. POST /api/v1/recordings/upload (Bearer JWT + file .m4a/.opus + subject_id)",
+            "1. POST /api/v1/recordings/upload (Bearer JWT + .m4a + subject_id + client_uuid + recorded_at)",
             "2. Check đúng chủ môn → PUT file MinIO + INSERT recordings (status='uploading', buổi MAX+1)",
             "3. LPUSH phiếu việc JSON (recording_id, audio_url, subject_id)",
             "4. UPDATE recordings SET status='queued'",
-            "5. HTTP 202 Accepted {recording_id} (< 1 giây — giải phóng điện thoại)",
+            "5. HTTP 202 Accepted {recording_id} (< 1 giây — giải phóng điện thoại)"
+          ]
+        },
+        {
+          "title": "PHẦN 2 · Pha Bất Đồng Bộ AI Nền (GPU Worker)",
+          "bullets": [
             "6. BRPOP bốc phiếu việc khi GPU rảnh",
-            "7. UPDATE status='processing' + Tải audio về /tmp + lấy subject_keywords → chạy 4 trạm AI",
+            "7. UPDATE status='processing', updated_at=now() + Tải audio về /tmp + lấy subject_keywords → chạy 4 trạm AI",
             "8a. [Thành công] 1 ACID Transaction: ghi đủ 4 bảng kết quả AI + UPDATE status='done'",
             "9a. Bắn FCM Push: 'Buổi học đã tóm tắt xong, bấm mở 4 Tab!'",
-            "8b. [Gặp lỗi] ROLLBACK sạch + xả cache CUDA + UPDATE status='failed'",
-            "9b. Bắn FCM báo lỗi để sinh viên bấm [Thử lại] (POST /recordings/{id}/retry)",
+            "8b. [Gặp lỗi] ROLLBACK sạch + xả cache CUDA + UPDATE status='failed', error_message=...",
+            "9b. Bắn FCM báo lỗi để sinh viên bấm [Thử lại] (POST /api/v1/recordings/{id}/retry)"
+          ]
+        },
+        {
+          "title": "PHẦN 3 · Mở Xem 4 Tab & Tua Loa Tức Thì",
+          "bullets": [
             "10. Mở bài: GET /api/v1/recordings/{id} (Bearer JWT chính chủ)",
             "11. Đọc 4 bảng + ký Presigned URL MinIO (hạn 60 phút)",
             "12. Trả JSON 4 Tab + transcript_lines + Presigned URL (hỗ trợ HTTP Range chạm chữ tua giây)"
@@ -744,53 +743,24 @@ window.REAL_PROJECT_REFS = {
       "name": "08. Sequence: Auth JWT & Webhook",
       "items": [
         {
-          "title": "PHẦN A — ĐĂNG NHẬP ARGON2 + JWT & ĐĂNG KÝ THIẾT BỊ FCM [TASK 2]",
-          "bullets": []
-        },
-        {
-          "title": "1. App Mobile",
-          "bullets": [
-            "Expo SecureStore"
-          ]
-        },
-        {
-          "title": "2. FastAPI Auth & Đơn",
-          "bullets": [
-            "API Chính :8000"
-          ]
-        },
-        {
-          "title": "3. PostgreSQL 16",
-          "bullets": [
-            "users / orders (ACID)"
-          ]
-        },
-        {
-          "title": "4. Ví MoMo / VNPay",
-          "bullets": [
-            "App Ví & Server Đối tác"
-          ]
-        },
-        {
-          "title": "5. Webhook Verifier",
-          "bullets": [
-            "POST /payments/webhook"
-          ]
-        },
-        {
-          "title": "📋 Các Bước Tuần Tự (Sequence Steps)",
+          "title": "PHẦN A [TASK 02 · MVP]: Đăng Nhập Argon2id + JWT & Đăng Ký Thiết Bị FCM",
           "bullets": [
             "1. POST /api/v1/auth/login (email, password)",
-            "2. SELECT users & đối chiếu Argon2 (kiểm tra deactivated_at IS NULL)",
-            "3. Trả thẻ JWT (App cất vào SecureStore, gắn vào mọi request sau)",
+            "2. Chuẩn hoá email.lower().strip() → SELECT users & đối chiếu Argon2id (kiểm deactivated_at IS NULL)",
+            "3. Trả Access JWT (15–30p) + Refresh Token (lưu Redis TTL để Logout thu hồi ngay; App cất SecureStore)",
             "4. POST /api/v1/devices (push_token, platform='android') kèm Bearer JWT",
-            "5. INSERT user_devices ON CONFLICT (push_token) DO UPDATE (không tạo dòng trùng)",
+            "5. INSERT user_devices ON CONFLICT (push_token) DO UPDATE (không tạo dòng trùng)"
+          ]
+        },
+        {
+          "title": "PHẦN B [GIAI ĐOẠN 4]: Tạo Đơn Hàng & Đối Soát Webhook HMAC-SHA256",
+          "bullets": [
             "6. POST /api/v1/payments/create-order (plan_type='semester', gateway='momo')",
             "7. Lấy giá chuẩn 149.000đ trên Server → INSERT orders (status='pending')",
             "8. Tạo phiên thanh toán → nhận pay_url / mã VietQR",
             "9. Trả pay_url → Mở Deeplink sang App Ví (App mình tuyệt đối không chạm thẻ/PIN)",
-            "10. Khách trừ tiền xong → MoMo/VNPay gọi ngầm POST /payments/webhook",
-            "11a. [Khớp HMAC & đúng 149k] 1 ACID Tx: UPDATE orders SET status='paid' WHERE status='pending' + tạo subscriptions",
+            "10. Khách trừ tiền xong → MoMo/VNPay gọi ngầm POST /api/v1/payments/webhook",
+            "11a. [Khớp HMAC & đúng 149k] 1 ACID Tx: UPDATE orders (status='paid', transaction_id) WHERE status='pending' + tạo subscriptions & subscription_members",
             "12a. Trả HTTP 200 OK để đối tác ngừng bắn lặp (nếu lỡ bắn lặp, WHERE status='pending' tự chặn)",
             "13a. Bắn FCM mở khoá ngay Thi thử cuối kỳ & Làn ưu tiên VIP",
             "11b. [Giả mạo / Sai tiền] Từ chối ngay HTTP 400 Bad Request + ghi log cảnh báo bảo mật"
@@ -800,7 +770,7 @@ window.REAL_PROJECT_REFS = {
     },
     "p04_state": {
       "id": "p04_state",
-      "name": "07. State Machine (5 Trạng Thái & Tự Cứu Hộ)",
+      "name": "07. State Machine (5 Trạng Thái & Cron)",
       "items": [
         {
           "title": "1. Đang Thu Âm Trong Giảng Đường (90p)",
@@ -817,7 +787,7 @@ window.REAL_PROJECT_REFS = {
             "🎯 Mục đích: Giảng đường tầng hầm rớt sóng cũng tuyệt đối không mất bài.",
             "• Nén gọn còn ~15MB (.m4a), lưu vào bảng pending_uploads trên máy.",
             "• Vừa bắt lại được Wi-Fi/4G là App tự động gửi bù lên Server!",
-            "🔧 Thiết bị: SQLite pending_uploads · Lưu file_path, subject_id, recorded_at · Chỉ xóa SAU KHI nhận HTTP 202"
+            "🔧 Thiết bị: SQLite pending_uploads · Lưu file_path, subject_id, recorded_at, client_uuid · Chỉ xóa SAU KHI nhận HTTP 202"
           ]
         },
         {
@@ -866,15 +836,6 @@ window.REAL_PROJECT_REFS = {
           ]
         },
         {
-          "title": "Nút [Thử Lại] Trên App (Không Cần Gửi Lại File 4G) [Task 07 & 11]",
-          "bullets": [
-            "🎯 Mục đích: Cho sinh viên bấm chạy lại AI chỉ bằng 1 chạm khi bài bị lỗi.",
-            "1. Không tốn 4G: Vì file âm thanh gốc vẫn còn nguyên trên MinIO từ lần đầu.",
-            "2. Chống bấm đúp: API chỉ chấp nhận bài đang ở trạng thái 'failed', đổi ngược thành 'queued' rồi thả lại vé vào Redis.",
-            "🔧 API: POST /api/v1/recordings/{id}/retry (chỉ nhận status='failed') → Đổi về 'queued' + LPUSH lại Redis"
-          ]
-        },
-        {
           "title": "Đồng Hồ Cứu Hộ Tự Động (Chạy 5 Phút/Lần Trên VPS) [Task 08]",
           "bullets": [
             "🎯 Mục đích: Tự cứu các bài bị kẹt treo nếu PC GPU ở nhà bị cúp điện đột ngột.",
@@ -882,12 +843,21 @@ window.REAL_PROJECT_REFS = {
             "2. Cách tự cứu: Mỗi 5 phút VPS quét bài nào đứng ở 'processing' quá 15 phút (theo updated_at) → tự ép về 'failed' để bấm [Thử lại].",
             "🔧 Dịch vụ: ghiam_scheduler (APScheduler 5p/lần) · Quét status='processing' & updated_at quá 15p → Kéo về 'failed'"
           ]
+        },
+        {
+          "title": "Nút [Thử Lại] Trên App (Không Cần Gửi Lại File 4G) [Task 07 & 11]",
+          "bullets": [
+            "🎯 Mục đích: Cho sinh viên bấm chạy lại AI chỉ bằng 1 chạm khi bài bị lỗi.",
+            "1. Không tốn 4G: Vì file âm thanh gốc vẫn còn nguyên trên MinIO từ lần đầu.",
+            "2. Chống bấm đúp: API chỉ chấp nhận bài đang ở trạng thái 'failed', đổi ngược thành 'queued' rồi thả lại vé vào Redis.",
+            "🔧 API: POST /api/v1/recordings/{id}/retry (chỉ nhận status='failed') → Đổi về 'queued' + LPUSH lại Redis"
+          ]
         }
       ]
     },
     "p05_dflow": {
       "id": "p05_dflow",
-      "name": "10. Data Flow (4 Trạm AI & 8GB VRAM)",
+      "name": "10. Data Flow: 4 Trạm AI & 8GB VRAM",
       "items": [
         {
           "title": "Chuẩn Bị Nguyên Liệu",
@@ -899,38 +869,11 @@ window.REAL_PROJECT_REFS = {
           ]
         },
         {
-          "title": "Trạm 1: Cắt Đoạn Im Lặng (Silero VAD)",
-          "bullets": [
-            "🎯 Mục đích: Loại bỏ đoạn thầy viết bảng im lặng & tiếng quạt để AI chạy nhanh hơn.",
-            "1. Lọc gọn: Cắt bỏ khoảng lặng >0.5s (giảm 20–30% độ dài), chia cụm nhỏ ≤20s.",
-            "2. Giữ đúng giây: Ghi lại bảng quy đổi Offset Map để không bị lệch giây lúc tua loa.",
-            "🔧 File: worker/step1_vad.py · Thư viện Silero VAD · Bỏ im lặng > 0.5s · Xuất cụm ≤ 20s + bảng Offset Map"
-          ]
-        },
-        {
           "title": "Bí Quyết Không Tràn 8GB VRAM",
           "bullets": [
             "🎯 Mục đích: Giúp card RTX 8GB chạy mượt cả 2 model mà không sập (OOM).",
             "Cách làm: Mở hẳn 1 chương trình con (subprocess) chạy Trạm 2 (~2GB) → bóc xong tắt hẳn chương trình là hệ điều hành trả sạch về 0GB cho Trạm 3 (~5.7GB)!",
-            "🔧 Kỹ thuật: Python subprocess (process riêng) · Trạm 2 (~2GB) tắt trả sạch 0GB → Trạm 3 (~5.7GB) · Đỉnh ~5.7GB < 8GB"
-          ]
-        },
-        {
-          "title": "Trạm 2: Nghe Giọng Ra Chữ (PhoWhisper)",
-          "bullets": [
-            "🎯 Mục đích: Chép lời bài giảng tiếng Việt xen tiếng Anh kèm mốc mili-giây.",
-            "1. Nghe chuẩn: Dùng model VinAI chuyên giọng Việt, mớm từ điển môn vào initial_prompt.",
-            "2. Trả mốc giây: Cộng ngược bảng Offset Map về đúng giây gốc của file 90 phút.",
-            "🔧 File: worker/step2_asr.py · PhoWhisper (CT2 int8 · ~2.0GB VRAM) · Mớm subject_keywords → Cộng ngược Offset Map"
-          ]
-        },
-        {
-          "title": "Trạm 3: Dọn Từ Đệm (Qwen2.5-7B 4-bit)",
-          "bullets": [
-            "🎯 Mục đích: Biến lời nói thô thành văn bản sạch đẹp mà KHÔNG xê dịch giây.",
-            "1. Làm đẹp chữ: Bỏ từ đệm ('ờ, à, thì, là') & thêm dấu câu (khóa temp=0.1 cấm tự bịa).",
-            "2. Khóa thời gian: Sửa theo từng mã dòng nên mốc bắt đầu/kết thúc giữ nguyên 100%.",
-            "🔧 File: worker/step3_llm_small.py · Qwen2.5-7B 4-bit (~5.7GB VRAM · temp=0.1) · Sửa theo ID dòng giữ nguyên 100% giây"
+            "🔧 Kỹ thuật: Python subprocess (process riêng) · Trạm 2 (~2GB) tắt trả sạch 0GB → Trạm 3 (~5.7GB) · Đỉnh ~5.7GB"
           ]
         },
         {
@@ -943,69 +886,72 @@ window.REAL_PROJECT_REFS = {
           ]
         },
         {
-          "title": "Trạm 4: Sinh 4 Tab Học Bài (Prompt V5)",
+          "title": "Trạm 1: Cắt Đoạn Im Lặng (Silero VAD)",
           "bullets": [
-            "🎯 Mục đích: Đọc văn bản sạch để tạo Tóm tắt, Chi tiết, Mindmap & 10 câu hỏi.",
-            "1. An toàn: Chống bẫy Prompt Injection từ lời nói trong lớp, ẩn tên riêng nhạy cảm.",
-            "2. Không đoán mò: Lỗi nhẹ tự sửa (Mức A); đoạn ồn mờ đẩy ra cờ vàng (Mức B, C) cho SV tự nghe lại.",
-            "🔧 File: worker/step4_llm_main.py · Prompt V5 qua LLM API · Chống Prompt Injection · Lọc lỗi Mức A vs Mức B/C"
+            "🎯 Mục đích: Loại bỏ đoạn thầy viết bảng im lặng & tiếng quạt để AI chạy nhanh hơn.",
+            "1. Lọc gọn: Cắt bỏ khoảng lặng >0.5s (giảm 20–30% độ dài), chia cụm nhỏ ≤20s.",
+            "2. Giữ đúng giây: Ghi lại bảng quy đổi Offset Map để không bị lệch giây lúc tua loa.",
+            "🔧 File: worker/step1_vad.py · Thư viện Silero VAD · Bỏ im lặng > 0.5s · Xuất cụm ≤ 20s + bảng Offset Map"
           ]
         },
         {
-          "title": "Trạm 5: Kiểm Duyệt Khuôn (Pydantic)",
+          "title": "Trạm 2: Nghe Giọng Ra Chữ (PhoWhisper)",
+          "bullets": [
+            "🎯 Mục đích: Chép lời bài giảng tiếng Việt xen tiếng Anh kèm mốc mili-giây.",
+            "1. Nghe chuẩn: Dùng model VinAI chuyên giọng Việt, mớm từ điển môn vào initial_prompt.",
+            "2. Trả mốc giây: Cộng ngược bảng Offset Map về đúng giây gốc của file 90 phút.",
+            "🔧 File: worker/step2_asr.py · PhoWhisper (CT2 int8 · ~2.0GB VRAM) · Mớm subject_keywords → Cộng ngược Offset Map"
+          ]
+        },
+        {
+          "title": "Trạm 3: Dọn Từ Đệm & Sửa Thuật Ngữ (Qwen2.5-7B 4-bit)",
+          "bullets": [
+            "🎯 Mục đích: Biến lời nói thô thành văn bản sạch đúng thuật ngữ môn mà KHÔNG xê dịch giây.",
+            "1. Làm đẹp & sửa chữ: Bỏ từ đệm ('ờ, à, thì, là'), thêm dấu câu & sửa chữ nghe nhầm theo subject_keywords (temp=0.1).",
+            "2. Khóa thời gian: Sửa theo từng mã dòng nên mốc bắt đầu/kết thúc giữ nguyên 100%.",
+            "🔧 File: worker/step3_llm_small.py · Qwen2.5-7B 4-bit (~5.7GB VRAM · temp=0.1) · Giữ 100% mốc giây"
+          ]
+        },
+        {
+          "title": "Trạm 4: Sinh 4 Tab Học Bài (Prompt V5)",
+          "bullets": [
+            "🎯 Mục đích: Phân loại content_type & sinh Tóm tắt, Chi tiết, Mindmap, Câu hỏi linh hoạt ([] nếu ít nội dung).",
+            "1. An toàn: Chống Prompt Injection (coi Transcript luôn là dữ liệu thô), lọc tên riêng nhạy cảm.",
+            "2. 3 mức lỗi ASR: Mức A tự sửa · Mức B viết phương án đoán + flag · Mức C cấm đoán bừa, chỉ đẩy flagged_segments.",
+            "🔧 File: worker/step4_llm_main.py · Prompt V5 qua LLM API · content_type · Mức A vs B vs C"
+          ]
+        },
+        {
+          "title": "Bước 5: Kiểm Duyệt Khuôn (Pydantic)",
           "bullets": [
             "🎯 Mục đích: Nhân viên KCS kiểm tra kết quả AI trước khi cho lưu vào Database.",
             "1. Đúng khuôn: Bắt buộc đủ 4 phần JSON và đúng kiểu số mili-giây decimal(10,3).",
             "2. Chặn AI bịa: Từ chối ngay nếu AI bịa ra số giây lớn hơn tổng độ dài bài giảng!",
-            "🔧 File: worker/schemas.py (Pydantic v2) · Ép kiểu JSON + decimal(10,3) + chặn giây vượt tổng thời lượng bài"
+            "🔧 File: worker/schemas.py (Pydantic v2) · Ép kiểu JSON + decimal(10,3) + chặn giây vượt tổng thời lượng"
           ]
         },
         {
-          "title": "Đầu Ra 1: Từng Câu Kèm Mốc Giây",
+          "title": "Đầu Ra 1: Từng Câu Kèm Mốc Giây (Giữ RAM → Bước 5)",
           "bullets": [
-            "🎯 Mục đích: Dùng cho tính năng bấm vào chữ nào loa tua đúng câu đó.",
-            "Lưu vào: Bảng transcript_lines (sau này GĐ 3 dùng thêm cho tìm kiếm thi thử RAG).",
-            "🔧 Đích lưu: Bảng PostgreSQL transcript_lines (1-N · UNIQUE recording_id, order_index) → Phục vụ chạm chữ tua loa"
+            "🎯 Mục đích: Phục vụ chạm chữ nào loa tua đúng câu đó; CHƯA ghi DB sớm để tránh đụng UNIQUE khi [Thử lại].",
+            "Ghi DB: Gom cùng Bước 5 ghi vào bảng transcript_lines trong ĐÚNG 1 lượt ACID 4 bảng.",
+            "🔧 Đích lưu (chung Bước 5): transcript_lines (1-N · UNIQUE recording_id, order_index) → Tua loa & RAG GĐ 3"
           ]
         },
         {
-          "title": "Đầu Ra 2: 4 Tab Học & Đoạn Tô Vàng",
+          "title": "Đầu Ra 2: Ghi ACID Trọn Gói 4 Bảng AI",
           "bullets": [
-            "🎯 Mục đích: Dùng để hiện ngay 4 màn hình ôn bài & cảnh báo đoạn nghe mờ.",
-            "Lưu vào: 3 bảng ai_outputs, recording_questions và flagged_segments cùng 1 lượt ACID.",
-            "🔧 Đích lưu: 1 ACID Tx ghi ai_outputs (1-1), recording_questions (1-N), flagged_segments (1-N) + UPDATE status='done'"
+            "🎯 Mục đích: Chốt sạch toàn bộ kết quả cùng 1 lượt 'được ăn cả ngã về không' rồi mới đổi status='done'.",
+            "Lưu 4 bảng: transcript_lines, ai_outputs, recording_questions và flagged_segments trong ĐÚNG 1 ACID Tx.",
+            "🔧 Đích lưu: 1 ACID Tx ghi đủ 4 bảng (transcript_lines, ai_outputs, recording_questions, flagged_segments) + status='done'"
           ]
         }
       ]
     },
     "p06_story": {
       "id": "p06_story",
-      "name": "01. Story Map (Hành Trình SV & Cắt MVP)",
+      "name": "01. Story Map (Phạm Vi MVP)",
       "items": [
-        {
-          "title": "1. ĐẦU KỲ & TRƯỚC BUỔI HỌC",
-          "bullets": [
-            "Tạo cây Môn học một lần duy nhất"
-          ]
-        },
-        {
-          "title": "2. NGỒI TRONG GIẢNG ĐƯỜNG (90p)",
-          "bullets": [
-            "Bấm thu âm và tập trung nghe giảng"
-          ]
-        },
-        {
-          "title": "3. SAU BUỔI HỌC (XEM & TUA LOA)",
-          "bullets": [
-            "Đọc 4 Tab & đối chiếu đoạn khó hiểu"
-          ]
-        },
-        {
-          "title": "4. HỌC NHÓM & ÔN THI CUỐI KỲ",
-          "bullets": [
-            "Chia sẻ nhóm lớp & luyện đề cả môn"
-          ]
-        },
         {
           "title": "1. Đăng Nhập & Tạo Môn Học [Task 01–03, 09]",
           "bullets": [
@@ -1034,10 +980,8 @@ window.REAL_PROJECT_REFS = {
           ]
         },
         {
-          "title": "(Chưa làm ở MVP — khoá cứng phạm vi",
-          "bullets": [
-            "để ra mắt nhanh trong 6–8 tuần)"
-          ]
+          "title": "(Chưa làm ở MVP — khoá cứng phạm vi để ra mắt nhanh trong 6–8 tuần)",
+          "bullets": []
         },
         {
           "title": "Đính Kèm Slide PDF [Làm ở GĐ 2]",
@@ -1048,18 +992,18 @@ window.REAL_PROJECT_REFS = {
           ]
         },
         {
-          "title": "Bản iPhone (iOS) & Nhắc Ôn 6h Sáng [GĐ 2–3]",
+          "title": "Bản iPhone (iOS) & Nhắc Ôn 8h Sáng [GĐ 2–3]",
           "bullets": [
-            "🎯 Mục đích: Mở rộng sang iPhone và tự nhắc ôn lại câu hay làm sai.",
-            "Cách hoạt động: Mỗi 6h sáng hệ thống tự nhắc ôn 5 ý chính & câu sắp quên (Spaced Repetition).",
-            "📌 GĐ 2–3 (Sau MVP) · Build iOS từ Expo · Cron 6AM quét question_responses.next_review_at"
+            "🎯 Mục đích: Mở rộng sang iPhone, nhắc ôn câu sai & nhắc trước buổi học kế tiếp.",
+            "Cách hoạt động: 8:00 AM nhắc ôn câu sắp quên (Spaced Repetition) & nhắc trước giờ học (Smart Reminder theo recorded_at).",
+            "📌 GĐ 2–3 (Sau MVP) · Build iOS từ Expo · Cron 8:00 AM (next_review_at) & Smart Reminder (recorded_at)"
           ]
         },
         {
-          "title": "Chia Sẻ Link Web & Thi Thử 50 Câu [GĐ 2–3]",
+          "title": "Chia Sẻ Link Web & Thi Thử 40–60 Câu [GĐ 2–3]",
           "bullets": [
             "🎯 Mục đích: Gửi tóm tắt cho bạn cùng lớp & luyện đề tổng hợp cuối kỳ.",
-            "Cách hoạt động: Link Web chỉ hiện tóm tắt (ẩn 100% file ghi âm gốc); AI gom 15 buổi sinh đề thi thử (Qdrant).",
+            "Cách hoạt động: Link Web chỉ hiện tóm tắt (ẩn 100% file ghi âm gốc & lời giảng thô); AI gom 10–15 buổi sinh đề 40–60 câu (Qdrant).",
             "📌 GĐ 2–3 (Sau MVP) · Web SPA Zero Raw Audio (share_token) · Kho Vector Qdrant :6333 · Bảng exams & exam_questions"
           ]
         },
@@ -1080,18 +1024,18 @@ window.REAL_PROJECT_REFS = {
           ]
         },
         {
-          "title": "Gói Học Kỳ 149k & Gói Nhóm 399k [GĐ 4–5]",
+          "title": "4 Gói VIP (49k · 149k · 279k · Nhóm 399k) [GĐ 4–5]",
           "bullets": [
-            "🎯 Mục đích: Thu tiền tự động để nuôi hệ thống và bán cho nhóm lớp / trường.",
-            "Cách hoạt động: Quét QR MoMo/VNPay → ngân hàng báo ngầm (Webhook HMAC) → tự động bật VIP cho cá nhân hoặc nhóm 4 bạn.",
-            "📌 GĐ 4–5 (Sau MVP) · MoMo / VNPay · Webhook HMAC-SHA256 · Bảng orders, subscriptions, subscription_members (RESTRICT)"
+            "🎯 Mục đích: Thu tiền tự động khi Free vượt hạn mức (15 buổi/tháng · 5 câu/buổi từ GĐ 2+) & bán theo nhóm/trường.",
+            "Cách hoạt động: Quét QR MoMo/VNPay → ngân hàng báo ngầm (Webhook HMAC) → tự bật VIP cá nhân hoặc nhóm 4 bạn.",
+            "📌 GĐ 4–5 (Sau MVP) · Tháng 49k · Học kỳ 149k · Năm 279k · Nhóm 399k · Webhook HMAC-SHA256 · RESTRICT"
           ]
         }
       ]
     },
     "p07_flow": {
       "id": "p07_flow",
-      "name": "09. Flowchart (Offline 4G & Chống Xem Trộm)",
+      "name": "09. Flowchart: Offline 4G & IDOR",
       "items": [
         {
           "title": "Bước 1: Nén Nhỏ File Ngay Trên Điện Thoại",
@@ -1103,14 +1047,14 @@ window.REAL_PROJECT_REFS = {
         {
           "title": "Cất Tạm Vào Bộ Nhớ Máy (SQLite)",
           "bullets": [
-            "🎯 Mục đích: Mất sóng 4G → giữ nguyên file, môn học & Bookmark trên máy; vừa có mạng lại tự đẩy bù!",
-            "🔧 Công cụ: SQLite (bảng pending_uploads) · Tự bắt tín hiệu Wi-Fi/4G: vừa có sóng là đẩy ngay sang Bước 2"
+            "🎯 Mục đích: Mất sóng 4G → giữ nguyên file, môn học & Bookmark (→ flagged_segments) trên máy; vừa có mạng lại tự đẩy bù!",
+            "🔧 Công cụ: SQLite (pending_uploads: file_path, subject_id, recorded_at, client_uuid) · Có sóng đẩy ngay sang Bước 2"
           ]
         },
         {
           "title": "Bước 2: Gửi File Lên Server",
           "bullets": [
-            "🎯 Mục đích: Gửi file nén .m4a + mã môn + thẻ JWT + mã chống trùng (client_uuid) tới POST /recordings/upload.",
+            "🎯 Mục đích: Gửi file nén .m4a + mã môn + thẻ JWT + mã chống trùng (client_uuid) tới POST /api/v1/recordings/upload.",
             "🔧 API: POST /api/v1/recordings/upload (multipart/form-data + Bearer JWT + client_uuid chống nộp đúp)"
           ]
         },
@@ -1124,8 +1068,8 @@ window.REAL_PROJECT_REFS = {
         {
           "title": "Bước 3: Nhận 'Đã Nhận 202' → Mới Xóa Bản Nháp",
           "bullets": [
-            "🎯 Mục đích: Chắc chắn Server đã giữ file an toàn mới xóa file tạm trên máy, rồi chờ chuông FCM!",
-            "🔧 Luật an toàn: DELETE khỏi SQLite chỉ chạy khi nhận đúng HTTP 202 · Lưu recording_id chờ chuông Firebase FCM"
+            "🎯 Mục đích: Chắc chắn Server đã giữ file an toàn mới xóa file tạm / bản nháp SQLite (nếu có), rồi chờ chuông FCM!",
+            "🔧 Luật an toàn: Chỉ xóa file tạm & DELETE SQLite (nếu có) SAU KHI nhận đúng HTTP 202 · Lưu recording_id chờ FCM"
           ]
         },
         {
@@ -1160,14 +1104,14 @@ window.REAL_PROJECT_REFS = {
     },
     "p08_deploy": {
       "id": "p08_deploy",
-      "name": "11. Deployment (VPS Docker Kín & PC GPU VPN)",
+      "name": "11. Deployment: VPS Docker & VPN",
       "items": [
         {
           "title": "Thiết Bị Người Dùng",
           "bullets": [
             "🎯 Mục đích: Nơi sinh viên và bạn cùng lớp sử dụng hàng ngày.",
-            "1. App điện thoại Android/iOS (Expo).",
-            "2. Trình duyệt mở link chia sẻ (GĐ 2).",
+            "1. App điện thoại Android (MVP) & iOS (GĐ 2) — Expo.",
+            "2. Trình duyệt mở link chia sẻ Web SPA (GĐ 2).",
             "🔧 Kênh kết nối: App Mobile (Expo) & Web Share SPA · Chỉ được gọi duy nhất cổng HTTPS :443 (TLS 1.3)"
           ]
         },
@@ -1196,12 +1140,12 @@ window.REAL_PROJECT_REFS = {
           ]
         },
         {
-          "title": "Hộp 3 · ghiam_scheduler (Đồng Hồ Hẹn Giờ)",
+          "title": "Hộp 3 · ghiam_scheduler (Đồng Hồ Hẹn Giờ · Task 08)",
           "bullets": [
             "🎯 Mục đích: Tự chạy các việc định kỳ 24/7 trên VPS.",
-            "• 5 phút/lần: Cứu bài AI kẹt quá 15p.",
-            "• 2h sáng & 6h sáng: Sao lưu DB (pg_dump) & nhắc ôn.",
-            "🔧 Image: ghiam_scheduler (Python 3.12 · APScheduler) · 5p cứu kẹt · 2AM pg_dump backup · 6AM nhắc ôn (GĐ 3)"
+            "• 5p/lần & Hàng đêm: Cứu bài kẹt >15p · Dọn audio Free >30 ngày (MinIO) · Backup pg_dump 2AM.",
+            "• GĐ 3 (8:00 AM): Nhắc ôn Spaced Repetition & Smart Reminder (recorded_at).",
+            "🔧 Image: ghiam_scheduler (APScheduler) · 5p cứu kẹt · Dọn MinIO >30d · 2AM pg_dump · 8:00 AM nhắc ôn (GĐ 3)"
           ]
         },
         {
@@ -1209,7 +1153,7 @@ window.REAL_PROJECT_REFS = {
           "bullets": [
             "🎯 Mục đích: Lưu trọn 19 bảng dữ liệu & 8 kiểu ENUM an toàn ACID.",
             "Chống mất dữ liệu: Gắn ổ đĩa ngoài pg_data — cập nhật code/khởi động lại hộp vẫn còn nguyên DB!",
-            "🔧 Image: postgres:16-alpine · Cổng kín :5432 · 19 Bảng & 8 ENUM · Ổ đĩa bền vững Named Volume: pg_data"
+            "🔧 Image: postgres:16-alpine · Cổng kín :5432 · 19 Bảng & 8 ENUM · Alembic · Named Volume: pg_data"
           ]
         },
         {
@@ -1268,24 +1212,24 @@ window.REAL_PROJECT_REFS = {
   },
   "tables": {
     "users": "CREATE TABLE \"users\" (\n  \"id\" uuid PRIMARY KEY DEFAULT (gen_random_uuid()),\n  \"email\" varchar UNIQUE NOT NULL,\n  \"password_hash\" varchar NOT NULL,\n  \"full_name\" varchar NOT NULL,\n  \"created_at\" timestamptz DEFAULT (now()),\n  \"deactivated_at\" timestamptz\n);",
-    "user_devices": "CREATE TABLE \"user_devices\" (\n  \"id\" uuid PRIMARY KEY DEFAULT (gen_random_uuid()),\n  \"user_id\" uuid NOT NULL,\n  \"push_token\" varchar UNIQUE NOT NULL,\n  \"platform\" varchar NOT NULL,\n  \"created_at\" timestamptz DEFAULT (now())\n);",
-    "subjects": "CREATE TABLE \"subjects\" (\n  \"id\" uuid PRIMARY KEY DEFAULT (gen_random_uuid()),\n  \"user_id\" uuid NOT NULL,\n  \"name\" varchar NOT NULL,\n  \"semester\" varchar,\n  \"created_at\" timestamptz DEFAULT (now())\n);",
-    "subject_keywords": "CREATE TABLE \"subject_keywords\" (\n  \"id\" uuid PRIMARY KEY DEFAULT (gen_random_uuid()),\n  \"subject_id\" uuid NOT NULL,\n  \"term\" varchar NOT NULL,\n  \"frequency\" int NOT NULL DEFAULT 1\n);",
-    "recordings": "CREATE TABLE \"recordings\" (\n  \"id\" uuid PRIMARY KEY DEFAULT (gen_random_uuid()),\n  \"subject_id\" uuid NOT NULL,\n  \"title\" varchar,\n  \"recording_number\" int,\n  \"recorded_at\" timestamptz,\n  \"audio_url\" varchar,\n  \"duration_seconds\" int,\n  \"status\" recording_status NOT NULL DEFAULT 'uploading',\n  \"client_uuid\" uuid UNIQUE,\n  \"error_message\" text,\n  \"share_token\" varchar UNIQUE,\n  \"created_at\" timestamptz DEFAULT (now()),\n  \"updated_at\" timestamptz NOT NULL DEFAULT (now())\n);\n-- UNIQUE INDEX (subject_id, recording_number)\n-- INDEX (status, updated_at)  [Cron 5p cứu kẹt >15p]",
-    "transcript_lines": "CREATE TABLE \"transcript_lines\" (\n  \"id\" uuid PRIMARY KEY DEFAULT (gen_random_uuid()),\n  \"recording_id\" uuid NOT NULL,\n  \"order_index\" int NOT NULL,\n  \"start_time_seconds\" decimal(10,3) NOT NULL,\n  \"end_time_seconds\" decimal(10,3) NOT NULL,\n  \"text\" text NOT NULL\n);",
-    "ai_outputs": "CREATE TABLE \"ai_outputs\" (\n  \"id\" uuid PRIMARY KEY DEFAULT (gen_random_uuid()),\n  \"recording_id\" uuid UNIQUE NOT NULL,\n  \"content_type\" content_type,\n  \"summary_text\" text,\n  \"detail_text\" text,\n  \"mindmap_json\" jsonb,\n  \"created_at\" timestamptz DEFAULT (now())\n);",
-    "recording_questions": "CREATE TABLE \"recording_questions\" (\n  \"id\" uuid PRIMARY KEY DEFAULT (gen_random_uuid()),\n  \"recording_id\" uuid NOT NULL,\n  \"question_text\" text NOT NULL,\n  \"question_type\" question_type NOT NULL,\n  \"options_json\" jsonb,\n  \"correct_answer\" text,\n  \"created_at\" timestamptz DEFAULT (now())\n);",
-    "flagged_segments": "CREATE TABLE \"flagged_segments\" (\n  \"id\" uuid PRIMARY KEY DEFAULT (gen_random_uuid()),\n  \"recording_id\" uuid NOT NULL,\n  \"start_time_seconds\" decimal(10,3) NOT NULL,\n  \"end_time_seconds\" decimal(10,3) NOT NULL,\n  \"reason\" text,\n  \"is_resolved\" boolean NOT NULL DEFAULT false,\n  \"created_at\" timestamptz DEFAULT (now())\n);",
-    "transcript_reports": "CREATE TABLE \"transcript_reports\" (\n  \"id\" uuid PRIMARY KEY DEFAULT (gen_random_uuid()),\n  \"transcript_line_id\" uuid NOT NULL,\n  \"reported_by_user_id\" uuid NOT NULL,\n  \"note\" text,\n  \"created_at\" timestamptz DEFAULT (now())\n);",
-    "slides": "CREATE TABLE \"slides\" (\n  \"id\" uuid PRIMARY KEY DEFAULT (gen_random_uuid()),\n  \"recording_id\" uuid NOT NULL,\n  \"file_url\" varchar NOT NULL,\n  \"uploaded_at\" timestamptz DEFAULT (now())\n);",
-    "slide_pages": "CREATE TABLE \"slide_pages\" (\n  \"id\" uuid PRIMARY KEY DEFAULT (gen_random_uuid()),\n  \"slide_id\" uuid NOT NULL,\n  \"page_number\" int NOT NULL,\n  \"matched_segment_id\" uuid\n);",
-    "orders": "CREATE TABLE \"orders\" (\n  \"id\" uuid PRIMARY KEY DEFAULT (gen_random_uuid()),\n  \"user_id\" uuid NOT NULL,\n  \"plan_type\" plan_type NOT NULL,\n  \"amount\" decimal(12,0) NOT NULL,\n  \"gateway\" payment_gateway NOT NULL,\n  \"transaction_id\" varchar UNIQUE,\n  \"status\" order_status NOT NULL DEFAULT 'pending',\n  \"created_at\" timestamptz DEFAULT (now())\n);",
-    "subscriptions": "CREATE TABLE \"subscriptions\" (\n  \"id\" uuid PRIMARY KEY DEFAULT (gen_random_uuid()),\n  \"owner_user_id\" uuid NOT NULL,\n  \"order_id\" uuid UNIQUE NOT NULL,\n  \"plan_type\" plan_type NOT NULL,\n  \"start_date\" date,\n  \"end_date\" date,\n  \"status\" subscription_status NOT NULL DEFAULT 'active',\n  \"created_at\" timestamptz DEFAULT (now())\n);",
-    "subscription_members": "CREATE TABLE \"subscription_members\" (\n  \"subscription_id\" uuid NOT NULL,\n  \"user_id\" uuid NOT NULL,\n  \"joined_at\" timestamptz DEFAULT (now()),\n  PRIMARY KEY (\"subscription_id\", \"user_id\")\n);",
-    "exams": "CREATE TABLE \"exams\" (\n  \"id\" uuid PRIMARY KEY DEFAULT (gen_random_uuid()),\n  \"subject_id\" uuid NOT NULL,\n  \"created_at\" timestamptz DEFAULT (now())\n);",
-    "exam_questions": "CREATE TABLE \"exam_questions\" (\n  \"id\" uuid PRIMARY KEY DEFAULT (gen_random_uuid()),\n  \"exam_id\" uuid NOT NULL,\n  \"source_recording_id\" uuid,\n  \"question_text\" text NOT NULL,\n  \"question_type\" question_type NOT NULL,\n  \"options_json\" jsonb,\n  \"correct_answer\" text\n);",
-    "exam_results": "CREATE TABLE \"exam_results\" (\n  \"id\" uuid PRIMARY KEY DEFAULT (gen_random_uuid()),\n  \"exam_id\" uuid NOT NULL,\n  \"user_id\" uuid NOT NULL,\n  \"score\" decimal(5,2),\n  \"weak_chapters_json\" jsonb,\n  \"taken_at\" timestamptz DEFAULT (now())\n);",
-    "question_responses": "CREATE TABLE \"question_responses\" (\n  \"id\" uuid PRIMARY KEY DEFAULT (gen_random_uuid()),\n  \"user_id\" uuid NOT NULL,\n  \"source_type\" question_source NOT NULL,\n  \"recording_question_id\" uuid,\n  \"exam_question_id\" uuid,\n  \"exam_result_id\" uuid,\n  \"is_correct\" boolean,\n  \"answered_at\" timestamptz DEFAULT (now()),\n  \"next_review_at\" timestamptz\n);"
+    "user_devices": "CREATE TABLE \"user_devices\" (\n  \"id\" uuid PRIMARY KEY DEFAULT (gen_random_uuid()),\n  \"user_id\" uuid NOT NULL,\n  \"push_token\" varchar UNIQUE NOT NULL,\n  \"platform\" varchar NOT NULL,\n  \"created_at\" timestamptz DEFAULT (now())\n);\nCREATE INDEX ON \"user_devices\" (\"user_id\");\nALTER TABLE \"user_devices\" ADD FOREIGN KEY (\"user_id\") REFERENCES \"users\" (\"id\") ON DELETE CASCADE;",
+    "subjects": "CREATE TABLE \"subjects\" (\n  \"id\" uuid PRIMARY KEY DEFAULT (gen_random_uuid()),\n  \"user_id\" uuid NOT NULL,\n  \"name\" varchar NOT NULL,\n  \"semester\" varchar,\n  \"created_at\" timestamptz DEFAULT (now())\n);\nCREATE INDEX ON \"subjects\" (\"user_id\");\nALTER TABLE \"subjects\" ADD FOREIGN KEY (\"user_id\") REFERENCES \"users\" (\"id\") ON DELETE CASCADE;",
+    "subject_keywords": "CREATE TABLE \"subject_keywords\" (\n  \"id\" uuid PRIMARY KEY DEFAULT (gen_random_uuid()),\n  \"subject_id\" uuid NOT NULL,\n  \"term\" varchar NOT NULL,\n  \"frequency\" int NOT NULL DEFAULT 1\n);\nCREATE UNIQUE INDEX ON \"subject_keywords\" (\"subject_id\", \"term\");\nALTER TABLE \"subject_keywords\" ADD FOREIGN KEY (\"subject_id\") REFERENCES \"subjects\" (\"id\") ON DELETE CASCADE;",
+    "recordings": "CREATE TABLE \"recordings\" (\n  \"id\" uuid PRIMARY KEY DEFAULT (gen_random_uuid()),\n  \"subject_id\" uuid NOT NULL,\n  \"title\" varchar,\n  \"recording_number\" int,\n  \"recorded_at\" timestamptz,\n  \"audio_url\" varchar,\n  \"duration_seconds\" int,\n  \"status\" recording_status NOT NULL DEFAULT 'uploading',\n  \"client_uuid\" uuid UNIQUE,\n  \"error_message\" text,\n  \"share_token\" varchar UNIQUE,\n  \"created_at\" timestamptz DEFAULT (now()),\n  \"updated_at\" timestamptz NOT NULL DEFAULT (now())\n);\nCREATE UNIQUE INDEX ON \"recordings\" (\"subject_id\", \"recording_number\");\nCREATE INDEX ON \"recordings\" (\"status\", \"updated_at\");\nALTER TABLE \"recordings\" ADD FOREIGN KEY (\"subject_id\") REFERENCES \"subjects\" (\"id\") ON DELETE CASCADE;",
+    "transcript_lines": "CREATE TABLE \"transcript_lines\" (\n  \"id\" uuid PRIMARY KEY DEFAULT (gen_random_uuid()),\n  \"recording_id\" uuid NOT NULL,\n  \"order_index\" int NOT NULL,\n  \"start_time_seconds\" decimal(10,3) NOT NULL,\n  \"end_time_seconds\" decimal(10,3) NOT NULL,\n  \"text\" text NOT NULL\n);\nCREATE UNIQUE INDEX ON \"transcript_lines\" (\"recording_id\", \"order_index\");\nALTER TABLE \"transcript_lines\" ADD FOREIGN KEY (\"recording_id\") REFERENCES \"recordings\" (\"id\") ON DELETE CASCADE;",
+    "ai_outputs": "CREATE TABLE \"ai_outputs\" (\n  \"id\" uuid PRIMARY KEY DEFAULT (gen_random_uuid()),\n  \"recording_id\" uuid UNIQUE NOT NULL,\n  \"content_type\" content_type,\n  \"summary_text\" text,\n  \"detail_text\" text,\n  \"mindmap_json\" jsonb,\n  \"created_at\" timestamptz DEFAULT (now())\n);\nALTER TABLE \"ai_outputs\" ADD FOREIGN KEY (\"recording_id\") REFERENCES \"recordings\" (\"id\") ON DELETE CASCADE;",
+    "recording_questions": "CREATE TABLE \"recording_questions\" (\n  \"id\" uuid PRIMARY KEY DEFAULT (gen_random_uuid()),\n  \"recording_id\" uuid NOT NULL,\n  \"question_text\" text NOT NULL,\n  \"question_type\" question_type NOT NULL,\n  \"options_json\" jsonb,\n  \"correct_answer\" text,\n  \"created_at\" timestamptz DEFAULT (now())\n);\nCREATE INDEX ON \"recording_questions\" (\"recording_id\");\nALTER TABLE \"recording_questions\" ADD FOREIGN KEY (\"recording_id\") REFERENCES \"recordings\" (\"id\") ON DELETE CASCADE;",
+    "flagged_segments": "CREATE TABLE \"flagged_segments\" (\n  \"id\" uuid PRIMARY KEY DEFAULT (gen_random_uuid()),\n  \"recording_id\" uuid NOT NULL,\n  \"start_time_seconds\" decimal(10,3) NOT NULL,\n  \"end_time_seconds\" decimal(10,3) NOT NULL,\n  \"reason\" text,\n  \"is_resolved\" boolean NOT NULL DEFAULT false,\n  \"created_at\" timestamptz DEFAULT (now())\n);\nCREATE INDEX ON \"flagged_segments\" (\"recording_id\");\nALTER TABLE \"flagged_segments\" ADD FOREIGN KEY (\"recording_id\") REFERENCES \"recordings\" (\"id\") ON DELETE CASCADE;",
+    "transcript_reports": "CREATE TABLE \"transcript_reports\" (\n  \"id\" uuid PRIMARY KEY DEFAULT (gen_random_uuid()),\n  \"transcript_line_id\" uuid NOT NULL,\n  \"reported_by_user_id\" uuid NOT NULL,\n  \"note\" text,\n  \"created_at\" timestamptz DEFAULT (now())\n);\nCREATE INDEX ON \"transcript_reports\" (\"transcript_line_id\");\nCREATE INDEX ON \"transcript_reports\" (\"reported_by_user_id\");\nALTER TABLE \"transcript_reports\" ADD FOREIGN KEY (\"transcript_line_id\") REFERENCES \"transcript_lines\" (\"id\") ON DELETE CASCADE;\nALTER TABLE \"transcript_reports\" ADD FOREIGN KEY (\"reported_by_user_id\") REFERENCES \"users\" (\"id\") ON DELETE CASCADE;",
+    "slides": "CREATE TABLE \"slides\" (\n  \"id\" uuid PRIMARY KEY DEFAULT (gen_random_uuid()),\n  \"recording_id\" uuid NOT NULL,\n  \"file_url\" varchar NOT NULL,\n  \"uploaded_at\" timestamptz DEFAULT (now())\n);\nCREATE INDEX ON \"slides\" (\"recording_id\");\nALTER TABLE \"slides\" ADD FOREIGN KEY (\"recording_id\") REFERENCES \"recordings\" (\"id\") ON DELETE CASCADE;",
+    "slide_pages": "CREATE TABLE \"slide_pages\" (\n  \"id\" uuid PRIMARY KEY DEFAULT (gen_random_uuid()),\n  \"slide_id\" uuid NOT NULL,\n  \"page_number\" int NOT NULL,\n  \"matched_segment_id\" uuid\n);\nCREATE UNIQUE INDEX ON \"slide_pages\" (\"slide_id\", \"page_number\");\nCREATE INDEX ON \"slide_pages\" (\"matched_segment_id\");\nALTER TABLE \"slide_pages\" ADD FOREIGN KEY (\"slide_id\") REFERENCES \"slides\" (\"id\") ON DELETE CASCADE;\nALTER TABLE \"slide_pages\" ADD FOREIGN KEY (\"matched_segment_id\") REFERENCES \"transcript_lines\" (\"id\") ON DELETE SET NULL;",
+    "orders": "CREATE TABLE \"orders\" (\n  \"id\" uuid PRIMARY KEY DEFAULT (gen_random_uuid()),\n  \"user_id\" uuid NOT NULL,\n  \"plan_type\" plan_type NOT NULL,\n  \"amount\" decimal(12,0) NOT NULL,\n  \"gateway\" payment_gateway NOT NULL,\n  \"transaction_id\" varchar UNIQUE,\n  \"status\" order_status NOT NULL DEFAULT 'pending',\n  \"created_at\" timestamptz DEFAULT (now())\n);\nCREATE INDEX ON \"orders\" (\"user_id\");\nALTER TABLE \"orders\" ADD FOREIGN KEY (\"user_id\") REFERENCES \"users\" (\"id\") ON DELETE RESTRICT;",
+    "subscriptions": "CREATE TABLE \"subscriptions\" (\n  \"id\" uuid PRIMARY KEY DEFAULT (gen_random_uuid()),\n  \"owner_user_id\" uuid NOT NULL,\n  \"order_id\" uuid UNIQUE NOT NULL,\n  \"plan_type\" plan_type NOT NULL,\n  \"start_date\" date,\n  \"end_date\" date,\n  \"status\" subscription_status NOT NULL DEFAULT 'active',\n  \"created_at\" timestamptz DEFAULT (now())\n);\nCREATE INDEX ON \"subscriptions\" (\"owner_user_id\");\nALTER TABLE \"subscriptions\" ADD FOREIGN KEY (\"owner_user_id\") REFERENCES \"users\" (\"id\") ON DELETE RESTRICT;\nALTER TABLE \"subscriptions\" ADD FOREIGN KEY (\"order_id\") REFERENCES \"orders\" (\"id\") ON DELETE RESTRICT;",
+    "subscription_members": "CREATE TABLE \"subscription_members\" (\n  \"subscription_id\" uuid NOT NULL,\n  \"user_id\" uuid NOT NULL,\n  \"joined_at\" timestamptz DEFAULT (now()),\n  PRIMARY KEY (\"subscription_id\", \"user_id\")\n);\nCREATE INDEX ON \"subscription_members\" (\"user_id\");\nALTER TABLE \"subscription_members\" ADD FOREIGN KEY (\"subscription_id\") REFERENCES \"subscriptions\" (\"id\") ON DELETE CASCADE;\nALTER TABLE \"subscription_members\" ADD FOREIGN KEY (\"user_id\") REFERENCES \"users\" (\"id\") ON DELETE CASCADE;",
+    "exams": "CREATE TABLE \"exams\" (\n  \"id\" uuid PRIMARY KEY DEFAULT (gen_random_uuid()),\n  \"subject_id\" uuid NOT NULL,\n  \"created_at\" timestamptz DEFAULT (now())\n);\nCREATE INDEX ON \"exams\" (\"subject_id\");\nALTER TABLE \"exams\" ADD FOREIGN KEY (\"subject_id\") REFERENCES \"subjects\" (\"id\") ON DELETE CASCADE;",
+    "exam_questions": "CREATE TABLE \"exam_questions\" (\n  \"id\" uuid PRIMARY KEY DEFAULT (gen_random_uuid()),\n  \"exam_id\" uuid NOT NULL,\n  \"source_recording_id\" uuid,\n  \"question_text\" text NOT NULL,\n  \"question_type\" question_type NOT NULL,\n  \"options_json\" jsonb,\n  \"correct_answer\" text\n);\nCREATE INDEX ON \"exam_questions\" (\"exam_id\");\nCREATE INDEX ON \"exam_questions\" (\"source_recording_id\");\nALTER TABLE \"exam_questions\" ADD FOREIGN KEY (\"exam_id\") REFERENCES \"exams\" (\"id\") ON DELETE CASCADE;\nALTER TABLE \"exam_questions\" ADD FOREIGN KEY (\"source_recording_id\") REFERENCES \"recordings\" (\"id\") ON DELETE SET NULL;",
+    "exam_results": "CREATE TABLE \"exam_results\" (\n  \"id\" uuid PRIMARY KEY DEFAULT (gen_random_uuid()),\n  \"exam_id\" uuid NOT NULL,\n  \"user_id\" uuid NOT NULL,\n  \"score\" decimal(5,2),\n  \"weak_chapters_json\" jsonb,\n  \"taken_at\" timestamptz DEFAULT (now())\n);\nCREATE INDEX ON \"exam_results\" (\"user_id\", \"exam_id\");\nCREATE INDEX ON \"exam_results\" (\"exam_id\");\nALTER TABLE \"exam_results\" ADD FOREIGN KEY (\"exam_id\") REFERENCES \"exams\" (\"id\") ON DELETE CASCADE;\nALTER TABLE \"exam_results\" ADD FOREIGN KEY (\"user_id\") REFERENCES \"users\" (\"id\") ON DELETE CASCADE;",
+    "question_responses": "CREATE TABLE \"question_responses\" (\n  \"id\" uuid PRIMARY KEY DEFAULT (gen_random_uuid()),\n  \"user_id\" uuid NOT NULL,\n  \"source_type\" question_source NOT NULL,\n  \"recording_question_id\" uuid,\n  \"exam_question_id\" uuid,\n  \"exam_result_id\" uuid,\n  \"is_correct\" boolean,\n  \"answered_at\" timestamptz DEFAULT (now()),\n  \"next_review_at\" timestamptz\n);\nCREATE INDEX ON \"question_responses\" (\"user_id\", \"next_review_at\");\nCREATE INDEX ON \"question_responses\" (\"next_review_at\");\nCREATE INDEX ON \"question_responses\" (\"recording_question_id\");\nCREATE INDEX ON \"question_responses\" (\"exam_question_id\");\nCREATE INDEX ON \"question_responses\" (\"exam_result_id\");\nALTER TABLE \"question_responses\" ADD FOREIGN KEY (\"user_id\") REFERENCES \"users\" (\"id\") ON DELETE CASCADE;\nALTER TABLE \"question_responses\" ADD FOREIGN KEY (\"recording_question_id\") REFERENCES \"recording_questions\" (\"id\") ON DELETE CASCADE;\nALTER TABLE \"question_responses\" ADD FOREIGN KEY (\"exam_question_id\") REFERENCES \"exam_questions\" (\"id\") ON DELETE CASCADE;\nALTER TABLE \"question_responses\" ADD FOREIGN KEY (\"exam_result_id\") REFERENCES \"exam_results\" (\"id\") ON DELETE CASCADE;"
   },
   "enums": [
     {
@@ -1409,7 +1353,7 @@ window.REAL_PROJECT_REFS = {
     },
     {
       "name": "Cụm 6 · Phòng Thi Thử RAG & Nhắc Ôn Ngắt Quãng (4 bảng · GĐ 3 · SET NULL)",
-      "desc": "Tổng hợp 10–15 buổi học sinh đề thi thử RAG, chấm chương yếu và lưu mốc nhắc ôn 6AM (Spaced Repetition).",
+      "desc": "Tổng hợp 10–15 buổi học sinh đề thi thử RAG, chấm chương yếu và lưu mốc nhắc ôn 8:00 AM (Spaced Repetition).",
       "tables": [
         "exams",
         "exam_questions",
