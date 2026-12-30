@@ -20,16 +20,18 @@
       .replace(/\n/g, "<br/>");
   }
 
-  // ===== IT TERMINOLOGY INLINE POPOVER ENGINE (135 TERMS) =====
+  // ===== IT TERMINOLOGY INLINE POPOVER ENGINE (234 TERMS · v21) =====
   const IT_DICT = Array.isArray(window.IT_DICTIONARY) ? window.IT_DICTIONARY : [];
   const IT_DICT_BY_KEY = {};
   const IT_ALIAS_TO_KEY = {};
+  const IT_SHORT_EXACT = new Set(["sql", "api"]);
   const IT_ALL_ALIASES = [];
   IT_DICT.forEach(entry => {
     IT_DICT_BY_KEY[entry.key] = entry;
     (entry.aliases || [entry.term]).forEach(al => {
       const clean = String(al || "").trim();
       if (!clean) return;
+      if (clean.length <= 3) IT_SHORT_EXACT.add(clean);
       const lower = clean.toLowerCase();
       if (!IT_ALIAS_TO_KEY[lower]) {
         IT_ALIAS_TO_KEY[lower] = entry.key;
@@ -43,7 +45,7 @@
     return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
   }
   const IT_TERM_REGEX = IT_ALL_ALIASES.length
-    ? new RegExp(`(?<![A-Za-z0-9_])(${IT_ALL_ALIASES.map(escapeRegex).join("|")})(?![A-Za-z0-9_])`, "g")
+    ? new RegExp(`(?<![\\p{L}\\p{N}_])(${IT_ALL_ALIASES.map(escapeRegex).join("|")})(?![\\p{L}\\p{N}_])`, "giu")
     : null;
 
   // Map legacy learnAt lesson IDs in it-dictionary.js to our exact 12 Tabs (Tab 01 -> Tab 12)
@@ -103,6 +105,7 @@
       if (insideSkip > 0) continue;
       IT_TERM_REGEX.lastIndex = 0;
       parts[i] = part.replace(IT_TERM_REGEX, match => {
+        if (match.length <= 3 && !IT_SHORT_EXACT.has(match)) return match;
         const key = IT_ALIAS_TO_KEY[match.toLowerCase()];
         if (!key) return match;
         const entry = IT_DICT_BY_KEY[key];
@@ -266,7 +269,7 @@
 
   async function fetchReportDoc() {
     if (cachedDoc) return cachedDoc;
-    const res = await fetch(`${REPORT_FILE.url}?v=20261229v20`, { cache: "no-cache" });
+    const res = await fetch(`${REPORT_FILE.url}?v=20261230v21`, { cache: "no-cache" });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     cachedDoc = parseDrawioXml(await res.text());
     return cachedDoc;

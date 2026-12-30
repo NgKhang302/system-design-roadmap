@@ -148,7 +148,7 @@ window.REAL_PROJECT_REFS = {
             "1. Thu âm 90p: Tắt màn hình không bị Android ngắt (Foreground Service), có nút đánh dấu đoạn khó (Bookmark).",
             "2. Chống mất file: Nén nhẹ ~15MB (.m4a); giảng đường mất 4G tự lưu tạm trong máy (SQLite), có sóng tự gửi.",
             "3. Xem & Tua loa: Nhận chuông báo (FCM) → mở 4 Tab, chạm vào chữ nào loa phát đúng giây đó.",
-            "🔧 Công cụ: React Native (Expo TS) · Foreground Service · Nén .m4a · SQLite Offline · SecureStore JWT · Push FCM"
+            "🔧 Công cụ: React Native (Expo (TypeScript)) · Foreground Service · Nén .m4a · SQLite Offline · SecureStore JWT · Push FCM"
           ]
         },
         {
@@ -1021,7 +1021,7 @@ window.REAL_PROJECT_REFS = {
             "🎯 Mục đích: Ngồi trong giảng đường thu âm 90 phút an toàn tuyệt đối.",
             "① Không bị ngắt: Khóa màn hình bỏ túi vẫn thu bền (Foreground Service), có nút Bookmark đánh dấu chỗ khó.",
             "② Rớt 4G không mất: Nén nhẹ còn ~15MB (.m4a); mất mạng tự giữ trong điện thoại (SQLite), có sóng tự gửi bù.",
-            "🔧 Công cụ: Expo TS · Android Foreground Service · Nén .m4a (~15MB) · SQLite pending_uploads · Test thật trên máy Android → Sang Ô 3"
+            "🔧 Công cụ: Expo (TypeScript) · Android Foreground Service · Nén .m4a (~15MB) · SQLite pending_uploads · Test thật trên máy Android → Sang Ô 3"
           ]
         },
         {
@@ -1097,14 +1097,14 @@ window.REAL_PROJECT_REFS = {
           "title": "Bước 1: Nén Nhỏ File Ngay Trên Điện Thoại",
           "bullets": [
             "🎯 Mục đích: Nén buổi học 90p từ ~500MB xuống chỉ ~15MB (.m4a) và lưu giờ thu thật (recorded_at).",
-            "🔧 Công cụ: Expo Audio / FFmpeg trên máy · AAC 24–32kbps (.m4a) ~15MB · Chốt giờ recorded_at (UTC) → Kiểm tra mạng"
+            "🔧 Công cụ: Bộ nén âm thanh trên App (Expo) · Chuẩn .m4a (24–32kbps) ~15MB · Chốt giờ gốc recorded_at (UTC)"
           ]
         },
         {
           "title": "Cất Tạm Vào Bộ Nhớ Máy (SQLite)",
           "bullets": [
             "🎯 Mục đích: Mất sóng 4G → giữ nguyên file, môn học & Bookmark trên máy; vừa có mạng lại tự đẩy bù!",
-            "🔧 Công cụ: SQLite (bảng pending_uploads) · Lắng nghe NetInfo: vừa có Wi-Fi/4G là tự động đẩy sang Bước 2"
+            "🔧 Công cụ: SQLite (bảng pending_uploads) · Tự bắt tín hiệu Wi-Fi/4G: vừa có sóng là đẩy ngay sang Bước 2"
           ]
         },
         {

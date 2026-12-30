@@ -1,9 +1,10 @@
-# 🏗️ System Design & Database Roadmap (Học Cuốn Chiếu Ch.0 → Ch.6 + Cấp 2 Scale)
+# 🏗️ App Ghi Âm Bài Giảng AI — Trung Tâm Học & Đối Chiếu 12 Tab System Design (01 → 12)
 
 👉 **Mở Web Học Trực Tiếp (24/7, không cần chạy server):**
 ### 🔗 [https://ngkhang302.github.io/system-design-roadmap/](https://ngkhang302.github.io/system-design-roadmap/)
 
-## Nội dung lộ trình
-- **7 Chương Chính (31 bài):** Khớp 1–1 với **8 Tab Bản Giảng** (`drawio/AppGhiAm_Study_Guide.drawio`) và **12/12 Tab Bản Chính** (`drawio/AppGhiAmBaiGiang_SystemDesign_v3.0.drawio`, gồm DB 5 Cụm · 19 Bảng SQL).
-- **Cấp 2 Scale (10 bài `S1 → S10`):** Mở rộng quy mô hàng triệu người dùng & phỏng vấn Senior.
-- **Cách học 5 bước trong mỗi bài:** Nỗi đau & Ví dụ đời thường → Đào sâu Từ khóa (3 lớp) → Ghép mạch & Sơ đồ → Lật thẻ tự kiểm tra → Chốt kiến thức, Ghi chú Feynman (tự lưu trên trình duyệt) & nút gửi AI kèm 1–1 / chấm bài vẽ.
+## Bộ tài liệu gồm gì?
+- **12 Tab System Design đúng thứ tự xây dựng (`Tab 01 → Tab 12`):** Đồng bộ 1-đối-1 với bản vẽ chính **[`drawio/AppGhiAmBaiGiang_SystemDesign_v3.0.drawio`](drawio/AppGhiAmBaiGiang_SystemDesign_v3.0.drawio)** và lộ trình **12 Task MVP (`BE → AI → FE → DEPLOY`)**.
+- **234 Thuật ngữ IT bấm-là-hiểu:** Chạm trực tiếp bất kỳ từ kỹ thuật nào trên trang để mở khung giải nghĩa 4 tầng cho người mới (**💡 Tóm lại để làm gì · 🧠 Hiểu đơn giản · 🏠 Ví dụ đời thường · 🎯 Trong App Ghi Âm**).
+- **Trình soi 19 Bảng SQL & 8 Kiểu PostgreSQL ENUM:** Khớp 100% file `database/001_schema.sql` kèm mẫu DBML dùng cho `dbdiagram.io`.
+- **5 bước tự học chắc trong mỗi Tab:** Tóm tắt luồng 30 giây → Kiến thức nền của Tab → Giải phẫu từng ô (4 lớp) → Đánh đổi thiết kế & Hỏi–Đáp bảo vệ → **Cổng Kiểm Tra Đạt Chuẩn (60 tiêu chí)** + Ghi chú tự lưu trên trình duyệt.
