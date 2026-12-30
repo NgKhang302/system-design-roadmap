@@ -517,6 +517,9 @@
     `).join("");
 
     const checksList = tab.masteryChecks || [];
+    const answersList = (window.MASTERY_ANSWERS && Array.isArray(window.MASTERY_ANSWERS[tab.pageId]))
+      ? window.MASTERY_ANSWERS[tab.pageId]
+      : [];
     const savedChecked = new Set(
       getTabStatus(tab.pageId) === "done"
         ? checksList.map((_, i) => i)
@@ -524,11 +527,23 @@
     );
     const checksHtml = checksList.map((text, i) => {
       const isChecked = savedChecked.has(i);
+      const ans = answersList[i] || "";
       return `
-        <label class="check-row${isChecked ? " checked" : ""}" data-chk-idx="${i}">
-          <input type="checkbox" class="js-t12-chk" data-chk-idx="${i}" ${isChecked ? "checked" : ""} />
-          <span>${fmt(text)}</span>
-        </label>
+        <div class="check-item-wrap${isChecked ? " checked" : ""}" data-chk-wrap="${i}">
+          <div class="check-item-top">
+            <label class="check-row${isChecked ? " checked" : ""}" data-chk-idx="${i}">
+              <input type="checkbox" class="js-t12-chk" data-chk-idx="${i}" ${isChecked ? "checked" : ""} />
+              <span>${fmt(text)}</span>
+            </label>
+            ${ans ? `<button type="button" class="btn-chk-ans js-toggle-chk-ans" data-idx="${i}" aria-expanded="false">💡 Ý chính mẫu</button>` : ""}
+          </div>
+          ${ans ? `
+            <div class="chk-ans-box hidden" id="t12ChkAns_${i}">
+              <div class="chk-ans-lbl">🎯 Trả lời trọng tâm (đủ ý chính):</div>
+              <div class="chk-ans-body">${fmt(ans)}</div>
+            </div>
+          ` : ""}
+        </div>
       `;
     }).join("");
 
@@ -666,9 +681,12 @@
         <div class="nhip-kicker">BƯỚC 5 · CỔNG KIẾN THỨC CẦN ĐẠT (PHẢI TỰ GIẢI THÍCH TRÔI CHẢY ĐỦ CÁC MỤC NÀY RỒI MỚI SANG TAB TIẾP THEO!)</div>
         <div class="gate-head">
           <h3 class="sec-title c-green" style="margin:0;">🎯 Kiến Thức Cần Đạt Của ${esc(tab.tabCode)}</h3>
-          <span id="t12GateBadge" class="gate-badge">0 / ${checksList.length}</span>
+          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+            ${answersList.length ? `<button type="button" id="t12ToggleAllChkAns" class="btn-chk-ans" data-open="0">👁️ Mở tất cả ý chính mẫu</button>` : ""}
+            <span id="t12GateBadge" class="gate-badge">0 / ${checksList.length}</span>
+          </div>
         </div>
-        <p style="font-size:13.2px; color:var(--text-muted); margin-bottom:12px;">Nhìn bản vẽ thật trên Drive (tắt chữ giải thích đi) — tiêu chí nào bạn <strong>tự chỉ tay nói lại trôi chảy được</strong> thì tick vào ô đó. Tick đủ 100% sẽ tự mở khóa nút sang Tab kế tiếp!</p>
+        <p style="font-size:13.2px; color:var(--text-muted); margin-bottom:12px;">Thử tự nói lại bằng miệng trước rồi bấm <strong>💡 Ý chính mẫu</strong> để đối chiếu trọng tâm — thấy đã nắm đủ ý thì tick vào ô. Tick đủ 100% sẽ tự động đánh dấu xong Tab trên Lộ trình!</p>
         <div class="checklist-wrap" id="t12CheckList">${checksHtml}</div>
 
         <div class="t12-note-wrap">
@@ -695,11 +713,14 @@
       main.querySelectorAll(".js-t12-chk").forEach(cb => {
         const idxVal = Number(cb.dataset.chkIdx);
         const row = cb.closest(".check-row");
+        const wrap = cb.closest(".check-item-wrap");
         if (cb.checked) {
           checkedIndices.push(idxVal);
           if (row) row.classList.add("checked");
+          if (wrap) wrap.classList.add("checked");
         } else {
           if (row) row.classList.remove("checked");
+          if (wrap) wrap.classList.remove("checked");
         }
       });
       const total = checksList.length;
@@ -786,6 +807,30 @@
     main.querySelectorAll(".js-t12-chk").forEach(cb => {
       cb.addEventListener("change", () => refreshGateUI(true));
     });
+    main.querySelectorAll(".js-toggle-chk-ans").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const box = document.getElementById("t12ChkAns_" + btn.dataset.idx);
+        if (!box) return;
+        const hidden = box.classList.toggle("hidden");
+        btn.setAttribute("aria-expanded", String(!hidden));
+        btn.textContent = hidden ? "💡 Ý chính mẫu" : "🙈 Ẩn ý chính";
+      });
+    });
+    const toggleAllAnsBtn = document.getElementById("t12ToggleAllChkAns");
+    if (toggleAllAnsBtn) {
+      toggleAllAnsBtn.addEventListener("click", () => {
+        const willOpen = toggleAllAnsBtn.dataset.open !== "1";
+        toggleAllAnsBtn.dataset.open = willOpen ? "1" : "0";
+        toggleAllAnsBtn.textContent = willOpen ? "🙈 Ẩn tất cả ý chính mẫu" : "👁️ Mở tất cả ý chính mẫu";
+        main.querySelectorAll(".js-toggle-chk-ans").forEach(btn => {
+          const box = document.getElementById("t12ChkAns_" + btn.dataset.idx);
+          if (!box) return;
+          box.classList.toggle("hidden", !willOpen);
+          btn.setAttribute("aria-expanded", String(willOpen));
+          btn.textContent = willOpen ? "🙈 Ẩn ý chính" : "💡 Ý chính mẫu";
+        });
+      });
+    }
     main.querySelectorAll(".t12-st-btn").forEach(btn => {
       btn.addEventListener("click", () => {
         const stVal = btn.dataset.status;

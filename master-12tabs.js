@@ -898,8 +898,8 @@ window.MASTER_12TABS = [
       }
     ],
     "masteryChecks": [
-      "Giải thích được vai trò & từng cột chính của 2 bảng Cụm 3 (`slides`, `slide_pages`) và vì sao `matched_segment_id` dùng `SET NULL`.",
-      "Giải thích được mạch hoạt động của 4 bảng Cụm 4 (`exams` → `exam_questions` → `exam_results` → `question_responses`) và tác dụng của Index kép `(user_id, next_review_at)`.",
+      "Giải thích được vai trò & từng cột chính của 2 bảng Cụm 4 (`slides`, `slide_pages`) và vì sao `matched_segment_id` dùng `SET NULL`.",
+      "Giải thích được mạch hoạt động của 4 bảng Cụm 6 (`exams` → `exam_questions` → `exam_results` → `question_responses`) và tác dụng của Index kép `(user_id, next_review_at)`.",
       "Giải thích được vì sao Cụm 5 phải tách 3 bảng (`orders` → `subscriptions` → `subscription_members`) thay vì 1 cột `is_vip`, kèm `decimal(12,0)`, `transaction_id UQ`, `order_id UQ`, và Khóa chính kép.",
       "Đọc và nêu đúng công dụng của trọn bộ **8 kiểu ENUM** (phân biệt rõ 3 ENUM dùng ngay MVP vs 5 ENUM dùng ở GĐ 3–4).",
       "Tổng kết được trọn bức tranh **6 Cụm · 19 Bảng · 8 ENUM** để sẵn sàng bước sang Chặng 3 (cho 10 bảng MVP chạy sống trong Sequence & State Machine!)."
@@ -1784,7 +1784,7 @@ window.MASTER_12TABS = [
       "Nhìn Tab 12 có thể thuyết trình trôi chảy toàn bộ dự án trong 2–3 phút qua đủ 4 Tầng (Nghiệp vụ → Kiến trúc/Luồng → DB/Hạ tầng → 12 Task Code).",
       "Trả lời nhanh được 'Muốn sửa/kiểm tra bất kỳ phần nào của app thì mở đúng Tab nào trong 12 Tab?'.",
       "Giải thích được quy tắc Sơ đồ sống (Viền nét đứt = thiết kế · Viền liền = đã code & test xanh).",
-      "Ánh xạ chính xác 4 nhóm `BE → AI → FE → DEPLOY` (12 Task MVP) sang đúng 4 thư mục thật (`database/`, `backend/app/`, `worker/`, `mobile/`).",
+      "Ánh xạ chính xác 5 nhóm `INFRA NỀN → BE → AI → FE → INFRA PROD` (12 Task MVP) sang đúng các thư mục thật (`database/`, `infra/`, `backend/app/`, `worker/`, `mobile/`).",
       "Tự tin đóng gói kiến thức System Design để bắt tay vào **Task 01** trên máy trắng mà không bị mù đường!"
     ],
     "tldrFlow": {
