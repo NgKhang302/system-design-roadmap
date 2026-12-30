@@ -5,8 +5,8 @@ window.getGDriveTabUrl = function (pageId) {
 };
 
 // ============================================================================
-// TRUNG TÂM HỌC & GIẢI THÍCH 1-ĐỐI-1 TRỌN BỘ 12 TAB BẢN CHÍNH (v23)
-// Đồng bộ 100% 6 Cụm Nghiệp Vụ (19 Bảng · 8 ENUM) theo bản gốc dbdiagram.io!
+// TRUNG TÂM HỌC & GIẢI THÍCH 1-ĐỐI-1 TRỌN BỘ 12 TAB BẢN CHÍNH (v25)
+// Bổ sung trọn bộ 37 Thẻ Trade-off 4 lớp: Chọn vs Bỏ · Tại sao phù hợp · Cái giá đánh đổi · Mốc nâng cấp!
 // ============================================================================
 
 window.MASTER_12TABS_STAGES = [
@@ -161,14 +161,18 @@ window.MASTER_12TABS = [
     ],
     "tradeoffs": [
       {
-        "pick": "Khóa cứng MVP chỉ làm Android + 3 ô cốt lõi trên đường cắt đỏ",
-        "skip": "Làm luôn iOS, Web Share, Đề thi thử RAG và Thanh toán MoMo ở bản 1.0",
-        "why": "Solo dev mà ôm hết sẽ mất 6–9 tháng không ra bản dùng thử nào; cắt gọn MVP giúp ra mắt nhanh, kiểm chứng xem sinh viên có thích 4 Tab không."
+        "pick": "Khóa cứng MVP chỉ làm Android + 3 ô cốt lõi trên đường cắt đỏ (`Release Cut`)",
+        "skip": "Làm luôn iPhone (iOS), Web Share, Thi thử 50 câu RAG và Thanh toán MoMo ở bản 1.0",
+        "why": "Solo dev mà ôm hết sẽ mất 6–9 tháng không ra được bản dùng thử nào; cắt gọn MVP giúp ra mắt nhanh trong 12 Task để kiểm chứng ngay sinh viên có thích 4 Tab AI hay không.",
+        "cost": "Chưa phục vụ được nhóm bạn dùng iPhone ở bản 1.0 và chưa thu được tiền ngay trong tháng đầu tiên.",
+        "whenSwitch": "Sau khi 100 sinh viên Android đầu tiên dùng ổn định ít nhất 2–4 tuần mới mở Slice 2 (iOS, Slide PDF, Web Share) và Slice 3 (MoMo VIP)."
       },
       {
-        "pick": "Đưa Thu âm nền 90p + Offline SQLite vào ngay MVP (dù code khó hơn)",
+        "pick": "Đưa Thu âm nền 90p (`Foreground Service`) + Lưu tạm `SQLite` vào ngay MVP",
         "skip": "Bắt sinh viên giữ sáng màn hình & phải có Wi-Fi mạnh mới được ghi âm",
-        "why": "Khác với MoMo hay Slide có thể làm sau, mất file ghi âm là lỗi chí mạng khiến người dùng bỏ app ngay buổi đầu tiên."
+        "why": "Giảng đường đại học sóng 4G rất yếu và sinh viên hay khóa màn hình bỏ túi; mất file ghi âm 90 phút là lỗi chí mạng khiến người dùng xóa app ngay buổi đầu.",
+        "cost": "Tốn thêm công sức code phần Android native/background và phải kiểm thử thật trên máy Android (không chỉ chạy giả lập).",
+        "whenSwitch": "Không bao giờ bỏ — đây là lõi giữ sống sản phẩm ở mọi giai đoạn."
       }
     ],
     "ifMissing": [
@@ -297,19 +301,60 @@ window.MASTER_12TABS = [
     ],
     "tradeoffs": [
       {
-        "pick": "Modular Monolith (1 FastAPI) + 1 GPU Worker riêng",
-        "skip": "Tách 6 Microservices + Kafka + Kubernetes",
-        "why": "MVP <5 QPS. Microservices tăng gấp 5 lần chi phí & độ phức tạp mạng mà không nhanh hơn; còn Modular Monolith vẫn giữ ranh giới module sạch như Microservices."
+        "pick": "Kiến trúc `Modular Monolith` (1 app `FastAPI` chia 5 ngăn) + 1 `GPU Worker` riêng",
+        "skip": "Tách 6 `Microservices` + `Kafka` + `Kubernetes`",
+        "why": "MVP tải thấp (`< 5 QPS`) và chỉ có 1 người code. Modular Monolith chỉ cần bật 1 container Backend, debug 1 chỗ siêu nhanh, nhưng vẫn giữ ranh giới module sạch (`auth`, `subjects`, `recordings`...) không import chéo.",
+        "cost": "Không thể tăng giảm RAM/CPU riêng lẻ cho từng module nhỏ (như chỉ scale riêng `auth/` mà không scale `subjects/`), và nếu 1 lỗi crash toàn bộ tiến trình Python thì cả 5 module API dừng cùng lúc.",
+        "whenSwitch": "Chỉ tách riêng 1 module ra thành Microservice khi đội ngũ có > 15–20 lập trình viên hoặc 1 module có tải gấp 50 lần các module còn lại."
       },
       {
-        "pick": "Đặt Cron Cứu Hộ (APScheduler 5m) ở Khối 4 (VPS 24/7)",
-        "skip": "Đặt Cron Cứu Hộ ở Khối 6 (PC GPU nhà)",
-        "why": "PC GPU nhà là nơi dễ cúp điện nhất — nếu Cron đặt trên PC GPU thì lúc GPU sập, Cron cũng chết luôn, không ai cứu bài bị kẹt!"
+        "pick": "Backend `FastAPI` (`Python` 3.12 + `Uvicorn` + `asyncpg`)",
+        "skip": "`Node.js` (Express/NestJS), `Go` (Gin) hoặc `Java` (Spring Boot)",
+        "why": "Toàn bộ hệ sinh thái AI (`PyTorch`, `PhoWhisper`, `Qwen`, `Pydantic`) đều viết bằng Python. Dùng FastAPI giúp cả Backend lẫn Worker chung 1 ngôn ngữ, dùng chung luôn khuôn `Pydantic` và tự tạo trang thử API (`Swagger`) cực nhanh.",
+        "cost": "Tốc độ xử lý tác vụ tính toán CPU nặng thuần túy chậm hơn Go/Java và tốn RAM hơn Go một chút (do bản chất Python + GIL).",
+        "whenSwitch": "Hoàn toàn dư sức tới hàng nghìn người dùng đồng thời nhờ `asyncpg` bất đồng bộ; chỉ cân nhắc viết lại cổng hiệu năng cao bằng Go khi vượt > 5.000 request/giây."
       },
       {
-        "pick": "Tách MinIO lưu audio + Presigned URL 60p",
-        "skip": "Lưu file audio 50MB thẳng vào cột BYTEA của PostgreSQL",
-        "why": "Lưu file nặng vào DB làm phình RAM/ổ cứng, backup cực chậm và không tua loa bằng HTTP Range trực tiếp được."
+        "pick": "App Mobile `React Native` (`Expo` + `TypeScript`)",
+        "skip": "`Flutter` (Dart) hoặc viết 2 bản Native riêng (`Kotlin` cho Android + `Swift` cho iOS)",
+        "why": "Viết 1 bộ code TypeScript duy nhất xuất được cả Android (MVP) lẫn iOS (GĐ 2). Expo có sẵn đồ nghề thu âm, `SecureStore`, `SQLite`, thông báo `FCM` giúp solo dev code nhanh gấp 2–3 lần viết Native riêng.",
+        "cost": "Hiệu năng đồ họa 3D/animation cực nặng kém hơn Native thuần một chút, và khi đụng sâu vào chế độ chạy nền `Foreground Service` của Android vẫn cần cấu hình plugin kỹ.",
+        "whenSwitch": "Chỉ chuyển sang viết Native riêng (Kotlin/Swift) khi công ty có 2 team Mobile riêng biệt và cần tối ưu xử lý âm thanh thời gian thực cấp phần cứng."
+      },
+      {
+        "pick": "Kho dữ liệu chính `PostgreSQL` 16 (`SQL` + cột `JSONB` + `ENUM`)",
+        "skip": "`MongoDB` (NoSQL) hoặc `MySQL`",
+        "why": "Dữ liệu dự án có quan hệ chằng chịt giữa 19 bảng (`users → subjects → recordings → orders → subscriptions`) cần khóa ngoại chặt và giao dịch `ACID`. PostgreSQL lại có sẵn `JSONB` lưu luôn cây `Mindmap` & đáp án A/B/C/D mà không cần cài thêm MongoDB!",
+        "cost": "Khi muốn đổi cấu trúc bảng phải viết file nâng cấp cẩn thận (`Alembic Migration`), và mở rộng ngang (Sharding nhiều máy) phức tạp hơn NoSQL khi dữ liệu lên hàng tỷ dòng.",
+        "whenSwitch": "1 máy PostgreSQL tốt gánh thoải mái hàng chục triệu dòng; chỉ cần thêm Read Replica (nhân bản đọc) khi lượng người xem bài cùng lúc vượt > 2.000 QPS."
+      },
+      {
+        "pick": "Hàng đợi việc `Redis` 7 (`LPUSH`/`BRPOP` + bật `AOF`)",
+        "skip": "`RabbitMQ` hoặc `Apache Kafka`",
+        "why": "MVP đã cần Redis sẵn để lưu `Refresh Token` có hạn giờ (`TTL`) — dùng luôn Redis làm hàng đợi bài AI giúp giảm hẳn 1 phần mềm nặng trên VPS, tốn chưa tới 50MB RAM mà tốc độ dưới 1 mili-giây.",
+        "cost": "Không có sẵn cơ chế lưu lịch sử tin nhắn phát lại (event replay) hay nhóm tiêu thụ phức tạp như Kafka; nếu quên bật `AOF` (`--appendonly yes`) thì tắt VPS sẽ mất danh sách chờ.",
+        "whenSwitch": "Đổi sang RabbitMQ hoặc Kafka khi có hàng chục nghìn bài/giờ cần phân phối song song cho nhiều cụm Worker khác loại."
+      },
+      {
+        "pick": "Kho chứa file `MinIO` (chuẩn `S3` tự dựng trên VPS) + `Presigned URL` 60p",
+        "skip": "Lưu file `.m4a` thẳng vào cột `BYTEA` của PostgreSQL hoặc thuê `AWS S3` ngay từ đầu",
+        "why": "Tách file nặng 15–50MB khỏi Database giúp PostgreSQL luôn nhẹ, backup nhanh và App tua loa trực tiếp bằng `HTTP Range`. Tự dựng MinIO chuẩn S3 trên VPS chi phí ~0đ và sau này đổi sang AWS S3 / Cloudflare R2 không phải sửa code!",
+        "cost": "File ghi âm đang nằm chung ổ cứng VPS (giới hạn dung lượng ổ VPS, nên gói Free mới phải xóa audio sau 30 ngày) và bạn phải tự quản lý backup ổ `minio_data`.",
+        "whenSwitch": "Khi tổng dung lượng file âm thanh vượt > 200GB hoặc nhiều người tải cùng lúc làm nghẽn băng thông VPS → trỏ biến môi trường `S3_ENDPOINT` sang Cloudflare R2 (miễn phí băng thông tải ra!)."
+      },
+      {
+        "pick": "Cổng bảo vệ `Nginx` Reverse Proxy (mở duy nhất `HTTPS :443` → `:8000`)",
+        "skip": "Mở thẳng cổng `FastAPI :8000` ra Internet hoặc cài `Traefik` / `AWS ALB`",
+        "why": "Nginx siêu nhẹ (~10MB RAM), cực phổ biến, lo trọn chứng chỉ `SSL` miễn phí (`Let's Encrypt`), chặn spam (`Rate Limit`) và chặn file quá `100MB` ngay ở vòng ngoài trước khi chạm vào Python.",
+        "cost": "Cần viết tay 1 file cấu hình `nginx.conf` (không tự phát hiện container động như Traefik).",
+        "whenSwitch": "Khi chạy cụm nhiều máy chủ Backend cần cân bằng tải tự động trên Cloud → đặt Cloudflare / AWS ALB phía trước hoặc dùng Traefik."
+      },
+      {
+        "pick": "Đặt Đồng hồ Cứu Hộ `Cron` (`APScheduler` 5p/lần) trên VPS 24/7",
+        "skip": "Đặt Cron cứu hộ ngay trên PC GPU ở nhà",
+        "why": "PC GPU ở nhà là nơi dễ cúp điện/mất Wi-Fi nhất — nếu đặt Cron ngay trên PC nhà thì lúc PC sập, đồng hồ cứu hộ cũng chết theo, bài ghi âm bị treo `processing` mãi mãi!",
+        "cost": "Tách thêm 1 container nhỏ `ghiam_scheduler` trên VPS (~60MB RAM) để chạy độc lập với API.",
+        "whenSwitch": "Giữ nguyên mô hình tách riêng này ở mọi quy mô (lớn hơn thì đổi sang Celery Beat hoặc CronJob của Kubernetes)."
       }
     ],
     "ifMissing": [
@@ -458,19 +503,25 @@ window.MASTER_12TABS = [
     ],
     "tradeoffs": [
       {
-        "pick": "Thiết kế sẵn trọn 19 bảng (SQL-First qua DBML) ngay từ ngày đầu, MVP code trước 10 bảng Cụm 1–2",
+        "pick": "Thiết kế sẵn trọn 19 bảng (SQL-First qua DBML) ngay từ ngày đầu, MVP code trước 10 bảng Cụm 1–3",
         "skip": "Chỉ tạo 4–5 bảng tạm, tới GĐ 2–4 mới đập đi sửa lại khóa ngoại",
-        "why": "Tạo sẵn 9 bảng rỗng tốn 0MB RAM, nhưng chốt ranh giới 6 cụm rõ ràng từ Task 01 và tránh migration vỡ khóa ngoại sau này."
+        "why": "Tạo sẵn 9 bảng rỗng tốn 0MB RAM, nhưng chốt ranh giới 6 cụm rõ ràng ngay từ Task 01 và tránh hoàn toàn cảnh migration vỡ khóa ngoại về sau.",
+        "cost": "Mất thêm khoảng 1–2 ngày đầu để thiết kế kỹ toàn bộ 6 cụm trước khi bắt tay vào viết dòng code đầu tiên.",
+        "whenSwitch": "Nếu yêu cầu sản phẩm chưa rõ hình thù (chỉ làm bản nháp vứt đi trong 2 ngày), có thể làm nhanh 3 bảng rồi bỏ; còn làm MVP chạy thật thì luôn chốt schema chuẩn trước."
       },
       {
-        "pick": "Tách `transcript_lines` thành nhiều dòng con (1-N) thay vì gộp thành 1 cột `text` trong `ai_outputs`",
-        "skip": "Lưu nguyên bài giảng 90p vào 1 ô text duy nhất",
-        "why": "Có từng dòng riêng mới gắn được `start_time_seconds` / `end_time_seconds` để chạm chữ tua loa chuẩn mili-giây và báo lỗi đúng từng dòng!"
+        "pick": "Tách `transcript_lines` thành từng câu con (`1-N`) thay vì gộp vào 1 ô chữ dài trong `ai_outputs`",
+        "skip": "Lưu nguyên văn bản bài giảng 90 phút vào 1 cột `text` duy nhất",
+        "why": "Tách từng câu mới gắn được mốc mili-giây `start_time_seconds` / `end_time_seconds` để chạm chữ tua loa chuẩn xác và cho sinh viên báo lỗi đúng từng dòng (`transcript_reports`).",
+        "cost": "1 buổi 90 phút tạo ra khoảng 300–600 dòng trong bảng `transcript_lines` (nhiều dòng hơn, phải đánh Index `(recording_id, order_index)` để đọc nhanh).",
+        "whenSwitch": "Không bao giờ gộp — tính năng chạm chữ tua loa là điểm ăn tiền cốt lõi của App."
       },
       {
-        "pick": "Áp 3 luật xóa khác nhau theo nghiệp vụ (`CASCADE` · `SET NULL` · `RESTRICT`)",
-        "skip": "Đặt mặc định `CASCADE` cho tất cả mọi bảng cho nhanh",
-        "why": "Đặt `CASCADE` lên Cụm 5 sẽ làm bay sạch hóa đơn doanh thu khi xóa user, còn đặt lên `slide_pages.matched_segment_id` sẽ làm mất trang slide mỗi khi AI chạy lại!"
+        "pick": "Áp 3 luật xóa khác nhau theo tính chất dữ liệu (`CASCADE` · `SET NULL` · `RESTRICT`)",
+        "skip": "Đặt mặc định `ON DELETE CASCADE` cho tất cả mọi bảng cho nhanh",
+        "why": "Dữ liệu phụ thuộc (Cụm 1–3) xóa sạch cho gọn (`CASCADE`); slide & đề thi (Cụm 4 & 6) giữ nguyên khi bài gốc đổi (`SET NULL`); hóa đơn tiền bạc (Cụm 5) khóa cứng chống mất sổ kế toán (`RESTRICT`).",
+        "cost": "Code xóa tài khoản (`DELETE user`) không được xóa cứng dòng trong `users` nữa mà phải lập trình cơ chế Xóa mềm (`deactivated_at`) và lọc `WHERE deactivated_at IS NULL` ở API đăng nhập.",
+        "whenSwitch": "Đây là chuẩn bắt buộc của mọi hệ thống có giao dịch tiền thật — không bao giờ dùng `CASCADE` lên bảng hóa đơn."
       }
     ],
     "ifMissing": [
@@ -628,18 +679,24 @@ window.MASTER_12TABS = [
     "tradeoffs": [
       {
         "pick": "Dùng `UUID` cho mọi khóa chính + `client_uuid UNIQUE` trên `recordings`",
-        "skip": "Dùng `SERIAL` (1, 2, 3...) không có `client_uuid`",
-        "why": "Chống dò URL `/recordings/1,2,3` và giúp đồng bộ Offline SQLite an toàn (gửi đúp 2 lần server nhận ra ngay)."
+        "skip": "Dùng số nguyên tự tăng `SERIAL` (`1, 2, 3...`) và không có `client_uuid`",
+        "why": "UUID dài 36 ký tự ngẫu nhiên chống kẻ xấu đoán đường dẫn `/recordings/1, 2, 3`, còn `client_uuid UNIQUE` giúp đồng bộ Offline SQLite an toàn (gửi đúp 2 lần Server chặn trùng ngay).",
+        "cost": "UUID nặng 16 byte (gấp 4 lần `int` 4 byte) và chèn ngẫu nhiên tốn công sắp xếp Index hơn `SERIAL` một chút.",
+        "whenSwitch": "Khi hệ thống lên hàng trăm triệu dòng cần tối ưu tốc độ ghi Index → nâng cấp sang `UUIDv7` (vẫn ngẫu nhiên bảo mật nhưng tăng dần theo thời gian)."
       },
       {
-        "pick": "Tạo Index tường minh trên `recordings(status, updated_at)` và mọi cột FK",
-        "skip": "Chỉ tạo khóa chính PK, không đánh thêm Index",
-        "why": "Cron 5 phút quét 1 lần và App lọc bài theo môn sẽ chạy nhanh tính bằng mili-giây kể cả khi bảng lên hàng trăm nghìn dòng."
+        "pick": "Đánh Composite Index `recordings(status, updated_at)` và Index trên mọi khóa ngoại `FK`",
+        "skip": "Chỉ để khóa chính `PK`, không tạo thêm Index phụ",
+        "why": "PostgreSQL KHÔNG tự đánh Index cho cột khóa ngoại `FK`! Đánh Index tường minh giúp Cron 5 phút quét bài kẹt và App lọc bài theo môn chạy dưới vài mili-giây kể cả khi bảng có hàng trăm nghìn dòng.",
+        "cost": "Mỗi Index tốn thêm 1 ít dung lượng ổ đĩa và làm thao tác `INSERT/UPDATE` chậm đi khoảng vài micro-giây (hoàn toàn không đáng kể ở tải MVP).",
+        "whenSwitch": "Chỉ gỡ bớt Index thừa khi bảng có tỷ lệ ghi cực lớn (hàng chục nghìn lần ghi/giây) và Index đó không bao giờ được truy vấn."
       },
       {
-        "pick": "Dùng `jsonb` trong Postgres cho `mindmap_json` & `options_json`",
-        "skip": "Cài thêm MongoDB chỉ để lưu sơ đồ Mindmap hoặc tách thêm bảng con cho 4 đáp án A/B/C/D",
-        "why": "Giảm hẳn 1 dịch vụ vận hành (ít tốn RAM VPS) mà vẫn giữ trọn giao dịch ACID cùng 4 bảng AI!"
+        "pick": "Dùng cột `JSONB` ngay trong PostgreSQL cho `mindmap_json` & `options_json`",
+        "skip": "Cài thêm `MongoDB` riêng hoặc tách thêm bảng con cho 4 đáp án A/B/C/D",
+        "why": "Mindmap dạng cây nhiều tầng và 4 đáp án A/B/C/D là cấu trúc linh hoạt đọc nguyên khối. Dùng `JSONB` vừa đỡ phải vận hành thêm MongoDB (tiết kiệm RAM VPS), vừa giữ trọn `ACID Transaction` chung 1 gói với 4 bảng AI!",
+        "cost": "Không đặt được khóa ngoại (`FK`) bên trong ruột JSON và khó viết câu SQL thống kê sâu từng nhánh con của Mindmap.",
+        "whenSwitch": "Chỉ tách bảng con riêng khi cần tính năng phức tạp như chia sẻ/chấm điểm độc lập từng nút nhỏ bên trong Mindmap."
       }
     ],
     "ifMissing": [
@@ -800,19 +857,25 @@ window.MASTER_12TABS = [
     ],
     "tradeoffs": [
       {
-        "pick": "Tách riêng 3 bảng `orders` → `subscriptions` → `subscription_members`",
+        "pick": "Tách riêng 3 bảng `orders` → `subscriptions` (`1-1`) → `subscription_members` (`N-N`)",
         "skip": "Thêm 1 cột `is_vip boolean` vào bảng `users` cho nhanh",
-        "why": "Cột `is_vip` không biết ai trả tiền ngày nào, hết hạn ngày nào, mua gói cá nhân 149k hay gói nhóm 4 người 399k và không đối soát hoàn tiền được!"
+        "why": "Cột `is_vip` không thể biết khách trả tiền lúc nào, mua gói 149k hay gói nhóm 4 người 399k, ngày nào hết hạn và không có chứng từ đối soát khi hoàn tiền.",
+        "cost": "Khi kiểm tra quyền VIP phải `JOIN` bảng `subscriptions` / `subscription_members` (hoặc lưu đệm kết quả trong Redis) thay vì đọc 1 cột trên `users`.",
+        "whenSwitch": "Không bao giờ rút gọn về `is_vip` khi đã thu tiền thật; khi tải cao chỉ cần cache trạng thái gói VIP lên Redis theo `TTL`."
       },
       {
         "pick": "Đánh Composite Index `(user_id, next_review_at)` trên `question_responses`",
         "skip": "Chỉ đánh Index đơn trên `user_id`",
-        "why": "Mỗi sáng 6h Cron tìm câu tới hạn ôn của từng người — Index kép giúp truy vấn đi thẳng vào đúng lát cắt thời gian không cần quét hết lịch sử cả năm."
+        "why": "Mỗi 6h sáng Cron cần tìm chính xác các câu tới hạn ôn của từng sinh viên — Index kép đi thẳng vào lát cắt thời gian mà không phải quét toàn bộ lịch sử làm bài cả năm.",
+        "cost": "Index kép chiếm nhiều ổ đĩa hơn Index đơn và chỉ phát huy tối đa khi điều kiện `WHERE` lọc đúng thứ tự từ trái sang phải (`user_id` trước rồi mới tới `next_review_at`).",
+        "whenSwitch": "Nếu thêm Cron quét toàn hệ thống không lọc `user_id`, ta đã tạo sẵn thêm 1 Index đơn riêng trên `next_review_at`."
       },
       {
-        "pick": "Dùng `ENUM` cứng trong PostgreSQL cho 8 tập giá trị đóng (status, plan, gateway...)",
-        "skip": "Dùng `varchar` tự do để code Python tự nhớ",
-        "why": "Code có thể bug hoặc gõ nhầm `'completed'` thay vì `'done'`; PostgreSQL ENUM bắt lỗi tức thì ngay lúc `INSERT/UPDATE`."
+        "pick": "Dùng `PostgreSQL ENUM` cứng cho 8 tập giá trị đóng (`recording_status`, `plan_type`...)",
+        "skip": "Dùng cột `varchar` tự do để code Python tự kiểm soát",
+        "why": "Code Python hoặc thao tác SQL tay có thể gõ nhầm `'completed'` thay vì `'done'`; PostgreSQL ENUM chặn đứng ngay tại cửa Database không bao giờ cho lưu rác.",
+        "cost": "Khi muốn đổi tên hoặc xóa 1 giá trị ENUM cũ trong PostgreSQL phải chạy lệnh Migration kỹ hơn so với cột `varchar` (thêm giá trị mới thì rất dễ bằng `ALTER TYPE ... ADD VALUE`).",
+        "whenSwitch": "Chỉ dùng bảng danh mục riêng (lookup table) thay cho ENUM khi danh sách giá trị thay đổi liên tục mỗi tuần do Admin bấm thêm trên giao diện."
       }
     ],
     "ifMissing": [
@@ -939,14 +1002,18 @@ window.MASTER_12TABS = [
     ],
     "tradeoffs": [
       {
-        "pick": "Trả `HTTP 202` + Redis `LPUSH/BRPOP` + Push FCM khi xong",
-        "skip": "Giữ kết nối HTTP chờ 8 phút (Timeout) hoặc để App hỏi server mỗi 2 giây (Polling)",
-        "why": "Mạng 4G & Nginx cắt kết nối sau 60s; còn Polling liên tục gây hao pin điện thoại và xả rác request lên VPS."
+        "pick": "Trả `HTTP 202 Accepted` (< 1s) + `Redis` `LPUSH`/`BRPOP` + Chuông `Firebase FCM`",
+        "skip": "Giữ kết nối HTTP chờ AI 8 phút (đồng bộ) hoặc cho App hỏi liên tục mỗi 2 giây (`Polling`)",
+        "why": "Mạng 4G & Nginx sẽ tự cắt kết nối sau 60 giây (`504 Timeout`), còn Polling liên tục gây hao pin điện thoại và xả hàng nghìn request rỗng lên VPS.",
+        "cost": "Hệ thống trở nên bất đồng bộ (Async) nên phải xây thêm 3 thứ: hàng đợi Redis, bảng trạng thái 5 bước và cơ chế bắn thông báo FCM khi xong.",
+        "whenSwitch": "Chỉ dùng gọi đồng bộ (`HTTP 200` chờ ngay) cho tác vụ chạy cực nhanh dưới 1–2 giây (như Đăng nhập, Mở danh sách môn)."
       },
       {
-        "pick": "Cấp `Presigned URL` hạn 60p đọc trực tiếp từ MinIO",
-        "skip": "Mở public bucket MinIO hoặc bắt FastAPI tải file rồi đọc lại cho App",
-        "why": "Mở public làm lộ bài giảng riêng tư; còn qua FastAPI sẽ nghẽn băng thông server. Presigned URL vừa kín vừa hỗ trợ `HTTP Range` tua giây."
+        "pick": "Cấp `Presigned URL` (hạn 60p) cho App tải & tua loa trực tiếp từ `MinIO` (`HTTP Range`)",
+        "skip": "Mở công khai (Public) kho MinIO hoặc bắt FastAPI đọc file rồi chuyền tay về App",
+        "why": "Mở Public sẽ làm lộ toàn bộ bài giảng riêng tư; còn chuyền tay qua FastAPI sẽ làm nghẽn cổ chai băng thông Backend. Presigned URL vừa bảo mật (chỉ chính chủ có link 60p) vừa tua loa tức thì.",
+        "cost": "Nếu sinh viên mở 1 bài nghe liên tục quá 60 phút thì link tạm hết hạn — App cần tự gọi lại `GET /recordings/{id}` để xin link mới 60p.",
+        "whenSwitch": "Khi có hàng chục nghìn người nghe cùng lúc ở nhiều tỉnh thành → đặt thêm CDN (Cloudflare R2 + Signed URL) phía trước."
       }
     ],
     "ifMissing": [
@@ -1056,14 +1123,18 @@ window.MASTER_12TABS = [
     ],
     "tradeoffs": [
       {
-        "pick": "Khóa chặt 5 trạng thái ENUM + Chỉ cho phép `/retry` khi `WHERE status = 'failed'`",
-        "skip": "Chỉ dùng 2 trạng thái `pending / done` hoặc cho gọi `/retry` lúc nào cũng được",
-        "why": "Không có `processing` thì không biết bài nào đang chạy hay bị kẹt; không khóa `WHERE status='failed'` thì sinh viên bấm spam nút Thử lại sẽ đẻ 5 job trùng đốt cháy 8GB VRAM!"
+        "pick": "Khóa chặt 5 trạng thái (`uploading → queued → processing → done/failed`) + `/retry` bắt buộc `WHERE status='failed'`",
+        "skip": "Chỉ dùng 2 trạng thái đơn giản (`pending / done`) và cho bấm `[Thử lại]` lúc nào cũng được",
+        "why": "Tách rõ `uploading` vs `queued` tránh nhét bài lỗi mạng vào Redis; có `processing` mới phát hiện được bài kẹt > 15p; khóa `WHERE status='failed'` chặn sinh viên bấm spam đẻ 5 job đốt cháy 8GB VRAM!",
+        "cost": "Lập trình viên phải tuân thủ nghiêm ngặt quy tắc quyền ghi trạng thái (FastAPI chỉ ghi `uploading/queued`, Worker chỉ ghi `processing/done/failed`).",
+        "whenSwitch": "Khi cần hiển thị thanh phần trăm chi tiết hơn (VD: *'Đang chạy Trạm 2/4'*), thêm 1 cột phụ `current_step` thay vì phình `recording_status` lên 15 trạng thái."
       },
       {
-        "pick": "Chọn mốc cứu hộ 15 phút tính theo `updated_at` trên VPS",
-        "skip": "Đặt 2 phút (quá ngắn) hoặc 2 tiếng (quá lâu) hoặc tính theo `created_at`",
-        "why": "Bài 90p chạy AI mất 5–8p → đặt 15p vừa đủ dư không giết nhầm bài đang chạy, lại cứu đủ nhanh nếu PC GPU mất điện."
+        "pick": "Chọn mốc cứu hộ tự động `> 15 phút` tính theo cột `updated_at` (chạy mỗi 5 phút trên VPS)",
+        "skip": "Đặt mốc 2 phút (quá ngắn), 2 tiếng (quá lâu) hoặc tính theo `created_at`",
+        "why": "Bài 90p chạy AI trung bình mất 5–8 phút → mốc 15p đủ dư để không giết nhầm bài đang chạy bình thường, mà đủ nhanh để cứu bài khi PC GPU nhà mất điện. Tính theo `updated_at` để không tính oan thời gian bài nằm chờ xếp hàng `queued`!",
+        "cost": "Nếu PC GPU bị cúp điện ngay lúc bài vừa bắt đầu chạy, sinh viên phải chờ tối đa 15–20 phút để Cron tự kéo về `failed` rồi mới bấm `[Thử lại]` được.",
+        "whenSwitch": "Khi có nhiều máy GPU hơn, có thể bổ sung cơ chế Worker gửi nhịp tim (`heartbeat`) mỗi 30 giây lên Redis để phát hiện máy sập chỉ sau 90 giây!"
       }
     ],
     "ifMissing": [
@@ -1171,14 +1242,18 @@ window.MASTER_12TABS = [
     ],
     "tradeoffs": [
       {
-        "pick": "Dùng `Argon2id` + Access JWT ngắn + Refresh Token lưu Redis TTL",
-        "skip": "Dùng `SHA-256` + 1 JWT sống 1 năm không có cách thu hồi",
-        "why": "Vừa chống dò mật khẩu bằng GPU, vừa bấm Logout/khóa nick là đá được phiên đăng nhập ngay mà không cần thêm bảng SQL thứ 20."
+        "pick": "Băm mật khẩu `Argon2id` + `Access JWT` ngắn hạn + `Refresh Token` lưu `Redis` (`TTL`)",
+        "skip": "Băm bằng `SHA-256`/`MD5` + cấp 1 `JWT` sống 1 năm không lưu phiên",
+        "why": "`Argon2id` ép tốn cả CPU lẫn RAM chống dò mật khẩu bằng dàn GPU; `Refresh Token` lưu Redis giúp bấm Đăng xuất hay khóa tài khoản là thu hồi được phiên ngay mà không cần thêm bảng SQL thứ 20.",
+        "cost": "Mỗi lần kiểm tra đăng nhập `Argon2id` cố tình tốn khoảng 50–150ms CPU (chậm hơn SHA-256), và App Mobile phải có đoạn code tự xin lại `Access Token` mới khi hết hạn.",
+        "whenSwitch": "Không bao giờ hạ xuống `SHA-256`/`MD5` cho mật khẩu — Argon2id là chuẩn bảo mật hiện đại lâu dài."
       },
       {
-        "pick": "Giá tiền tra trên Server + Mở VIP chỉ qua Webhook có HMAC-SHA256",
-        "skip": "Tin số tiền App gửi lên & để App tự gọi API mở VIP sau khi quét QR",
-        "why": "Mọi thứ chạy trên điện thoại người dùng đều có thể bị chỉnh sửa; chỉ tin giao tiếp Server-to-Server có chữ ký mật mã!"
+        "pick": "Giá tiền tra cứng trên Server + Chỉ mở VIP qua `Webhook` đối tác có chữ ký `HMAC-SHA256`",
+        "skip": "Tin số tiền App gửi lên & để App tự gọi API mở VIP ngay sau khi khách bấm 'Tôi đã chuyển khoản'",
+        "why": "Mọi dữ liệu gửi từ điện thoại đều có thể bị hacker sửa (đổi 149.000đ thành 1.000đ hoặc giả báo đã trả). Chỉ tin kênh Server-to-Server có chữ ký mật mã `HMAC-SHA256` do chính máy chủ MoMo/VNPay ký!",
+        "cost": "Phải cài đặt thêm 1 cổng công khai `POST /payments/webhook` có HTTPS thật (trên máy local lúc code phải dùng tunnel như ngrok/Cloudflare Tunnel để test Webhook).",
+        "whenSwitch": "Bắt buộc 100% cho mọi hệ thống thanh toán thật — tuyệt đối không thỏa hiệp."
       }
     ],
     "ifMissing": [
@@ -1291,14 +1366,18 @@ window.MASTER_12TABS = [
     ],
     "tradeoffs": [
       {
-        "pick": "Cắt sạch `audio_url` & `transcript_lines` ngay trong câu SQL trên Server (Zero Raw Audio)",
-        "skip": "Trả nguyên cục JSON về Web rồi dùng Frontend ẩn nút nghe loa đi",
-        "why": "Bấm F12 mở tab Network là lấy được ngay link audio nếu ẩn ở Frontend! Bảo mật thật bắt buộc phải lọc ở Server."
+        "pick": "Cắt sạch `audio_url` & `transcript_lines` ngay trong câu SQL trên Server (`Zero Raw Audio`)",
+        "skip": "Trả trọn gói JSON về Web Share rồi dùng code Frontend ẩn nút nghe loa đi",
+        "why": "Bất kỳ ai bấm F12 mở tab Network đều thấy ngay link file âm thanh nếu chỉ ẩn ở giao diện! Lọc ngay từ câu `SELECT` trên Server đảm bảo lộ trình bảo vệ bản quyền giọng nói thầy cô 100%.",
+        "cost": "Phải viết riêng 1 API công khai (`GET /api/v1/share/{share_token}`) và 1 khuôn dữ liệu JSON riêng tách biệt hoàn toàn khỏi API chính chủ (`GET /recordings/{id}`).",
+        "whenSwitch": "Không bao giờ đẩy logic bảo mật/phân quyền xuống Frontend."
       },
       {
-        "pick": "Thử lại kiểu Exponential Backoff (`10s → 30s → 2p`) kèm `client_uuid`",
-        "skip": "Lỗi phát gửi lại ngay lập tức mỗi 1 giây trong vòng lặp `while True`",
-        "why": "Gửi dồn dập khi VPS đang nghẽn sẽ đánh sập hoàn toàn server (Retry Storm) và đốt cạn pin 4G của sinh viên."
+        "pick": "Gửi bù Offline theo kiểu giãn thời gian `Exponential Backoff` (`10s → 30s → 2p`) kèm `client_uuid`",
+        "skip": "Gặp lỗi mạng là vòng lặp `while True` gửi lại ngay mỗi 1 giây",
+        "why": "Gửi dồn dập khi VPS đang nghẽn sẽ tạo bão request (`Retry Storm`) đánh sập luôn máy chủ và đốt cạn pin điện thoại sinh viên. Kèm `client_uuid` đảm bảo lỡ mạng chập chờn gửi 2 lần vẫn chỉ tạo đúng 1 bài.",
+        "cost": "Khi Wi-Fi vừa có sóng trở lại đúng lúc đang ở nhịp chờ 2 phút, App có thể trễ nhẹ vài chục giây trước khi tự gửi bù (có thể khắc phục bằng lắng nghe sự kiện có mạng để đánh thức ngay).",
+        "whenSwitch": "Chuẩn vàng cho mọi App Offline-first — giữ nguyên ở mọi quy mô."
       }
     ],
     "ifMissing": [
@@ -1424,19 +1503,25 @@ window.MASTER_12TABS = [
     ],
     "tradeoffs": [
       {
-        "pick": "Chạy tuần tự 4 Trạm chuyên biệt + Subprocess xả 2GB VRAM + Model nén 4-bit",
-        "skip": "Nạp cả 2 model chung 1 tiến trình hoặc dùng model gốc FP16 (14GB)",
-        "why": "Là cách DUY NHẤT để chạy AI chất lượng cao với chi phí ~0đ ngay trên card 8GB VRAM ở nhà mà không bao giờ nổ `CUDA OOM`."
+        "pick": "Mô hình AI Lai: Trạm 1–3 chạy cục bộ trên PC GPU 8GB ở nhà (`~0đ`) + chỉ gọi `LLM API` ở Trạm 4",
+        "skip": "Gọi 100% Cloud API (`OpenAI Whisper API` + `GPT-4o`) cho cả 4 trạm",
+        "why": "Nếu gọi OpenAI Whisper API (~0.006$/phút × 90 phút = ~13.000đ/buổi), chỉ cần 100 sinh viên thu 10 buổi/tháng là đốt ngay **13 triệu đồng/tháng**! Chạy cục bộ `Silero + PhoWhisper + Qwen-7B` cắt 90% chi phí AI, chỉ tốn vài trăm đồng tiền API cho Trạm 4 tóm tắt văn bản sạch.",
+        "cost": "Phải tự quản lý phần cứng card đồ họa 8GB VRAM, tự xử lý giải phóng bộ nhớ (`subprocess`) và phụ thuộc điện/mạng gia đình cho máy GPU.",
+        "whenSwitch": "Khi có doanh thu VIP ổn định (ví dụ > 500 khách trả 149k/kỳ) → thuê máy chủ GPU Cloud chuyên dụng (RunPod / Vast.ai / Lambda) chạy chính bộ code Worker này để đạt độ sẵn sàng 99.9%!"
       },
       {
-        "pick": "Dọn từ đệm ở Trạm 3 theo **từng ID dòng** với `temp=0.1`",
-        "skip": "Đưa cả đoạn văn dài bảo AI viết lại tự do với `temp=0.7`",
-        "why": "Viết lại tự do làm mất ranh giới câu → hỏng mốc giây tua loa và AI dễ tự bịa kiến thức thầy không giảng!"
+        "pick": "Chạy tuần tự 4 Trạm + `subprocess` xả sạch 2GB VRAM + `Qwen` nén `4-bit` (`~5.7GB`)",
+        "skip": "Nạp cả `PhoWhisper` và `Qwen` chung 1 tiến trình hoặc dùng model gốc `FP16` (14GB VRAM)",
+        "why": "Là cách DUY NHẤT nhét vừa cả bóc băng giọng Việt lẫn dọn từ đệm chất lượng cao lên card RTX 8GB sẵn có mà đỉnh VRAM chỉ ~5.7GB, không bao giờ nổ lỗi `CUDA OOM`.",
+        "cost": "Mỗi lần mở/đóng `subprocess` mất thêm 3–5 giây khởi động lại Python & nạp model, và nén 4-bit giảm khoảng 1–2% độ sắc sảo so với FP16 (hoàn toàn không ảnh hưởng việc dọn từ đệm `'ờ, à'`).",
+        "whenSwitch": "Khi nâng cấp lên card 16GB–24GB VRAM (RTX 3090/4090) → giữ cả 2 model nóng sẵn trên VRAM để tăng tốc thêm 15–20 giây mỗi bài."
       },
       {
-        "pick": "Chia bài 90p thành từng khúc `≤ 15p` trước khi đưa vào Trạm 4",
-        "skip": "Ném cả bản ghi 90 phút vào 1 prompt duy nhất",
-        "why": "Ngăn tình trạng AI tóm tắt qua loa 5 dòng cho cả buổi học 90 phút."
+        "pick": "Dọn từ đệm Trạm 3 theo **từng ID dòng** (`temp=0.1`) + Cắt khúc `≤ 15 phút` ở Trạm 4",
+        "skip": "Ném nguyên 90 phút văn bản vào 1 prompt bảo AI tự viết lại tự do (`temp=0.7`)",
+        "why": "Sửa theo ID dòng giữ nguyên 100% mốc giây tua loa và `temp=0.1` cấm AI tự bịa ý thầy không giảng; cắt khúc `≤ 15p` chữa triệt để bệnh quên ý ở giữa (`Lost in the Middle`).",
+        "cost": "Trạm 4 phải gọi LLM API nhiều lượt nhỏ hơn (6 khúc cho bài 90p thay vì 1 lượt), hơi tăng nhẹ tổng thời gian xử lý khoảng 20–30 giây.",
+        "whenSwitch": "Khi các mô hình LLM đời mới xử lý ngữ cảnh dài cực chính xác với giá rẻ hơn, có thể nới kích thước khúc từ 15p lên 30p."
       }
     ],
     "ifMissing": [
@@ -1557,14 +1642,25 @@ window.MASTER_12TABS = [
     ],
     "tradeoffs": [
       {
-        "pick": "Mô hình Lai 2 Máy: VPS CPU rẻ (~150k/tháng) 24/7 + PC GPU nhà qua WireGuard VPN",
-        "skip": "Thuê máy chủ GPU Cloud 24/7 (~4–10 triệu/tháng) hoặc đặt cả Web lên máy nhà",
-        "why": "Giảm 95% chi phí vận hành mà khi nhà cúp điện, VPS vẫn sống 24/7 cho sinh viên xem bài cũ và nộp bài mới bình thường."
+        "pick": "Mô hình Lai 2 Máy: Cloud VPS CPU rẻ (`~150k/tháng`) 24/7 + PC GPU nhà nối `WireGuard VPN`",
+        "skip": "Thuê máy chủ GPU Cloud 24/7 (`4–10 triệu/tháng`) hoặc đặt cả Web/DB lên máy tính ở nhà",
+        "why": "Tiết kiệm 95% chi phí cố định hàng tháng, đồng thời nếu nhà cúp điện/rớt mạng thì VPS trên Cloud vẫn chạy 24/7 cho sinh viên mở xem bài cũ & nộp bài mới bình thường.",
+        "cost": "Nếu nhà cúp điện kéo dài thì hàng đợi AI tạm dừng xử lý (bài nằm ở trạng thái `queued` trên Redis cho tới khi PC nhà bật lại, hoặc Cron 5p kéo bài đang chạy dở về `failed`).",
+        "whenSwitch": "Khi lượng bài vượt > 1.000 buổi/ngày hoặc cần SLA 24/7 tuyệt đối → gắn thêm Worker thứ 2 chạy trên GPU Cloud cùng nối vào Redis qua WireGuard VPN."
       },
       {
-        "pick": "PC GPU chủ động nối ra VPS qua WireGuard VPN (`UDP :51820`)",
-        "skip": "Mở Port Forwarding modem nhà hoặc mở cổng `:5432/:6379` của VPS ra Internet",
-        "why": "Không sợ nhà mạng đổi IP động (CGNAT), không lộ mạng gia đình, và mã hóa đường truyền cực nhẹ."
+        "pick": "`Docker Compose` chạy 6 hộp kín trên 1 VPS Ubuntu + `Named Volume`",
+        "skip": "Cài trực tiếp từng phần mềm lên Linux (không Docker) hoặc dựng `Kubernetes (K8s)`",
+        "why": "1 lệnh `docker compose up -d` dựng sạch cả hệ thống y hệt từ máy dev lên VPS, cách ly mạng nội bộ kín cực an toàn và chỉ tốn ~5 phút học, không phức tạp thừa thãi như Kubernetes.",
+        "cost": "Chạy trên 1 máy VPS duy nhất (vẫn là `SPOF` nếu chính VPS đó hỏng ổ cứng — nên ta bù bằng `pg_dump` sao lưu lúc 2h sáng hàng ngày!).",
+        "whenSwitch": "Khi cần chạy nhiều VPS Backend tự động thay thế nhau không gián đoạn (Zero-downtime multi-node) → nâng lên Docker Swarm hoặc Kubernetes (EKS/GKE)."
+      },
+      {
+        "pick": "PC GPU nhà chủ động nối hầm `WireGuard VPN` (`UDP :51820`) lên VPS",
+        "skip": "Mở `Port Forwarding` trên modem Wi-Fi nhà hoặc mở cổng `:5432/:6379` của VPS ra Internet",
+        "why": "Vượt sạch rào cản `CGNAT` (IP động dùng chung của nhà mạng Việt Nam), không phải đụng vào modem nhà, không lộ DB/Redis ra Internet mà tốc độ truyền file `.m4a` cực nhanh.",
+        "cost": "Cần cấu hình 1 cặp khóa công khai/bí mật WireGuard trên VPS và PC nhà lúc cài đặt ban đầu (làm 1 lần duy nhất ở Task 12).",
+        "whenSwitch": "Giữ nguyên — WireGuard VPN hoặc Tailscale là chuẩn bảo mật nối mạng riêng tốt nhất hiện nay."
       }
     ],
     "ifMissing": [
@@ -1663,9 +1759,11 @@ window.MASTER_12TABS = [
     ],
     "tradeoffs": [
       {
-        "pick": "Dùng 1 Tab 12 Master Map nối 11 Tab chi tiết thẳng xuống 12 Task Code",
-        "skip": "Vẽ 1 sơ đồ khổng lồ nhồi cả 19 bảng + 4 trạm AI + VPN vào chung 1 trang",
-        "why": "Tách 12 góc nhìn vừa dễ đọc, dễ bảo vệ trước giảng viên/nhà tuyển dụng, vừa zoom thẳng vào đúng Tab cần xem lúc code từng Task!"
+        "pick": "Dùng 1 Tab 12 Master Map làm Mục lục sống nối 11 Tab thiết kế thẳng xuống 12 Task Code",
+        "skip": "Vẽ 1 sơ đồ khổng lồ nhồi cả 19 bảng + 4 trạm AI + VPN vào chung 1 trang duy nhất",
+        "why": "Mỗi Tab giải quyết đúng 1 góc nhìn (Nghiệp vụ · Kiến trúc · Dữ liệu · Luồng động · Triển khai) giúp bạn vừa dễ học, dễ thuyết trình theo 5 nhịp, vừa mở đúng Tab đối chiếu khi code từng Task.",
+        "cost": "Mỗi khi sửa thiết kế (ví dụ đổi 5 Cụm → 6 Cụm) phải cập nhật đồng bộ cả bản vẽ lẫn code theo kỷ luật 'Sơ đồ sống' (Living Architecture).",
+        "whenSwitch": "Đây là chuẩn tài liệu kỹ thuật (C4 + 4+1 Views) được các công ty công nghệ áp dụng cho mọi quy mô dự án."
       }
     ],
     "ifMissing": [

@@ -129,7 +129,7 @@
       tab.tabCode, tab.title, tab.oneLineGoal, tab.diagramType,
       ...(tab.foundations || []).map(f => `${f.term} ${f.plain} ${f.whyHere}`),
       ...(tab.elements || []).map(e => `${e.label} ${e.whatWritten} ${e.explain}`),
-      ...(tab.tradeoffs || []).map(x => `${x.pick} ${x.skip} ${x.why}`),
+      ...(tab.tradeoffs || []).map(x => `${x.pick} ${x.skip} ${x.why} ${x.cost || ""} ${x.whenSwitch || ""}`),
       ...(tab.qaDrills || []).map(x => `${x.q} ${x.a}`),
       ...(tab.masteryChecks || []),
       getTabNote(tab.pageId)
@@ -413,12 +413,25 @@
         <div class="t12-tldr-takeaway"><strong>✅ Chốt lại:</strong> ${fmt(tab.tldrFlow.takeaway)}</div>
       </div>` : "";
 
-    const tradeHtml = (tab.tradeoffs || []).map(tr => `
-      <tr>
-        <td class="cell-pick">✅ ${fmt(tr.pick)}</td>
-        <td class="cell-skip">❌ ${fmt(tr.skip)}</td>
-        <td class="cell-why">${fmt(tr.why)}</td>
-      </tr>
+    const tradeHtml = (tab.tradeoffs || []).map((tr, idx) => `
+      <div class="t12-trade-card">
+        <div class="t12-trade-num">Quyết định #${idx + 1}</div>
+        <div class="t12-trade-compare">
+          <div class="t12-trade-pick">
+            <div class="t12-trade-lbl c-green">✅ CHỌN DÙNG</div>
+            <div>${fmt(tr.pick)}</div>
+          </div>
+          <div class="t12-trade-skip">
+            <div class="t12-trade-lbl c-rose">❌ KHÔNG CHỌN</div>
+            <div>${fmt(tr.skip)}</div>
+          </div>
+        </div>
+        <div class="t12-trade-body">
+          <div class="t12-trade-row t12-trade-why"><strong>🎯 Tại sao kỹ thuật này PHÙ HỢP với dự án mình:</strong> ${fmt(tr.why)}</div>
+          ${tr.cost ? `<div class="t12-trade-row t12-trade-cost"><strong>⚠️ Tính Trade-off (Cái giá / Nhược điểm phải chấp nhận):</strong> ${fmt(tr.cost)}</div>` : ""}
+          ${tr.whenSwitch ? `<div class="t12-trade-row t12-trade-switch"><strong>📈 Khi nào mới đổi sang phương án kia:</strong> ${fmt(tr.whenSwitch)}</div>` : ""}
+        </div>
+      </div>
     `).join("");
 
     const dangerHtml = (tab.ifMissing || []).map(d => `<li>${fmt(d)}</li>`).join("");
@@ -514,7 +527,7 @@
       <nav class="lesson-jump-bar" aria-label="Nhảy nhanh tới 5 bước học Tab">
         <button type="button" class="jump-pill js-t12-jump" data-target="t12Step1">🧱 1. Kiến thức nền (${(tab.foundations || []).length})</button>
         <button type="button" class="jump-pill js-t12-jump" data-target="t12Step2">🔍 2. Tóm tắt &amp; Luồng từng Ô (${(tab.elements || []).length})</button>
-        <button type="button" class="jump-pill js-t12-jump" data-target="t12Step3">⚖️ 3. Tại sao &amp; Trade-off</button>
+        <button type="button" class="jump-pill js-t12-jump" data-target="t12Step3">⚖️ 3. Công nghệ &amp; Trade-off (${(tab.tradeoffs || []).length})</button>
         <button type="button" class="jump-pill js-t12-jump" data-target="t12Step4">🎙️ 4. Bị hỏi vặn (${(tab.qaDrills || []).length})</button>
         <button type="button" class="jump-pill js-t12-jump" data-target="t12Step5">🎯 5. Kiến thức cần đạt (${checksList.length})</button>
       </nav>
@@ -535,20 +548,11 @@
         <div class="t12-elem-list">${elemHtml}</div>
       </section>
 
-      <!-- BƯỚC 3: TẠI SAO VIẾT VẬY? TRADE-OFF & LỖI CHẾT NGƯỜI -->
+      <!-- BƯỚC 3: LỰA CHỌN CÔNG NGHỆ, TẠI SAO PHÙ HỢP & TÍNH TRADE-OFF THẬT -->
       <section id="t12Step3" class="l-card">
-        <div class="nhip-kicker">BƯỚC 3 · TƯ DUY SYSTEM DESIGN (CHỌN A BỎ B &amp; RỦI RO NẾU VẼ THIẾU)</div>
-        <h3 class="sec-title c-amber">⚖️ Tại Sao Thiết Kế Như Vậy? (Đánh Đổi Kỹ Thuật)</h3>
-        <table class="choice-table">
-          <thead>
-            <tr>
-              <th class="col-pick">Chọn Cách Này Trên ${esc(tab.tabCode)}</th>
-              <th class="col-skip">Không Chọn Cách Này</th>
-              <th class="col-why">Lý Do Thực Chiến &amp; Chứng Cứ</th>
-            </tr>
-          </thead>
-          <tbody>${tradeHtml}</tbody>
-        </table>
+        <div class="nhip-kicker">BƯỚC 3 · TƯ DUY CHỌN CÔNG NGHỆ &amp; ĐÁNH ĐỔI (CHỌN A BỎ B · TẠI SAO PHÙ HỢP · CÁI GIÁ PHẢI TRẢ · MỐC NÂNG CẤP)</div>
+        <h3 class="sec-title c-amber">⚖️ Lựa Chọn Công Nghệ &amp; Tính Trade-off Trên ${esc(tab.tabCode)}</h3>
+        <div class="t12-trade-list">${tradeHtml}</div>
         <div class="dissect-block" style="margin-top:16px;">
           <h4 class="c-rose">💥 Nếu Xóa Hoặc Vẽ Sai Chỗ Này Thì Hệ Thống Chết Ở Đâu?</h4>
           <ul class="dissect-danger-list">${dangerHtml}</ul>

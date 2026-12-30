@@ -2581,3 +2581,90 @@ summary:focus-visible,
 
 
 
+
+/* ============================================================================
+   BƯỚC 3 · THẺ LỰA CHỌN CÔNG NGHỆ & TÍNH TRADE-OFF 4 LỚP (v25)
+   ============================================================================ */
+.t12-trade-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 12px;
+}
+.t12-trade-card {
+  background: rgba(15, 23, 42, 0.72);
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  border-radius: 12px;
+  padding: 14px 16px;
+}
+.t12-trade-num {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #fbbf24;
+  margin-bottom: 8px;
+}
+.t12-trade-compare {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.t12-trade-pick {
+  background: rgba(16, 185, 129, 0.10);
+  border: 1px solid rgba(52, 211, 153, 0.35);
+  border-radius: 9px;
+  padding: 10px 12px;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: #ecfdf5;
+}
+.t12-trade-skip {
+  background: rgba(244, 63, 94, 0.08);
+  border: 1px solid rgba(251, 113, 133, 0.30);
+  border-radius: 9px;
+  padding: 10px 12px;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: #ffe4e6;
+}
+.t12-trade-lbl {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  margin-bottom: 4px;
+}
+.t12-trade-body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.t12-trade-row {
+  padding: 9px 12px;
+  border-radius: 8px;
+  font-size: 13.4px;
+  line-height: 1.6;
+}
+.t12-trade-why {
+  background: rgba(56, 189, 248, 0.09);
+  border-left: 3px solid #38bdf8;
+  color: #e0f2fe;
+}
+.t12-trade-cost {
+  background: rgba(245, 158, 11, 0.11);
+  border-left: 3px solid #f59e0b;
+  color: #fef3c7;
+}
+.t12-trade-cost strong { color: #fcd34d; }
+.t12-trade-switch {
+  background: rgba(139, 92, 246, 0.10);
+  border-left: 3px solid #a78bfa;
+  color: #ede9fe;
+}
+.t12-trade-switch strong { color: #c4b5fd; }
+@media (max-width: 760px) {
+  .t12-trade-compare {
+    grid-template-columns: 1fr;
+  }
+}
