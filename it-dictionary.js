@@ -3473,7 +3473,7 @@ window.IT_DICTIONARY = [
     "term": "Bảng users (Cụm 1 · Định danh · MVP · auth/)",
     "aliases": [
       "users",
-      "public.users"
+      "users"
     ],
     "cat": "Bảng DB (1/19 · Cụm 1)",
     "plain": "Bảng gốc lưu thông tin tài khoản người dùng (`id`, `email UQ`, `password_hash Argon2id`, `full_name`, `created_at`, `deactivated_at`).",
@@ -3491,7 +3491,7 @@ window.IT_DICTIONARY = [
     "term": "Bảng user_devices (Cụm 1 · Thiết bị FCM · MVP · auth/)",
     "aliases": [
       "user_devices",
-      "public.user_devices"
+      "user_devices"
     ],
     "cat": "Bảng DB (2/19 · Cụm 1)",
     "plain": "Bảng lưu mã nhận thông báo đẩy Firebase FCM (`push_token UQ`, `platform`) gắn với từng thiết bị điện thoại của người dùng.",
@@ -3509,7 +3509,7 @@ window.IT_DICTIONARY = [
     "term": "Bảng subjects (Cụm 2 · Môn học · MVP · subjects/)",
     "aliases": [
       "subjects",
-      "public.subjects"
+      "subjects"
     ],
     "cat": "Bảng DB (3/19 · Cụm 2)",
     "plain": "Bảng lưu danh sách môn học theo kỳ (`id`, `user_id FK+IDX`, `name`, `semester`) thuộc sở hữu của từng sinh viên.",
@@ -3527,7 +3527,7 @@ window.IT_DICTIONARY = [
     "term": "Bảng subject_keywords (Cụm 2 · Từ điển AI · MVP · subjects/)",
     "aliases": [
       "subject_keywords",
-      "public.subject_keywords"
+      "subject_keywords"
     ],
     "cat": "Bảng DB (4/19 · Cụm 2)",
     "plain": "Bảng lưu từ điển thuật ngữ chuyên ngành của từng môn (`subject_id`, `term`, `frequency`) kèm `UNIQUE(subject_id, term)` cấm trùng trong cùng 1 môn.",
@@ -3545,7 +3545,7 @@ window.IT_DICTIONARY = [
     "term": "Bảng recordings (Cụm 3 · TRÁI TIM MVP · recordings/)",
     "aliases": [
       "recordings",
-      "public.recordings"
+      "recordings"
     ],
     "cat": "Bảng DB (5/19 · Cụm 3)",
     "plain": "Bảng trung tâm lưu mỗi buổi ghi âm: link MinIO (`audio_url`), độ dài giây, trạng thái `status` (5 ENUM), `client_uuid UQ`, `updated_at`, `error_message`, `share_token UQ`.",
@@ -3563,7 +3563,7 @@ window.IT_DICTIONARY = [
     "term": "Bảng transcript_lines (Cụm 3 · AI Core · MVP)",
     "aliases": [
       "transcript_lines",
-      "public.transcript_lines"
+      "transcript_lines"
     ],
     "cat": "Bảng DB (6/19 · Cụm 3)",
     "plain": "Bảng lưu từng dòng câu nói đã bóc băng và dọn sạch từ đệm theo thứ tự `order_index`, gắn chính xác mốc `start_time_seconds` và `end_time_seconds` kiểu `decimal(10,3)`.",
@@ -3581,7 +3581,7 @@ window.IT_DICTIONARY = [
     "term": "Bảng ai_outputs (Cụm 3 · AI Core · Quan hệ 1-1)",
     "aliases": [
       "ai_outputs",
-      "public.ai_outputs"
+      "ai_outputs"
     ],
     "cat": "Bảng DB (7/19 · Cụm 3)",
     "plain": "Bảng lưu gọn 3 trong 4 Tab kết quả AI (`summary_text`, `detail_text`, `mindmap_json jsonb`, `content_type`), ép quan hệ 1-1 bằng `recording_id [UQ]`.",
@@ -3599,7 +3599,7 @@ window.IT_DICTIONARY = [
     "term": "Bảng recording_questions (Cụm 3 · AI Core · MVP)",
     "aliases": [
       "recording_questions",
-      "public.recording_questions"
+      "recording_questions"
     ],
     "cat": "Bảng DB (8/19 · Cụm 3)",
     "plain": "Bảng lưu Tab thứ 4 gồm 5–10 câu hỏi ôn tập sau buổi học (`question_text`, `question_type` `mcq`/`essay`, `options_json jsonb`, `correct_answer`).",
@@ -3617,7 +3617,7 @@ window.IT_DICTIONARY = [
     "term": "Bảng flagged_segments (Cụm 3 · AI Core · MVP)",
     "aliases": [
       "flagged_segments",
-      "public.flagged_segments"
+      "flagged_segments"
     ],
     "cat": "Bảng DB (9/19 · Cụm 3)",
     "plain": "Bảng đánh dấu các đoạn âm thanh bị ồn/mất tiếng (`start_time_seconds`, `end_time_seconds`, `reason`, `is_resolved boolean`) để AI không đoán mò.",
@@ -3635,7 +3635,7 @@ window.IT_DICTIONARY = [
     "term": "Bảng transcript_reports (Cụm 3 · Báo lỗi · MVP)",
     "aliases": [
       "transcript_reports",
-      "public.transcript_reports"
+      "transcript_reports"
     ],
     "cat": "Bảng DB (10/19 · Cụm 3)",
     "plain": "Bảng lưu báo lỗi của sinh viên gắn thẳng vào đúng dòng `transcript_line_id` bị AI nghe nhầm kèm ghi chú sửa `note`.",
@@ -3653,7 +3653,7 @@ window.IT_DICTIONARY = [
     "term": "Bảng slides (Cụm 4 · Slide PDF · GĐ 2)",
     "aliases": [
       "slides",
-      "public.slides"
+      "slides"
     ],
     "cat": "Bảng DB (11/19 · Cụm 4)",
     "plain": "Bảng lưu thông tin file Slide PDF (`file_url` trên MinIO) đính kèm vào một buổi ghi âm (`recording_id FK`, `ON DELETE CASCADE`).",
@@ -3671,7 +3671,7 @@ window.IT_DICTIONARY = [
     "term": "Bảng slide_pages (Cụm 4 · Slide PDF · GĐ 2)",
     "aliases": [
       "slide_pages",
-      "public.slide_pages"
+      "slide_pages"
     ],
     "cat": "Bảng DB (12/19 · Cụm 4)",
     "plain": "Bảng tách từng trang Slide PDF (`page_number`) và nối `matched_segment_id → transcript_lines` bằng **`ON DELETE SET NULL`**.",
@@ -3689,7 +3689,7 @@ window.IT_DICTIONARY = [
     "term": "Bảng exams (Cụm 6 · Phòng Thi Thử RAG · GĐ 3)",
     "aliases": [
       "exams",
-      "public.exams"
+      "exams"
     ],
     "cat": "Bảng DB (16/19 · Cụm 6)",
     "plain": "Bảng đại diện cho mỗi bộ đề thi thử cuối kỳ được AI tổng hợp từ nhiều buổi học của cùng 1 môn (`subject_id FK`).",
@@ -3707,7 +3707,7 @@ window.IT_DICTIONARY = [
     "term": "Bảng exam_questions (Cụm 6 · Phòng Thi Thử RAG · GĐ 3)",
     "aliases": [
       "exam_questions",
-      "public.exam_questions"
+      "exam_questions"
     ],
     "cat": "Bảng DB (17/19 · Cụm 6)",
     "plain": "Bảng chứa từng câu hỏi trong đề thi thử, kèm `source_recording_id` (`ON DELETE SET NULL`) nhớ câu đó lấy từ buổi giảng nào.",
@@ -3725,7 +3725,7 @@ window.IT_DICTIONARY = [
     "term": "Bảng exam_results (Cụm 6 · Kết quả & Chương yếu · GĐ 3)",
     "aliases": [
       "exam_results",
-      "public.exam_results"
+      "exam_results"
     ],
     "cat": "Bảng DB (18/19 · Cụm 6)",
     "plain": "Bảng lưu điểm số mỗi lần làm bài thi thử (`score decimal(5,2)`) và danh sách chương hay sai (`weak_chapters_json jsonb`).",
@@ -3743,7 +3743,7 @@ window.IT_DICTIONARY = [
     "term": "Bảng question_responses (Cụm 6 · Nhắc ôn 6AM · GĐ 3)",
     "aliases": [
       "question_responses",
-      "public.question_responses"
+      "question_responses"
     ],
     "cat": "Bảng DB (19/19 · Cụm 6)",
     "plain": "Bảng nhật ký từng câu sinh viên trả lời đúng/sai (từ cả câu ôn 1 buổi lẫn đề thi thử) kèm mốc hẹn ôn `next_review_at` và Index kép `(user_id, next_review_at)`.",
@@ -3761,7 +3761,7 @@ window.IT_DICTIONARY = [
     "term": "Bảng orders (Cụm 5 · Kế toán VIP · GĐ 4 · RESTRICT)",
     "aliases": [
       "orders",
-      "public.orders"
+      "orders"
     ],
     "cat": "Bảng DB (13/19 · Cụm 5)",
     "plain": "Bảng chứng từ hóa đơn thanh toán (`plan_type`, `amount decimal(12,0)`, `gateway`, `transaction_id UQ`, `status`), khóa `ON DELETE RESTRICT` với `users`.",
@@ -3779,7 +3779,7 @@ window.IT_DICTIONARY = [
     "term": "Bảng subscriptions (Cụm 5 · Gói VIP 1-1 · GĐ 4 · RESTRICT)",
     "aliases": [
       "subscriptions",
-      "public.subscriptions"
+      "subscriptions"
     ],
     "cat": "Bảng DB (14/19 · Cụm 5)",
     "plain": "Bảng quản lý gói quyền VIP đang hiệu lực (`owner_user_id`, `order_id UQ` ép 1-1, `start_date`, `end_date`, `status`), tách riêng khỏi hóa đơn `orders`.",
@@ -3797,7 +3797,7 @@ window.IT_DICTIONARY = [
     "term": "Bảng subscription_members (Cụm 5 · Gói Nhóm N-N · GĐ 4)",
     "aliases": [
       "subscription_members",
-      "public.subscription_members"
+      "subscription_members"
     ],
     "cat": "Bảng DB (15/19 · Cụm 5)",
     "plain": "Bảng trung gian tách quan hệ N-N cho Gói Nhóm 399k (tối đa 4 sinh viên), dùng Khóa chính kép `PRIMARY KEY (subscription_id, user_id)`.",
@@ -4558,5 +4558,728 @@ window.IT_DICTIONARY = [
       "pageId": "p00_master",
       "label": "Tab 12 · Master Map (12 Task Code Thật)"
     }
+  },
+  {
+    "key": "cache_aside",
+    "term": "Cache-Aside (Chiến lược đọc Cache phổ biến nhất)",
+    "aliases": [
+      "Cache-Aside",
+      "cache-aside",
+      "Lazy Loading Cache"
+    ],
+    "cat": "Cấu trúc Cache",
+    "purpose": "Giúp ứng dụng tự hỏi RAM trước khi xuống ổ cứng Database — giảm 90% tải DB mà code cực gọn.",
+    "plain": "App tự hỏi Cache trước: nếu có (**HIT**) thì trả ngay trong ~1ms; nếu chưa có (**MISS**) thì App xuống Database đọc rồi nạp ngược lên Cache kèm hạn giờ `TTL` cho người sau dùng.",
+    "analogy": "Muốn tra 1 từ tiếng Anh: mở sổ tay ghi chú nhanh trên bàn trước (Cache), không thấy mới mở cuốn từ điển dày 1.000 trang (DB) rồi chép từ đó vào sổ tay.",
+    "inApp": "Sẵn sàng áp dụng trên **Redis 7 (Khối 5 · Tab 02)** cho trang **Web Share (GĐ 2)** và trạng thái **gói VIP (GĐ 4)**.",
+    "tabTarget": {
+      "pageId": "p01_arch",
+      "label": "Tab 02 · Architecture (Khối 5 Redis)"
+    },
+    "essence": "App tự hỏi Cache trước: nếu có (**HIT**) thì trả ngay trong ~1ms; nếu chưa có (**MISS**) thì App xuống Database đọc rồi nạp ngược lên Cache kèm hạn giờ `TTL` cho người sau dùng."
+  },
+  {
+    "key": "write_through",
+    "term": "Write-Through Cache (Ghi đồng thời cả Cache & DB)",
+    "aliases": [
+      "Write-Through",
+      "write-through"
+    ],
+    "cat": "Cấu trúc Cache",
+    "purpose": "Đảm bảo dữ liệu trên Cache luôn khớp 100% với Database ngay tại thời điểm ghi mới.",
+    "plain": "Mỗi lần có dữ liệu mới, hệ thống ghi vào **cả Cache lẫn Database** rồi mới báo thành công. Ưu điểm: không bị lệch dữ liệu cũ; nhược điểm: tốc độ ghi hơi chậm hơn một chút.",
+    "analogy": "Vừa ghi đơn hàng vào sổ kế toán chính (DB) vừa dán ngay 1 bản sao lên bảng treo tường (Cache) cùng lúc.",
+    "inApp": "So sánh cùng `Cache-Aside` và `Write-Back` trong **Cấu Trúc 03 (Cache Chuyên Sâu)**.",
+    "tabTarget": {
+      "pageId": "p01_arch",
+      "label": "Tab 02 · Architecture (Khối 5 Redis)"
+    },
+    "essence": "Mỗi lần có dữ liệu mới, hệ thống ghi vào **cả Cache lẫn Database** rồi mới báo thành công. Ưu điểm: không bị lệch dữ liệu cũ; nhược điểm: tốc độ ghi hơi chậm hơn một chút."
+  },
+  {
+    "key": "write_back",
+    "term": "Write-Back Cache (Ghi nhanh lên RAM, xả ngầm xuống DB)",
+    "aliases": [
+      "Write-Back",
+      "Write-Behind"
+    ],
+    "cat": "Cấu trúc Cache",
+    "purpose": "Tăng tốc độ ghi lên cực đại cho các dữ liệu đếm lượt xem/like bằng cách ghi vào RAM trước rồi gom xả xuống ổ cứng sau.",
+    "plain": "Ghi xong lên Cache là trả OK ngay trong ~1ms; sau đó 1 tiến trình nền mới gom nhiều thay đổi xả 1 lượt xuống Database. Rất nhanh nhưng có rủi ro mất dữ liệu nếu RAM mất điện trước khi kịp xả.",
+    "analogy": "Ghi nháp nhanh lượt khách vào bảng phấn ở quầy rồi cuối ngày mới chép tổng vào sổ cái — rất nhanh nhưng lỡ xóa bảng sớm là mất số.",
+    "inApp": "Tuyệt đối KHÔNG dùng cho bảng tiền (`orders`) mà chỉ dùng cho chỉ số phụ chịu được sai số nhẹ (Học tại **Cấu Trúc 03 · Cache**).",
+    "tabTarget": {
+      "pageId": "p01_arch",
+      "label": "Tab 02 · Architecture (Khối 5 Redis)"
+    },
+    "essence": "Ghi xong lên Cache là trả OK ngay trong ~1ms; sau đó 1 tiến trình nền mới gom nhiều thay đổi xả 1 lượt xuống Database. Rất nhanh nhưng có rủi ro mất dữ liệu nếu RAM mất điện trước khi kịp xả."
+  },
+  {
+    "key": "cache_stampede",
+    "term": "Cache Stampede (Bệnh vỡ đê Cache / Thundering Herd)",
+    "aliases": [
+      "Cache Stampede",
+      "Thundering Herd",
+      "Stampede"
+    ],
+    "cat": "Cấu trúc Cache",
+    "purpose": "Tên căn bệnh kinh điển khi 1 dữ liệu siêu nóng hết hạn `TTL` khiến hàng chục nghìn người cùng lao thẳng xuống đánh sập Database.",
+    "plain": "Khi 1 khóa nóng hết `TTL` đúng lúc 10.000 người cùng mở, cả 10.000 yêu cầu đều bị `Cache Miss` và cùng chọc thẳng xuống DB 1 lúc. **Cách chữa:** cộng thêm số giây ngẫu nhiên (**TTL Jitter**) hoặc dùng khóa **Mutex Lock** chỉ cho 1 người đi nạp lại.",
+    "analogy": "Cửa siêu thị vừa đóng 1 giây mà 1.000 người cùng ùa xuống kho lấy hàng cùng lúc làm tắc nghẽn cả kho.",
+    "inApp": "Căn bệnh số 1 cần nhớ khi triển khai Cache cho link **Web Share** có hàng trăm sinh viên cùng mở 1 buổi giảng.",
+    "tabTarget": {
+      "pageId": "p01_arch",
+      "label": "Tab 02 · Architecture (Khối 5 Redis)"
+    },
+    "essence": "Khi 1 khóa nóng hết `TTL` đúng lúc 10.000 người cùng mở, cả 10.000 yêu cầu đều bị `Cache Miss` và cùng chọc thẳng xuống DB 1 lúc. **Cách chữa:** cộng thêm số giây ngẫu nhiên (**TTL Jitter**) hoặc dùng khóa **Mutex Lock** chỉ cho 1 người đi nạp lại."
+  },
+  {
+    "key": "cache_penetration",
+    "term": "Cache Penetration (Bệnh đâm thủng Cache)",
+    "aliases": [
+      "Cache Penetration",
+      "Penetration"
+    ],
+    "cat": "Cấu trúc Cache",
+    "purpose": "Nhận diện kiểu tấn công cố tình hỏi các ID không tồn tại để đi xuyên qua Cache đánh thẳng vào Database.",
+    "plain": "Hacker gửi 1 triệu yêu cầu hỏi `id = -999` (không hề có). Cache không có → đẩy xuống DB → DB cũng không có nên không lưu lên Cache → lần nào cũng đâm thẳng xuống DB! **Cách chữa:** Cache luôn kết quả `NULL` trong 30s hoặc chặn bằng **Bloom Filter**.",
+    "analogy": "Kẻ phá phách liên tục hỏi lễ tân tên người không tồn tại khiến lễ tân cứ phải chạy vào phòng hồ sơ lục tung mỗi giây.",
+    "inApp": "Kết hợp cùng Rate Limiter Nginx bảo vệ API công khai `GET /api/v1/share/{token}` ở GĐ 2.",
+    "tabTarget": {
+      "pageId": "p01_arch",
+      "label": "Tab 02 · Architecture"
+    },
+    "essence": "Hacker gửi 1 triệu yêu cầu hỏi `id = -999` (không hề có). Cache không có → đẩy xuống DB → DB cũng không có nên không lưu lên Cache → lần nào cũng đâm thẳng xuống DB! **Cách chữa:** Cache luôn kết quả `NULL` trong 30s hoặc chặn bằng **Bloom Filter**."
+  },
+  {
+    "key": "stale_data",
+    "term": "Stale Data (Dữ liệu cũ lệch với Database)",
+    "aliases": [
+      "Stale Data",
+      "stale data"
+    ],
+    "cat": "Cấu trúc Cache",
+    "purpose": "Cảnh báo lỗi người dùng thấy thông tin cũ dù Database gốc đã được cập nhật mới.",
+    "plain": "Xảy ra khi DB vừa sửa (VD: sinh viên vừa mua VIP hoặc sửa tên môn) nhưng bản sao trên Cache chưa hết `TTL` nên vẫn trả bản cũ. Trị bằng **Cache Invalidation** (xóa khóa cũ ngay sau khi sửa DB).",
+    "analogy": "Giá phở ngoài quầy đã đổi nhưng tờ menu trên bàn vẫn in giá cũ từ tuần trước.",
+    "inApp": "Cực quan trọng ở **GĐ 4 Thanh toán VIP**: hễ Webhook MoMo mở VIP là phải xóa ngay khóa cache trạng thái gói của user đó!",
+    "tabTarget": {
+      "pageId": "p02b_db_ext",
+      "label": "Tab 05 · DB Mở Rộng (VIP)"
+    },
+    "essence": "Xảy ra khi DB vừa sửa (VD: sinh viên vừa mua VIP hoặc sửa tên môn) nhưng bản sao trên Cache chưa hết `TTL` nên vẫn trả bản cũ. Trị bằng **Cache Invalidation** (xóa khóa cũ ngay sau khi sửa DB)."
+  },
+  {
+    "key": "ttl_jitter",
+    "term": "TTL Jitter (Cộng giây ngẫu nhiên vào hạn giờ Cache)",
+    "aliases": [
+      "TTL Jitter"
+    ],
+    "cat": "Cấu trúc Cache",
+    "purpose": "Chống hàng nghìn khóa Cache hết hạn cùng 1 giây gây sập Database (Cache Stampede).",
+    "plain": "Thay vì đặt tất cả bài học đều hết hạn đúng `300 giây`, ta đặt `300 + random(0..60) giây` để các khóa rải rác hết hạn lệch nhau, giúp DB nạp lại êm ái.",
+    "analogy": "Thay vì cho cả 10 lớp ra chơi đúng 1 giây làm tắc cầu thang, cho mỗi lớp ra lệch nhau 1–2 phút.",
+    "inApp": "Mẹo 1 dòng code dùng ngay khi bật Cache-Aside trên Redis 7.",
+    "tabTarget": {
+      "pageId": "p01_arch",
+      "label": "Tab 02 · Architecture"
+    },
+    "essence": "Thay vì đặt tất cả bài học đều hết hạn đúng `300 giây`, ta đặt `300 + random(0..60) giây` để các khóa rải rác hết hạn lệch nhau, giúp DB nạp lại êm ái."
+  },
+  {
+    "key": "mutex_lock",
+    "term": "Mutex Lock (Khóa loại trừ tương hỗ)",
+    "aliases": [
+      "Mutex Lock",
+      "Mutex"
+    ],
+    "cat": "Đồng thời & Cache",
+    "purpose": "Chỉ cho phép ĐÚNG 1 tiến trình đi qua đoạn nhạy cảm tại 1 thời điểm, các tiến trình khác chờ lượt.",
+    "plain": "Khi 1 khóa Cache vừa hết hạn, tiến trình đầu tiên cầm được chiếc chìa khóa `Mutex Lock` sẽ xuống DB nạp lại Cache, còn 999 tiến trình kia chờ vài mili-giây rồi đọc từ Cache luôn (chống Cache Stampede).",
+    "analogy": "Chìa khóa nhà vệ sinh công cộng: ai cầm khóa vào trước thì người sau đứng đợi ở ngoài, không chen vào cùng lúc.",
+    "inApp": "Hiểu cùng `Row Lock` trong PostgreSQL để chống tranh chấp dữ liệu đồng thời.",
+    "tabTarget": {
+      "pageId": "p02a_db_mvp",
+      "label": "Tab 04 · DB Schema MVP"
+    },
+    "essence": "Khi 1 khóa Cache vừa hết hạn, tiến trình đầu tiên cầm được chiếc chìa khóa `Mutex Lock` sẽ xuống DB nạp lại Cache, còn 999 tiến trình kia chờ vài mili-giây rồi đọc từ Cache luôn (chống Cache Stampede)."
+  },
+  {
+    "key": "bloom_filter",
+    "term": "Bloom Filter (Bộ lọc siêu nhẹ kiểm tra tồn tại)",
+    "aliases": [
+      "Bloom Filter"
+    ],
+    "cat": "Cấu trúc dữ liệu & Cache",
+    "purpose": "Chặn tức thì các ID giả mạo không tồn tại trước khi chúng đâm xuyên xuống Database (trị Cache Penetration).",
+    "plain": "Một mảng bit siêu nhỏ trên RAM giúp trả lời cực nhanh 2 đáp án: **'Chắc chắn KHÔNG có'** (chặn luôn trong 0.01ms) hoặc **'Có thể có'** (cho đi kiểm tiếp trong Cache/DB).",
+    "analogy": "Danh sách kiểm nhanh ở cổng: tên không có trong danh sách thì quay đầu về ngay, không cần làm phiền ban tổ chức bên trong.",
+    "inApp": "Kiến thức chuẩn System Design 101 giúp bảo vệ API tra cứu ở quy mô lớn (Học tại **Cấu Trúc 03 · Cache**).",
+    "tabTarget": {
+      "pageId": "p01_arch",
+      "label": "Tab 02 · Architecture"
+    },
+    "essence": "Một mảng bit siêu nhỏ trên RAM giúp trả lời cực nhanh 2 đáp án: **'Chắc chắn KHÔNG có'** (chặn luôn trong 0.01ms) hoặc **'Có thể có'** (cho đi kiểm tiếp trong Cache/DB)."
+  },
+  {
+    "key": "cache_invalidation",
+    "term": "Cache Invalidation (Xóa / Vô hiệu hóa Cache cũ)",
+    "aliases": [
+      "Cache Invalidation"
+    ],
+    "cat": "Cấu trúc Cache",
+    "purpose": "Chủ động xóa khóa cũ trên Cache ngay khi dữ liệu gốc trong Database vừa thay đổi để tránh bệnh Stale Data.",
+    "plain": "Ngay sau khi lệnh `UPDATE`/`DELETE` thành công trên Postgres, Backend gọi ngay `redis.delete(key)` để lượt đọc tiếp theo tự tải bản mới nhất từ DB.",
+    "analogy": "Vừa đổi mật khẩu Wi-Fi mới là bóc ngay tờ giấy ghi mật khẩu cũ dán trên tường xuống.",
+    "inApp": "Dùng khi sinh viên Đăng xuất (`DEL refresh_token`) hoặc vừa mua gói VIP (`DEL vip_cache`).",
+    "tabTarget": {
+      "pageId": "p03b_seq_auth",
+      "label": "Tab 08 · Sequence Auth"
+    },
+    "essence": "Ngay sau khi lệnh `UPDATE`/`DELETE` thành công trên Postgres, Backend gọi ngay `redis.delete(key)` để lượt đọc tiếp theo tự tải bản mới nhất từ DB."
+  },
+  {
+    "key": "lru_eviction",
+    "term": "LRU & Eviction (Chính sách đuổi rác khi đầy RAM Cache)",
+    "aliases": [
+      "LRU",
+      "Eviction",
+      "Least Recently Used"
+    ],
+    "cat": "Cấu trúc Cache",
+    "purpose": "Giúp Redis không bao giờ bị tràn RAM bằng cách tự động đuổi món lâu nhất không ai dùng ra khỏi bộ nhớ.",
+    "plain": "**Eviction** là cơ chế dọn bớt dữ liệu khi RAM chạm trần; **LRU (Least Recently Used)** là thuật toán phổ biến nhất — ưu tiên đuổi món ít được đụng tới nhất gần đây để nhường chỗ cho dữ liệu đang nóng.",
+    "analogy": "Tủ lạnh nhỏ đầy đồ → bỏ bớt hộp đồ ăn để quên từ tuần trước để lấy chỗ nhét chai nước mới mua vào.",
+    "inApp": "Cấu hình `maxmemory-policy allkeys-lru` cho cụm Redis Cache (lưu ý: riêng Redis làm Queue thì dùng `noeviction` để không bao giờ bị xóa nhầm phiếu chờ AI!).",
+    "tabTarget": {
+      "pageId": "p01_arch",
+      "label": "Tab 02 · Architecture (Khối 5 Redis)"
+    },
+    "essence": "**Eviction** là cơ chế dọn bớt dữ liệu khi RAM chạm trần; **LRU (Least Recently Used)** là thuật toán phổ biến nhất — ưu tiên đuổi món ít được đụng tới nhất gần đây để nhường chỗ cho dữ liệu đang nóng."
+  },
+  {
+    "key": "cache_hit_rate",
+    "term": "Cache Hit Rate (Tỷ lệ trúng Cache)",
+    "aliases": [
+      "Hit Rate",
+      "Cache Hit Rate"
+    ],
+    "cat": "Cấu trúc Cache",
+    "purpose": "Thước đo hiệu quả của hệ thống Cache — tỷ lệ phần trăm yêu cầu được trả lời ngay từ RAM mà không phải làm phiền Database.",
+    "plain": "`Hit Rate = Số lượt HIT / Tổng lượt đọc × 100%`. Một hệ thống Cache khỏe thường đạt **`> 90%`** (9 trên 10 lượt đọc xong trong ~1ms).",
+    "analogy": "Khách hỏi 10 câu thì nhân viên nhớ sẵn trả lời ngay được 9 câu, chỉ phải chạy đi lục hồ sơ đúng 1 câu.",
+    "inApp": "Chỉ số theo dõi khi bật Cache-Aside cho Web Share ở GĐ 2.",
+    "tabTarget": {
+      "pageId": "p01_arch",
+      "label": "Tab 02 · Architecture"
+    },
+    "essence": "`Hit Rate = Số lượt HIT / Tổng lượt đọc × 100%`. Một hệ thống Cache khỏe thường đạt **`> 90%`** (9 trên 10 lượt đọc xong trong ~1ms)."
+  },
+  {
+    "key": "token_bucket",
+    "term": "Token Bucket (Thuật toán Xô Thẻ chặn spam)",
+    "aliases": [
+      "Token Bucket"
+    ],
+    "cat": "Mạng & Chống Spam",
+    "purpose": "Thuật toán Rate Limiter phổ biến nhất thế giới (Nginx, AWS, Stripe dùng) để vừa chặn spam vừa cho phép bùng phát nhẹ hợp lệ.",
+    "plain": "Mỗi người dùng có 1 cái xô chứa tối đa `N` thẻ, cứ mỗi giây tự rót thêm `R` thẻ mới. Mỗi request gửi lên tốn 1 thẻ — hết thẻ lập tức chặn bằng **`HTTP 429`**!",
+    "analogy": "Khu vui chơi phát sẵn 10 xu và cứ 1 phút tặng thêm 2 xu: chơi nhanh 10 lượt liên tiếp vẫn được, nhưng cố bấm điên cuồng hết xu là phải chờ.",
+    "inApp": "Cơ chế đứng sau cấu hình `limit_req_zone` của **Nginx (Khối 3 · Tab 02 & Tab 11)** bảo vệ API đăng nhập & nộp file.",
+    "tabTarget": {
+      "pageId": "p08_deploy",
+      "label": "Tab 11 · Deployment (Nginx)"
+    },
+    "essence": "Mỗi người dùng có 1 cái xô chứa tối đa `N` thẻ, cứ mỗi giây tự rót thêm `R` thẻ mới. Mỗi request gửi lên tốn 1 thẻ — hết thẻ lập tức chặn bằng **`HTTP 429`**!"
+  },
+  {
+    "key": "leaky_bucket",
+    "term": "Leaky Bucket (Thuật toán Xô Rò Rỉ điều tiết tải)",
+    "aliases": [
+      "Leaky Bucket"
+    ],
+    "cat": "Mạng & Chống Spam",
+    "purpose": "Ép mọi lưu lượng gửi tới đi ra đều đặn ở một tốc độ cố định duy nhất để bảo vệ máy chủ yếu phía sau.",
+    "plain": "Request đổ vào xô nhanh chậm tùy ý nhưng chỉ chảy ra lỗ đáy ở 1 tốc độ đều tăm tắp; nước đổ mạnh quá tràn miệng xô thì bị từ chối (`429`).",
+    "analogy": "Phễu rót nước mắm: bạn đổ ào vào miệng phễu nhưng cổ phễu nhỏ nên nước chỉ chảy đều từng giọt xuống chai.",
+    "inApp": "So sánh cùng `Token Bucket` trong **Cấu Trúc 01 (Reverse Proxy & Rate Limiter)**.",
+    "tabTarget": {
+      "pageId": "p01_arch",
+      "label": "Tab 02 · Architecture"
+    },
+    "essence": "Request đổ vào xô nhanh chậm tùy ý nhưng chỉ chảy ra lỗ đáy ở 1 tốc độ đều tăm tắp; nước đổ mạnh quá tràn miệng xô thì bị từ chối (`429`)."
+  },
+  {
+    "key": "fixed_sliding_window",
+    "term": "Fixed Window & Sliding Window (Cửa sổ đếm Rate Limit)",
+    "aliases": [
+      "Fixed Window",
+      "Sliding Window"
+    ],
+    "cat": "Mạng & Chống Spam",
+    "purpose": "Hai cách đếm số lượt gọi API theo khung thời gian để phát hiện hành vi spam.",
+    "plain": "• **Fixed Window:** Đếm cứng theo từng phút (VD: 10:00–10:01 tối đa 60 lượt — dễ bị lách dồn 60 lượt ở giây 59 + 60 lượt ở giây 01).\n• **Sliding Window:** Trượt khung 60 giây gần nhất tính từ thời điểm hiện tại nên chặn mượt và chính xác hơn.",
+    "analogy": "Đếm vé theo từng giờ chẵn (Fixed) dễ bị ùn ở phút 59, còn đếm theo '60 phút vừa qua' (Sliding) thì lúc nào cũng đều.",
+    "inApp": "Thuật toán nền khi dùng Redis đếm Rate Limit theo `user_id` hoặc IP.",
+    "tabTarget": {
+      "pageId": "p01_arch",
+      "label": "Tab 02 · Architecture"
+    },
+    "essence": "• **Fixed Window:** Đếm cứng theo từng phút (VD: 10:00–10:01 tối đa 60 lượt — dễ bị lách dồn 60 lượt ở giây 59 + 60 lượt ở giây 01).\n• **Sliding Window:** Trượt khung 60 giây gần nhất tính từ thời điểm hiện tại nên chặn mượt và chính xác hơn."
+  },
+  {
+    "key": "tls_handshake",
+    "term": "TLS Handshake & TLS Termination (Bắt tay tạo ổ khóa HTTPS)",
+    "aliases": [
+      "TLS Handshake",
+      "TLS Termination"
+    ],
+    "cat": "Mạng & Bảo mật",
+    "purpose": "Quy trình 3 bước tạo ổ khóa mã hóa HTTPS chống nghe lén, và kỹ thuật giải mã ngay tại cổng biên Nginx để giảm tải cho Backend.",
+    "plain": "• **TLS Handshake:** Client & Server kiểm chứng chỉ SSL rồi thỏa thuận ra 1 khóa bí mật dùng chung mã hóa toàn bộ gói tin.\n• **TLS Termination:** Nginx nhận HTTPS ở cửa biên, giải mã ra rồi gửi HTTP nội bộ cực nhanh vào FastAPI trong mạng kín Docker.",
+    "analogy": "Bảo vệ cổng chính kiểm tra phong bì niêm phong (`TLS Termination`), mở xong chuyển tờ giấy sạch cho nhân viên văn phòng xử lý.",
+    "inApp": "Chạy trực tiếp tại **Nginx `:443` (Let's Encrypt)** ở **Tab 02 & Tab 11**.",
+    "tabTarget": {
+      "pageId": "p08_deploy",
+      "label": "Tab 11 · Deployment (HTTPS)"
+    },
+    "essence": "• **TLS Handshake:** Client & Server kiểm chứng chỉ SSL rồi thỏa thuận ra 1 khóa bí mật dùng chung mã hóa toàn bộ gói tin.\n• **TLS Termination:** Nginx nhận HTTPS ở cửa biên, giải mã ra rồi gửi HTTP nội bộ cực nhanh vào FastAPI trong mạng kín Docker."
+  },
+  {
+    "key": "http_429",
+    "term": "HTTP 429 (Too Many Requests — Chặn Spam)",
+    "aliases": [
+      "HTTP 429",
+      "429"
+    ],
+    "cat": "Mã trạng thái HTTP",
+    "purpose": "Mã báo lỗi chuẩn khi một người dùng hoặc bot gửi yêu cầu quá nhanh vượt giới hạn Rate Limit.",
+    "plain": "Thay vì để kẻ xấu làm sập server, Nginx/API trả ngay mã **`429`** kèm gợi ý chờ vài giây rồi thử lại.",
+    "analogy": "Biển báo 'Bạn bấm nhanh quá, vui lòng đợi 1 phút nữa rồi thử lại!'.",
+    "inApp": "Nginx trả `429` nếu có người cố dò mật khẩu ở `/auth/login` hoặc spam nộp bài liên tục (**Tab 02 & Tab 11**).",
+    "tabTarget": {
+      "pageId": "p08_deploy",
+      "label": "Tab 11 · Deployment"
+    },
+    "essence": "Thay vì để kẻ xấu làm sập server, Nginx/API trả ngay mã **`429`** kèm gợi ý chờ vài giây rồi thử lại."
+  },
+  {
+    "key": "http_413",
+    "term": "HTTP 413 (Payload Too Large — File Quá Lớn)",
+    "aliases": [
+      "HTTP 413",
+      "413"
+    ],
+    "cat": "Mã trạng thái HTTP",
+    "purpose": "Mã chặn các tệp tải lên vượt quá dung lượng tối đa cho phép để bảo vệ RAM và ổ đĩa máy chủ.",
+    "plain": "Nếu Nginx đặt `client_max_body_size 100M`, ai cố nộp file nặng 150MB sẽ bị cắt kết nối và trả ngay mã **`413`** ở cửa biên trước khi chạm vào FastAPI!",
+    "analogy": "Cân hành lý sân bay báo quá cân 100kg → từ chối ngay tại quầy check-in chứ không khuân lên máy bay.",
+    "inApp": "Chốt cứng trần `≤ 100MB` cho file ghi âm tại Nginx & **Task 04** (`recordings/`).",
+    "tabTarget": {
+      "pageId": "p03a_seq_up",
+      "label": "Tab 06 · Sequence Upload"
+    },
+    "essence": "Nếu Nginx đặt `client_max_body_size 100M`, ai cố nộp file nặng 150MB sẽ bị cắt kết nối và trả ngay mã **`413`** ở cửa biên trước khi chạm vào FastAPI!"
+  },
+  {
+    "key": "http_206",
+    "term": "HTTP 206 (Partial Content — Tải Từng Mảnh Byte)",
+    "aliases": [
+      "HTTP 206",
+      "206 Partial Content"
+    ],
+    "cat": "Mã trạng thái HTTP",
+    "purpose": "Cho phép trình phát âm thanh/video tua ngay tới bất kỳ giây nào mà chỉ cần tải đúng vài trăm KB ở đoạn đó.",
+    "plain": "Khi App gửi tiêu đề `Range: bytes=11200000-11500000`, kho MinIO/S3 chỉ cắt gửi đúng mảnh byte đó kèm mã **`206 Partial Content`** thay vì `200 OK` cả file 15MB.",
+    "analogy": "Chỉ photo đúng trang 70 của cuốn sách thay vì photo nguyên cả cuốn 200 trang.",
+    "inApp": "Bí mật giúp tính năng **Chạm chữ phút 70 → Loa tua phát tức thì** ở **Tab 06 & Task 11**!",
+    "tabTarget": {
+      "pageId": "p03a_seq_up",
+      "label": "Tab 06 · Sequence (Tua Loa)"
+    },
+    "essence": "Khi App gửi tiêu đề `Range: bytes=11200000-11500000`, kho MinIO/S3 chỉ cắt gửi đúng mảnh byte đó kèm mã **`206 Partial Content`** thay vì `200 OK` cả file 15MB."
+  },
+  {
+    "key": "slowloris",
+    "term": "Slowloris (Tấn công giữ kết nối chậm làm nghẽn server)",
+    "aliases": [
+      "Slowloris"
+    ],
+    "cat": "Mạng & Bảo mật",
+    "purpose": "Kiểu tấn công DDoS tinh vi gửi dữ liệu nhỏ giọt cực chậm để chiếm hết toàn bộ kết nối của server ứng dụng.",
+    "plain": "Kẻ xấu mở hàng nghìn kết nối nhưng mỗi 10 giây mới gửi 1 chữ cái khiến server Python/Node hết sạch luồng phục vụ khách thật. Đặt **Nginx Reverse Proxy** ở ngoài sẽ hấp thụ gọn kiểu tấn công này!",
+    "analogy": "100 người đứng chắn quầy thu ngân nhưng cứ 5 phút mới móc ra 1 tờ tiền khiến khách thật không thanh toán được.",
+    "inApp": "Lý do bắt buộc KHÔNG mở thẳng cổng `:8000` của FastAPI ra Internet mà phải đi qua **Nginx** (**Tab 11**).",
+    "tabTarget": {
+      "pageId": "p08_deploy",
+      "label": "Tab 11 · Deployment"
+    },
+    "essence": "Kẻ xấu mở hàng nghìn kết nối nhưng mỗi 10 giây mới gửi 1 chữ cái khiến server Python/Node hết sạch luồng phục vụ khách thật. Đặt **Nginx Reverse Proxy** ở ngoài sẽ hấp thụ gọn kiểu tấn công này!"
+  },
+  {
+    "key": "b_tree_index",
+    "term": "B-Tree Index (Cây cân bằng tăng tốc tìm kiếm DB)",
+    "aliases": [
+      "B-Tree",
+      "B-Tree Index"
+    ],
+    "cat": "Ruột Database",
+    "purpose": "Cấu trúc cây dữ liệu mặc định của PostgreSQL giúp tìm 1 dòng trong 1 triệu dòng chỉ mất 3–4 bước nhảy thay vì quét từ đầu tới cuối.",
+    "plain": "Các giá trị được sắp xếp tăng dần thành cây 3 tầng (`Nút gốc → Nhánh → Lá`). Mỗi lần so sánh là loại bỏ được hàng trăm nghìn dòng không liên quan.",
+    "analogy": "Mục lục chữ cái A–Z của cuốn từ điển: lật đúng 3 nhịp là trúng từ cần tìm.",
+    "inApp": "Nền tảng phía sau toàn bộ các `INDEX` khóa ngoại & Index kép trên **19 bảng PostgreSQL (Tab 04 & Tab 05)**.",
+    "tabTarget": {
+      "pageId": "p02a_db_mvp",
+      "label": "Tab 04 · DB Schema MVP"
+    },
+    "essence": "Các giá trị được sắp xếp tăng dần thành cây 3 tầng (`Nút gốc → Nhánh → Lá`). Mỗi lần so sánh là loại bỏ được hàng trăm nghìn dòng không liên quan."
+  },
+  {
+    "key": "wal_log",
+    "term": "WAL (Write-Ahead Log — Nhật ký chống mất dữ liệu)",
+    "aliases": [
+      "WAL",
+      "Write-Ahead Log"
+    ],
+    "cat": "Ruột Database",
+    "purpose": "Cơ chế ghi nhật ký trước khi sửa bảng chính giúp PostgreSQL bảo toàn chữ D (Durability) trong ACID ngay cả khi mất điện đột ngột.",
+    "plain": "Mỗi thao tác ghi đều được viết nối tiếp cực nhanh vào file nhật ký `WAL` trên đĩa trước khi báo `COMMIT` thành công. Nếu sập nguồn, bật máy lên Postgres đọc lại `WAL` phục hồi nguyên vẹn 100%!",
+    "analogy": "Hộp đen máy bay ghi lại từng thao tác tức thì trước khi cập nhật bảng điều khiển chính.",
+    "inApp": "Chạy tự động bên trong **PostgreSQL 16 (Khối 6 · Tab 02 & Tab 04)** kết hợp với backup `pg_dump` 2h sáng ở Task 08.",
+    "tabTarget": {
+      "pageId": "p02a_db_mvp",
+      "label": "Tab 04 · DB Schema MVP"
+    },
+    "essence": "Mỗi thao tác ghi đều được viết nối tiếp cực nhanh vào file nhật ký `WAL` trên đĩa trước khi báo `COMMIT` thành công. Nếu sập nguồn, bật máy lên Postgres đọc lại `WAL` phục hồi nguyên vẹn 100%!"
+  },
+  {
+    "key": "leftmost_prefix",
+    "term": "Leftmost Prefix (Quy tắc Trái-Qua-Phải của Index Kép)",
+    "aliases": [
+      "Leftmost Prefix"
+    ],
+    "cat": "Ruột Database",
+    "purpose": "Luật vàng khi thiết kế Index nhiều cột `(A, B)`: cột hay lọc bằng dấu `=` luôn phải đặt bên TRÁI trước.",
+    "plain": "Với Index `(status, updated_at)`, DB sắp theo `status` trước rồi mới tới `updated_at`. Câu `WHERE status='processing' AND updated_at < ...` dùng được Index siêu nhanh, còn lọc mỗi `updated_at` thì không dùng được!",
+    "analogy": "Danh bạ sắp theo `(Họ, Tên)`: tìm người họ Nguyễn tên An rất nhanh, nhưng chỉ biết tên 'An' mà không biết Họ thì phải lật cả cuốn.",
+    "inApp": "Áp dụng cho 2 Index kép sống còn: `(status, updated_at)` cứu bài kẹt 5p và `(user_id, next_review_at)` nhắc ôn 6h sáng (**Tab 04 & Tab 05**).",
+    "tabTarget": {
+      "pageId": "p02a_db_mvp",
+      "label": "Tab 04 · DB Schema MVP"
+    },
+    "essence": "Với Index `(status, updated_at)`, DB sắp theo `status` trước rồi mới tới `updated_at`. Câu `WHERE status='processing' AND updated_at < ...` dùng được Index siêu nhanh, còn lọc mỗi `updated_at` thì không dùng được!"
+  },
+  {
+    "key": "row_lock",
+    "term": "Row Lock / Row-Level Locking (Khóa dòng chống tranh chấp)",
+    "aliases": [
+      "Row Lock",
+      "Row-Level Locking"
+    ],
+    "cat": "Ruột Database",
+    "purpose": "Khóa chặt đúng 1 dòng đang bị sửa để 2 yêu cầu đến cùng 1 mili-giây không ghi đè hoặc kích hoạt gói VIP 2 lần.",
+    "plain": "Trong PostgreSQL, lệnh `UPDATE ... WHERE id=$1 AND status='pending'` tự động khóa dòng đó lại — tiến trình đến trước sửa thành `'paid'` (`1 row affected`), tiến trình đến sau thấy không còn `'pending'` (`0 rows`) nên tự dừng!",
+    "analogy": "2 người cùng bấm mua chiếc vé cuối cùng trên máy bay: hệ thống khóa ghế đó lại cho người bấm trước 1 mili-giây, người sau nhận báo hết vé.",
+    "inApp": "Bảo vệ nút `[Thử lại]` (**Tab 07**) và chống bắn đúp Webhook thanh toán MoMo/VNPay (**Tab 08**).",
+    "tabTarget": {
+      "pageId": "p03b_seq_auth",
+      "label": "Tab 08 · Sequence Thanh Toán"
+    },
+    "essence": "Trong PostgreSQL, lệnh `UPDATE ... WHERE id=$1 AND status='pending'` tự động khóa dòng đó lại — tiến trình đến trước sửa thành `'paid'` (`1 row affected`), tiến trình đến sau thấy không còn `'pending'` (`0 rows`) nên tự dừng!"
+  },
+  {
+    "key": "seq_scan",
+    "term": "Seq Scan (Sequential Scan — Quét toàn bộ bảng)",
+    "aliases": [
+      "Seq Scan",
+      "Full Table Scan"
+    ],
+    "cat": "Ruột Database",
+    "purpose": "Cảnh báo hiệu năng khi Database phải đọc lần lượt từng dòng từ đầu tới cuối bảng vì thiếu Index phù hợp.",
+    "plain": "Nếu bảng có 100 dòng thì `Seq Scan` mất 0.2ms, nhưng khi lên 1 triệu dòng sẽ tốn vài giây và làm CPU tăng 100%. Gõ `EXPLAIN ANALYZE` trong Postgres để kiểm tra xem câu query có bị `Seq Scan` không!",
+    "analogy": "Đọc từng trang từ trang 1 đến trang 1.000 để tìm 1 dòng chữ thay vì xem mục lục.",
+    "inApp": "Lý do ở **Task 01** ta đánh đầy đủ Index cho mọi cột Khóa ngoại (`user_id`, `subject_id`, `recording_id`).",
+    "tabTarget": {
+      "pageId": "p02a_db_mvp",
+      "label": "Tab 04 · DB Schema MVP"
+    },
+    "essence": "Nếu bảng có 100 dòng thì `Seq Scan` mất 0.2ms, nhưng khi lên 1 triệu dòng sẽ tốn vài giây và làm CPU tăng 100%. Gõ `EXPLAIN ANALYZE` trong Postgres để kiểm tra xem câu query có bị `Seq Scan` không!"
+  },
+  {
+    "key": "dlq",
+    "term": "Dead-Letter Queue (DLQ — Hàng đợi chứa phiếu lỗi)",
+    "aliases": [
+      "DLQ",
+      "Dead-Letter Queue"
+    ],
+    "cat": "Hàng đợi & Bất đồng bộ",
+    "purpose": "Kho cách ly riêng các phiếu việc bị lỗi liên tiếp để chúng không làm kẹt hàng đợi chính và giúp kỹ sư điều tra sau.",
+    "plain": "Nếu 1 file ghi âm bị hỏng khiến Worker chạy 3 lần đều lỗi, thay vì nhét lại vào đầu hàng lặp vô tận làm kẹt tất cả bài khác, hệ thống chuyển nó sang `DLQ` (hoặc trạng thái `failed`).",
+    "analogy": "Bưu cục tách các bưu kiện sai địa chỉ ra 1 rổ riêng để xe giao hàng vẫn đi giao tiếp các gói hợp lệ khác.",
+    "inApp": "Kết hợp cùng **Cron cứu hộ 5 phút** kéo bài kẹt về `failed` ở **Tab 07 & Task 08**.",
+    "tabTarget": {
+      "pageId": "p04_state",
+      "label": "Tab 07 · State Machine"
+    },
+    "essence": "Nếu 1 file ghi âm bị hỏng khiến Worker chạy 3 lần đều lỗi, thay vì nhét lại vào đầu hàng lặp vô tận làm kẹt tất cả bài khác, hệ thống chuyển nó sang `DLQ` (hoặc trạng thái `failed`)."
+  },
+  {
+    "key": "backpressure",
+    "term": "Backpressure (Áp suất ngược chống tràn Worker)",
+    "aliases": [
+      "Backpressure"
+    ],
+    "cat": "Hàng đợi & Bất đồng bộ",
+    "purpose": "Cơ chế giúp máy xử lý (Worker) chỉ nhận đúng lượng việc mình kham nổi thay vì bị ép nhận quá tải rồi sập nguồn.",
+    "plain": "Nhờ dùng cơ chế **Pull (`BRPOP`)**, PC GPU 8GB VRAM chỉ rút đúng 1 bài khi đã làm xong bài trước — 50 bài còn lại nằm chờ yên trong Redis không bao giờ làm nổ VRAM!",
+    "analogy": "Đầu bếp làm xong món nào mới giơ tay lấy tờ order tiếp theo, không cho nhân viên ném 20 chảo lên bếp cùng lúc.",
+    "inApp": "Cơ chế bảo vệ trần 8GB VRAM của PC GPU ở **Tab 06 & Tab 10**.",
+    "tabTarget": {
+      "pageId": "p03a_seq_up",
+      "label": "Tab 06 · Sequence Upload"
+    },
+    "essence": "Nhờ dùng cơ chế **Pull (`BRPOP`)**, PC GPU 8GB VRAM chỉ rút đúng 1 bài khi đã làm xong bài trước — 50 bài còn lại nằm chờ yên trong Redis không bao giờ làm nổ VRAM!"
+  },
+  {
+    "key": "peak_shaving",
+    "term": "Peak Shaving (San phẳng sóng tải giờ cao điểm)",
+    "aliases": [
+      "Peak Shaving"
+    ],
+    "cat": "Hàng đợi & Bất đồng bộ",
+    "purpose": "Dùng hàng đợi làm hồ chứa hấp thụ lượng yêu cầu tăng đột biến rồi xả ra xử lý từ từ ở tốc độ ổn định.",
+    "plain": "Cuối tiết học 11h30, 100 sinh viên cùng bấm nộp bài trong 1 phút. Thay vì mua 100 máy GPU chỉ để phục vụ đúng 1 phút đó, Redis Queue gom cả 100 phiếu lại cho 1–2 máy GPU xử lý đều đặn trong 15 phút!",
+    "analogy": "Đập thủy điện giữ nước lũ mùa mưa lại trong hồ rồi xả đều qua tua-bin phát điện.",
+    "inApp": "Lý do 1 PC GPU 8GB VRAM gánh mượt giờ tan học nhờ đứng sau **Redis Queue (Tab 02 & Tab 06)**.",
+    "tabTarget": {
+      "pageId": "p03a_seq_up",
+      "label": "Tab 06 · Sequence Upload"
+    },
+    "essence": "Cuối tiết học 11h30, 100 sinh viên cùng bấm nộp bài trong 1 phút. Thay vì mua 100 máy GPU chỉ để phục vụ đúng 1 phút đó, Redis Queue gom cả 100 phiếu lại cho 1–2 máy GPU xử lý đều đặn trong 15 phút!"
+  },
+  {
+    "key": "decoupling",
+    "term": "Decoupling (Tách rời sự phụ thuộc giữa các khối)",
+    "aliases": [
+      "Decoupling"
+    ],
+    "cat": "Kiến trúc hệ thống",
+    "purpose": "Giúp 2 thành phần không dính chặt vào nhau — bên này tắt bảo trì hoặc nâng cấp thì bên kia vẫn sống bình thường.",
+    "plain": "FastAPI trên VPS và GPU Worker ở nhà không gọi trực tiếp nhau mà giao tiếp qua **Redis Queue**: dù PC GPU tắt máy 2 tiếng để nâng cấp card đồ họa, sinh viên vẫn đăng nhập & nộp bài bình thường!",
+    "analogy": "Hòm thư trước cửa nhà: người gửi cứ bỏ thư vào hòm kể cả khi chủ nhà đi vắng.",
+    "inApp": "Nguyên tắc cốt lõi của **Trục 2 (Event-Driven nhẹ)** ở **Tab 02**.",
+    "tabTarget": {
+      "pageId": "p01_arch",
+      "label": "Tab 02 · Architecture"
+    },
+    "essence": "FastAPI trên VPS và GPU Worker ở nhà không gọi trực tiếp nhau mà giao tiếp qua **Redis Queue**: dù PC GPU tắt máy 2 tiếng để nâng cấp card đồ họa, sinh viên vẫn đăng nhập & nộp bài bình thường!"
+  },
+  {
+    "key": "event_loop",
+    "term": "Event Loop (Vòng lặp sự kiện bất đồng bộ)",
+    "aliases": [
+      "Event Loop"
+    ],
+    "cat": "Backend & Hiệu năng",
+    "purpose": "Động cơ bên trong FastAPI/Node.js giúp 1 tiến trình xử lý hàng trăm yêu cầu mạng cùng lúc mà không tốn nhiều RAM.",
+    "plain": "Khi 1 request đang chờ Database hoặc MinIO trả kết quả (`await`), `Event Loop` không ngồi chơi mà quay ngay sang xử lý request khác — nên 1 VPS nhỏ vẫn phục vụ mượt hàng trăm người!",
+    "analogy": "Một nhân viên pha chế giỏi: trong lúc chờ ấm nước sôi cho khách A, lập tức đi nhận order và xay cà phê cho khách B.",
+    "inApp": "Động cơ chạy ngầm bên dưới **FastAPI + Uvicorn + asyncpg** (**Tab 02 · Task 01–04**).",
+    "tabTarget": {
+      "pageId": "p01_arch",
+      "label": "Tab 02 · Architecture"
+    },
+    "essence": "Khi 1 request đang chờ Database hoặc MinIO trả kết quả (`await`), `Event Loop` không ngồi chơi mà quay ngay sang xử lý request khác — nên 1 VPS nhỏ vẫn phục vụ mượt hàng trăm người!"
+  },
+  {
+    "key": "read_replica",
+    "term": "Read Replica (Bản sao Database chuyên ĐỌC)",
+    "aliases": [
+      "Read Replica"
+    ],
+    "cat": "Mở rộng quy mô (Scale)",
+    "purpose": "Nhân bản Database chính sang nhiều máy phụ chỉ để phục vụ truy vấn `SELECT`, gánh 90% lưu lượng đọc cho hệ thống lớn.",
+    "plain": "1 máy **Primary** nhận mọi lệnh `INSERT/UPDATE/DELETE` rồi tự động đồng bộ dữ liệu sang 2–3 máy **Read Replica** cho hàng trăm nghìn người mở xem bài cùng lúc.",
+    "analogy": "1 nhà bếp chính nấu đồ ăn (`Primary`) chuyển ra 3 quầy phát sẵn (`Read Replica`) để khách không phải xếp hàng dài 1 chỗ.",
+    "inApp": "Bước nâng cấp DB đầu tiên khi App Ghi Âm vượt mốc **100.000 sinh viên** (**Cấu Trúc 10 · Tab 11**).",
+    "tabTarget": {
+      "pageId": "p08_deploy",
+      "label": "Tab 11 · Deployment & Scale"
+    },
+    "essence": "1 máy **Primary** nhận mọi lệnh `INSERT/UPDATE/DELETE` rồi tự động đồng bộ dữ liệu sang 2–3 máy **Read Replica** cho hàng trăm nghìn người mở xem bài cùng lúc."
+  },
+  {
+    "key": "consistent_hashing",
+    "term": "Consistent Hashing & Hash Ring (Vòng băm phân tán)",
+    "aliases": [
+      "Consistent Hashing",
+      "Hash Ring"
+    ],
+    "cat": "Mở rộng quy mô (Scale)",
+    "purpose": "Thuật toán chia dữ liệu lên nhiều máy chủ (Sharding/Cache Cluster) sao cho khi thêm hoặc bớt 1 máy chỉ phải di chuyển rất ít dữ liệu.",
+    "plain": "Xếp cả máy chủ lẫn khóa dữ liệu lên cùng 1 **vòng tròn băm (`Hash Ring`)** — dữ liệu đi theo chiều kim đồng hồ gặp máy nào thì nằm ở máy đó. Khi thêm máy mới, chỉ phần cung liền kề cần dịch chuyển!",
+    "analogy": "Xếp các tủ đồ quanh 1 bàn tròn: đặt thêm 1 tủ mới giữa tủ A và B thì chỉ chia lại một phần đồ của tủ B chứ không phải dọn lại cả 10 tủ.",
+    "inApp": "Kiến thức cốt lõi khi mở rộng Database/Cache lên quy mô hàng triệu người dùng (**Cấu Trúc 10 · Scale**).",
+    "tabTarget": {
+      "pageId": "p08_deploy",
+      "label": "Tab 11 · Deployment & Scale"
+    },
+    "essence": "Xếp cả máy chủ lẫn khóa dữ liệu lên cùng 1 **vòng tròn băm (`Hash Ring`)** — dữ liệu đi theo chiều kim đồng hồ gặp máy nào thì nằm ở máy đó. Khi thêm máy mới, chỉ phần cung liền kề cần dịch chuyển!"
+  },
+  {
+    "key": "redis_sentinel",
+    "term": "Redis Sentinel (Lính gác tự chuyển dự phòng Redis)",
+    "aliases": [
+      "Redis Sentinel",
+      "Sentinel"
+    ],
+    "cat": "Mở rộng quy mô (Scale)",
+    "purpose": "Tự động phát hiện máy Redis chính bị chết và bầu máy phụ lên thay trong vài giây (Auto-Failover) không cần người can thiệp.",
+    "plain": "Chạy tối thiểu 3 nút `Sentinel` canh gác cụm Redis 24/7 — nếu máy chính mất tín hiệu, các Sentinel bỏ phiếu đồng thuận nâng cấp ngay 1 bản sao lên làm chủ mới!",
+    "analogy": "Đội trọng tài tự động đưa cầu thủ dự bị vào sân ngay giây thủ môn chính bị chấn thương.",
+    "inApp": "Viên gạch High Availability bật lên ở mốc Scale lớn để Redis không trở thành điểm chết đơn lẻ (`SPOF`) (**Cấu Trúc 10**).",
+    "tabTarget": {
+      "pageId": "p08_deploy",
+      "label": "Tab 11 · Deployment & Scale"
+    },
+    "essence": "Chạy tối thiểu 3 nút `Sentinel` canh gác cụm Redis 24/7 — nếu máy chính mất tín hiệu, các Sentinel bỏ phiếu đồng thuận nâng cấp ngay 1 bản sao lên làm chủ mới!"
+  },
+  {
+    "key": "vertical_horizontal_scaling",
+    "term": "Vertical Scaling vs Horizontal Scaling (Mở rộng Dọc vs Ngang)",
+    "aliases": [
+      "Vertical Scaling",
+      "Horizontal Scaling"
+    ],
+    "cat": "Mở rộng quy mô (Scale)",
+    "purpose": "Hai hướng nâng sức chịu tải của máy chủ: nâng cấp 1 máy to hơn (Dọc) hay nhân bản thêm nhiều máy giống nhau (Ngang).",
+    "plain": "• **Vertical Scaling (Scale Up):** Mua thêm RAM/CPU cho 1 máy (dễ làm nhưng sớm chạm trần phần cứng & đắt).\n• **Horizontal Scaling (Scale Out):** Nhân bản thành 5–50 máy giống hệt nhau đặt sau `Load Balancer` (mở rộng gần như vô hạn — yêu cầu App phải `Stateless`!).",
+    "analogy": "Chở nhiều hàng hơn: mua 1 chiếc xe tải siêu to (**Dọc**) so với thuê hẳn 10 chiếc xe tải vừa chạy song song (**Ngang**).",
+    "inApp": "App Ghi Âm thiết kế sẵn **`Stateless`** từ MVP nên mở rộng Ngang cực dễ khi lên 10.000+ sinh viên (**Tab 11**).",
+    "tabTarget": {
+      "pageId": "p08_deploy",
+      "label": "Tab 11 · Deployment & Scale"
+    },
+    "essence": "• **Vertical Scaling (Scale Up):** Mua thêm RAM/CPU cho 1 máy (dễ làm nhưng sớm chạm trần phần cứng & đắt).\n• **Horizontal Scaling (Scale Out):** Nhân bản thành 5–50 máy giống hệt nhau đặt sau `Load Balancer` (mở rộng gần như vô hạn — yêu cầu App phải `Stateless`!)."
+  },
+  {
+    "key": "doze_mode",
+    "term": "Doze Mode (Chế độ ngủ sâu tiết kiệm pin Android)",
+    "aliases": [
+      "Doze Mode"
+    ],
+    "cat": "Mobile Android",
+    "purpose": "Hiểu cơ chế Android tự đóng băng ứng dụng chạy nền khi khóa màn hình để biết cách bảo vệ tính năng thu âm 90 phút.",
+    "plain": "Sau vài phút tắt màn hình, Android tự động ngắt CPU và mạng của các app chạy ngầm để tiết kiệm pin. Muốn thu âm bền 90 phút bắt buộc khai báo **`Foreground Service`** kèm thông báo ghim trên thanh trạng thái!",
+    "analogy": "Bác bảo vệ tòa nhà tự động tắt điện các phòng không treo biển 'Đang làm việc ngoài giờ'.",
+    "inApp": "Nguyên nhân gốc của **Ô Rủi Ro Số 1 (Tab 01)** và giải pháp ở **Task 10 (`mobile/`)**.",
+    "tabTarget": {
+      "pageId": "p07_flow",
+      "label": "Tab 09 · Flowchart Mobile Offline"
+    },
+    "essence": "Sau vài phút tắt màn hình, Android tự động ngắt CPU và mạng của các app chạy ngầm để tiết kiệm pin. Muốn thu âm bền 90 phút bắt buộc khai báo **`Foreground Service`** kèm thông báo ghim trên thanh trạng thái!"
+  },
+  {
+    "key": "jitter",
+    "term": "Jitter (Độ lệch thời gian ngẫu nhiên)",
+    "aliases": [
+      "Jitter"
+    ],
+    "cat": "Chống Quá Tải & Retry",
+    "purpose": "Cộng thêm vài giây ngẫu nhiên vào lịch thử lại hoặc lịch hết hạn để tránh hàng trăm máy cùng đập vào Server 1 giây.",
+    "plain": "Kết hợp với `Exponential Backoff` (`10s → 30s → 2p`) thành **`Backoff + Jitter`** (`10s + random(0..4s)`) để phá vỡ hiện tượng đồng bộ gây sập server (`Retry Storm`).",
+    "analogy": "Giãn giờ xuất phát cho 500 vận động viên lệch nhau vài giây để không giẫm đạp ở vạch xuất phát.",
+    "inApp": "Gài ngay trong vòng lặp tự gửi bù khi có mạng 4G lại ở **Tab 09 & Task 10**.",
+    "tabTarget": {
+      "pageId": "p07_flow",
+      "label": "Tab 09 · Flowchart Offline"
+    },
+    "essence": "Kết hợp với `Exponential Backoff` (`10s → 30s → 2p`) thành **`Backoff + Jitter`** (`10s + random(0..4s)`) để phá vỡ hiện tượng đồng bộ gây sập server (`Retry Storm`)."
+  },
+  {
+    "key": "embedding_vector",
+    "term": "Embedding (Số hóa văn bản thành Vector ngữ nghĩa)",
+    "aliases": [
+      "Embedding"
+    ],
+    "cat": "AI & RAG",
+    "purpose": "Biến đoạn chữ thành dãy số (Vector) sao cho 2 câu đồng nghĩa nằm gần nhau trong không gian toán học — giúp AI tìm theo Ý NGHĨA thay vì từ khóa cứng.",
+    "plain": "Mô hình Embedding chuyển câu *'cơ chế khóa bảng chống ghi đè'* và câu *'Row Lock tránh Race Condition'* thành 2 vector rất gần nhau để Vector DB tìm trúng ngay dù không trùng chữ nào!",
+    "analogy": "Gắn tọa độ GPS cho từng khái niệm: những ý cùng chủ đề sẽ nằm chung 1 khu phố trên bản đồ.",
+    "inApp": "Bước 2 trong dây chuyền **RAG (Qdrant)** tạo đề thi thử tổng hợp 15 buổi học ở **GĐ 3 (Tab 10)**.",
+    "tabTarget": {
+      "pageId": "p05_dflow",
+      "label": "Tab 10 · Data Flow AI"
+    },
+    "essence": "Mô hình Embedding chuyển câu *'cơ chế khóa bảng chống ghi đè'* và câu *'Row Lock tránh Race Condition'* thành 2 vector rất gần nhau để Vector DB tìm trúng ngay dù không trùng chữ nào!"
+  },
+  {
+    "key": "trust_zones",
+    "term": "Trust Zones (Phân vùng mạng theo độ tin cậy)",
+    "aliases": [
+      "Trust Zones"
+    ],
+    "cat": "Hạ tầng & Bảo mật",
+    "purpose": "Chia hệ thống thành các vòng tường lửa từ ngoài vào trong để kẻ xấu ở Internet không bao giờ chạm thẳng được vào Database.",
+    "plain": "**Zone 1 (Untrusted):** Internet công khai chỉ vào duy nhất cổng `:443`. **Zone 2 (Private):** Mạng Docker kín chứa API/DB/Redis/MinIO. **Zone 3 (Isolated):** Máy GPU nối bằng đường hầm VPN mã hóa.",
+    "analogy": "Ngân hàng chia 3 vòng: Sảnh khách vào tự do → Quầy giao dịch có kính chống đạn → Hầm két sắt khóa mật mã riêng.",
+    "inApp": "Bố cục bảo mật chính của **Tab 11 · Deployment Topology**.",
+    "tabTarget": {
+      "pageId": "p08_deploy",
+      "label": "Tab 11 · Deployment"
+    },
+    "essence": "**Zone 1 (Untrusted):** Internet công khai chỉ vào duy nhất cổng `:443`. **Zone 2 (Private):** Mạng Docker kín chứa API/DB/Redis/MinIO. **Zone 3 (Isolated):** Máy GPU nối bằng đường hầm VPN mã hóa."
+  },
+  {
+    "key": "bounded_context",
+    "term": "Bounded Context (Ranh giới Cụm Nghiệp Vụ)",
+    "aliases": [
+      "Bounded Context",
+      "Bounded Contexts"
+    ],
+    "cat": "Thiết kế hệ thống & DB",
+    "purpose": "Vẽ ranh giới rõ ràng chia một hệ thống lớn thành từng cụm nghiệp vụ độc lập để dễ hiểu, dễ chia bảng và dễ chia code.",
+    "plain": "Thay vì nhìn 19 bảng SQL như 1 mớ dây điện, chia chúng thành **6 Cụm nghiệp vụ** (`Định danh`, `Môn học`, `Lõi AI`, `Slide`, `Kế toán VIP`, `Thi thử RAG`) — mỗi cụm tương ứng thẳng với 1 module trong Backend!",
+    "analogy": "Chia 1 công ty lớn thành các phòng ban rõ ràng: Phòng Nhân sự, Phòng Sản xuất, Phòng Kế toán — ai làm việc người nấy.",
+    "inApp": "Chính là cách ta chia **6 Cụm DB (Tab 03)** và **4 Module MVP (`auth/`, `subjects/`, `recordings/`, `system/`)**!",
+    "tabTarget": {
+      "pageId": "p02_db_5c",
+      "label": "Tab 03 · DB 6 Cụm"
+    },
+    "essence": "Thay vì nhìn 19 bảng SQL như 1 mớ dây điện, chia chúng thành **6 Cụm nghiệp vụ** (`Định danh`, `Môn học`, `Lõi AI`, `Slide`, `Kế toán VIP`, `Thi thử RAG`) — mỗi cụm tương ứng thẳng với 1 module trong Backend!"
+  },
+  {
+    "key": "single_writer",
+    "term": "Single Writer (Nguyên tắc Đúng 1 Người Ghi)",
+    "aliases": [
+      "Single Writer"
+    ],
+    "cat": "Thiết kế trạng thái",
+    "purpose": "Quy định rõ mỗi bước chuyển trạng thái chỉ có đúng 1 dịch vụ được quyền sửa, tránh 2 máy ghi đè nhau gây lỗi ngầm.",
+    "plain": "Ví dụ: chỉ `FastAPI` được đổi `uploading → queued`, chỉ `GPU Worker` được đổi `queued → processing → done`, còn `Cron VPS` chỉ cứu `processing → failed` khi quá 15 phút.",
+    "analogy": "Trong 1 cuộc đua tiếp sức, tại mỗi thời điểm chỉ có đúng 1 người cầm cây gậy chạy.",
+    "inApp": "Quy tắc viết rõ trên từng mũi tên của **Tab 07 · State Machine**.",
+    "tabTarget": {
+      "pageId": "p04_state",
+      "label": "Tab 07 · State Machine"
+    },
+    "essence": "Ví dụ: chỉ `FastAPI` được đổi `uploading → queued`, chỉ `GPU Worker` được đổi `queued → processing → done`, còn `Cron VPS` chỉ cứu `processing → failed` khi quá 15 phút."
+  },
+  {
+    "key": "state_guard",
+    "term": "Guard (Điều kiện khóa chuyển trạng thái)",
+    "aliases": [
+      "Guard"
+    ],
+    "cat": "Thiết kế trạng thái",
+    "purpose": "Rào chắn điều kiện bắt buộc phải thỏa mãn thì đối tượng mới được phép chuyển sang trạng thái tiếp theo.",
+    "plain": "Trên mũi tên `[Thử lại]` của State Machine, ta gắn Guard `WHERE status = 'failed'`. Nhờ đó nếu bài đang chạy (`processing`) hoặc đã xong (`done`), mọi lệnh bấm lại đều bị chặn an toàn!",
+    "analogy": "Cửa thang máy có cảm biến khóa (`Guard`): chỉ chịu đóng cửa chạy khi đã đóng kín hoàn toàn và không quá tải.",
+    "inApp": "Chống sinh job AI trùng lặp ở **Tab 07 & Task 07**.",
+    "tabTarget": {
+      "pageId": "p04_state",
+      "label": "Tab 07 · State Machine"
+    },
+    "essence": "Trên mũi tên `[Thử lại]` của State Machine, ta gắn Guard `WHERE status = 'failed'`. Nhờ đó nếu bài đang chạy (`processing`) hoặc đã xong (`done`), mọi lệnh bấm lại đều bị chặn an toàn!"
   }
 ];

@@ -185,13 +185,17 @@
       nav.appendChild(tip);
     }
 
-    // 2. Top guide banner + Why 12 Tabs in exact order 01 -> 12
+    // 2. Top guide banner + 3-step beginner study flow
     const banner = document.createElement("div");
     banner.className = "t12-intro-banner";
     banner.innerHTML = `
       <div class="t12-intro-left">
-        <div class="t12-intro-kicker">🗺️ QUY TRÌNH THIẾT KẾ &amp; HỌC TRỰC QUAN 12 TAB CHUẨN (TAB 01 → TAB 12)</div>
-        <div class="t12-intro-text">Thứ tự <strong>Tab 01 → Tab 12</strong> trên Web và file Draw.io đã được xếp khớp <strong>100% đúng trình tự xây hệ thống thật</strong>: làm xong Tab trước mới có đầu vào dựng Tab sau. Mỗi Tab có đủ <strong>Kiến thức nền → Từng ô/bảng → Trade-off → Hỏi vặn → Kiến thức cần đạt</strong> để học xong là tự giải thích được từ chi tiết nhỏ nhất tới toàn bộ hệ thống!</div>
+        <div class="t12-intro-kicker">🧭 HƯỚNG DẪN TỰ HỌC 3 BƯỚC CHO NGƯỜI MỚI (TAB 01 → TAB 12)</div>
+        <div class="t12-3steps-strip">
+          <div class="t12-3step-pill"><strong>Bước A · Học Cuốn Chiếu:</strong> Mở lần lượt từ <strong>Tab 01 → 12</strong>, đọc <strong>Bước 0</strong> đầu trang để nắm Kiến trúc gốc thuần chuẩn trước.</div>
+          <div class="t12-3step-pill"><strong>Bước B · Bấm Từ Là Hiểu:</strong> Gặp từ IT nào chưa rõ cứ bấm thẳng vào từ gạch chân để mở giải nghĩa 4 tầng bằng ví dụ đời thường.</div>
+          <div class="t12-3step-pill"><strong>Bước C · Ghép &amp; Chốt:</strong> Mở song song Drive Draw.io, tự trả lời câu hỏi vặn &amp; tick đủ <strong>Kiến thức cần đạt</strong> rồi mới qua Tab sau!</div>
+        </div>
       </div>
       <div class="t12-intro-actions">
         <a href="${driveUrl("p06_story")}" target="_blank" rel="noopener noreferrer" class="btn-ref btn-ref-drive">🌐 Mở Tab 01 Trên Drive ↗</a>
@@ -205,8 +209,8 @@
     structBanner.innerHTML = `
       <div class="t12-struct-left">
         <div class="t12-struct-kicker">🔄 HỌC CUỐN CHIẾU 2 TẦNG · NẮM KIẾN TRÚC GỐC THUẦN CHUẨN → GHÉP NGAY VÀO TỪNG TAB</div>
-        <div class="t12-struct-title">Thư Viện 17 Cấu Trúc Gốc (7 Sơ Đồ + 10 Kỹ Thuật Lõi · Sơ Đồ SVG Gốc + Bảng Ánh Xạ Áp Dụng)</div>
-        <div class="t12-struct-desc"><strong>Không cần cày hết 17 bài trước!</strong> Bạn cứ mở từ <strong>Tab 01 → Tab 12</strong>: ngay <strong>Bước 0 đầu mỗi Tab</strong> sẽ tự nhắc đúng <strong>1–4 Kiến Trúc Gốc</strong> cần nắm trước (kèm sơ đồ chuẩn gốc thuần lý thuyết + bảng ánh xạ cách áp dụng vào App Ghi Âm), học xong bấm quay lại ghép ngay vào Tab đó!</div>
+        <div class="t12-struct-title">Thư Viện 17 Cấu Trúc Gốc (7 Sơ Đồ + 10 Kỹ Thuật Lõi · Sơ Đồ SVG Có Mũi Tên + Bảng Ánh Xạ Áp Dụng)</div>
+        <div class="t12-struct-desc"><strong>Không cần cày hết 17 bài trước!</strong> Bạn cứ mở từ <strong>Tab 01 → Tab 12</strong>: ngay <strong>Bước 0 đầu mỗi Tab</strong> sẽ tự nhắc đúng <strong>1–4 Kiến Trúc Gốc</strong> cần nắm trước (gồm nỗi đau gốc → sơ đồ mũi tên song ngữ → dẫn đọc từng bước → bảng ánh xạ vào App Ghi Âm → tự kiểm tra 10 giây), học xong bấm quay lại ghép ngay!</div>
       </div>
       <div class="t12-struct-actions">
         <span class="sd-prog-chip">Đã nắm: <strong>${sp.done}/${sp.total}</strong></span>
@@ -280,6 +284,9 @@
         const isNext = tab.pageId === nextPageId;
         const totalChk = (tab.masteryChecks || []).length;
         const doneChk = s === "done" ? totalChk : getTabChecks(tab.pageId).filter(i => i >= 0 && i < totalChk).length;
+        const stItems = typeof window.getStructuresForTab === "function" ? window.getStructuresForTab(tab.pageId) : [];
+        const stDone = stItems.filter(x => x.isDone).length;
+        const stAllDone = stItems.length > 0 && stDone === stItems.length;
         const card = document.createElement("div");
         card.className = `t12-tab-card st-${s}${isNext ? " is-next" : ""}`;
         card.setAttribute("role", "button");
@@ -292,6 +299,7 @@
               <span class="t12-tab-pill">${esc(tab.tabCode)} / 12</span>
               ${isNext ? `<span class="rm-next-pill">👉 HỌC TIẾP</span>` : ""}
               <span class="t12-status-pill st-${s}">${statusBadgeText(s)}</span>
+              ${stItems.length ? `<span class="t12-orig-chip ${stAllDone ? "is-done" : ""}">🧱 Gốc: ${stDone}/${stItems.length}</span>` : ""}
             </div>
             <h4 class="t12-card-title">${esc(tab.title)}</h4>
             <p class="t12-card-goal">${esc(tab.oneLineGoal)}</p>

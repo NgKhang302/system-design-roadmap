@@ -259,6 +259,30 @@
       `<button type="button" class="btn-ref btn-ref-green js-jump-tab" data-page-id="${esc(t.pageId)}">${esc(t.label)}</button>`
     ).join("") + (primaryTabMeta ? `<a href="${driveUrl(primaryTabMeta.pageId)}" target="_blank" rel="noopener noreferrer" class="btn-ref btn-ref-drive">🌐 Mở ${esc(primaryTabMeta.tabCode)} Trên Drive Draw.io ↗</a>` : "");
 
+    const dictCount = Array.isArray(window.IT_DICTIONARY) ? window.IT_DICTIONARY.length : 275;
+
+    const walkthroughHtml = Array.isArray(item.walkthrough) && item.walkthrough.length ? `
+      <div class="sd-walk-box">
+        <div class="sd-walk-title">👣 Cách đọc sơ đồ từng bước (nhìn theo đúng chiều mũi tên):</div>
+        <ol class="sd-walk-list">
+          ${item.walkthrough.map(step => `<li>${fmt(step)}</li>`).join("")}
+        </ol>
+      </div>
+    ` : "";
+
+    const quickCheckHtml = item.quickCheck ? `
+      <section class="l-card sd-quiz-card">
+        <div class="nhip-kicker">PHẦN 5 · TỰ KIỂM TRA NHỚ NHANH 10 GIÂY (TRƯỚC KHI QUAY LẠI ÁP DỤNG VÀO TAB)</div>
+        <h3 class="sec-title c-gold">🧠 Thử Tự Trả Lời 1 Câu Thực Tế</h3>
+        <div class="sd-quiz-q">${fmt(item.quickCheck.q)}</div>
+        <button type="button" class="btn-flip-ans" id="sdFlipQuizBtn" aria-expanded="false">👁️ Bấm lật xem đáp án chuẩn kỹ sư</button>
+        <div class="quiz-answer-box hidden" id="sdQuizAnsBox">
+          <div class="quiz-ans-label">✅ Đáp án chuẩn:</div>
+          <div>${fmt(item.quickCheck.a)}</div>
+        </div>
+      </section>
+    ` : "";
+
     root.innerHTML = `
       <div class="view-lesson">
         <aside class="lesson-sidebar" id="sdSidebar" aria-label="Lộ trình cuốn chiếu 17 Cấu trúc gốc">
@@ -283,19 +307,21 @@
           <header class="lesson-hero">
             <div class="l-breadcrumb">🔄 CUỐN CHIẾU CHO ${esc((item.primaryTab || "DỰ ÁN").toUpperCase())} · ${esc(item.code)} (${idx + 1}/${orderedItems.length})</div>
             <h2>${esc(item.title)}</h2>
-            <div class="l-focus-box"><strong>🎯 Bản chất kiến trúc gốc trong 1 câu:</strong> ${fmt(item.tagline)}</div>
+            <div class="l-focus-box"><strong>🎯 Tóm gọn trong 1 câu:</strong> ${fmt(item.tagline)}</div>
+            ${item.whyExists ? `<div class="sd-why-box"><strong>❓ Nếu KHÔNG có cấu trúc này thì chuyện gì xảy ra?</strong><div style="margin-top:5px;">${fmt(item.whyExists)}</div></div>` : ""}
             ${item.analogy ? `<div class="sd-analogy-box"><strong>🏠 Hình dung đời thường:</strong> ${fmt(item.analogy)}</div>` : ""}
             ${item.whenToUse ? `<div class="sd-analogy-box"><strong>📌 Khi nào dùng trong mọi dự án:</strong> ${fmt(item.whenToUse)}</div>` : ""}
           </header>
 
           <section class="l-card">
-            <div class="nhip-kicker">PHẦN 1 · SƠ ĐỒ KIẾN TRÚC GỐC CHUẨN (100% THUẦN LÝ THUYẾT — DÙNG CHO MỌI DỰ ÁN &amp; PHỎNG VẤN)</div>
+            <div class="nhip-kicker">PHẦN 1 · SƠ ĐỒ KIẾN TRÚC GỐC THUẦN CHUẨN (CÓ MŨI TÊN CHỈ HƯỚNG &amp; NHÃN SONG NGỮ DỄ HIỂU)</div>
             <h3 class="sec-title c-cyan">📐 Sơ Đồ Kiến Trúc Gốc Trực Quan</h3>
             <div class="sd-svg-stage">${item.svg}</div>
+            ${walkthroughHtml}
           </section>
 
           <section class="l-card">
-            <div class="nhip-kicker">PHẦN 2 · MỔ XẺ RUỘT KIẾN TRÚC GỐC (BẤM TỪ GẠCH CHÂN ĐỂ TRA TỪ ĐIỂN 234 TỪ)</div>
+            <div class="nhip-kicker">PHẦN 2 · MỔ XẺ RUỘT KIẾN TRÚC GỐC (BẤM TỪ GẠCH CHÂN ĐỂ TRA TỪ ĐIỂN ${dictCount} TỪ)</div>
             <h3 class="sec-title c-blue">🔬 Giải Phẫu Cấu Tạo &amp; Cơ Chế Hoạt Động Gốc</h3>
             <div class="sd-anat-list">${anatomyHtml}</div>
           </section>
@@ -314,6 +340,8 @@
             ${adaptHtml}
             <div class="sd-apply-actions">${jumpTabsHtml}</div>
           </section>
+
+          ${quickCheckHtml}
 
           <footer class="lesson-footer">
             <div>
@@ -336,6 +364,15 @@
       setStructStatus(item.id, nextSt);
       window.openStructureDetailView(item.id, fromTabPageId);
     });
+    const flipBtn = document.getElementById("sdFlipQuizBtn");
+    const ansBox = document.getElementById("sdQuizAnsBox");
+    if (flipBtn && ansBox) {
+      flipBtn.addEventListener("click", () => {
+        const hidden = ansBox.classList.toggle("hidden");
+        flipBtn.setAttribute("aria-expanded", String(!hidden));
+        flipBtn.textContent = hidden ? "👁️ Bấm lật xem đáp án chuẩn kỹ sư" : "🙈 Ẩn đáp án";
+      });
+    }
     root.querySelectorAll("#sdSidebar .sb-item").forEach(btn => {
       btn.addEventListener("click", () => {
         const suffix = fromTabPageId ? `?from=${encodeURIComponent(fromTabPageId)}` : "";

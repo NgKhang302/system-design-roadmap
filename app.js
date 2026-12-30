@@ -256,7 +256,7 @@
     }
   }
 
-  // ===== MODAL INSPECTOR (12-TAB DRAW.IO · 19-TABLE SQL · 135-TERM IT DICT) =====
+  // ===== MODAL INSPECTOR (12-TAB DRAW.IO · 19-TABLE SQL · 275-TERM IT DICT) =====
   const DRAWIO_ORIGIN = "https://embed.diagrams.net";
   const REPORT_FILE = {
     url: "drawio/AppGhiAmBaiGiang_SystemDesign_v3.0.drawio",
@@ -301,7 +301,7 @@
 
   async function fetchReportDoc() {
     if (cachedDoc) return cachedDoc;
-    const res = await fetch(`${REPORT_FILE.url}?v=20261230v27`, { cache: "no-cache" });
+    const res = await fetch(`${REPORT_FILE.url}?v=20261230v28`, { cache: "no-cache" });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     cachedDoc = parseDrawioXml(await res.text());
     return cachedDoc;
@@ -529,7 +529,7 @@
         return `
           <div class="sql-card ${isHL ? "highlight" : ""}">
             <div class="sql-card-title" style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
-              <span>public.${escapeHtml(tName)}</span>
+              <span>${escapeHtml(tName)}</span>
               ${isHL ? `<span style="font-size:11px;color:#fde047;background:rgba(251,191,36,0.16);border:1px solid rgba(251,191,36,0.45);padding:1px 8px;border-radius:999px;">★ Liên quan Tab đang học</span>` : ""}
             </div>
             <pre>${escapeHtml(sqlText)}</pre>
