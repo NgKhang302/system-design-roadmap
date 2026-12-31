@@ -494,9 +494,9 @@
           </div>
         </div>
         <div class="t12-trade-body">
-          <div class="t12-trade-row t12-trade-why"><strong>🎯 Tại sao kỹ thuật này PHÙ HỢP với dự án mình:</strong> ${fmt(tr.why)}</div>
-          ${tr.cost ? `<div class="t12-trade-row t12-trade-cost"><strong>⚠️ Tính Trade-off (Cái giá / Nhược điểm phải chấp nhận):</strong> ${fmt(tr.cost)}</div>` : ""}
-          ${tr.whenSwitch ? `<div class="t12-trade-row t12-trade-switch"><strong>📈 Khi nào mới đổi sang phương án kia:</strong> ${fmt(tr.whenSwitch)}</div>` : ""}
+          <div class="t12-trade-row t12-trade-why"><strong>🎯 Vì sao hợp dự án:</strong> ${fmt(tr.why)}</div>
+          ${tr.cost ? `<div class="t12-trade-row t12-trade-cost"><strong>⚠️ Đánh đổi (Trade-off):</strong> ${fmt(tr.cost)}</div>` : ""}
+          ${tr.whenSwitch ? `<div class="t12-trade-row t12-trade-switch"><strong>📈 Khi nào đổi:</strong> ${fmt(tr.whenSwitch)}</div>` : ""}
         </div>
       </div>
     `).join("");

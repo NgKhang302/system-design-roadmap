@@ -259,14 +259,32 @@
       `<button type="button" class="btn-ref btn-ref-green js-jump-tab" data-page-id="${esc(t.pageId)}">${esc(t.label)}</button>`
     ).join("") + (primaryTabMeta ? `<a href="${driveUrl(primaryTabMeta.pageId)}" target="_blank" rel="noopener noreferrer" class="btn-ref btn-ref-drive">🌐 Mở ${esc(primaryTabMeta.tabCode)} Trên Drive Draw.io ↗</a>` : "");
 
-    const dictCount = Array.isArray(window.IT_DICTIONARY) ? window.IT_DICTIONARY.length : 275;
+    const dictCount = Array.isArray(window.IT_DICTIONARY) ? window.IT_DICTIONARY.length : 254;
 
-    const walkthroughHtml = Array.isArray(item.walkthrough) && item.walkthrough.length ? `
+    const flowSteps = Array.isArray(item.realFlow) && item.realFlow.length
+      ? item.realFlow
+      : (Array.isArray(item.walkthrough) ? item.walkthrough : []);
+    const walkthroughHtml = flowSteps.length ? `
       <div class="sd-walk-box">
-        <div class="sd-walk-title">👣 Cách đọc sơ đồ từng bước (nhìn theo đúng chiều mũi tên):</div>
+        <div class="sd-walk-title">⚡ Luồng chạy thật từng bước (chiều đi → nhánh chặn/lỗi → chiều trả về):</div>
         <ol class="sd-walk-list">
-          ${item.walkthrough.map(step => `<li>${fmt(step)}</li>`).join("")}
+          ${flowSteps.map(step => `<li>${fmt(step)}</li>`).join("")}
         </ol>
+      </div>
+    ` : "";
+
+    const tc = item.techChoice || null;
+    const techChoiceHtml = tc ? `
+      <div class="sd-tech-choice">
+        <div class="sd-tc-head">⚖️ Cách chọn công nghệ cốt lõi (Đọc 10 giây nhớ ý chính)</div>
+        <div class="sd-tc-grid">
+          <div class="sd-tc-pick"><span class="t12-trade-lbl c-green">✅ CHỌN</span><div>${fmt(tc.pick)}</div></div>
+          <div class="sd-tc-skip"><span class="t12-trade-lbl c-rose">❌ KHÔNG CHỌN</span><div>${fmt(tc.skip)}</div></div>
+        </div>
+        <div class="sd-tc-meta">
+          <div><strong>🎯 Lý do cốt lõi:</strong> ${fmt(tc.why)}</div>
+          ${tc.cost ? `<div style="margin-top:4px;"><strong>⚠️ Đánh đổi chấp nhận:</strong> ${fmt(tc.cost)}</div>` : ""}
+        </div>
       </div>
     ` : "";
 
@@ -307,34 +325,33 @@
           <header class="lesson-hero">
             <div class="l-breadcrumb">🔄 CUỐN CHIẾU CHO ${esc((item.primaryTab || "DỰ ÁN").toUpperCase())} · ${esc(item.code)} (${idx + 1}/${orderedItems.length})</div>
             <h2>${esc(item.title)}</h2>
-            <div class="l-focus-box"><strong>🎯 Tóm gọn trong 1 câu:</strong> ${fmt(item.tagline)}</div>
-            ${item.whyExists ? `<div class="sd-why-box"><strong>❓ Nếu KHÔNG có cấu trúc này thì chuyện gì xảy ra?</strong><div style="margin-top:5px;">${fmt(item.whyExists)}</div></div>` : ""}
-            ${item.analogy ? `<div class="sd-analogy-box"><strong>🏠 Hình dung đời thường:</strong> ${fmt(item.analogy)}</div>` : ""}
-            ${item.whenToUse ? `<div class="sd-analogy-box"><strong>📌 Khi nào dùng trong mọi dự án:</strong> ${fmt(item.whenToUse)}</div>` : ""}
+            <div class="l-focus-box sd-essence-box"><strong>🧠 Bản chất thật nó là gì?</strong><div style="margin-top:4px;">${fmt(item.essenceReal || item.tagline)}</div></div>
+            ${item.whyExists ? `<div class="sd-why-box"><strong>❓ Nếu KHÔNG có nó thì hệ thống chết ở đâu?</strong><div style="margin-top:4px;">${fmt(item.whyExists)}</div></div>` : ""}
           </header>
 
           <section class="l-card">
-            <div class="nhip-kicker">PHẦN 1 · SƠ ĐỒ KIẾN TRÚC GỐC THUẦN CHUẨN (CÓ MŨI TÊN CHỈ HƯỚNG &amp; NHÃN SONG NGỮ DỄ HIỂU)</div>
-            <h3 class="sec-title c-cyan">📐 Sơ Đồ Kiến Trúc Gốc Trực Quan</h3>
+            <div class="nhip-kicker">PHẦN 1 · SƠ ĐỒ &amp; LUỒNG CHẠY THẬT TỪNG BƯỚC (BẤM TỪ GẠCH CHÂN TRA ${dictCount} TỪ)</div>
+            <h3 class="sec-title c-cyan">📐 Sơ Đồ &amp; Luồng Chạy Thực Chiến</h3>
             <div class="sd-svg-stage">${item.svg}</div>
             ${walkthroughHtml}
           </section>
 
           <section class="l-card">
-            <div class="nhip-kicker">PHẦN 2 · MỔ XẺ RUỘT KIẾN TRÚC GỐC (BẤM TỪ GẠCH CHÂN ĐỂ TRA TỪ ĐIỂN ${dictCount} TỪ)</div>
-            <h3 class="sec-title c-blue">🔬 Giải Phẫu Cấu Tạo &amp; Cơ Chế Hoạt Động Gốc</h3>
+            <div class="nhip-kicker">PHẦN 2 · CẤU TRÚC RUỘT BÊN TRONG GỒM MẤY MẢNH</div>
+            <h3 class="sec-title c-blue">🧱 Cấu Tạo &amp; Cơ Chế Hoạt Động</h3>
             <div class="sd-anat-list">${anatomyHtml}</div>
           </section>
 
           <section class="l-card">
-            <div class="nhip-kicker">PHẦN 3 · LỖI CHẾT NGƯỜI / CĂN BỆNH KINH ĐIỂN &amp; CÁCH CHỮA CHUẨN</div>
-            <h3 class="sec-title c-rose">💥 Các Cái Bẫy Hay Bị Hỏi Vặn &amp; Cách Xử Lý Chuẩn Kỹ Sư</h3>
+            <div class="nhip-kicker">PHẦN 3 · CÁCH CHỌN CÔNG NGHỆ &amp; BẪY THỰC CHIẾN HAY GẶP</div>
+            <h3 class="sec-title c-rose">⚖️ Chọn Công Nghệ &amp; Cái Bẫy Cần Né</h3>
+            ${techChoiceHtml}
             <div class="sd-pit-list">${pitfallsHtml}</div>
           </section>
 
           <section class="l-card sd-apply-card">
-            <div class="nhip-kicker">PHẦN 4 · TỪ KIẾN TRÚC GỐC ➔ CÁCH ÁP DỤNG &amp; TINH CHỈNH VÀO APP GHI ÂM AI</div>
-            <h3 class="sec-title c-green">🎯 Trình Bày Chi Tiết Cách Áp Dụng Vào Dự Án Của Bạn</h3>
+            <div class="nhip-kicker">PHẦN 4 · LẮP GHÉP 1-1 VÀO APP GHI ÂM AI</div>
+            <h3 class="sec-title c-green">🎯 Ánh Xạ Thực Tế Vào Dự Án</h3>
             <p class="sd-apply-text">${fmt(app ? app.summary : item.appliedIn)}</p>
             ${mappingHtml}
             ${adaptHtml}

@@ -130,9 +130,8 @@
     const pop = document.getElementById("itTermPopover");
     if (!entry || !pop || !anchorEl) return;
     const targetTab = resolveTermTargetTab(entry);
-    const purposeText = entry.purpose || "";
-    const plainText = entry.plain || entry.essence || "";
-    const analogyText = entry.analogy || "";
+    const plainText = entry.plain || entry.essence || entry.purpose || "";
+    const flowText = entry.flow || "";
     const inAppText = entry.inApp || "";
     pop.innerHTML = `
       <div class="it-pop-head">
@@ -143,9 +142,8 @@
         <button type="button" class="it-pop-close" aria-label="Đóng">&times;</button>
       </div>
       <div class="it-pop-body">
-        ${purposeText ? `<div class="it-pop-purpose"><strong>💡 Tóm lại để làm gì:</strong> ${formatInlineMd(purposeText)}</div>` : ""}
-        ${plainText && plainText !== purposeText ? `<div class="it-pop-row"><strong>🧠 Hiểu đơn giản:</strong> ${formatInlineMd(plainText)}</div>` : ""}
-        ${analogyText ? `<div class="it-pop-row"><strong>🏠 Ví dụ đời thường:</strong> ${formatInlineMd(analogyText)}</div>` : ""}
+        ${plainText ? `<div class="it-pop-purpose"><strong>🧠 Bản chất:</strong> ${formatInlineMd(plainText)}</div>` : ""}
+        ${flowText ? `<div class="it-pop-row it-pop-flow"><strong>⚡ Luồng chạy:</strong> ${formatInlineMd(flowText)}</div>` : ""}
         ${inAppText ? `<div class="it-pop-row"><strong>🎯 Trong App Ghi Âm:</strong><div class="it-pop-inapp">${formatInlineMd(inAppText)}</div></div>` : ""}
       </div>
       ${targetTab ? `
@@ -256,7 +254,7 @@
     }
   }
 
-  // ===== MODAL INSPECTOR (12-TAB DRAW.IO · 19-TABLE SQL · 275-TERM IT DICT) =====
+  // ===== MODAL INSPECTOR (12-TAB DRAW.IO · 19-TABLE SQL · 254-TERM IT DICT) =====
   const DRAWIO_ORIGIN = "https://embed.diagrams.net";
   const REPORT_FILE = {
     url: "drawio/AppGhiAmBaiGiang_SystemDesign_v3.0.drawio",
@@ -301,7 +299,7 @@
 
   async function fetchReportDoc() {
     if (cachedDoc) return cachedDoc;
-    const res = await fetch(`${REPORT_FILE.url}?v=20261231v34`, { cache: "no-cache" });
+    const res = await fetch(`${REPORT_FILE.url}?v=20261231v35`, { cache: "no-cache" });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     cachedDoc = parseDrawioXml(await res.text());
     return cachedDoc;
@@ -556,13 +554,13 @@
     const filtered = IT_DICT.filter(e => {
       if (dictCatFilter !== "ALL" && (e.cat || "Khác") !== dictCatFilter) return false;
       if (!q) return true;
-      return `${e.term} ${(e.aliases || []).join(" ")} ${e.cat || ""} ${e.purpose || ""} ${e.plain || ""} ${e.analogy || ""} ${e.inApp || ""} ${e.essence || ""}`.toLowerCase().includes(q);
+      return `${e.term} ${(e.aliases || []).join(" ")} ${e.cat || ""} ${e.plain || ""} ${e.flow || ""} ${e.inApp || ""}`.toLowerCase().includes(q);
     });
     if (countEl) countEl.textContent = `${filtered.length} / ${IT_DICT.length} thuật ngữ`;
     gridEl.innerHTML = filtered.map(e => {
       const targetTab = resolveTermTargetTab(e);
-      const purposeText = e.purpose || "";
-      const plainText = e.plain || e.essence || "";
+      const plainText = e.plain || e.essence || e.purpose || "";
+      const flowText = e.flow || "";
       return `
         <div class="dict-card">
           <div>
@@ -571,9 +569,8 @@
               <div class="it-pop-term" style="margin-top:4px;">${escapeHtml(e.term)}</div>
             </div>
             <div class="it-pop-body" style="margin-top:8px;">
-              ${purposeText ? `<div class="it-pop-purpose"><strong>💡 Tóm lại để làm gì:</strong> ${formatInlineMd(purposeText)}</div>` : ""}
-              ${plainText && plainText !== purposeText ? `<div class="it-pop-row"><strong>🧠 Hiểu đơn giản:</strong> ${formatInlineMd(plainText)}</div>` : ""}
-              ${e.analogy ? `<div class="it-pop-row"><strong>🏠 Ví dụ đời thường:</strong> ${formatInlineMd(e.analogy)}</div>` : ""}
+              ${plainText ? `<div class="it-pop-purpose"><strong>🧠 Bản chất:</strong> ${formatInlineMd(plainText)}</div>` : ""}
+              ${flowText ? `<div class="it-pop-row it-pop-flow"><strong>⚡ Luồng chạy:</strong> ${formatInlineMd(flowText)}</div>` : ""}
               ${e.inApp ? `<div class="it-pop-row"><strong>🎯 Trong App Ghi Âm:</strong><div class="it-pop-inapp">${formatInlineMd(e.inApp)}</div></div>` : ""}
             </div>
           </div>
@@ -594,7 +591,7 @@
     body.innerHTML = `
       <div class="dict-modal-head">
         <div>
-          <strong>📖 Từ Điển Thuật Ngữ IT (${IT_DICT.length} từ · Giải thích bằng tiếng Việt đời thường)</strong>
+          <strong>📖 Từ Điển Thuật Ngữ IT Thực Chiến (${IT_DICT.length} từ · Bản chất → Luồng chạy → Ứng dụng)</strong>
           <p id="dictCountLabel">Bấm bất kỳ từ gạch chân nào trên bài học hoặc tra nhanh ngay tại đây.</p>
         </div>
         <input id="dictModalSearch" class="dict-search-input" type="text" placeholder="Tra nhanh (VD: SQLite, JWT, ACID, VRAM, Nginx, WireGuard...)" value="${escapeHtml(dictSearchTerm)}" />
@@ -744,8 +741,16 @@
     getChecks: (id) => Array.isArray(state.checks[id]) ? state.checks[id] : [],
     setChecks: (id, arr) => { state.checks[id] = Array.isArray(arr) ? arr : []; saveState(); },
     openInspector,
+    showItPopover,
+    renderDictModal,
     goHomeToTabs12: navigateToMap
   };
+
+  // Sync dynamic IT dictionary count onto topbar & modal buttons
+  const dictBtn = document.getElementById("openDictBtn");
+  if (dictBtn) dictBtn.textContent = `📖 Từ Điển IT (${IT_DICT.length})`;
+  const dictModeBtn = document.querySelector('.ref-mode-btn[data-mode="dict"]');
+  if (dictModeBtn) dictModeBtn.textContent = `📖 Từ Điển IT (${IT_DICT.length} Từ)`;
 
   handleRoute();
 })();
