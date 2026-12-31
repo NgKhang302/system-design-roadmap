@@ -17,10 +17,10 @@ window.SD_LEARNING_ROADMAP = [
     steps: [
       { type: "struct", id: "sd_story",        fromTab: "p06_story", label: "Sơ đồ Story Map" },
       { type: "tab",    id: "p06_story",                              label: "Tab 01 · Story Map" },
-      { type: "struct", id: "sd_c4",           fromTab: "p01_arch",  label: "Sơ đồ C4 (3 Vùng)" },
-      { type: "struct", id: "tech_proxy_rt",   fromTab: "p01_arch",  label: "Client (App/Web) & Reverse Proxy" },
-      { type: "struct", id: "tech_backend_mod",fromTab: "p01_arch",  label: "Modular Monolith · 3 Tầng" },
-      { type: "struct", id: "tech_cache",      fromTab: "p01_arch",  label: "Cache RAM · Cache-Aside & TTL" },
+      { type: "struct", id: "sd_c4",           fromTab: "p01_arch",  label: "Sơ đồ C4 (3 Vùng · 9 Khối)" },
+      { type: "struct", id: "tech_proxy_rt",   fromTab: "p01_arch",  label: "Vùng 1 · Client & Nginx Proxy" },
+      { type: "struct", id: "tech_backend_mod",fromTab: "p01_arch",  label: "Vùng 2 · Ô 4 Modular Monolith (3 Tầng)" },
+      { type: "struct", id: "tech_cache",      fromTab: "p01_arch",  label: "Vùng 2 · Ô 5 Cache RAM (Redis & TTL)" },
       { type: "tab",    id: "p01_arch",                               label: "Tab 02 · Kiến Trúc 9 Khối" }
     ]
   },
@@ -638,7 +638,7 @@ window.SD_STRUCTURES = [
     primaryTab: "Tab 02",
     primaryPageId: "p01_arch",
     code: "CẤU TRÚC 01",
-    title: "Cấu Trúc Client (App / Web) & Cổng Biên Reverse Proxy (HTTPS/TLS · Rate Limiter)",
+    title: "Vùng 1 (C4 Edge): Client (Ô 1–2) & Cổng Biên Reverse Proxy (Ô 3)",
     tagline: "Kiến trúc chuẩn của Vùng 1 (Client & Cửa Biên): nhiều loại máy khách ngoài Internet cùng đi qua 1 Cổng gác duy nhất (mở khóa TLS, chặn spam Rate Limit, kiểm cỡ file) trước khi chạm vào Backend nội bộ.",
     whyExists: "Một hệ thống thường có nhiều loại Client ngoài Internet (App di động, Web trình duyệt, Webhook đối tác). Nếu để chúng gọi thẳng vào cổng Backend (`:8000`), mọi mật khẩu qua Wi-Fi công cộng sẽ bị đọc trộm (thiếu HTTPS), 1 tool spam 10.000 request/giây sẽ đánh sập server ngay lập tức (thiếu Rate Limiter), và gửi file 500MB sẽ làm tràn RAM! **Đặt 1 Reverse Proxy chắn ngay ranh giới Internet ↔ VPS** giải quyết gọn cả 3 nỗi đau đó.",
     essenceReal: "Là **phần mềm chạy độc lập (`Nginx` viết bằng C, ~10MB RAM)** chạy trong 1 container riêng trên VPS, ngồi nghe cổng `:443` đứng đại diện cho phía Server để ẩn kín Backend bên trong. Ruột file `nginx.conf` gồm đúng 3 mảnh: cửa nghe SSL, luật lọc (`429/413`), và bảng chuyển tiếp `proxy_pass`.",
@@ -729,63 +729,188 @@ window.SD_STRUCTURES = [
     primaryTab: "Tab 02",
     primaryPageId: "p01_arch",
     code: "CẤU TRÚC 02",
-    title: "Cấu Trúc Tổ Chức Backend (Modular Monolith + Layered 3 Tầng)",
-    tagline: "Kiến trúc tổ chức code Backend chuẩn mực: 1 khối triển khai gọn nhưng chia ngăn độc lập theo nghiệp vụ, bên trong mỗi ngăn chia đúng 3 tầng gọi 1 chiều.",
-    whyExists: "Nếu nhồi toàn bộ code vào 2–3 file khổng lồ ('code mì tôm'), sửa tính năng Đăng nhập rất dễ làm hỏng tính năng Ghi âm, và khi nhờ AI viết thêm code AI sẽ sửa loạn lên! Ngược lại, tách ngay 6 Microservices khi chỉ có 1 người lại quá nặng vận hành. **Modular Monolith + Layered 3 Tầng** là điểm cân bằng vàng!",
-    essenceReal: "Là **cách tổ chức mã nguồn Backend** trong 1 app `FastAPI` duy nhất nhưng chia thành **4 ngăn nghiệp vụ độc lập** (`auth/`, `subjects/`, `recordings/`, `system/`) + 1 tầng dùng chung `platform/`; bên trong mỗi ngăn luôn gọi đúng 1 chiều **`router.py → service.py → repository.py`**.",
-    realFlow: ["**Bước 1 (`router.py` — Cửa tiếp nhận):** Nhận `POST /api/v1/recordings/upload` từ Nginx → kiểm định dạng JSON/file bằng Pydantic (sai trả `422`), lấy `current_user` từ JWT.", "**Bước 2 (`service.py` — Bộ não nghiệp vụ):** Cần kiểm môn học có đúng của sinh viên không → gọi sang **`subjects/service.py`** (cấm chọc thẳng vào `subjects/repository.py`!) → nếu không phải chủ trả `403`.", "**Bước 3 (`repository.py` — Tầng làm việc với DB/Kho):** Gọi `platform/storage.py` lưu `.m4a` vào MinIO, chạy SQL `INSERT recordings`, gọi `platform/redis.py` đẩy `LPUSH`.", "**Bước 4 (Trả ngược lên):** `repository.py` trả kết quả → `service.py` đóng gói → `router.py` trả `HTTP 202` về Nginx!"],
-    techChoice: {"pick": "Modular Monolith (`FastAPI` 4 ngăn MVP) + Layered 3 tầng (`router → service → repository`)", "skip": "Code dồn 1–2 file lớn ('mì tôm') hoặc tách ngay 5 Microservices riêng cho 1 người code", "why": "Dễ debug trên 1 server, deploy 1 container gọn nhẹ, nhưng vẫn khóa ranh giới sạch để sửa `auth/` không hỏng `recordings/` và sau này cần tách Microservice chỉ việc bưng nguyên thư mục đi.", "cost": "Phải tuân thủ kỷ luật không import chéo `repository.py` giữa các ngăn."},
-    analogy: "Giống 1 tòa nhà chung cư (1 app duy nhất) chia thành nhiều căn hộ khóa cửa riêng theo nghiệp vụ và dùng chung 1 trạm điện–nước trung tâm (`platform/`).",
-    svg: `<svg viewBox="0 0 780 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cấu trúc chuẩn Modular Monolith và Layered 3 tầng">
+    title: "Vùng 2 (C4 Core): Mở Ruột Ô 4 Backend (Modular Monolith + 3 Tầng)",
+    tagline: "Định vị 3 khối của Vùng 2 (Ô 4 FastAPI · Ô 5 Redis · Ô 6 GPU), rồi mở nắp bụng Ô 4 xem 1 container chia 4 ngăn nghiệp vụ & gọi 1 chiều router → service → repository nối ra các kho thế nào.",
+    whyExists: "Trên Tab 02, **Vùng 2 (C4 Core)** đã tách phần AI nặng 6–8 phút sang **Ô 6 (PC GPU)** qua **Ô 5 (Redis)**. Còn toàn bộ API nhanh (`<1s`) & Cron cứu hộ gom vào **Ô 4 (`FastAPI`)**. Nếu trong Ô 4 bạn nhồi hết code vào 1–2 file ('mì tôm'), sửa Đăng nhập dễ làm gãy Ghi âm; ngược lại tách Ô 4 thành 4–5 Microservices riêng cho 1 người code lại tốn RAM VPS, phát sinh lỗi mạng và khó giao dịch ACID. **Modular Monolith + 3 Tầng** là cấu trúc vừa gọn 1 container vừa giữ ranh giới sạch như Microservices!",
+    essenceReal: "**Tầm Vùng 2 (C4 Core):** Vùng 2 gồm **3 container** (`Ô 4 FastAPI` · `Ô 5 Redis` · `Ô 6 GPU Worker`) — tách `Ô 6 GPU` ra máy riêng ở nhà vì AI chạy nặng, còn mọi API nhanh (`<1s`) gom chung vào **1 container `Ô 4 FastAPI`**. **Bên trong bụng Ô 4 (`Modular Monolith + 3 Tầng`):** chia code thành **4 ngăn nghiệp vụ khóa cửa riêng** (`auth/`, `subjects/`, `recordings/`, `system/`) đặt trên đế dùng chung `platform/`; trong mỗi ngăn luôn chạy đúng 1 chiều **`router.py → service.py → repository.py`**.",
+    realFlow: [
+      "**Bước ① (`Ô 3 Nginx → recordings/router.py`):** Nginx bơm `POST /api/v1/recordings/upload` (`HTTP :8000` + `JWT + .m4a`) vào đúng cửa **`recordings/router.py`**. Router dùng `Pydantic` kiểm khuôn dữ liệu — **rẽ nhánh lỗi: sai khuôn đuổi thẳng `HTTP 422`**, chưa đụng xuống dưới.",
+      "**Bước ② & ②b (`recordings/service.py` ⇄ `subjects/service.py`):** `recordings/service.py` cần kiểm sinh viên có đúng chủ môn học không (chống xem trộm IDOR) → **gọi chéo hợp lệ (`✅`) sang `subjects/service.py`** *(tuyệt đối cấm chọc thẳng `subjects/repository.py` `❌`)*. **Rẽ nhánh lỗi: không phải chủ trả thẳng `HTTP 403`**.",
+      "**Bước ③ (`recordings/repository.py → platform/`):** Đạt mọi luật nghiệp vụ, `recordings/repository.py` chỉ ghi bảng thuộc quyền ngăn mình và gọi xuống tầng đáy **`platform/`** (`storage.py`, `database.py`, `redis.py`) để nói chuyện với các container ngoài.",
+      "**Bước ④ (`Ô 4 → Ô 7 MinIO · Ô 8 Postgres · Ô 5 Redis`):** `platform/` nối mạng Docker kín ra 3 container bên ngoài: `PUT .m4a` vào **Ô 7 MinIO (`:9000`)**, `INSERT recordings` vào **Ô 8 Postgres (`:5432`)**, và `LPUSH` phiếu vào **Ô 5 Redis (`:6379`)** *(để **Ô 6 GPU** tự kéo `BRPOP` xử lý nền — xem Cấu Trúc 04 & 09)*.",
+      "**Bước ⑤ (Trả ngược ra `Ô 3 Nginx`):** `repository → service → router` trả gọn **`HTTP 202 Accepted` (`<1s`)** ra `Ô 3 Nginx` → điện thoại sinh viên báo 'Đã nhận' ngay lập tức!"
+    ],
+    techChoice: {"pick": "Vùng 2 tách 3 container (`Ô 4 FastAPI Modular Monolith` + `Ô 5 Redis` + `Ô 6 GPU`), trong đó `Ô 4` chia 4 ngăn MVP × 3 tầng (`router → service → repository`)", "skip": "Nhồi hết API vào 1–2 file 'mì tôm' HOẶC tách `Ô 4` thành 4–5 Microservices riêng cho 1 người code", "why": "Giữ toàn bộ API nhanh (`<5 QPS`) chạy chung 1 container VPS dễ debug, gọi chéo trong RAM không tốn độ trễ mạng, nhưng vẫn khóa ranh giới sạch để sau này cần tách Microservice chỉ việc nhấc nguyên thư mục đi.", "cost": "Phải giữ kỷ luật: mỗi ngăn chỉ chạm bảng DB của mình và gọi chéo bắt buộc đi qua cửa `service.py`."},
+    analogy: "Vùng 2 giống xưởng gồm 3 khu tách biệt (Văn phòng `Ô 4` · Quầy phiếu `Ô 5` · Xưởng nặng `Ô 6`), trong đó Văn phòng `Ô 4` chia 4 phòng nghiệp vụ khóa cửa riêng dùng chung tầng hạ tầng `platform/`.",
+    svg: `<svg viewBox="0 0 780 416" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Vùng 2 C4 Core phóng to ruột Ô 4 FastAPI Modular Monolith 3 tầng và nối sang Ô 3, 5, 6, 7, 8">
       <defs>
         <marker id="m9_cyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="#38bdf8"/></marker>
         <marker id="m9_green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="#34d399"/></marker>
+        <marker id="m9_gold" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="#fbbf24"/></marker>
+        <marker id="m9_rose" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="#fb7185"/></marker>
+        <marker id="m9_blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="#60a5fa"/></marker>
+        <marker id="m9_purp" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="#a855f7"/></marker>
       </defs>
-      <rect x="8" y="8" width="764" height="234" rx="12" fill="#0b1220" stroke="#334155"/>
-      <text x="26" y="32" fill="#6ee7b7" font-size="11" font-weight="700">1. MODULAR MONOLITH — CHIA NGĂN THEO NGHIỆP VỤ (MỖI NGĂN LÀM CHỦ BẢNG DB RIÊNG)</text>
-      <rect x="24" y="44" width="172" height="56" rx="8" fill="#133326" stroke="#22c55e"/><text x="110" y="68" fill="#f8fafc" font-size="11" font-weight="700" text-anchor="middle">Ngăn A (Module A)</text><text x="110" y="86" fill="#86efac" font-size="9.3" text-anchor="middle">Chủ: Bảng nhóm A</text>
-      <rect x="210" y="44" width="172" height="56" rx="8" fill="#102a43" stroke="#0ea5e9"/><text x="296" y="68" fill="#f8fafc" font-size="11" font-weight="700" text-anchor="middle">Ngăn B (Module B)</text><text x="296" y="86" fill="#7dd3fc" font-size="9.3" text-anchor="middle">Chủ: Bảng nhóm B</text>
-      <rect x="396" y="44" width="172" height="56" rx="8" fill="#27183d" stroke="#a855f7"/><text x="482" y="68" fill="#f8fafc" font-size="11" font-weight="700" text-anchor="middle">Ngăn C (Module C)</text><text x="482" y="86" fill="#d8b4fe" font-size="9.3" text-anchor="middle">Chủ: Bảng nhóm C</text>
-      <rect x="582" y="44" width="174" height="56" rx="8" fill="#3b2610" stroke="#f59e0b"/><text x="669" y="68" fill="#f8fafc" font-size="11" font-weight="700" text-anchor="middle">Ngăn D (Hệ thống)</text><text x="669" y="86" fill="#fcd34d" font-size="9.3" text-anchor="middle">Health · Lịch Cron</text>
+      <rect x="6" y="6" width="768" height="404" rx="12" fill="#0b1220" stroke="#334155"/>
 
-      <rect x="24" y="112" width="732" height="32" rx="7" fill="#1e293b" stroke="#64748b"/><text x="390" y="132" fill="#cbd5e1" font-size="10.5" font-weight="700" text-anchor="middle">Tầng Dùng Chung (Shared Platform): Cấu hình · Kết nối DB · Cache · Storage · Bảo mật · Log</text>
+      <text x="20" y="25" fill="#6ee7b7" font-size="9.6" font-weight="700">📍 ĐỊNH VỊ TRÊN TAB 02: VÙNG 2 (C4 CORE) GỒM 3 Ô — BÀI NÀY MỞ RUỘT Ô 4 (MODULAR MONOLITH)</text>
+      <rect x="18" y="36" width="84" height="34" rx="7" fill="#1e293b" stroke="#fbbf24"/>
+      <text x="60" y="50" fill="#fde68a" font-size="9.2" font-weight="700" text-anchor="middle">Ô 3 · Nginx</text>
+      <text x="60" y="63" fill="#cbd5e1" font-size="7.8" text-anchor="middle">Vùng 1 (:443)</text>
+      <line x1="102" y1="53" x2="128" y2="53" stroke="#fbbf24" stroke-width="1.8" marker-end="url(#m9_gold)"/>
 
-      <text x="26" y="170" fill="#7dd3fc" font-size="11" font-weight="700">2. BÊN TRONG MỖI NGĂN CHIA 3 TẦNG (LAYERED) — CHỈ GỌI 1 CHIỀU TỪ TRÁI → PHẢI</text>
-      <rect x="24" y="182" width="198" height="46" rx="8" fill="#0c2d48" stroke="#38bdf8"/><text x="123" y="201" fill="#f8fafc" font-size="10.8" font-weight="700" text-anchor="middle">1. Lễ tân (Router)</text><text x="123" y="218" fill="#93c5fd" font-size="9.3" text-anchor="middle">Nhận HTTP · Kiểm khuôn đầu vào</text>
-      <line x1="222" y1="205" x2="260" y2="205" stroke="#38bdf8" stroke-width="2.2" marker-end="url(#m9_cyan)"/>
-      <rect x="264" y="182" width="218" height="46" rx="8" fill="#113326" stroke="#34d399"/><text x="373" y="201" fill="#f8fafc" font-size="10.8" font-weight="700" text-anchor="middle">2. Bộ não (Service)</text><text x="373" y="218" fill="#6ee7b7" font-size="9.3" text-anchor="middle">Luật nghiệp vụ · Mặt tiền gọi chéo</text>
-      <line x1="482" y1="205" x2="520" y2="205" stroke="#34d399" stroke-width="2.2" marker-end="url(#m9_green)"/>
-      <rect x="524" y="182" width="232" height="46" rx="8" fill="#172554" stroke="#60a5fa"/><text x="640" y="201" fill="#f8fafc" font-size="10.8" font-weight="700" text-anchor="middle">3. Thủ kho (Repository)</text><text x="640" y="218" fill="#bfdbfe" font-size="9.3" text-anchor="middle">Chỉ chạy SQL vào bảng của ngăn này</text>
+      <rect x="132" y="31" width="490" height="44" rx="8" fill="#0f1f1a" stroke="#34d399" stroke-dasharray="4 3"/>
+      <rect x="140" y="36" width="174" height="34" rx="7" fill="#064e3b" stroke="#34d399" stroke-width="2"/>
+      <text x="227" y="50" fill="#ecfdf5" font-size="9.4" font-weight="700" text-anchor="middle">🔍 Ô 4 · FastAPI Backend</text>
+      <text x="227" y="63" fill="#6ee7b7" font-size="8" font-weight="700" text-anchor="middle">Modular Monolith · Mở ruột ↓</text>
+
+      <line x1="314" y1="53" x2="344" y2="53" stroke="#fbbf24" stroke-width="1.6" marker-end="url(#m9_gold)"/>
+      <text x="329" y="47" fill="#fcd34d" font-size="7.4" font-weight="700" text-anchor="middle">LPUSH</text>
+      <rect x="348" y="36" width="114" height="34" rx="7" fill="#3b2610" stroke="#f59e0b"/>
+      <text x="405" y="50" fill="#fef3c7" font-size="9.2" font-weight="700" text-anchor="middle">Ô 5 · Redis 7</text>
+      <text x="405" y="63" fill="#fcd34d" font-size="7.8" text-anchor="middle">Cache/Queue (CT 3-4)</text>
+
+      <line x1="462" y1="53" x2="492" y2="53" stroke="#a855f7" stroke-width="1.6" marker-end="url(#m9_purp)"/>
+      <text x="477" y="47" fill="#d8b4fe" font-size="7.4" font-weight="700" text-anchor="middle">BRPOP</text>
+      <rect x="496" y="36" width="118" height="34" rx="7" fill="#27183d" stroke="#a855f7"/>
+      <text x="555" y="50" fill="#f3e8ff" font-size="9.2" font-weight="700" text-anchor="middle">Ô 6 · PC GPU AI</text>
+      <text x="555" y="63" fill="#d8b4fe" font-size="7.8" text-anchor="middle">Tách riêng ở nhà (CT 9)</text>
+
+      <line x1="622" y1="53" x2="644" y2="53" stroke="#60a5fa" stroke-width="1.8" marker-end="url(#m9_blue)"/>
+      <rect x="648" y="36" width="114" height="34" rx="7" fill="#172554" stroke="#60a5fa"/>
+      <text x="705" y="50" fill="#dbeafe" font-size="9.1" font-weight="700" text-anchor="middle">Vùng 3 · Kho lưu</text>
+      <text x="705" y="63" fill="#93c5fd" font-size="7.8" text-anchor="middle">Ô 7 MinIO · Ô 8 PG</text>
+
+      <line x1="140" y1="70" x2="126" y2="96" stroke="#34d399" stroke-width="1.2" stroke-dasharray="3 3" opacity="0.75"/>
+      <line x1="314" y1="70" x2="594" y2="96" stroke="#34d399" stroke-width="1.2" stroke-dasharray="3 3" opacity="0.75"/>
+
+      <rect x="14" y="152" width="76" height="68" rx="8" fill="#1e293b" stroke="#fbbf24"/>
+      <text x="52" y="173" fill="#fde68a" font-size="9.2" font-weight="700" text-anchor="middle">Ô 3 · Nginx</text>
+      <text x="52" y="189" fill="#e2e8f0" font-size="8.2" text-anchor="middle">HTTP :8000</text>
+      <text x="52" y="204" fill="#94a3b8" font-size="7.8" text-anchor="middle">JWT + .m4a</text>
+
+      <rect x="126" y="96" width="468" height="282" rx="10" fill="#0f172a" stroke="#34d399" stroke-width="1.8"/>
+      <text x="138" y="114" fill="#6ee7b7" font-size="9.5" font-weight="700">🔍 RUỘT Ô 4 · FASTAPI MODULAR MONOLITH (1 CONTAINER CHUNG · 4 NGĂN ĐỘC LẬP)</text>
+
+      <line x1="90" y1="170" x2="142" y2="170" stroke="#38bdf8" stroke-width="2" marker-end="url(#m9_cyan)"/>
+      <text x="108" y="162" fill="#7dd3fc" font-size="8.2" font-weight="700" text-anchor="middle">① POST</text>
+      <line x1="142" y1="202" x2="92" y2="202" stroke="#34d399" stroke-width="2" stroke-dasharray="4 2" marker-end="url(#m9_green)"/>
+      <text x="108" y="216" fill="#6ee7b7" font-size="8.2" font-weight="700" text-anchor="middle">⑤ 202</text>
+
+      <rect x="136" y="124" width="448" height="110" rx="8" fill="#0d261e" stroke="#22c55e" stroke-width="1.4"/>
+      <text x="146" y="140" fill="#86efac" font-size="8.9" font-weight="700">NGĂN recordings/ — Chủ 6 bảng AI Core (Mỗi ngăn đều chia đúng 3 tầng 1 chiều này!)</text>
+
+      <rect x="144" y="148" width="120" height="78" rx="7" fill="#0c2d48" stroke="#38bdf8"/>
+      <text x="204" y="164" fill="#f8fafc" font-size="9.6" font-weight="700" text-anchor="middle">1. router.py</text>
+      <text x="204" y="178" fill="#93c5fd" font-size="8.2" text-anchor="middle">Nhận HTTP · JWT</text>
+      <text x="204" y="191" fill="#93c5fd" font-size="8.2" text-anchor="middle">Pydantic kiểm khuôn</text>
+      <rect x="150" y="200" width="108" height="19" rx="4" fill="#4c0519" stroke="#fb7185"/>
+      <text x="204" y="213" fill="#fecdd3" font-size="7.9" font-weight="700" text-anchor="middle">❌ Sai khuôn → 422</text>
+
+      <line x1="264" y1="184" x2="294" y2="184" stroke="#38bdf8" stroke-width="2" marker-end="url(#m9_cyan)"/>
+      <text x="279" y="176" fill="#7dd3fc" font-size="8.8" font-weight="700" text-anchor="middle">②</text>
+
+      <rect x="296" y="148" width="128" height="78" rx="7" fill="#113326" stroke="#34d399"/>
+      <text x="360" y="164" fill="#f8fafc" font-size="9.6" font-weight="700" text-anchor="middle">2. service.py</text>
+      <text x="360" y="178" fill="#6ee7b7" font-size="8.2" text-anchor="middle">Luật nghiệp vụ</text>
+      <text x="360" y="191" fill="#6ee7b7" font-size="8.2" text-anchor="middle">Chống xem trộm IDOR</text>
+      <rect x="302" y="200" width="116" height="19" rx="4" fill="#4c0519" stroke="#fb7185"/>
+      <text x="360" y="213" fill="#fecdd3" font-size="7.9" font-weight="700" text-anchor="middle">❌ Sai chủ môn → 403</text>
+
+      <line x1="424" y1="184" x2="454" y2="184" stroke="#34d399" stroke-width="2" marker-end="url(#m9_green)"/>
+      <text x="439" y="176" fill="#6ee7b7" font-size="8.8" font-weight="700" text-anchor="middle">③</text>
+
+      <rect x="456" y="148" width="120" height="78" rx="7" fill="#172554" stroke="#60a5fa"/>
+      <text x="516" y="164" fill="#f8fafc" font-size="9.6" font-weight="700" text-anchor="middle">3. repository.py</text>
+      <text x="516" y="178" fill="#bfdbfe" font-size="8.2" text-anchor="middle">Chỉ ghi 6 bảng</text>
+      <text x="516" y="191" fill="#bfdbfe" font-size="8.2" text-anchor="middle">của recordings/</text>
+      <rect x="462" y="200" width="108" height="19" rx="4" fill="#0f172a" stroke="#60a5fa"/>
+      <text x="516" y="213" fill="#93c5fd" font-size="7.9" font-weight="700" text-anchor="middle">🔒 Bảng của mình</text>
+
+      <rect x="136" y="264" width="98" height="56" rx="7" fill="#27183d" stroke="#a855f7"/>
+      <text x="185" y="282" fill="#f3e8ff" font-size="9" font-weight="700" text-anchor="middle">NGĂN auth/</text>
+      <text x="185" y="296" fill="#d8b4fe" font-size="8" text-anchor="middle">users · devices</text>
+      <text x="185" y="310" fill="#94a3b8" font-size="7.6" text-anchor="middle">(cũng 3 tầng)</text>
+
+      <rect x="244" y="264" width="232" height="56" rx="7" fill="#102a43" stroke="#0ea5e9"/>
+      <rect x="252" y="272" width="102" height="26" rx="5" fill="#113326" stroke="#34d399"/>
+      <text x="303" y="288" fill="#ecfdf5" font-size="8.4" font-weight="700" text-anchor="middle">service.py ✅</text>
+      <rect x="366" y="272" width="102" height="26" rx="5" fill="#3b0d1b" stroke="#fb7185" stroke-dasharray="3 2"/>
+      <text x="417" y="288" fill="#fecdd3" font-size="8.4" font-weight="700" text-anchor="middle">repository.py 🔒</text>
+      <text x="360" y="312" fill="#7dd3fc" font-size="8.3" font-weight="700" text-anchor="middle">NGĂN subjects/ (Chủ bảng subjects)</text>
+
+      <rect x="486" y="264" width="98" height="56" rx="7" fill="#3b2610" stroke="#f59e0b"/>
+      <text x="535" y="282" fill="#fef3c7" font-size="9" font-weight="700" text-anchor="middle">NGĂN system/</text>
+      <text x="535" y="296" fill="#fcd34d" font-size="8" text-anchor="middle">/health · Cron 5p</text>
+      <text x="535" y="310" fill="#94a3b8" font-size="7.6" text-anchor="middle">(cứu kẹt &gt;15p)</text>
+
+      <line x1="322" y1="226" x2="322" y2="270" stroke="#34d399" stroke-width="2" marker-end="url(#m9_green)"/>
+      <rect x="184" y="240" width="130" height="17" rx="4" fill="#064e3b" stroke="#34d399"/>
+      <text x="249" y="251" fill="#ecfdf5" font-size="8" font-weight="700" text-anchor="middle">②b ✅ Gọi service.py</text>
+
+      <line x1="404" y1="226" x2="404" y2="270" stroke="#fb7185" stroke-width="1.8" stroke-dasharray="3 2" marker-end="url(#m9_rose)"/>
+      <rect x="412" y="240" width="136" height="17" rx="4" fill="#4c0519" stroke="#fb7185"/>
+      <text x="480" y="251" fill="#fecdd3" font-size="8" font-weight="700" text-anchor="middle">❌ Cấm chọc repo.py!</text>
+
+      <rect x="136" y="332" width="448" height="36" rx="7" fill="#1e293b" stroke="#64748b"/>
+      <text x="360" y="347" fill="#e2e8f0" font-size="8.9" font-weight="700" text-anchor="middle">Tầng Đáy Dùng Chung — platform/ (Cả 4 ngăn gọi xuống đây để nối ra kho)</text>
+      <text x="360" y="361" fill="#94a3b8" font-size="8" text-anchor="middle">storage.py (MinIO) · database.py (Postgres) · redis.py (Redis) · security.py (JWT)</text>
+
+      <path d="M 576 184 L 610 184 M 584 350 L 610 350 M 610 166 L 610 350" fill="none" stroke="#60a5fa" stroke-width="1.8"/>
+      <line x1="610" y1="166" x2="624" y2="166" stroke="#38bdf8" stroke-width="1.8" marker-end="url(#m9_cyan)"/>
+      <line x1="610" y1="238" x2="624" y2="238" stroke="#60a5fa" stroke-width="1.8" marker-end="url(#m9_blue)"/>
+      <line x1="610" y1="318" x2="624" y2="318" stroke="#fbbf24" stroke-width="1.8" marker-end="url(#m9_gold)"/>
+      <rect x="600" y="196" width="20" height="18" rx="4" fill="#0f172a" stroke="#60a5fa"/>
+      <text x="610" y="208" fill="#93c5fd" font-size="8.8" font-weight="700" text-anchor="middle">④</text>
+
+      <rect x="626" y="138" width="136" height="56" rx="8" fill="#0f2940" stroke="#38bdf8"/>
+      <text x="694" y="156" fill="#e0f2fe" font-size="9.3" font-weight="700" text-anchor="middle">Ô 7 · MinIO (:9000)</text>
+      <text x="694" y="171" fill="#7dd3fc" font-size="8.2" text-anchor="middle">PUT file .m4a</text>
+      <text x="694" y="185" fill="#94a3b8" font-size="7.8" text-anchor="middle">(Vùng 3 · Object S3)</text>
+
+      <rect x="626" y="210" width="136" height="56" rx="8" fill="#172554" stroke="#60a5fa"/>
+      <text x="694" y="228" fill="#dbeafe" font-size="9.3" font-weight="700" text-anchor="middle">Ô 8 · Postgres (:5432)</text>
+      <text x="694" y="243" fill="#93c5fd" font-size="8.2" text-anchor="middle">INSERT recordings</text>
+      <text x="694" y="257" fill="#94a3b8" font-size="7.8" text-anchor="middle">(Vùng 3 · 19 Bảng)</text>
+
+      <rect x="626" y="282" width="136" height="72" rx="8" fill="#3b2610" stroke="#f59e0b"/>
+      <text x="694" y="300" fill="#fef3c7" font-size="9.3" font-weight="700" text-anchor="middle">Ô 5 · Redis (:6379)</text>
+      <text x="694" y="315" fill="#fcd34d" font-size="8.2" text-anchor="middle">LPUSH phiếu việc</text>
+      <text x="694" y="330" fill="#d8b4fe" font-size="8.1" font-weight="700" text-anchor="middle">→ Ô 6 GPU rút BRPOP</text>
+      <text x="694" y="344" fill="#94a3b8" font-size="7.6" text-anchor="middle">(Vùng 2 · CT 03 &amp; 04)</text>
+
+      <rect x="16" y="384" width="746" height="20" rx="5" fill="#111827" stroke="#334155"/>
+      <text x="389" y="397" fill="#bae6fd" font-size="8.5" font-weight="700" text-anchor="middle">① Nginx → router (sai→422) → ② service (②b gọi service ngăn khác / sai→403) → ③ repo + platform/ → ④ Ô 5, 7, 8 → ⑤ Trả 202!</text>
     </svg>`,
     walkthrough: [
-      "**Nửa trên (4 Ngăn ngang hàng):** Mỗi ngăn làm chủ đúng nhóm bảng DB của mình — sửa ngăn A không làm gãy ngăn B.",
-      "**Dải xám ở giữa (`Shared Platform`):** Những thứ mọi ngăn đều cần (kết nối DB, Redis, bảo mật JWT, ghi Log) để chung đúng 1 chỗ.",
-      "**Nửa dưới (`1. Lễ tân → 2. Bộ não → 3. Thủ kho`):** Luôn gọi đúng 1 chiều từ trái sang phải; ngăn khác muốn hỏi thông tin phải đi qua **cửa `Service`**, cấm chui thẳng vào `Repository`!"
+      "**Thanh định vị trên cùng:** Vùng 2 (C4 Core) của Tab 02 có 3 container (`Ô 4 FastAPI` · `Ô 5 Redis` · `Ô 6 GPU`); bài này phóng to mở bụng **Ô 4 (Modular Monolith)**.",
+      "**Bên trong Ô 4 (`NGĂN recordings/`):** Request từ **Ô 3 Nginx (`①`)** đi đúng 1 chiều `router.py` (sai→`422`) → `service.py` (`②b` gọi chéo `subjects/service.py ✅`, cấm chọc `subjects/repository.py ❌`; sai→`403`) → `repository.py` (`③`).",
+      "**Đáy `platform/` → 3 container ngoài (`④`):** Mọi ngăn gọi qua tầng đáy `platform/` để đẩy ra **Ô 7 MinIO**, **Ô 8 Postgres**, và **Ô 5 Redis** (để **Ô 6 GPU** rút `BRPOP`), rồi trả ngược **`⑤ HTTP 202`** về Nginx!"
     ],
     anatomy: [
-      { name: "3 Luật vàng của Modular Monolith", desc: "① **Mỗi bảng DB đúng 1 module làm chủ** (cấm module A tự chạy SQL vào bảng module B). ② **Gọi chéo bắt buộc qua `service`**, không chọc thẳng `repository` nhà hàng xóm. ③ **Hạ tầng chung gom vào 1 chỗ (`platform/`)**." },
-      { name: "Tại sao chia 3 tầng `Router → Service → Repository`?", desc: "Tách sạch lớp mạng (`Router`), lớp luật nghiệp vụ (`Service`) và lớp truy vấn dữ liệu (`Repository`). Nhờ đó test `Service` không cần bật web server và đổi DB không làm gãy API." },
-      { name: "Chạy bất đồng bộ (`Event Loop`)", desc: "Khi 1 request đang chờ DB/mạng trả về (I/O wait), `Event Loop` lập tức quay sang phục vụ request khác thay vì đứng đực ra chờ." }
+      { name: "1. Vì sao Vùng 2 (C4 Core) tách 3 container (`Ô 4 · Ô 5 · Ô 6`), còn riêng `Ô 4` lại gom làm `Modular Monolith`?", desc: "• **Tách `Ô 6 GPU Worker` ra máy riêng (qua `Ô 5 Redis`):** AI chạy 6–8 phút và ăn tới **8GB VRAM** — không thể nhét chung vào VPS web được.\n• **Gom 4 nghiệp vụ API nhanh vào 1 container `Ô 4 FastAPI`:** Đăng nhập (`auth/`), Môn học (`subjects/`), Ghi âm (`recordings/`), Cron cứu hộ (`system/`) đều nhẹ (`<1s`) và dùng chung Postgres. Gom thành 1 `Modular Monolith` giúp gọi nhau ngay trong RAM (0ms mạng), deploy 1 container gọn nhẹ nhưng ranh giới code vẫn sạch như Microservices!" },
+      { name: "2. Ba (3) luật vàng chia ngăn của `Modular Monolith` (nhìn trên hình)", desc: "① **Mỗi bảng DB chỉ 1 ngăn làm chủ:** `recordings/repository.py` chỉ chạm 6 bảng AI Core, tuyệt đối không tự viết SQL vào bảng `subjects` hay `users`.\n② **Gọi chéo chỉ qua cửa `service.py` (`②b ✅`), cấm chọc `repository.py` ngăn khác (`❌`):** Nhờ đó đổi cấu trúc bảng bên `subjects/` không làm gãy code bên `recordings/`.\n③ **Tầng đáy dùng chung (`platform/`):** Gom kết nối Postgres, MinIO, Redis, JWT về đúng 1 chỗ nằm dưới đáy cả 4 ngăn." },
+      { name: "3. Bên trong mỗi ngăn chia 3 tầng 1 chiều (`router → service → repository`)", desc: "• **`1. router.py`:** Nhận HTTP từ `Ô 3 Nginx`, giải mã `JWT` và kiểm khuôn `Pydantic` (sai trả `422`).\n• **`2. service.py`:** Nơi duy nhất chứa luật nghiệp vụ, kiểm chủ sở hữu chống IDOR (sai trả `403`) và gọi chéo sang `service.py` ngăn khác.\n• **`3. repository.py`:** Chỉ làm 1 việc là chạy SQL trên bảng của ngăn mình thông qua `platform/database.py`." }
     ],
     pitfalls: [
-      { trap: "Viết thẳng SQL và logic tính tiền vào trong `Router`", fix: "Tạo ra 'code mì tôm' khó test; khi Worker/Cron cần dùng lại logic đó phải copy-paste ra 2 bản rồi sửa lệch nhau." },
-      { trap: "Tách thành Microservices quá sớm khi đội chỉ có 1–3 người", fix: "Modular Monolith giữ sẵn ranh giới sạch hệt Microservices — khi nào 1 ngăn thực sự quá tải mới nhấc đúng thư mục đó tách ra server riêng!" }
+      { trap: "Viết thẳng SQL hoặc gọi chéo `subjects/repository.py` ngay trong `recordings/router.py`", fix: "Phá vỡ ranh giới Modular Monolith thành 'code mì tôm' — sau này đổi cột trong bảng `subjects` sẽ gãy dây chuyền khắp dự án!" },
+      { trap: "Tách `Ô 4 FastAPI` thành 4–5 Microservices riêng ngay từ MVP khi chỉ có 1 người code", fix: "Đội 1 người tách Microservices sớm sẽ tốn gấp 4 lần RAM VPS và ngập lỗi mạng. Giữ **Modular Monolith** trong `Ô 4`, chỉ tách riêng **Ô 6 GPU Worker** vì khác hẳn phần cứng!" }
     ],
     application: {
-      summary: "Lắp nguyên khuôn Modular Monolith + 3 tầng vào thư mục `backend/app/` của **App Ghi Âm AI (Tab 02 & Task 01–04, 07–08)**:",
+      summary: "Ánh xạ 1-1 từ **Vùng 2 (C4 Core)** xuống cây thư mục thật `backend/app/` của **App Ghi Âm AI (Tab 02 & Task 01–04, 07–08)**:",
       mapping: [
-        { orig: "4 Ngăn nghiệp vụ MVP", ours: "`auth/` (chủ `users`, `user_devices`) · `subjects/` (chủ `subjects`, `subject_keywords`) · `recordings/` (chủ 6 bảng AI Core) · `system/` (`/health` + `scheduler.py`)." },
-        { orig: "Shared Platform Layer", ours: "`backend/app/platform/`: `config.py`, `database.py`, `redis.py`, `storage.py`, `security.py`, `exceptions.py`, `logger.py`." },
-        { orig: "Giao tiếp liên ngăn qua `service.py`", ours: "Khi `recordings/` (Task 04) cần kiểm tra sinh viên có đúng chủ môn học không, nó **cấm query thẳng bảng `subjects`** mà phải gọi hàm `subjects.service.verify_subject_owner()`!" },
-        { orig: "3 Tầng bên trong mỗi ngăn", ours: "`router.py` (FastAPI) → `service.py` (Nghiệp vụ + IDOR) → `repository.py` (SQL/asyncpg) + `schemas.py` (Pydantic)." }
+        { orig: "3 Khối Vùng 2 (C4 Core)", ours: "**Ô 4 `ghiam_backend`** (`Modular Monolith` VPS) · **Ô 5 `ghiam_redis`** (Cache + Queue, học tiếp ở CT 03 & 04) · **Ô 6 `GPU Worker`** (PC RTX ở nhà, học ở CT 09)." },
+        { orig: "4 Ngăn nghiệp vụ trong Ô 4", ours: "`auth/` (`users`, `user_devices`) · `subjects/` (`subjects`, `subject_keywords`) · `recordings/` (6 bảng AI Core) · `system/` (`/health` + `scheduler.py` Cron 5p)." },
+        { orig: "Gọi chéo qua `service.py` (`②b ✅`)", ours: "Khi `recordings/service.py` (Task 04) kiểm tra sinh viên có đúng chủ môn không, nó **cấm query thẳng bảng `subjects`** mà gọi `subjects.service.verify_subject_owner()`!" },
+        { orig: "Tầng đáy `platform/` → Ô 5, 7, 8", ours: "`backend/app/platform/`: `storage.py` (nối Ô 7 MinIO), `database.py` (nối Ô 8 Postgres), `redis.py` (nối Ô 5 Redis), `security.py` (JWT/Argon2id)." }
       ],
       adaptations: [
-        "**Chừa khe GĐ 2–4:** Sau khi xong MVP, chỉ việc tạo thêm 3 ngăn mới `slides/`, `exams/`, `billing/` nằm ngang hàng mà không phải sửa nát 4 ngăn cũ!"
+        "**Chừa khe GĐ 2–4:** Sau MVP chỉ việc thêm 3 ngăn ngang hàng `slides/`, `exams/`, `billing/` nằm ngay cạnh 4 ngăn cũ trên cùng tầng đáy `platform/` — không phải đập đi xây lại!"
       ]
     },
     quickCheck: {
-      q: "Nếu module `recordings/` cần biết môn học có thuộc về user hiện tại không, nó được viết SQL `SELECT * FROM subjects` trực tiếp trong `recordings/repository.py` không?",
-      a: "**KHÔNG!** Theo luật Modular Monolith, bảng `subjects` do ngăn `subjects/` làm chủ — `recordings/` bắt buộc gọi qua cửa **`subjects/service.py`**!"
+      q: "Trên Tab 02 Vùng 2, vì sao ta tách **`Ô 6 GPU Worker`** ra container/máy riêng nhưng lại gom 4 nghiệp vụ API vào chung **1 `Ô 4 Modular Monolith`** — và khi `recordings/` muốn kiểm chủ môn học trong bảng `subjects`, nó phải gọi vào file nào?",
+      a: "**(1)** Tách `Ô 6 GPU` vì AI chạy 6–8p & cần 8GB VRAM; gom 4 API nhanh (`<1s`) vào `Ô 4 Modular Monolith` để đỡ tốn RAM VPS, gọi nhau trong RAM không độ trễ mạng. **(2)** `recordings/service.py` **cấm query thẳng bảng `subjects`**, mà bắt buộc gọi qua cửa **`subjects/service.py`**!"
     },
     targetTabs: [
       { pageId: "p01_arch", label: "Áp dụng tại Tab 02 · Architecture →" },
@@ -798,10 +923,10 @@ window.SD_STRUCTURES = [
     primaryTab: "Tab 02",
     primaryPageId: "p01_arch",
     code: "CẤU TRÚC 03",
-    title: "Cấu Trúc Cache RAM (Cache-Aside · Hạn Giờ TTL & Xóa Cache)",
-    tagline: "Kiến trúc bộ nhớ đệm cốt lõi: dùng RAM (Redis ~1ms) gánh tải đọc thay cho ổ cứng Database (~20–50ms), gắn hạn giờ tự hủy TTL và xóa khóa (DEL) ngay khi dữ liệu thay đổi.",
-    whyExists: "Đọc dữ liệu từ ổ cứng Database mất ~20–50ms. Nếu 500 bạn cùng lớp cùng mở 1 link bài giảng chia sẻ, hoặc mỗi lần kiểm tra phiên đăng nhập đều chọc xuống ổ cứng, Database sẽ nặng tải vô ích! **Cache trên RAM (`Redis`)** trả kết quả trong **`~1ms`** (nhanh gấp 20–50 lần) và gánh trọn lượt đọc lặp lại.",
-    essenceReal: "Là **cơ chế lưu bản sao dữ liệu hay đọc trên bộ nhớ tốc độ cao** (`Redis` chạy trực tiếp trên RAM `~1ms` ở Server & `SQLite` ngay trên điện thoại `~0ms`) thay vì lần nào cũng chọc xuống ổ cứng `PostgreSQL` (`~20–50ms`), luôn gắn **hạn giờ `TTL`** và **xóa ngay (`DEL`)** khi dữ liệu gốc thay đổi.",
+    title: "Vùng 2 · Ô 5 Cache RAM (Redis Cache-Aside · TTL & Xóa Cache)",
+    tagline: "Kiến trúc bộ nhớ đệm ngay cạnh Ô 4 Backend: dùng RAM (Ô 5 Redis ~1ms) gánh tải đọc & giữ phiên đăng nhập thay cho ổ cứng Ô 8 PostgreSQL (~20–50ms), gắn hạn giờ TTL và xóa khóa (DEL) khi DB đổi.",
+    whyExists: "Đọc dữ liệu từ ổ cứng Database (`Ô 8 PostgreSQL`) mất ~20–50ms. Nếu 500 bạn cùng lớp cùng mở 1 link bài giảng chia sẻ, hoặc mỗi lần kiểm tra phiên đăng nhập đều chọc xuống ổ cứng, Database sẽ nặng tải vô ích! **Cache trên RAM (`Ô 5 Redis`)** trả kết quả trong **`~1ms`** (nhanh gấp 20–50 lần) và gánh trọn lượt đọc lặp lại.",
+    essenceReal: "Nằm ở **Vùng 2 · Ô 5 (`Redis 7` trên RAM `~1ms`)** ngay cạnh `Ô 4 FastAPI` (và tầng phụ `SQLite` `~0ms` ngay trên điện thoại `Ô 1`): là **cơ chế lưu bản sao dữ liệu hay đọc & phiên đăng nhập trên bộ nhớ tốc độ cao** thay vì lần nào cũng chọc xuống ổ cứng `Ô 8 PostgreSQL` (`~20–50ms`), luôn gắn **hạn giờ `TTL`** và **xóa ngay (`DEL`)** khi dữ liệu gốc đổi.",
     realFlow: ["**Luồng 1 — Phiên đăng nhập (MVP Task 02):** Đăng nhập xong FastAPI gọi `SET refresh:{jti} user_id EX 604800` lưu trên Redis (`TTL 7 ngày`). Khi sinh viên bấm **Đăng xuất** → FastAPI gọi ngay **`DEL refresh:{jti}`** → phiên bị hủy tức thì!", "**Luồng 2 — Đọc nhanh `Cache-Aside` (Web Share GĐ 2):** Bạn cùng lớp mở link chia sẻ → FastAPI hỏi `GET share:{token}` trên Redis → **HIT** (có sẵn): trả ngay `~1ms` không chạm Postgres | **MISS** (chưa có): đọc Postgres (`~20ms`) → nạp bản sao lên Redis kèm `TTL 10p` → trả về.", "**Luồng 3 — Chống dữ liệu cũ (`DEL`):** Khi Webhook MoMo chốt gói VIP trong Postgres (`COMMIT`), FastAPI lập tức gọi **`DEL user_vip:{id}`** trên Redis để lần mở App kế tiếp thấy ngay trạng thái VIP mới!"],
     techChoice: {"pick": "Redis 7 (dùng cho `Refresh Token TTL` + `Queue` ở MVP; bật thêm `Cache-Aside` cho Web Share/VIP ở GĐ 2–4)", "skip": "Tạo thêm bảng SQL `refresh_tokens` nặng DB hoặc bật Cache phức tạp cho mọi API ngay từ MVP 100 user", "why": "Giữ sạch đúng 19 bảng SQL, đăng xuất xóa khóa trên RAM trong `~1ms`, và tận dụng chung container Redis đã dựng sẵn ở Task 01 không tốn thêm RAM VPS.", "cost": "Luôn phải nhớ gắn `TTL` chống đầy RAM và gọi `DEL` mỗi khi sửa dữ liệu gốc trong Postgres."},
     analogy: "Giống tủ lạnh mini đặt ngay cạnh bàn học (`RAM Redis`) để sẵn mấy món hay dùng nhất, thay vì mỗi lần cần lại chạy xuống siêu thị tầng trệt (`Ổ cứng Database`).",

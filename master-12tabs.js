@@ -237,9 +237,9 @@ window.MASTER_12TABS = [
         "whyHere": "Là Khối 3 trên Tab 02 — lá chắn đầu tiên giúp FastAPI không bị đánh sập trực tiếp."
       },
       {
-        "term": "Modular Monolith + Layered 3 Tầng (router → service → repo)",
-        "plain": "Modular Monolith = chạy chung 1 chương trình Backend duy nhất (đỡ tốn tiền & dễ debug hơn Microservices) nhưng bên trong chia ngăn module chặt chẽ (auth, subjects, recordings, system), mỗi bảng DB đúng 1 module làm chủ. Layered 3 tầng = chia mỗi module thành 3 lớp: router (tiếp khách HTTP), service (xử lý luật nghiệp vụ), repo (chạy SQL).",
-        "whyHere": "Là Khối 4 trên Tab 02 — kiến trúc chuẩn thực tế cho app <5 request/giây, sau này muốn tách Microservices cũng cực dễ."
+        "term": "Vùng 2 (Ô 4) · Modular Monolith + Layered 3 Tầng (`router → service → repo`)",
+        "plain": "Vùng 2 tách 3 container (`Ô 4 FastAPI` · `Ô 5 Redis` · `Ô 6 GPU`), trong đó mọi API nhanh (`<1s`) gom chung 1 container **`Ô 4 FastAPI` (Modular Monolith)** chia 4 ngăn độc lập (`auth/`, `subjects/`, `recordings/`, `system/`) đặt trên tầng đáy `platform/`. **Luồng chạy trong Ô 4:** `Nginx :8000 → router.py (Pydantic, sai→422) → service.py (luật + gọi chéo service ngăn khác, sai→403) → repository.py + platform/ → Ô 7 MinIO / Ô 8 Postgres / Ô 5 Redis → trả HTTP 202`.",
+        "whyHere": "Là Khối 4 trung tâm của Vùng 2 trên Tab 02 — gọn 1 container cho lưu lượng `<5 req/s`, nhưng khóa ranh giới sạch như Microservices."
       },
       {
         "term": "`Uvicorn :8000` · `asyncpg` · `GET /api/v1/health`",
