@@ -20,7 +20,7 @@ window.SD_LEARNING_ROADMAP = [
       { type: "struct", id: "sd_c4",           fromTab: "p01_arch",  label: "Sơ đồ C4 (3 Vùng)" },
       { type: "struct", id: "tech_proxy_rt",   fromTab: "p01_arch",  label: "Client (App/Web) & Reverse Proxy" },
       { type: "struct", id: "tech_backend_mod",fromTab: "p01_arch",  label: "Modular Monolith · 3 Tầng" },
-      { type: "struct", id: "tech_cache",      fromTab: "p01_arch",  label: "Cache 4 Tầng · 3 Căn bệnh" },
+      { type: "struct", id: "tech_cache",      fromTab: "p01_arch",  label: "Cache RAM · Cache-Aside & TTL" },
       { type: "tab",    id: "p01_arch",                               label: "Tab 02 · Kiến Trúc 9 Khối" }
     ]
   },
@@ -33,7 +33,7 @@ window.SD_LEARNING_ROADMAP = [
     steps: [
       { type: "struct", id: "sd_erd",          fromTab: "p02_db_5c",   label: "Sơ đồ ERD · 3NF · DBML" },
       { type: "tab",    id: "p02_db_5c",                                label: "Tab 03 · DB 6 Cụm (19 Bảng)" },
-      { type: "struct", id: "tech_db_btree",   fromTab: "p02a_db_mvp", label: "Ruột DB: B-Tree · WAL · ACID · Row Lock" },
+      { type: "struct", id: "tech_db_btree",   fromTab: "p02a_db_mvp", label: "Ruột DB: B-Tree · ACID · Row Lock" },
       { type: "tab",    id: "p02a_db_mvp",                              label: "Tab 04 · 10 Bảng MVP" },
       { type: "tab",    id: "p02b_db_ext",                              label: "Tab 05 · 9 Bảng Mở Rộng & 8 ENUM" }
     ]
@@ -46,7 +46,7 @@ window.SD_LEARNING_ROADMAP = [
     gate: "Trả lời gọn: (1) Sao không nhét file 15MB vào Redis? (2) AI xong sau 6–8 phút sao chọn Push FCM thay WebSocket? (3) Tua phút 70 bằng HTTP 206 & ai cứu bài kẹt?",
     steps: [
       { type: "struct", id: "sd_seq",          fromTab: "p03a_seq_up", label: "Sơ đồ Sequence (Sync/Async)" },
-      { type: "struct", id: "tech_queue",      fromTab: "p03a_seq_up", label: "Queue · Worker · DLQ & 4 Kiểu Real-time" },
+      { type: "struct", id: "tech_queue",      fromTab: "p03a_seq_up", label: "Message Queue · Worker & Push FCM" },
       { type: "struct", id: "tech_obj_range",  fromTab: "p03a_seq_up", label: "Object Storage · Presigned · HTTP 206" },
       { type: "tab",    id: "p03a_seq_up",                              label: "Tab 06 · Luồng Upload 202 & Tua Loa" },
       { type: "struct", id: "sd_state",        fromTab: "p04_state",   label: "Sơ đồ State Machine & Cứu Kẹt" },
@@ -63,7 +63,7 @@ window.SD_LEARNING_ROADMAP = [
       { type: "struct", id: "tech_auth_sec",   fromTab: "p03b_seq_auth", label: "JWT · Argon2 · IDOR · HMAC" },
       { type: "tab",    id: "p03b_seq_auth",                              label: "Tab 08 · Auth JWT & Thanh Toán HMAC" },
       { type: "struct", id: "sd_flow",         fromTab: "p07_flow",      label: "Sơ đồ Flowchart IF/ELSE" },
-      { type: "struct", id: "tech_mobile_off", fromTab: "p07_flow",      label: "Mobile Offline · Backoff + Jitter" },
+      { type: "struct", id: "tech_mobile_off", fromTab: "p07_flow",      label: "Mobile Offline · SQLite & Backoff" },
       { type: "tab",    id: "p07_flow",                                   label: "Tab 09 · Lưu Đồ Offline 4G & IDOR" }
     ]
   },
@@ -665,16 +665,16 @@ window.SD_STRUCTURES = [
     walkthrough: [
       "**Cột Trái (`Client ngoài Internet` — khớp Ô 1 & Ô 2 Tab 02):** Dù là **App Mobile** (đã đăng nhập JWT, gửi audio) hay **Web SPA** (mở link công khai không login) — cả hai đều chạy trên thiết bị người dùng ngoài mạng không tin cậy.",
       "**Vạch Đỏ (`Tường lửa VPS :443`):** Ngăn cách tuyệt đối thế giới Internet với máy chủ VPS; mọi kết nối vào server đều bị ép gom qua duy nhất 1 cổng **`HTTPS :443`**.",
-      "**Khối Giữa (`Cổng gác Reverse Proxy` — khớp Ô 3 Tab 02):** Chạy liên tiếp 3 chốt: **Chốt 1** giải mã ổ khóa `TLS` → **Chốt 2** kiểm tra `Token Bucket` chặn spam (`HTTP 429`) → **Chốt 3** kiểm cỡ file (`≤100MB`, vượt trả `HTTP 413`) rồi mới chuyển vào **Máy chủ App (`:8000`)** nằm kín bên trong!",
-      "**Mũi tên trả về (`Trả <1s`):** Mọi tác vụ nhanh trả thẳng kết quả qua cùng đường HTTP này. Còn tác vụ AI nặng 6–8 phút thì chỉ trả ngay `HTTP 202` rồi báo kết quả sau bằng **4 kiểu Real-time / Push FCM** (học chuyên sâu ngay ở **Cấu Trúc 04 · Tab 06**!)."
+      "**Khối Giữa (`Cổng gác Reverse Proxy` — khớp Ô 3 Tab 02):** Chạy liên tiếp 3 chốt: **Chốt 1** giải mã ổ khóa `TLS` → **Chốt 2** chặn spam theo IP bằng **`Rate Limiter` (`HTTP 429`)** → **Chốt 3** kiểm cỡ file (`≤100MB`, vượt trả `HTTP 413`) rồi mới chuyển vào **Máy chủ App (`:8000`)** nằm kín bên trong!",
+      "**Mũi tên trả về (`Trả <1s`):** Mọi tác vụ nhanh trả thẳng kết quả qua cùng đường HTTP này. Còn tác vụ AI nặng 6–8 phút thì chỉ trả ngay `HTTP 202` rồi báo kết quả sau bằng **`Push FCM`** (xem tại **Cấu Trúc 04 · Tab 06**!)."
     ],
     anatomy: [
       { name: "1. Hai loại Client ngoài Internet (`App Mobile` vs `Web SPA`) & Ranh giới Cửa Biên", desc: "• **App Mobile (Ô 1):** Chạy trực tiếp trên điện thoại, lưu được file tạm SQLite & giữ thẻ `JWT` trong vùng bảo mật phần cứng, gửi cả JSON lẫn file âm thanh nặng.\n• **Web SPA (Ô 2):** Chạy trên trình duyệt bạn cùng lớp, không cần đăng nhập — chỉ gọi 1 API đọc công khai qua `share_token`.\n• **Quy tắc kiến trúc:** Client chạy ngoài Internet luôn bị coi là **không tin cậy** (ai cũng có thể giả mạo request) → Bắt buộc gom toàn bộ về 1 cửa kiểm duyệt duy nhất là **Reverse Proxy** trên VPS!" },
       { name: "2. Bắt tay tạo ổ khóa (`TLS Handshake` & `TLS Termination`)", desc: "Bước 1: Client chào Server → Bước 2: Server gửi **Chứng chỉ SSL** chứa Khóa công khai → Bước 3: Hai bên thỏa thuận ra **1 Khóa bí mật chung** mã hóa toàn bộ đường truyền. Giải mã ở Cổng gác gọi là **`TLS Termination`** để Backend bên trong chỉ xử lý `HTTP` nội bộ nhẹ CPU." },
-      { name: "3. 4 Thuật toán Rate Limiter chuẩn System Design & Kiểm cỡ file (`HTTP 413`)", desc: "• **`Fixed Window`:** Đếm theo từng phút cố định (dễ bị dồn ở giây 59–01).\n• **`Sliding Window`:** Đếm cửa sổ trượt mượt mà.\n• **`Token Bucket` (phổ biến nhất):** Xô chứa thẻ nạp đều mỗi giây; mỗi request tốn 1 thẻ — hết thẻ lập tức chặn bằng **`HTTP 429`**.\n• **`Leaky Bucket`:** Xả đều đặn từng giọt ở tốc độ cố định.\n• **Body Size Limit:** Chặn sớm request nặng quá ngưỡng ngay tại Proxy (`HTTP 413`) để tránh tràn RAM Backend." }
+      { name: "3. Chặn Spam (`Rate Limiter · HTTP 429`) & Kiểm cỡ file (`HTTP 413`)", desc: "• **`Rate Limiter`:** Đếm số lượt gọi của mỗi địa chỉ IP trong mỗi giây/phút ngay tại cổng Proxy — nếu 1 IP spam vượt ngưỡng (VD: tool dò mật khẩu đăng nhập hoặc xả upload liên tục), Proxy lập tức chặn thẳng bằng **`HTTP 429` (`Too Many Requests`)** trước khi kịp chạm tới Backend.\n• **Giới hạn cỡ file (`Max Body Size`):** Chặn sớm mọi gói gửi lên nặng quá giới hạn (`HTTP 413 · Payload Too Large`) ngay tại cửa biên để chống tràn RAM Backend." }
     ],
     pitfalls: [
-      { trap: "Mở thẳng cổng ứng dụng (`:8000`) ra Internet bỏ qua Reverse Proxy", fix: "Mất ổ khóa HTTPS, mất Rate Limit và phơi trực tiếp server ứng dụng trước tấn công **`Slowloris`** / DDoS." },
+      { trap: "Mở thẳng cổng ứng dụng (`:8000`) ra Internet bỏ qua Reverse Proxy", fix: "Mất ổ khóa HTTPS (lộ mật khẩu trên Wi-Fi công cộng), mất Rate Limit và phơi trực tiếp Backend ra ngoài Internet." },
       { trap: "Quên nâng giới hạn dung lượng file (`client_max_body_size`)", fix: "Mặc định Reverse Proxy như Nginx chỉ nhận **1MB** — gửi file ghi âm 15MB sẽ ăn ngay lỗi **`HTTP 413`** (`Payload Too Large`)!" }
     ],
     application: {
@@ -771,72 +771,66 @@ window.SD_STRUCTURES = [
     primaryTab: "Tab 02",
     primaryPageId: "p01_arch",
     code: "CẤU TRÚC 03",
-    title: "Cấu Trúc Cache Chuyên Sâu (4 Tầng · Cache-Aside · TTL/LRU & 3 Căn Bệnh)",
-    tagline: "Toàn bộ cấu trúc chuẩn của Caching: 4 tầng bộ nhớ đệm, luồng Cache-Aside 5 bước, hạn giờ TTL/LRU và cách trị 3 căn bệnh kinh điển.",
-    whyExists: "Đọc dữ liệu từ ổ cứng Database mất ~20–50ms và 1 máy DB chỉ chịu được vài nghìn lượt đọc/giây. Nếu 10.000 người cùng mở xem 1 bài giảng nổi tiếng, Database sẽ tắc nghẽn và chết cứng! **Cache trên RAM** trả kết quả trong ~1ms (nhanh gấp 20–50 lần) và gánh hộ 90% lượt đọc cho Database.",
-    analogy: "Giống tủ lạnh mini đặt ngay cạnh bàn học (RAM Cache) để sẵn vài lon nước hay uống nhất, thay vì mỗi lần khát lại chạy xuống siêu thị tầng trệt (Database ổ cứng).",
-    svg: `<svg viewBox="0 0 780 274" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cấu trúc chuẩn 4 tầng Cache và luồng Cache-Aside">
+    title: "Cấu Trúc Cache RAM (Cache-Aside · Hạn Giờ TTL & Xóa Cache)",
+    tagline: "Kiến trúc bộ nhớ đệm cốt lõi: dùng RAM (Redis ~1ms) gánh tải đọc thay cho ổ cứng Database (~20–50ms), gắn hạn giờ tự hủy TTL và xóa khóa (DEL) ngay khi dữ liệu thay đổi.",
+    whyExists: "Đọc dữ liệu từ ổ cứng Database mất ~20–50ms. Nếu 500 bạn cùng lớp cùng mở 1 link bài giảng chia sẻ, hoặc mỗi lần kiểm tra phiên đăng nhập đều chọc xuống ổ cứng, Database sẽ nặng tải vô ích! **Cache trên RAM (`Redis`)** trả kết quả trong **`~1ms`** (nhanh gấp 20–50 lần) và gánh trọn lượt đọc lặp lại.",
+    analogy: "Giống tủ lạnh mini đặt ngay cạnh bàn học (`RAM Redis`) để sẵn mấy món hay dùng nhất, thay vì mỗi lần cần lại chạy xuống siêu thị tầng trệt (`Ổ cứng Database`).",
+    svg: `<svg viewBox="0 0 780 258" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cấu trúc chuẩn Cache RAM Cache-Aside TTL và Xóa Cache">
       <defs>
-        <marker id="m10_gray" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="#94a3b8"/></marker>
         <marker id="m10_cyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="#38bdf8"/></marker>
         <marker id="m10_rose" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="#fb7185"/></marker>
         <marker id="m10_green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="#34d399"/></marker>
       </defs>
-      <rect x="8" y="8" width="764" height="258" rx="12" fill="#0b1220" stroke="#334155"/>
-      <text x="24" y="31" fill="#fde68a" font-size="11" font-weight="700">1. BỐN (4) TẦNG CACHE TỪ GẦN NGƯỜI DÙNG → SÂU MÁY CHỦ</text>
-      <rect x="20" y="42" width="166" height="44" rx="7" fill="#0c2d48" stroke="#38bdf8"/><text x="103" y="61" fill="#f8fafc" font-size="10.5" font-weight="700" text-anchor="middle">Tầng 1 · Máy khách</text><text x="103" y="77" fill="#93c5fd" font-size="9.2" text-anchor="middle">~0ms (App / Trình duyệt)</text>
-      <line x1="186" y1="64" x2="206" y2="64" stroke="#94a3b8" stroke-width="1.8" marker-end="url(#m10_gray)"/>
-      <rect x="210" y="42" width="166" height="44" rx="7" fill="#1e1b38" stroke="#818cf8"/><text x="293" y="61" fill="#f8fafc" font-size="10.5" font-weight="700" text-anchor="middle">Tầng 2 · Mạng CDN</text><text x="293" y="77" fill="#c7d2fe" font-size="9.2" text-anchor="middle">~10ms (Ảnh, JS, Media)</text>
-      <line x1="376" y1="64" x2="396" y2="64" stroke="#94a3b8" stroke-width="1.8" marker-end="url(#m10_gray)"/>
-      <rect x="400" y="42" width="166" height="44" rx="7" fill="#113326" stroke="#34d399"/><text x="483" y="61" fill="#f8fafc" font-size="10.5" font-weight="700" text-anchor="middle">Tầng 3 · RAM cục bộ</text><text x="483" y="77" fill="#6ee7b7" font-size="9.2" text-anchor="middle">~0.1ms (Trong từng App)</text>
-      <line x1="566" y1="64" x2="586" y2="64" stroke="#94a3b8" stroke-width="1.8" marker-end="url(#m10_gray)"/>
-      <rect x="590" y="42" width="170" height="44" rx="7" fill="#3b2610" stroke="#f59e0b"/><text x="675" y="61" fill="#fef3c7" font-size="10.5" font-weight="700" text-anchor="middle">Tầng 4 · Cache dùng chung</text><text x="675" y="77" fill="#fcd34d" font-size="9.2" text-anchor="middle">~1ms (Redis / Memcached)</text>
+      <rect x="8" y="8" width="764" height="242" rx="12" fill="#0b1220" stroke="#334155"/>
+      <text x="24" y="30" fill="#fde68a" font-size="10.8" font-weight="700">1. HAI TẦNG LƯU TẠM DÙNG TRONG HỆ THỐNG (NHANH NHẤT → DÙNG CHUNG)</text>
+      <rect x="22" y="42" width="352" height="44" rx="7" fill="#0c2d48" stroke="#38bdf8"/><text x="198" y="61" fill="#f8fafc" font-size="10.3" font-weight="700" text-anchor="middle">Tầng 1 · Lưu cục bộ trên Điện thoại (~0ms)</text><text x="198" y="77" fill="#93c5fd" font-size="9" text-anchor="middle">SQLite trên App Android (mở bài gần nhất kể cả mất 4G)</text>
+      <rect x="394" y="42" width="362" height="44" rx="7" fill="#3b2610" stroke="#f59e0b"/><text x="575" y="61" fill="#fef3c7" font-size="10.3" font-weight="700" text-anchor="middle">Tầng 2 · Cache RAM dùng chung trên Server (~1ms)</text><text x="575" y="77" fill="#fcd34d" font-size="9" text-anchor="middle">Redis 7 (Lưu Refresh Token TTL · Cache Web Share / VIP)</text>
 
-      <line x1="24" y1="100" x2="756" y2="100" stroke="#334155" stroke-dasharray="4 4"/>
-      <text x="24" y="122" fill="#7dd3fc" font-size="11" font-weight="700">2. LUỒNG CACHE-ASIDE CHUẨN (TRÚNG CACHE HIT vs TRƯỢT CACHE MISS)</text>
-      <rect x="22" y="138" width="132" height="58" rx="8" fill="#113326" stroke="#34d399"/><text x="88" y="162" fill="#f8fafc" font-size="11" font-weight="700" text-anchor="middle">Máy chủ App</text><text x="88" y="180" fill="#6ee7b7" font-size="9.3" text-anchor="middle">Cần đọc khóa X</text>
-      <line x1="154" y1="164" x2="258" y2="164" stroke="#38bdf8" stroke-width="2" marker-end="url(#m10_cyan)"/><text x="206" y="155" fill="#bae6fd" font-size="9.8" font-weight="700" text-anchor="middle">1. Hỏi Cache trước</text>
+      <line x1="24" y1="98" x2="756" y2="98" stroke="#334155" stroke-dasharray="4 4"/>
+      <text x="24" y="119" fill="#7dd3fc" font-size="10.8" font-weight="700">2. LUỒNG CACHE-ASIDE CHUẨN (TRÚNG CACHE HIT vs TRƯỢT CACHE MISS)</text>
+      <rect x="22" y="132" width="132" height="58" rx="8" fill="#113326" stroke="#34d399"/><text x="88" y="156" fill="#f8fafc" font-size="10.8" font-weight="700" text-anchor="middle">Máy chủ App</text><text x="88" y="174" fill="#6ee7b7" font-size="9.2" text-anchor="middle">Cần đọc khóa X</text>
+      <line x1="154" y1="158" x2="258" y2="158" stroke="#38bdf8" stroke-width="2" marker-end="url(#m10_cyan)"/><text x="206" y="149" fill="#bae6fd" font-size="9.5" font-weight="700" text-anchor="middle">1. Hỏi RAM trước</text>
 
-      <rect x="262" y="134" width="188" height="66" rx="8" fill="#3b2610" stroke="#f59e0b"/><text x="356" y="156" fill="#fef3c7" font-size="11" font-weight="700" text-anchor="middle">Bộ nhớ Cache (RAM)</text>
-      <text x="356" y="175" fill="#86efac" font-size="9.8" font-weight="700" text-anchor="middle">✅ HIT: Có sẵn → Trả (~1ms)</text>
-      <text x="356" y="191" fill="#fda4af" font-size="9.8" font-weight="700" text-anchor="middle">❌ MISS: Chưa có / Hết TTL</text>
+      <rect x="262" y="128" width="188" height="66" rx="8" fill="#3b2610" stroke="#f59e0b"/><text x="356" y="150" fill="#fef3c7" font-size="10.8" font-weight="700" text-anchor="middle">Bộ nhớ Cache (Redis)</text>
+      <text x="356" y="169" fill="#86efac" font-size="9.6" font-weight="700" text-anchor="middle">✅ HIT: Có sẵn → Trả (~1ms)</text>
+      <text x="356" y="185" fill="#fda4af" font-size="9.6" font-weight="700" text-anchor="middle">❌ MISS: Chưa có / Hết TTL</text>
 
-      <line x1="450" y1="166" x2="552" y2="166" stroke="#fb7185" stroke-width="2" marker-end="url(#m10_rose)"/><text x="501" y="157" fill="#fda4af" font-size="9.8" font-weight="700" text-anchor="middle">2. Nếu MISS</text>
-      <rect x="556" y="138" width="200" height="58" rx="8" fill="#172554" stroke="#60a5fa"/><text x="656" y="162" fill="#f8fafc" font-size="11" font-weight="700" text-anchor="middle">CSDL Gốc (Ổ cứng)</text><text x="656" y="180" fill="#93c5fd" font-size="9.3" text-anchor="middle">Đọc dữ liệu gốc (~20ms)</text>
+      <line x1="450" y1="160" x2="552" y2="160" stroke="#fb7185" stroke-width="2" marker-end="url(#m10_rose)"/><text x="501" y="151" fill="#fda4af" font-size="9.5" font-weight="700" text-anchor="middle">2. Nếu MISS</text>
+      <rect x="556" y="132" width="200" height="58" rx="8" fill="#172554" stroke="#60a5fa"/><text x="656" y="156" fill="#f8fafc" font-size="10.8" font-weight="700" text-anchor="middle">CSDL Gốc (PostgreSQL)</text><text x="656" y="174" fill="#93c5fd" font-size="9.2" text-anchor="middle">Đọc từ ổ cứng (~20–50ms)</text>
 
-      <path d="M656 196 L656 228 L356 228 L356 204" stroke="#34d399" stroke-width="2" stroke-dasharray="5 3" fill="none" marker-end="url(#m10_green)"/>
-      <rect x="386" y="216" width="254" height="22" rx="5" fill="#0f172a"/><text x="513" y="231" fill="#6ee7b7" font-size="9.8" font-weight="700" text-anchor="middle">3. Nạp ngược lên Cache + gắn hạn giờ TTL</text>
-      <text x="24" y="255" fill="#c4b5fd" font-size="10" font-weight="700">🧹 Khi RAM đầy: Luật LRU (Least Recently Used) tự đuổi món lâu nhất không ai đụng để nhường chỗ!</text>
+      <path d="M656 190 L656 222 L356 222 L356 198" stroke="#34d399" stroke-width="2" stroke-dasharray="5 3" fill="none" marker-end="url(#m10_green)"/>
+      <rect x="386" y="210" width="254" height="22" rx="5" fill="#0f172a"/><text x="513" y="225" fill="#6ee7b7" font-size="9.5" font-weight="700" text-anchor="middle">3. Nạp ngược lên Redis + gắn hạn giờ TTL</text>
+      <text x="24" y="241" fill="#fca5a5" font-size="9.4" font-weight="700">🗑️ Khi DB đổi dữ liệu / Đăng xuất: Gọi ngay DEL xóa khóa trên Redis (Cache Invalidation)!</text>
     </svg>`,
     walkthrough: [
-      "**Hàng trên (4 Tầng Cache):** Càng gần người dùng thì tốc độ càng nhanh (`~0ms` ở máy khách → `~1ms` ở Redis) và càng giảm tải cho máy chủ gốc.",
-      "**Bước 1 (`Hỏi Cache trước`):** Máy chủ App luôn hỏi RAM trước — nếu **HIT** thì trả ngay `~1ms` (không đụng DB!).",
-      "**Bước 2 → 3 (`MISS → Đọc DB → Nạp ngược + TTL`):** Chỉ khi chưa có mới xuống ổ cứng DB đọc, rồi cất ngay bản sao lên RAM kèm hạn giờ `TTL` cho những người sau hưởng tốc độ `1ms`!"
+      "**Hàng trên (2 tầng lưu tạm thật):** Máy khách (`SQLite` trên Android ~0ms) giúp mở bài khi rớt mạng; còn trên Server (`Redis` RAM ~1ms) dùng chung cho mọi người dùng.",
+      "**Bước 1 (`Hỏi RAM trước`):** Backend luôn hỏi `Redis` trước — nếu **HIT** (có sẵn) thì trả ngay `~1ms` không cần chạm tới ổ cứng `PostgreSQL`!",
+      "**Bước 2 → 3 (`MISS → Đọc DB → Nạp + TTL`):** Chỉ khi chưa có mới xuống `PostgreSQL` đọc, rồi lưu bản sao lên `Redis` kèm **hạn giờ `TTL`** để người sau hưởng tốc độ `1ms`.",
+      "**Dòng chân khung (`DEL`):** Khi dữ liệu trong DB vừa cập nhật (VD: nâng VIP hoặc Đăng xuất), bắt buộc chủ động xóa (`DEL`) khóa cũ trên Redis để không hiển thị dữ liệu cũ!"
     ],
     anatomy: [
-      { name: "1. Ba chiến lược ghi Cache kinh điển", desc: "• **`Cache-Aside` (Phổ biến 90%):** App tự hỏi Cache trước; `Miss` thì xuống DB lấy rồi nạp ngược lên Cache + đặt `TTL`.\n• **`Write-Through`:** Mỗi lần ghi mới đều ghi đồng thời vào cả Cache & DB (khớp 100%, ghi hơi chậm hơn).\n• **`Write-Back`:** Chỉ ghi vào Cache trả OK ngay, sau mới gom xả xuống DB (cực nhanh nhưng có rủi ro mất dữ liệu nếu sập RAM)." },
-      { name: "2. Hạn giờ `TTL` & Chính sách đuổi rác `LRU`", desc: "RAM đắt và nhỏ hơn ổ cứng nhiều lần nên **không lưu vĩnh viễn**: bắt buộc gắn **`TTL` (Time To Live)** để tự hết hạn và bật luật **`LRU`** tự đuổi món cũ ít dùng khi RAM đầy." },
-      { name: "3. Chỉ số sức khỏe `Cache Hit Rate`", desc: "Hệ thống Cache hiệu quả thường đạt **`Hit Rate > 90%`** — 9/10 yêu cầu trả ngay từ RAM trong ~1ms, giảm tới 90% tải cho Database." }
+      { name: "1. Vì sao RAM (`Redis ~1ms`) nhanh hơn ổ cứng DB (`20–50ms`)?", desc: "Database (`PostgreSQL`) phải lưu bền xuống ổ cứng SSD và xử lý câu lệnh SQL phức tạp. Còn **`Redis`** giữ dữ liệu dạng `Key → Value` trực tiếp trên **bộ nhớ RAM** nên tra cứu gần như tức thì (`~1ms`)." },
+      { name: "2. Luồng `Cache-Aside` (Phổ biến nhất)", desc: "Backend tự hỏi `Redis` trước: **Trúng (`HIT`)** thì trả luôn; **Trượt (`MISS`)** thì xuống `PostgreSQL` lấy rồi nạp ngược bản sao lên `Redis` kèm hạn giờ **`TTL`** để các lượt đọc sau không phải hỏi lại DB." },
+      { name: "3. Hạn giờ `TTL` & Xóa Cache (`DEL` / `Cache Invalidation`)", desc: "RAM đắt và dung lượng nhỏ hơn ổ cứng nên **không bao giờ lưu vĩnh viễn**: mọi khóa trên Redis đều phải gắn **`TTL` (Time To Live)** để tự hết hạn. Riêng khi dữ liệu gốc vừa thay đổi (Đăng xuất hủy `Refresh Token`, hoặc Webhook vừa bật VIP), phải gọi ngay **`DEL`** xóa khóa cũ thay vì chờ hết giờ!" }
     ],
     pitfalls: [
-      { trap: "Bệnh 1 · `Cache Stampede` (Vỡ đê)", fix: "1 dữ liệu siêu nóng vừa hết `TTL` đúng lúc 10.000 người cùng bấm → cả 10.000 cùng `Miss` đánh sập DB! **Chữa:** Cộng thêm số giây ngẫu nhiên (**`TTL Jitter`**) hoặc dùng khóa **`Mutex Lock`** chỉ cho 1 người đi nạp lại." },
-      { trap: "Bệnh 2 · `Cache Penetration` (Đâm thủng Cache)", fix: "Kẻ xấu gửi liên tục ID không tồn tại (`id=-999`) → Cache không có, DB cũng không có → mọi request đâm xuyên thẳng xuống DB! **Chữa:** Cache luôn kết quả rỗng (`NULL`) trong 30 giây hoặc lọc bằng **`Bloom Filter`**." },
-      { trap: "Bệnh 3 · `Stale Data` (Dữ liệu cũ lệch DB)", fix: "DB vừa cập nhật mà Cache vẫn giữ bản cũ! **Chữa:** Ngay sau khi `UPDATE` DB xong, **chủ động xóa (`DEL`) khóa trên Cache** (`Cache Invalidation`)." }
+      { trap: "Lưu khóa lên Redis nhưng quên đặt hạn giờ `TTL`", fix: "Khóa rác tích tụ mãi không tự xóa sẽ làm **tràn sạch RAM VPS** (và với phiên đăng nhập thì không bao giờ tự hết hạn)." },
+      { trap: "Sửa dữ liệu trong Database nhưng quên xóa (`DEL`) bản sao cũ trên Redis", fix: "DB đã đổi nhưng người dùng vẫn thấy thông tin cũ (`Stale Data`)! Luôn gọi **`DEL` xóa khóa Redis** ngay sau khi `UPDATE / COMMIT` thành công." }
     ],
     application: {
-      summary: "Cách **App Ghi Âm AI** áp dụng có chọn lọc cấu trúc Cache gốc lên **Khối 5 (`Redis 7 :6379`)** để không bị over-engineer ở MVP mà vẫn mở rộng tức thì ở GĐ 2–4:",
+      summary: "Cách **App Ghi Âm AI** áp dụng gọn gàng, đúng nhu cầu lên **Khối 5 (`Redis 7 :6379`)** và **Khối 1 (`SQLite`)**:",
       mapping: [
-        { orig: "Tầng 4 · Cache dùng chung (Redis) ở MVP", ours: "MVP dùng Redis lưu **`Refresh Token + TTL (7–30 ngày)`** (đăng xuất chỉ cần `DEL` khóa là hủy phiên tức thì) và đếm **Rate Limit** — chưa cần cache nội dung bài học vì 100 user Postgres đọc < 10ms quá nhẹ." },
-        { orig: "Cache-Aside + Cache Invalidation (GĐ 2 & GĐ 4)", ours: "Khi bật **Web Share (GĐ 2)** — 1 link bài giảng được 500 bạn cùng lớp bấm xem → áp dụng thẳng **`Cache-Aside`** lưu JSON 4 Tab trên Redis (`TTL 10p`). Khi mua **VIP (GĐ 4)** → cache `user_vip_status`, hễ Webhook MoMo mở VIP là **`DEL` khóa ngay** để trị bệnh `Stale Data`!" },
-        { orig: "Tầng 1 · Cache tại máy khách", ours: "Trên App Android, lưu nháp ghi âm và danh sách bài gần nhất trong **SQLite cục bộ** để mở app thấy ngay ~0ms kể cả khi rớt mạng." }
+        { orig: "Redis `Key + TTL` ở MVP (Task 02)", ours: "Lưu **`Refresh Token + TTL (7–30 ngày)`** trực tiếp trên Redis (giữ sạch 19 bảng SQL không phải đẻ thêm bảng phiên). Sinh viên bấm Đăng xuất → gọi **`DEL`** là hủy phiên ngay lập tức!" },
+        { orig: "`Cache-Aside` + `DEL` ở GĐ 2 & GĐ 4", ours: "Khi bật **Web Share (GĐ 2)** — 1 link bài giảng được cả lớp mở xem → cache JSON 4 Tab trên Redis (`TTL 10p`). Khi mua **VIP (GĐ 4)** → cache trạng thái VIP, hễ Webhook MoMo chốt tiền là **`DEL` khóa cũ ngay**!" },
+        { orig: "Lưu cục bộ trên máy khách (`SQLite`)", ours: "App Android lưu nháp ghi âm & danh sách bài gần nhất trong **`expo-sqlite`** để mở app thấy ngay ~0ms kể cả lúc giảng đường mất 4G." }
       ],
       adaptations: [
-        "**Tại sao không bật Cache-Aside cho mọi API ngay từ Task 01?** Quy tắc vàng: *Không tối ưu sớm khi chưa có nút thắt cổ chai* — ta đã dựng sẵn Redis 7 ở Task 01 nên tới lúc cần bật Cache-Aside chỉ tốn đúng ~15 dòng code!"
+        "**Không tối ưu sớm ở MVP:** Với 100–2.000 sinh viên ban đầu, `PostgreSQL` đọc 4 Tab mất `<10ms` nên MVP chỉ dùng Redis cho **Hàng đợi Queue + Refresh Token TTL**; lên GĐ 2 đông người xem Web Share mới bật thêm ~15 dòng `Cache-Aside`!"
       ]
     },
     quickCheck: {
-      q: "Sinh viên vừa chuyển khoản mua gói VIP xong (`DB` đã lên `VIP`), nhưng mở App vẫn thấy báo `Free` — đây là căn bệnh Cache nào và sửa sao?",
-      a: "Đây là bệnh **`Stale Data` (Dữ liệu cũ lệch DB)**! Cách chữa chuẩn là **`Cache Invalidation`**: ngay sau khi `COMMIT` mở VIP trong Postgres, Backend phải chủ động gọi lệnh **`DEL` xóa khóa VIP cũ trên Redis** ngay lập tức!"
+      q: "Sinh viên vừa chuyển khoản mua gói VIP xong (`PostgreSQL` đã lên `VIP`), nhưng mở App vẫn thấy báo `Free` — nguyên nhân là gì và xử lý thế nào?",
+      a: "Vì bản sao trạng thái cũ vẫn đang nằm trên **Redis Cache** (`Stale Data`). Cách xử lý chuẩn là **`Cache Invalidation`**: ngay sau khi `COMMIT` nâng VIP trong Postgres, Backend phải gọi ngay lệnh **`DEL` xóa khóa cũ trên Redis**!"
     },
     targetTabs: [
       { pageId: "p01_arch", label: "Xem Khối 5 Redis tại Tab 02 →" },
@@ -849,79 +843,74 @@ window.SD_STRUCTURES = [
     primaryTab: "Tab 06",
     primaryPageId: "p03a_seq_up",
     code: "CẤU TRÚC 04",
-    title: "Cấu Trúc Message Queue, Async Worker, DLQ & 4 Kiểu Báo Kết Quả Real-time",
-    tagline: "Kiến trúc tách việc nhẹ (<1s) khỏi việc nặng (nhiều phút) bằng hàng đợi trung gian — và khi Worker làm xong thì chọn đúng 1 trong 4 cơ chế Real-time để báo ngược về người dùng.",
-    whyExists: "Nếu người dùng nộp file mà bắt Backend chạy luôn tác vụ nặng 8 phút mới trả lời, App sẽ văng lỗi treo mạng (`504 Timeout`) sau 60 giây, và 20 người nộp cùng lúc sẽ đánh sập server! **Message Queue** tách đôi việc nhẹ (nhận đơn trả `HTTP 202 <1s`) khỏi việc nặng (Worker làm ngầm) — và kéo theo câu hỏi tất yếu: **'Worker làm xong rồi thì báo ngược về điện thoại bằng cách nào?'** → Đó là lý do bài này đi trọn cặp với **4 kiểu Real-time**!",
-    analogy: "Giống quán trà sữa giờ cao điểm: Thu ngân nhận đơn + in tem dán lên bảng (`Producer → Queue`) mất 10 giây rồi mời khách đi chỗ khác (`HTTP 202`), quầy pha chế (`Consumer`) làm lần lượt, pha xong bấm nút gọi chiếc **thẻ rung** trên tay khách (`Push FCM`)!",
-    svg: `<svg viewBox="0 0 780 318" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cấu trúc chuẩn Message Queue Producer Consumer DLQ và 4 cơ chế báo kết quả Real-time">
+    title: "Cấu Trúc Hàng Đợi Việc (Message Queue · Async Worker & Push FCM)",
+    tagline: "Kiến trúc tách việc nhẹ (<1s) khỏi việc nặng (6–8 phút) bằng hàng đợi trung gian Redis — Worker rảnh mới tự kéo việc, làm xong bắn Push Notification (FCM) báo về điện thoại.",
+    whyExists: "Nếu người dùng nộp file mà bắt Backend chạy luôn tác vụ AI 8 phút mới trả lời, App sẽ văng lỗi treo mạng (`504 Timeout`) sau 60 giây, và 20 sinh viên nộp cùng lúc sẽ đánh sập server! **Message Queue** tách đôi việc nhẹ (nhận đơn trả `HTTP 202 <1s`) khỏi việc nặng (Worker làm ngầm lần lượt), rồi dùng **`Push Notification (FCM)`** báo ngược khi xong.",
+    analogy: "Giống quán trà sữa giờ cao điểm: Thu ngân nhận đơn + in tem dán lên bảng (`Producer → Queue`) mất 10 giây rồi mời khách đi chỗ khác (`HTTP 202`), quầy pha chế (`Consumer`) cứ lần lượt lấy tem làm, xong bấm gọi chiếc **thẻ rung** trên tay khách (`Push FCM`)!",
+    svg: `<svg viewBox="0 0 780 282" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cấu trúc chuẩn Message Queue Redis Async Worker và Push Notification FCM">
       <defs>
         <marker id="m11_green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="#34d399"/></marker>
         <marker id="m11_purp" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="#a855f7"/></marker>
         <marker id="m11_rose" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="#fb7185"/></marker>
         <marker id="m11_cyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="#38bdf8"/></marker>
       </defs>
-      <rect x="8" y="8" width="764" height="302" rx="12" fill="#0b1220" stroke="#334155"/>
-      <rect x="22" y="42" width="144" height="74" rx="9" fill="#113326" stroke="#34d399"/><text x="94" y="70" fill="#f8fafc" font-size="10.8" font-weight="700" text-anchor="middle">Bên gửi (Producer)</text><text x="94" y="90" fill="#6ee7b7" font-size="9.5" text-anchor="middle">Thả phiếu → Trả 202</text>
-      <line x1="166" y1="79" x2="212" y2="79" stroke="#34d399" stroke-width="2.2" marker-end="url(#m11_green)"/><text x="189" y="70" fill="#a7f3d0" font-size="9.3" font-weight="700" text-anchor="middle">Đẩy vào</text>
+      <rect x="8" y="8" width="764" height="266" rx="12" fill="#0b1220" stroke="#334155"/>
+      <rect x="22" y="42" width="144" height="74" rx="9" fill="#113326" stroke="#34d399"/><text x="94" y="70" fill="#f8fafc" font-size="10.6" font-weight="700" text-anchor="middle">Bên gửi (Producer)</text><text x="94" y="90" fill="#6ee7b7" font-size="9.4" text-anchor="middle">Thả phiếu → Trả 202</text>
+      <line x1="166" y1="79" x2="212" y2="79" stroke="#34d399" stroke-width="2.2" marker-end="url(#m11_green)"/><text x="189" y="70" fill="#a7f3d0" font-size="9.3" font-weight="700" text-anchor="middle">LPUSH</text>
 
       <rect x="216" y="24" width="234" height="112" rx="10" fill="#3b2610" stroke="#f59e0b"/>
-      <text x="333" y="44" fill="#fde68a" font-size="10.8" font-weight="700" text-anchor="middle">HÀNG ĐỢI (MESSAGE QUEUE)</text>
+      <text x="333" y="44" fill="#fde68a" font-size="10.6" font-weight="700" text-anchor="middle">HÀNG ĐỢI (MESSAGE QUEUE)</text>
       <rect x="226" y="56" width="48" height="34" rx="5" fill="#1e293b" stroke="#fbbf24"/><text x="250" y="77" fill="#fef3c7" font-size="9.2" font-weight="700" text-anchor="middle">Phiếu 4</text>
       <rect x="281" y="56" width="48" height="34" rx="5" fill="#1e293b" stroke="#fbbf24"/><text x="305" y="77" fill="#fef3c7" font-size="9.2" font-weight="700" text-anchor="middle">Phiếu 3</text>
       <rect x="336" y="56" width="48" height="34" rx="5" fill="#1e293b" stroke="#fbbf24"/><text x="360" y="77" fill="#fef3c7" font-size="9.2" font-weight="700" text-anchor="middle">Phiếu 2</text>
       <rect x="391" y="56" width="48" height="34" rx="5" fill="#14532d" stroke="#22c55e"/><text x="415" y="77" fill="#d1fae5" font-size="9.2" font-weight="700" text-anchor="middle">Phiếu 1</text>
-      <text x="333" y="110" fill="#fcd34d" font-size="9.3" text-anchor="middle">Xếp hàng FIFO / Ưu tiên · Ghi đĩa bền</text>
-      <text x="333" y="126" fill="#cbd5e1" font-size="9.3" text-anchor="middle">Đứng đệm chống sóng tải (Peak Shaving)</text>
+      <text x="333" y="110" fill="#fcd34d" font-size="9.2" text-anchor="middle">Xếp hàng FIFO · Bật AOF ghi đĩa bền</text>
+      <text x="333" y="126" fill="#cbd5e1" font-size="9.2" text-anchor="middle">Đứng đệm chống sóng tải đột biến</text>
 
-      <line x1="450" y1="79" x2="500" y2="79" stroke="#a855f7" stroke-width="2.2" marker-end="url(#m11_purp)"/><text x="475" y="70" fill="#d8b4fe" font-size="9.3" font-weight="700" text-anchor="middle">Tự kéo</text>
-      <rect x="504" y="42" width="146" height="74" rx="9" fill="#27183d" stroke="#a855f7"/><text x="577" y="70" fill="#f8fafc" font-size="10.8" font-weight="700" text-anchor="middle">Máy làm (Consumer)</text><text x="577" y="90" fill="#d8b4fe" font-size="9.5" text-anchor="middle">Rảnh mới kéo 1 việc</text>
-      <line x1="650" y1="62" x2="676" y2="62" stroke="#34d399" stroke-width="2" marker-end="url(#m11_green)"/>
-      <rect x="680" y="42" width="70" height="38" rx="7" fill="#14532d" stroke="#22c55e"/><text x="715" y="65" fill="#ecfdf5" font-size="10.2" font-weight="700" text-anchor="middle">Xong ✅</text>
-      <line x1="650" y1="96" x2="676" y2="96" stroke="#fb7185" stroke-width="2" marker-end="url(#m11_rose)"/>
-      <rect x="680" y="86" width="70" height="38" rx="7" fill="#4c0519" stroke="#fb7185"/><text x="715" y="109" fill="#fecdd3" font-size="10" font-weight="700" text-anchor="middle">DLQ / Lỗi</text>
+      <line x1="450" y1="79" x2="500" y2="79" stroke="#a855f7" stroke-width="2.2" marker-end="url(#m11_purp)"/><text x="475" y="70" fill="#d8b4fe" font-size="9.3" font-weight="700" text-anchor="middle">BRPOP</text>
+      <rect x="504" y="42" width="144" height="74" rx="9" fill="#27183d" stroke="#a855f7"/><text x="576" y="70" fill="#f8fafc" font-size="10.6" font-weight="700" text-anchor="middle">Máy làm (Worker)</text><text x="576" y="90" fill="#d8b4fe" font-size="9.4" text-anchor="middle">Rảnh mới kéo 1 việc</text>
+      <line x1="648" y1="62" x2="674" y2="62" stroke="#34d399" stroke-width="2" marker-end="url(#m11_green)"/>
+      <rect x="678" y="42" width="72" height="38" rx="7" fill="#14532d" stroke="#22c55e"/><text x="714" y="65" fill="#ecfdf5" font-size="10" font-weight="700" text-anchor="middle">Xong ✅</text>
+      <line x1="648" y1="96" x2="674" y2="96" stroke="#fb7185" stroke-width="2" marker-end="url(#m11_rose)"/>
+      <rect x="678" y="86" width="72" height="38" rx="7" fill="#4c0519" stroke="#fb7185"/><text x="714" y="109" fill="#fecdd3" font-size="9.6" font-weight="700" text-anchor="middle">Kẹt / Lỗi</text>
 
-      <path d="M 750 61 L 764 61 L 764 146 L 390 146 L 390 160" fill="none" stroke="#34d399" stroke-width="2" marker-end="url(#m11_green)"/>
-      <text x="580" y="141" fill="#6ee7b7" font-size="9.2" font-weight="700" text-anchor="middle">Worker làm xong → Báo ngược về Client bằng kiểu nào?</text>
+      <path d="M 750 61 L 764 61 L 764 148 L 390 148 L 390 162" fill="none" stroke="#34d399" stroke-width="2" marker-end="url(#m11_green)"/>
+      <text x="575" y="143" fill="#6ee7b7" font-size="9.2" font-weight="700" text-anchor="middle">Worker lưu DB xong → Bắn chuông báo ngược về điện thoại!</text>
 
-      <rect x="22" y="164" width="736" height="82" rx="9" fill="#131c2e" stroke="#38bdf8"/>
-      <text x="390" y="184" fill="#7dd3fc" font-size="10.4" font-weight="700" text-anchor="middle">4 CƠ CHẾ BÁO KẾT QUẢ NGƯỢC VỀ CLIENT (CHỌN ĐÚNG THEO THỜI GIAN CHỜ)</text>
-      <text x="38" y="207" fill="#cbd5e1" font-size="9.8">• <tspan fill="#fca5a5" font-weight="700">Polling (Hỏi lặp):</tspan> App tự hỏi mỗi vài giây (tốn tải)</text>
-      <text x="406" y="207" fill="#cbd5e1" font-size="9.8">• <tspan fill="#fde68a" font-weight="700">SSE (1 chiều):</tspan> Server đẩy chữ liên tục (như AI chat)</text>
-      <text x="38" y="231" fill="#cbd5e1" font-size="9.8">• <tspan fill="#c4b5fd" font-weight="700">WebSocket (2 chiều):</tspan> Ống mở liên tục (Chat / Game)</text>
-      <text x="406" y="231" fill="#cbd5e1" font-size="9.8">• <tspan fill="#6ee7b7" font-weight="700">Push Notification (FCM):</tspan> Tắt màn hình vẫn rung!</text>
+      <rect x="22" y="166" width="736" height="44" rx="8" fill="#131c2e" stroke="#38bdf8"/>
+      <text x="390" y="184" fill="#7dd3fc" font-size="10" font-weight="700" text-anchor="middle">🔔 BÁO KẾT QUẢ BẰNG PUSH NOTIFICATION (FCM) THAY VÌ WEBSOCKET</text>
+      <text x="390" y="201" fill="#cbd5e1" font-size="9.2" text-anchor="middle">AI chạy 6–8 phút &amp; sinh viên tắt màn hình bỏ túi (WebSocket bị đứt) → FCM vẫn đánh thức điện thoại rung chuông!</text>
 
-      <rect x="22" y="256" width="736" height="44" rx="8" fill="#111827" stroke="#475569"/>
-      <text x="390" y="274" fill="#bae6fd" font-size="9.6" font-weight="700" text-anchor="middle">🛡️ 3 CƠ CHẾ BẢO VỆ BẮT BUỘC CỦA HÀNG ĐỢI CHUẨN SẢN XUẤT:</text>
-      <text x="390" y="291" fill="#e2e8f0" font-size="9.3" text-anchor="middle">① Ghi đĩa bền (chống mất khi restart) · ② Lũy đẳng Idempotency (chạy lại không đẻ trùng) · ③ DLQ / Cứu hộ khi sập nguồn</text>
+      <rect x="22" y="220" width="736" height="44" rx="8" fill="#111827" stroke="#475569"/>
+      <text x="390" y="238" fill="#bae6fd" font-size="9.6" font-weight="700" text-anchor="middle">🛡️ 3 CHỐT AN TOÀN BẮT BUỘC CỦA HÀNG ĐỢI:</text>
+      <text x="390" y="255" fill="#e2e8f0" font-size="9.2" text-anchor="middle">① AOF ghi đĩa (restart VPS không mất phiếu) · ② Lũy đẳng Idempotency (chạy lại không trùng) · ③ Cron 5p cứu bài kẹt &gt;15p</text>
     </svg>`,
     walkthrough: [
-      "**Bước 1 (`Bên gửi → Hàng đợi`):** API nhận đơn xong chỉ thả 1 tờ phiếu nhỏ vào hàng đợi rồi trả ngay `HTTP 202` cho người dùng đỡ phải chờ.",
-      "**Bước 2 (`Hàng đợi đứng đệm`):** Nếu 50 người nộp cùng 1 giây, cả 50 tờ phiếu nằm ngoan trong hộp chờ (`Peak Shaving`), máy chủ không bị sập.",
-      "**Bước 3 (`Máy làm tự kéo`):** Worker rảnh mới tự rút 1 phiếu làm (`Backpressure`); lỗi quá số lần đẩy sang **`DLQ`**, làm xong lưu DB rồi rẽ xuống mũi tên **`Xong ✅`**!",
-      "**Bước 4 (`Báo ngược về Client`):** Vì người dùng đã ngắt kết nối từ lúc nhận `HTTP 202`, Worker phải chọn đúng 1 trong **4 cơ chế Real-time** (`Polling`, `SSE`, `WebSocket`, `Push FCM`) để báo kết quả về máy khách!"
+      "**Bước 1 (`Bên gửi → Hàng đợi`):** FastAPI nhận file xong chỉ thả 1 tờ phiếu JSON nhỏ vào Redis (`LPUSH`) rồi trả ngay **`HTTP 202`** (<1s) cho điện thoại đỡ chờ.",
+      "**Bước 2 (`Hàng đợi đứng đệm`):** Nếu 20 sinh viên nộp cùng lúc, các phiếu xếp hàng gọn theo thứ tự (`FIFO`) và ghi bền ra đĩa (`AOF`) để VPS khởi động lại không mất.",
+      "**Bước 3 (`Máy làm tự kéo`):** PC GPU Worker rảnh mới tự rút đúng 1 phiếu (`BRPOP`) để không bao giờ tràn 8GB VRAM; nếu sập điện kẹt `>15p`, Cron VPS tự kéo về `failed`.",
+      "**Bước 4 (`Xong ✅ → Push FCM`):** Sau khi ghi trọn 4 bảng DB, Worker gọi Firebase **Push FCM** rung chuông báo thẳng về App Mobile — kể cả khi sinh viên đã tắt màn hình bỏ túi!"
     ],
     anatomy: [
-      { name: "1. Tách rời 3 vai (`Decoupling`): Producer → Broker → Consumer", desc: "Bên tạo việc và bên làm việc **không cần biết nhau tồn tại** — chỉ nói chuyện gián tiếp qua hộp hàng đợi. Muốn tăng gấp đôi tốc độ xử lý, chỉ việc bật thêm Consumer thứ 2 cùng rút việc!" },
-      { name: "2. Chế độ Pull bảo vệ chống quá tải (`Backpressure`)", desc: "Thay vì Server cứ ép đẩy 50 việc nặng cùng lúc làm sập Worker, Worker **chủ động kéo (`PULL`) đúng 1 việc khi rảnh** — 49 việc còn lại nằm yên trong hàng đợi." },
-      { name: "3. Hàng đợi phiếu chết (`Dead-Letter Queue / DLQ`) & Cứu hộ", desc: "Khi 1 phiếu bị lỗi liên tục hoặc Consumer sập nguồn giữa chừng sau khi đã rút phiếu, phải có nơi chứa phiếu hỏng (**`DLQ`**) hoặc đồng hồ ngoài cứu hộ." },
-      { name: "4. Chọn đúng 1 trong 4 kiểu Real-time báo kết quả khi Worker làm xong", desc: "Không phải cứ thấy 'cập nhật' là dùng `WebSocket`! Phải xét **thời gian chờ** (vài giây hay nhiều phút) và **trạng thái máy khách** (đang mở màn hình hay khóa máy bỏ túi): chờ nhiều phút + tắt màn hình trên Mobile → **`Push Notification (FCM)`** là lựa chọn duy nhất đúng!" }
+      { name: "1. Tách việc nhẹ khỏi việc nặng (`Producer → Queue → Consumer`) & `Backpressure`", desc: "Bên nhận đơn (`FastAPI`) và bên xử lý nặng (`GPU Worker`) không gọi trực tiếp nhau mà nối qua **Hàng đợi**. Thay vì ép đẩy 20 bài cùng lúc làm sập GPU, Worker dùng chế độ **chủ động kéo (`PULL` / `BRPOP`) đúng 1 việc khi rảnh** — gọi là `Backpressure`." },
+      { name: "2. Chống mất phiếu (`AOF`), Cứu kẹt (`Cron 5p`) & Tính lũy đẳng (`Idempotency`)", desc: "• **`AOF` (`--appendonly yes`):** Redis ghi nhật ký ra ổ cứng (`redis_data`) để VPS restart không bay mất phiếu chờ.\n• **Cứu kẹt khi Worker cúp điện:** Nếu Worker rút phiếu rồi mất điện đột ngột, **Cron VPS chạy mỗi 5 phút** quét các bài `processing > 15p` đẩy về `failed` để bấm `[Thử lại]`.\n• **`Idempotency`:** Chạy lại lần 2 không bao giờ tạo 2 bộ kết quả trùng nhờ `ACID Transaction` + `UNIQUE`." },
+      { name: "3. Báo kết quả xong: Tại sao chọn `Push Notification (FCM)` thay vì `WebSocket`?", desc: "`WebSocket` giữ ống kết nối mở liên tục (hợp cho Chat/Game đang nhìn màn hình). Nhưng AI chạy **6–8 phút** và sinh viên sẽ **khóa màn hình bỏ túi** — Android cắt đứt WebSocket ngay lập tức, còn **`Push FCM`** đi qua Google Firebase vẫn đánh thức điện thoại rung chuông bình thường!" }
     ],
     pitfalls: [
-      { trap: "Nhét nguyên file nặng 15MB vào trong tin nhắn Queue", fix: "Hàng đợi chỉ chứa **tờ phiếu nhỏ vài trăm byte** (`{job_id, file_url}`), còn file nặng bắt buộc cất ở Object Storage (S3/MinIO)!" },
-      { trap: "Quên tính lũy đẳng (`Idempotency`) khi Job chạy lại lần 2", fix: "Nếu Job chạy nửa chừng sập rồi chạy lại, lệnh ghi DB phải đảm bảo **không sinh ra 2 bộ dữ liệu trùng nhau** (nhờ `ACID Transaction` + `UNIQUE`)." },
-      { trap: "Dùng WebSocket để chờ tác vụ nền 6–8 phút trên Mobile", fix: "Sinh viên tắt màn hình bỏ túi 1 phút là Android ngắt luôn kết nối `WebSocket` → mất thông báo! Tác vụ chạy lâu trên Mobile phải dùng **`Push Notification (FCM)`**." }
+      { trap: "Nhét nguyên file nặng 15MB vào trong tin nhắn Redis Queue", fix: "Redis chạy trên RAM rất nhỏ — chỉ đẩy **tờ phiếu JSON vài trăm byte** (`{recording_id, audio_url}`), còn file 15MB bắt buộc cất ở MinIO!" },
+      { trap: "Dùng WebSocket để chờ tác vụ AI 6–8 phút trên Mobile", fix: "Sinh viên tắt màn hình bỏ túi 1 phút là Android ngắt kết nối `WebSocket` → mất thông báo! Tác vụ chạy lâu trên Mobile phải dùng **`Push Notification (FCM)`**." }
     ],
     application: {
-      summary: "Lắp trọn vòng khép kín Producer → Queue → Consumer → Push FCM vào trục **Upload & Xử lý AI (Tab 06 & Tab 07)** của App Ghi Âm AI:",
+      summary: "Lắp trọn vòng khép kín `FastAPI → Redis Queue → GPU Worker → Push FCM` vào **Tab 06 & Tab 07**:",
       mapping: [
-        { orig: "Producer (Đẩy phiếu + Trả 202)", ours: "**FastAPI `POST /api/v1/recordings/upload`** cất file `.m4a` vào MinIO, ghi phiếu `status='uploading'` vào Postgres, đẩy JSON siêu nhẹ (`{recording_id, audio_url, subject_id}`) bằng **`LPUSH`**, cập nhật `status='queued'` rồi trả ngay **`HTTP 202 < 1s`**." },
-        { orig: "Message Broker (Hàng đợi bền đĩa)", ours: "**Redis 7 bật `appendonly yes` (AOF)** để lỡ VPS khởi động lại không bay mất hàng chờ của sinh viên. GĐ 1 dùng 1 hàng FIFO; GĐ 4 thêm 1 hàng ưu tiên `queue:vip` rút trước!" },
-        { orig: "Consumer (Rảnh mới kéo việc)", ours: "**PC GPU Worker** dùng lệnh **`BRPOP`** (chặn chờ không tốn CPU) — chỉ rút đúng 1 bài để không bao giờ tràn trần **8GB VRAM**." },
-        { orig: "DLQ / Timeout Rescue", ours: "**Cron `ghiam_scheduler` trên VPS** mỗi 5 phút quét các bài `processing > 15p` kéo về `failed` để sinh viên bấm `[Thử lại]` an toàn." },
-        { orig: "Báo kết quả xong (4 Kiểu Real-time)", ours: "Chọn **Firebase Push FCM** (Ô 6 GPU → Ô 9 Firebase → thẳng về Ô 1 App Mobile, không qua Nginx) vì AI chạy **6–8 phút** và sinh viên khóa màn hình bỏ túi đi ăn cơm — tắt app vẫn rung chuông!" }
+        { orig: "Producer (Đẩy phiếu + Trả 202)", ours: "**FastAPI `POST /api/v1/recordings/upload`** cất `.m4a` vào MinIO, ghi `status='uploading'` vào Postgres, đẩy JSON siêu nhẹ bằng **`LPUSH`**, cập nhật `status='queued'` rồi trả ngay **`HTTP 202 < 1s`**." },
+        { orig: "Hàng đợi bền đĩa (`Redis 7`)", ours: "**Redis 7 bật `appendonly yes` (AOF)** gắn Volume `redis_data`. GĐ 1 dùng 1 hàng FIFO; GĐ 4 thêm hàng ưu tiên `queue:vip` rút trước!" },
+        { orig: "Consumer (`PC GPU Worker`)", ours: "Worker dùng lệnh **`BRPOP`** (chờ thụ động không tốn CPU) — chỉ rút đúng 1 bài để không bao giờ tràn trần **8GB VRAM**." },
+        { orig: "Cứu hộ khi sập nguồn (`Cron VPS`)", ours: "**`ghiam_scheduler` trên VPS** mỗi 5 phút quét bài `processing > 15p` kéo về `failed` để sinh viên bấm `[Thử lại]` an toàn." },
+        { orig: "Báo kết quả xong (`Push FCM`)", ours: "**Firebase Push FCM** (Ô 6 GPU → Ô 9 Firebase → thẳng về Ô 1 App Mobile, không đi qua Nginx) giúp tắt màn hình vẫn rung chuông!" }
       ],
       adaptations: [
-        "**Tại sao chọn Redis List (`LPUSH/BRPOP`) thay vì RabbitMQ hay Kafka?** Vì MVP lưu lượng vừa phải (< 1.000 bài/ngày) và dự án đã có sẵn Redis cho Refresh Token/Cache — dùng chung Redis giúp bớt 1 container nặng RAM!"
+        "**Gọn hạ tầng cho MVP:** Dùng chung ngay container **Redis 7** đã có sẵn (vừa giữ Refresh Token TTL vừa làm Queue `LPUSH/BRPOP`), không cần dựng thêm container hàng đợi cồng kềnh riêng!"
       ]
     },
     quickCheck: {
@@ -939,11 +928,11 @@ window.SD_STRUCTURES = [
     primaryTab: "Tab 04",
     primaryPageId: "p02a_db_mvp",
     code: "CẤU TRÚC 05",
-    title: "Cấu Trúc Ruột Database (Cây B-Tree Index · WAL · ACID & Row Lock)",
-    tagline: "Cơ chế bên trong mọi hệ quản trị CSDL quan hệ (PostgreSQL/MySQL): tại sao B-Tree tìm 1 triệu dòng mất 3 bước nhảy, WAL chống mất dữ liệu khi cúp điện và Row Lock chống tranh chấp.",
-    whyExists: "Khi bảng chỉ có 50 dòng, truy vấn không Index vẫn nhanh nên người mới hay chủ quan. Nhưng khi bảng lên 1 triệu dòng, thiếu **`B-Tree Index`** sẽ làm DB phải đọc từng dòng từ đầu tới cuối (**`Seq Scan`**) làm treo cứng cả app! Còn thiếu **`ACID` & `Row Lock`** sẽ khiến thanh toán bị nhân đôi hoặc lưu dữ liệu nửa vời khi mất điện.",
+    title: "Cấu Trúc Ruột Database (Cây B-Tree Index · ACID & Row Lock)",
+    tagline: "3 cơ chế lõi bên trong PostgreSQL: cây B-Tree tìm 1 triệu dòng mất 3 bước nhảy, giao dịch ACID chống dữ liệu nửa vời và khóa dòng Row Lock chống bắn đúp.",
+    whyExists: "Khi bảng chỉ có 50 dòng, truy vấn không Index vẫn nhanh nên người mới hay chủ quan. Nhưng khi bảng lên hàng trăm nghìn dòng, thiếu **`B-Tree Index`** sẽ làm DB phải đọc từng dòng từ đầu tới cuối (**`Seq Scan`**) làm chậm cứng app! Còn thiếu **`ACID` & `Row Lock`** sẽ khiến dữ liệu lưu nửa vời khi lỗi giữa chừng hoặc cộng VIP 2 lần khi Webhook bắn đúp.",
     analogy: "B-Tree Index giống mục lục phân tầng của cuốn từ điển 1.000 trang (Chữ A–Z → Trang đầu → Dòng cụ thể): lật đúng 3 lần là thấy thay vì đọc lần lượt từ trang 1 tới trang 1.000.",
-    svg: `<svg viewBox="0 0 780 256" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cấu trúc chuẩn cây B-Tree Index và cơ chế WAL ACID">
+    svg: `<svg viewBox="0 0 780 256" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cấu trúc chuẩn cây B-Tree Index ACID và Row Lock">
       <defs>
         <marker id="m12_cyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="#38bdf8"/></marker>
         <marker id="m12_green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="#34d399"/></marker>
@@ -965,17 +954,17 @@ window.SD_STRUCTURES = [
       <rect x="586" y="150" width="166" height="28" rx="5" fill="#1e293b" stroke="#64748b"/><text x="669" y="168" fill="#cbd5e1" font-size="9.8" text-anchor="middle">Lá 4 → Vị trí trên đĩa</text>
 
       <rect x="22" y="192" width="736" height="44" rx="8" fill="#1e1b38" stroke="#818cf8"/>
-      <text x="390" y="211" fill="#e0e7ff" font-size="10.2" font-weight="700" text-anchor="middle">2. BẢO VỆ DỮ LIỆU: NHẬT KÝ WAL (Write-Ahead Log) + 4 CHỮ ACID + KHÓA DÒNG (ROW LOCK)</text>
-      <text x="390" y="228" fill="#cbd5e1" font-size="9.6" text-anchor="middle">Ghi nhật ký WAL ra đĩa trước khi chốt COMMIT · Lỗi 1 lệnh → ROLLBACK sạch · Khóa từng dòng chống 2 giao dịch ghi đè!</text>
+      <text x="390" y="211" fill="#e0e7ff" font-size="10.2" font-weight="700" text-anchor="middle">2. BẢO VỆ DỮ LIỆU: GIAO DỊCH ACID (4 CHỮ A-C-I-D) + KHÓA DÒNG (ROW LOCK)</text>
+      <text x="390" y="228" fill="#cbd5e1" font-size="9.5" text-anchor="middle">Ghi trọn gói COMMIT · Lỗi 1 lệnh → ROLLBACK sạch · Khóa từng dòng chống 2 giao dịch bắn đúp ghi đè!</text>
     </svg>`,
     walkthrough: [
       "**Bước 1 (`Nút Gốc`):** Muốn tìm dòng số `600.000`, DB nhìn Nút Gốc thấy `600k > 500k` → lập tức bỏ luôn nửa triệu dòng bên trái!",
       "**Bước 2 → 3 (`Nhánh 2 → Lá 3`):** Tiếp tục chia đôi thêm 2 nhịp là trỏ thẳng tới đúng địa chỉ trên ổ cứng — tổng cộng chỉ tốn **3 bước nhảy** thay vì quét 1 triệu dòng!",
-      "**Hộp tím ở đáy (`WAL + ACID + Row Lock`):** Giải thích bí quyết tại sao DB mất điện không hỏng dữ liệu và 2 giao dịch cùng tới 1 mili-giây không đè nhau."
+      "**Hộp tím ở đáy (`ACID + Row Lock`):** Đảm bảo ghi nhiều bảng thành 1 khối trọn vẹn (lỗi 1 chỗ hủy cả khối) và 2 yêu cầu cùng chạm 1 dòng trong 1 mili-giây không đè nhau."
     ],
     anatomy: [
       { name: "1. Cây cân bằng `B-Tree` & Quy tắc Trái-Qua-Phải (`Leftmost Prefix`)", desc: "Cây `B-Tree` luôn sắp xếp giá trị tăng dần. Với Index kép `(A, B)`, DB sắp theo `A` trước rồi mới tới `B` — nên lọc `WHERE A=... AND B < ...` bay siêu nhanh, còn lọc mỗi `B` bỏ qua `A` thì Index kép **vô tác dụng**!" },
-      { name: "2. Nhật ký `WAL` (`Write-Ahead Log`) & 4 chữ `A-C-I-D`", desc: "**A (Atomicity):** Được ăn cả ngã về không · **C (Consistency):** Luôn đúng ràng buộc khóa ngoại/ENUM · **I (Isolation):** Giao dịch chạy song song không dẫm chân nhau · **D (Durability):** Ghi trước vào nhật ký `WAL` trên đĩa nên mất điện vẫn khôi phục nguyên vẹn 100%." },
+      { name: "2. 4 tính chất `A-C-I-D` của Giao dịch (`Transaction`)", desc: "**A (Atomicity):** Được ăn cả ngã về không (lỗi 1 lệnh là `ROLLBACK` sạch) · **C (Consistency):** Luôn tuân thủ khóa ngoại/ENUM · **I (Isolation):** Giao dịch chạy song song không dẫm chân nhau · **D (Durability):** Đã `COMMIT` thì ghi bền xuống ổ cứng, khởi động lại máy không mất!" },
       { name: "3. Khóa dòng (`Row Lock` / `Row-Level Locking`) chống tranh chấp", desc: "Khi 2 yêu cầu cùng chạm vào 1 dòng trong cùng 1 mili-giây (`Race Condition`), DB tự khóa chặt đúng dòng đó — ai tới trước cập nhật được `1 dòng`, ai tới sau thấy điều kiện không khớp (`0 dòng`) nên tự dừng an toàn." }
     ],
     pitfalls: [
@@ -983,7 +972,7 @@ window.SD_STRUCTURES = [
       { trap: "Tưởng PostgreSQL tự đánh Index cho cột Khóa ngoại (`FK`)", fix: "PostgreSQL chỉ tự tạo Index cho `PK` và `UNIQUE`, **KHÔNG tự tạo cho `FK`** — thiếu Index trên cột FK sẽ làm quét toàn bảng (`Seq Scan`)." }
     ],
     application: {
-      summary: "Áp dụng trực tiếp cơ chế B-Tree, WAL, ACID và Row Lock vào **19 Bảng PostgreSQL 16 (Tab 04 & Tab 05)** của App Ghi Âm AI:",
+      summary: "Áp dụng trực tiếp cơ chế `B-Tree Index`, `ACID` và `Row Lock` vào **19 Bảng PostgreSQL 16 (Tab 04 & Tab 05)** của App Ghi Âm AI:",
       mapping: [
         { orig: "Đánh Index cho Khóa ngoại (`FK`)", ours: "Đánh tường minh `INDEX(user_id)` trên `subjects`, `user_devices`, `orders`; `UNIQUE INDEX(subject_id, recording_number)` trên `recordings` (vừa chống trùng buổi vừa tra nhanh theo `subject_id` nhờ Leftmost Prefix); `INDEX(recording_id)` trên `recording_questions` & `flagged_segments`." },
         { orig: "Index Kép chuẩn `Leftmost Prefix`", ours: "① `INDEX(status, updated_at)` trên `recordings` cho Cron 5p quét bài `processing > 15p` trong ~1ms · ② `INDEX(user_id, next_review_at)` trên `question_responses` cho Cron 8:00 AM nhắc ôn tập!" },
@@ -991,7 +980,7 @@ window.SD_STRUCTURES = [
         { orig: "`Row Lock` chống bắn đúp", ours: "Ở GĐ 4 Thanh toán MoMo/VNPay: `UPDATE orders SET status='paid' WHERE id=$1 AND status='pending'` — 2 Webhook tới cùng 1 mili-giây vẫn chỉ mở đúng 1 hợp đồng VIP!" }
       ],
       adaptations: [
-        "**Tự sao lưu kết hợp WAL:** Tới Task 08 thêm Cron `pg_dump` tự động lúc 2h sáng nén lưu bản sao dự phòng bên cạnh cơ chế `WAL` có sẵn của Postgres."
+        "**Sao lưu định kỳ:** Tới Task 08 thêm Cron `pg_dump` tự động lúc 2h sáng nén lưu bản sao dự phòng ra ngoài container Docker."
       ]
     },
     quickCheck: {
@@ -1162,25 +1151,25 @@ window.SD_STRUCTURES = [
       <rect x="208" y="38" width="154" height="76" rx="9" fill="#1e3a5f" stroke="#38bdf8"/><text x="285" y="64" fill="#f8fafc" font-size="10.5" font-weight="700" text-anchor="middle">2. Lưu máy trước</text><text x="285" y="84" fill="#93c5fd" font-size="9.3" text-anchor="middle">File + SQLite cục bộ</text><text x="285" y="100" fill="#93c5fd" font-size="9.3" text-anchor="middle">+ Mã chống trùng UUID</text>
       <line x1="362" y1="76" x2="392" y2="76" stroke="#38bdf8" stroke-width="2" marker-end="url(#m15_cyan)"/>
 
-      <rect x="396" y="38" width="174" height="76" rx="9" fill="#3b2610" stroke="#fbbf24"/><text x="483" y="64" fill="#fde68a" font-size="10.5" font-weight="700" text-anchor="middle">3. Bộ tự đồng bộ</text><text x="483" y="84" fill="#fef3c7" font-size="9.3" text-anchor="middle">Có sóng tự gửi bù</text><text x="483" y="100" fill="#fcd34d" font-size="9.3" text-anchor="middle">Lỗi → Backoff + Jitter</text>
+      <rect x="396" y="38" width="174" height="76" rx="9" fill="#3b2610" stroke="#fbbf24"/><text x="483" y="64" fill="#fde68a" font-size="10.5" font-weight="700" text-anchor="middle">3. Bộ tự đồng bộ</text><text x="483" y="84" fill="#fef3c7" font-size="9.3" text-anchor="middle">Có sóng tự gửi bù</text><text x="483" y="100" fill="#fcd34d" font-size="9.3" text-anchor="middle">Lỗi → Backoff 10s→30s→2p</text>
       <line x1="570" y1="76" x2="600" y2="76" stroke="#34d399" stroke-width="2" marker-end="url(#m15_green)"/>
 
-      <rect x="604" y="38" width="154" height="76" rx="9" fill="#14532d" stroke="#22c55e"/><text x="681" y="64" fill="#ecfdf5" font-size="10.5" font-weight="700" text-anchor="middle">4. Chốt Server ACK</text><text x="681" y="84" fill="#86efac" font-size="9.3" text-anchor="middle">Nhận 200/202 xác nhận</text><text x="681" y="100" fill="#86efac" font-size="9.3" text-anchor="middle">Mới xóa nháp trên máy!</text>
+      <rect x="604" y="38" width="154" height="76" rx="9" fill="#14532d" stroke="#22c55e"/><text x="681" y="64" fill="#ecfdf5" font-size="10.5" font-weight="700" text-anchor="middle">4. Chốt Server ACK</text><text x="681" y="84" fill="#86efac" font-size="9.3" text-anchor="middle">Nhận HTTP 202 xác nhận</text><text x="681" y="100" fill="#86efac" font-size="9.3" text-anchor="middle">Mới xóa nháp trên máy!</text>
 
       <rect x="20" y="138" width="738" height="68" rx="8" fill="#131c2e" stroke="#a855f7"/>
-      <text x="389" y="160" fill="#d8b4fe" font-size="10.5" font-weight="700" text-anchor="middle">⚡ TẠI SAO PHẢI CÓ EXPONENTIAL BACKOFF + JITTER + IDEMPOTENCY KEY?</text>
-      <text x="389" y="180" fill="#e2e8f0" font-size="9.8" text-anchor="middle">• Backoff + Jitter (giãn 10s → 30s → 2p + ngẫu nhiên): Chống bão gửi lại (Retry Storm) đánh sập Server!</text>
-      <text x="389" y="197" fill="#cbd5e1" font-size="9.8" text-anchor="middle">• Idempotency Key (UUID): Đứt mạng ngay lúc Server vừa nhận, gửi lại lần 2 Server nhận ra mã cũ không tạo bản trùng!</text>
+      <text x="389" y="160" fill="#d8b4fe" font-size="10.5" font-weight="700" text-anchor="middle">⚡ TẠI SAO PHẢI CÓ EXPONENTIAL BACKOFF + IDEMPOTENCY KEY (client_uuid)?</text>
+      <text x="389" y="180" fill="#e2e8f0" font-size="9.7" text-anchor="middle">• Exponential Backoff (giãn 10s → 30s → 2p): Không spam liên tục gây hao pin điện thoại và quá tải VPS!</text>
+      <text x="389" y="197" fill="#cbd5e1" font-size="9.7" text-anchor="middle">• Idempotency Key (client_uuid): Rớt mạng ngay lúc Server vừa nhận, gửi lại lần 2 Server nhận ra mã cũ không tạo trùng!</text>
     </svg>`,
     walkthrough: [
       "**Bước 1 (`Foreground Service`):** Khai báo quyền chạy nổi để hệ điều hành không dám giết app khi người dùng tắt màn hình.",
-      "**Bước 2 (`Lưu máy trước`):** Luật vàng **`Write-Before-Send`** — ghi chắc file + mã `UUID` vào `SQLite` máy trước khi đụng tới mạng.",
-      "**Bước 3 → 4 (`Tự đồng bộ → Chỉ xóa khi nhận ACK`):** Rớt mạng cứ giữ nguyên nháp; có mạng tự gửi kèm giãn thời gian `Backoff + Jitter`, chỉ xóa nháp SAU KHI Server báo `HTTP 202`!"
+      "**Bước 2 (`Lưu máy trước`):** Luật vàng **`Write-Before-Send`** — ghi chắc file + mã `client_uuid` vào `SQLite` máy trước khi đụng tới mạng.",
+      "**Bước 3 → 4 (`Tự đồng bộ → Chỉ xóa khi nhận ACK`):** Rớt mạng cứ giữ nguyên nháp; có mạng tự gửi kèm giãn thời gian `Exponential Backoff (10s → 30s → 2p)`, chỉ xóa nháp SAU KHI Server báo `HTTP 202`!"
     ],
     anatomy: [
       { name: "1. Android `Foreground Service` chống `Doze Mode`", desc: "Hệ điều hành di động có **`Doze Mode`** tự đóng băng ứng dụng chạy nền sau vài phút để tiết kiệm pin. Khai báo **`Foreground Service`** (hiện thông báo ghim trên thanh trạng thái) báo hệ điều hành cấm giết tiến trình." },
       { name: "2. Luật `Write-Before-Send` với SQLite Cục bộ", desc: "**LUÔN ghi xong file + bản ghi hàng chờ vào SQLite trên máy TRƯỚC**, sau đó mới thử upload — và **CHỈ xóa bản nháp SAU KHI Server chốt ACK (`HTTP 202`)**." },
-      { name: "3. Thuật toán `Exponential Backoff` + `Jitter` & `Idempotency Key`", desc: "Mỗi lần gửi lỗi, tăng dần thời gian chờ theo cấp số nhân (có thể cộng thêm chút số ngẫu nhiên **`Jitter`** khi nhiều thiết bị) để tránh hàng trăm thiết bị đập vào Server cùng 1 giây; gắn mã **`UUID`** duy nhất chống tạo bản ghi trùng." }
+      { name: "3. `Exponential Backoff` (`10s → 30s → 2p`) & `Idempotency Key` (`client_uuid`)", desc: "• **`Exponential Backoff`:** Mỗi lần gửi lỗi, tăng dần thời gian nghỉ (`10s → 30s → 2p`) để không đốt sạch pin điện thoại và không spam server khi mạng chập chờn.\n• **`Idempotency Key` (`client_uuid`):** Gắn 1 mã duy nhất cho từng bản ghi ngay khi bấm Dừng — nếu lần 1 Server đã nhận nhưng rớt mạng lúc trả về, lần 2 gửi lại Server thấy trùng `client_uuid` sẽ trả `202` luôn không tạo bản trùng!" }
     ],
     pitfalls: [
       { trap: "Chỉ test tính năng chạy nền trên máy ảo PC (Emulator)", fix: "Máy ảo không siết pin gắt như điện thoại thật (Xiaomi/Samsung/Oppo) — bắt buộc test chạy thật trên máy cầm tay và khóa màn hình!" }
@@ -1190,15 +1179,15 @@ window.SD_STRUCTURES = [
       mapping: [
         { orig: "Foreground Service", ours: "Khai báo quyền `FOREGROUND_SERVICE_MICROPHONE` trên Android kèm thông báo ghim `'Đang ghi âm bài giảng...'` để thu bền suốt **90 phút** kể cả khi sinh viên tắt màn hình." },
         { orig: "Đệm SQLite Offline (Tab 07 & Tab 09)", ours: "Khi bấm Dừng, App nén ngay thành `.m4a` (~15MB) + chốt `recorded_at` & `client_uuid`; nếu giảng đường mất 4G thì cất ngay vào bảng `pending_uploads` của **`expo-sqlite`** kèm danh sách mốc Bookmark (đổ vào `flagged_segments`)!" },
-        { orig: "Sync Engine (Backoff + Jitter)", ours: "Mất sóng giảng đường → App báo *'Đã lưu an toàn trên máy'*. Khi ra ngoài có 4G/Wi-Fi, tự thử gửi lại theo bậc **`10s → 30s → 2p`** (`Exponential Backoff`, có thể mở rộng thêm `Jitter` khi lên hàng nghìn máy) cho đến khi nhận **`HTTP 202`** mới xóa file tạm / bản nháp SQLite!" }
+        { orig: "Sync Engine (`Exponential Backoff`)", ours: "Mất sóng giảng đường → App báo *'Đã lưu an toàn trên máy'*. Khi ra ngoài có 4G/Wi-Fi, tự thử gửi lại theo bậc **`10s → 30s → 2p`** (`Exponential Backoff`) kèm `client_uuid` cho đến khi nhận **`HTTP 202`** mới xóa file tạm / bản nháp SQLite!" }
       ],
       adaptations: [
         "**Tổ chức code Frontend sạch ngang Backend:** Chia `mobile/src/features/` (`auth/`, `subjects/`, `recording/`, `lecture-detail/`) **cấm import chéo**, còn SQLite helper & API client gom về `mobile/src/shared/`."
       ]
     },
     quickCheck: {
-      q: "Tại sao trong thuật toán gửi bù sau khi rớt mạng, ta phải cộng thêm vài giây ngẫu nhiên (**`Jitter`**) thay vì cho mọi máy đều chờ đúng 10 giây?",
-      a: "Vì nếu 500 sinh viên trong hội trường vừa có Wi-Fi lại và tất cả đều gửi bù ở đúng giây thứ 10 sẽ tạo ra **Bão thử lại (`Retry Storm`)** đánh sập VPS — cộng thêm `Jitter` ngẫu nhiên giúp dàn đều lưu lượng ra!"
+      q: "Nếu điện thoại vừa gửi xong file `.m4a` lên Server nhưng bị rớt mạng đúng lúc Server đang trả về `HTTP 202`, thì khi App tự gửi lại lần 2 làm sao để không sinh ra 2 buổi học giống hệt nhau?",
+      a: "Nhờ mã **`Idempotency Key` (`client_uuid`)** sinh sẵn trên điện thoại khi bấm Dừng và lưu cột `UNIQUE` trong bảng `recordings` — lần 2 gửi lên Server thấy trùng `client_uuid` nên trả ngay `202` bài cũ mà không tạo bản trùng!"
     },
     targetTabs: [
       { pageId: "p07_flow", label: "Áp dụng tại Tab 09 · Flowchart Offline →" },
