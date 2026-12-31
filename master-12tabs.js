@@ -114,15 +114,15 @@ window.MASTER_12TABS = [
       },
       {
         "label": "Cách Đọc Đúng 4 Mũi Tên `«include»` & 4 Mũi Tên `«extend»` Trên Bản Vẽ",
-        "whatWritten": "• **4 mũi tên `«include»` (Bắt buộc chạy kèm — Chính → Phần được gọi):**\n  1. `Quản lý môn học` ··`«include»`··> `Xác thực thẻ JWT & Quyền chủ môn`\n  2. `Nộp file âm thanh` ··`«include»`··> `Xác thực thẻ JWT & Quyền chủ môn`\n  3. `Xem 4 Tab học tập` ··`«include»`··> `Xác thực thẻ JWT & Quyền chủ môn`\n  4. `Nộp file âm thanh` ··`«include»`··> `Bóc chữ Việt–Anh & Sinh 4 Tab AI`\n• **4 mũi tên `«extend»` (Tùy chọn có điều kiện — Phần mở rộng → Chính):**\n  1. `Báo chữ sai / Thử lại` ··`«extend»`··> `Xem 4 Tab học tập`\n  2. `Chia sẻ link Web` ··`«extend»`··> `Xem 4 Tab học tập`\n  3. `Đính kèm Slide PDF` ··`«extend»`··> `Xem 4 Tab học tập`\n  4. `Xuất PDF / Word` ··`«extend» [Gói Học kỳ]`··> `Xem 4 Tab học tập`",
+        "whatWritten": "• **4 mũi tên `«include»` (Bắt buộc chạy kèm — Chính → Phần được gọi):**\n  1. `Quản lý môn học` ··`«include»`··> `Xác thực thẻ JWT & Quyền chủ môn`\n  2. `Nộp file âm thanh` ··`«include»`··> `Xác thực thẻ JWT & Quyền chủ môn`\n  3. `Xem 4 Tab học tập` ··`«include»`··> `Xác thực thẻ JWT & Quyền chủ môn`\n  4. `Nộp file âm thanh` ··`«include»`··> `Bóc chữ Việt–Anh & Sinh 4 Tab AI`\n• **4 mũi tên `«extend»` (Tùy chọn có điều kiện — Phần mở rộng → Chính):**\n  1. `Báo chữ sai / Thử lại` ··`«extend»`··> `Xem 4 Tab học tập`\n  2. `Chia sẻ link Web` ··`«extend»`··> `Xem 4 Tab học tập`\n  3. `Đính kèm Slide PDF` ··`«extend»`··> `Xem 4 Tab học tập`\n  4. `Xuất PDF / Word` ··`«extend» [Gói Học kỳ]`··> `Mua gói VIP & Mở làn ưu tiên mùa thi`",
         "explain": "Nhớ mẹo: mũi tên `«include»` đi RA khỏi Use Case chính (vì nó cần gọi phần bắt buộc), còn mũi tên `«extend»` chĩa VÀO Use Case chính (vì nó là tính năng gắn thêm tùy chọn).",
-        "summary": "Khóa chuẩn chiều mũi tên UML: 4 đường `«include»` trỏ vào JWT/AI (bắt buộc chạy kèm), 4 đường `«extend»` trỏ ngược về `Xem 4 Tab` (tùy chọn khi cần hoặc khi có gói VIP).",
-        "flow": "Thao tác dữ liệu chính → bắt buộc `«include»` JWT & AI · Khi cần gắn thêm (Báo sai, Chia sẻ, Slide, Xuất PDF) → `«extend»` trỏ ngược về `Xem 4 Tab học tập`."
+        "summary": "Khóa chuẩn chiều mũi tên UML: 4 đường `«include»` trỏ vào JWT/AI (bắt buộc chạy kèm), 3 đường `«extend»` trỏ về `Xem 4 Tab` (`Báo sai`, `Chia sẻ`, `Slide PDF`) và 1 đường `Xuất PDF/Word` trỏ về `Mua gói VIP` (`[Gói Học kỳ]`).",
+        "flow": "Thao tác dữ liệu chính → bắt buộc `«include»` JWT & AI · Khi cần gắn thêm (`Báo sai`, `Chia sẻ`, `Slide`) → `«extend»` về `Xem 4 Tab`; riêng `Xuất PDF/Word [Gói Học kỳ]` → `«extend»` về `Mua gói VIP`."
       }
     ],
     "tradeoffs": [
       {
-        "pick": "Khóa cứng MVP chỉ làm Android + 3 ô cốt lõi trên đường cắt đỏ (`Release Cut`)",
+        "pick": "Khóa cứng MVP chỉ làm Android + 9 Use Case MVP trên vạch đỏ `RELEASE CUT`",
         "skip": "Làm luôn iPhone (iOS), Web Share, Thi thử 40–60 câu RAG và Thanh toán MoMo ở bản 1.0",
         "why": "1 người làm ôm đủ 40 tính năng rất dễ bỏ dở; cắt rõ **12 Task MVP (Android trước)** giúp ra bản chạy thật sớm và kiểm chứng ngay rủi ro số 1 (thu âm nền 90p).",
         "cost": "GĐ 1 chưa có iOS, Slide PDF, Thi thử RAG hay thu tiền VIP.",
@@ -157,7 +157,7 @@ window.MASTER_12TABS = [
     "masteryChecks": [
       "Đọc đúng bố cục UML Use Case Tab 01: **2 Actor người dùng (Trái)**, **3 Hệ thống phụ (Phải)**, Khung hệ thống ở giữa có vạch đỏ **`RELEASE CUT`** và quy tắc đặt tên **`Động từ + Danh từ`**.",
       "Kể đủ **9 Use Case MVP** viền liền trên vạch đỏ và **5 Use Case GĐ 2–4** nét đứt dưới vạch đỏ (kèm lý do khóa cứng 12 Task MVP chống `Scope Creep`).",
-      "Phân biệt chuẩn chiều mũi tên nét đứt **`«include»`** (4 mũi tên trỏ sang JWT & AI) và **`«extend»`** (4 mũi tên trỏ ngược về `Xem 4 Tab học tập`).",
+      "Phân biệt chuẩn chiều mũi tên nét đứt **`«include»`** (4 mũi tên trỏ sang JWT & AI) và **`«extend»`** (3 mũi tên trỏ về `Xem 4 Tab` + `Xuất PDF/Word` trỏ về `Mua gói VIP`).",
       "Giải thích vì sao **`Thu âm bài giảng 90 phút` (`Foreground Service` + `SQLite Offline`)** là rủi ro số 1 của MVP (mất file là mất vĩnh viễn, còn AI lỗi vẫn bấm `Thử lại` từ Checkpoint được).",
       "Nói được đầu ra của Tab 01 đưa sang **Tab 02 (User Flow & Wireframe)** để làm gì (biến các Use Case MVP thành 5 màn hình bấm nút cụ thể kèm trạng thái phụ)."
     ],
@@ -528,7 +528,7 @@ window.MASTER_12TABS = [
     ],
     "qaDrills": [
       {
-        "q": "Em đã bọc `try / except` trong code Python GPU Worker rồi, sao vẫn phải vẽ thêm hộp Cronjob cứu hộ 5p/lần làm gì?",
+        "q": "Em đã bọc `try / except` trong code Python GPU Worker rồi, sao vẫn phải vẽ thêm mũi tên sự kiện `cron_5p_vps >15p` từ `processing` xuống `failed` làm gì?",
         "a": "Vì `try / except` chỉ bắt được lỗi phần mềm khi máy còn điện! Nếu PC GPU ở nhà bị cúp điện đột ngột hoặc hệ điều hành giết nóng bằng `kill -9`, Python dừng ngay lập tức không kịp chạy `except` → bài sẽ treo mãi ở `processing` nếu không có Cron trên VPS 24/7 đứng ngoài quét cứu!"
       },
       {
@@ -756,7 +756,7 @@ window.MASTER_12TABS = [
     "stageId": "st3",
     "tabCode": "Tab 06",
     "title": "Sequence Diagram — Phần A (Upload 202 · opt Polling · AI) + Phần B (Auth & Webhook)",
-    "oneLineGoal": "Nắm trọn trục thời gian gọi API của cả hệ thống trên 1 trang Sequence (nét liền = Request · nét đứt = Response · khung ALT): Phần A Upload/AI/Tua loa & Phần B Auth Argon2/JWT (+ 401) & Webhook MoMo.",
+    "oneLineGoal": "Nắm trọn trục thời gian gọi API trên 6 Lifeline (Đồng bộ ──▶ · Bất đồng bộ ──> · Trả về - -> · khung alt & opt): Phần A Upload 202/opt 10–15s/AI & Phần B Auth Argon2id (3c: 401) & Webhook MoMo.",
     "diagramType": "UML Sequence Diagram (6 cột Lifeline gồm Firebase FCM · Trục thời gian trên → dưới · 3 loại mũi tên: Đồng bộ ──▶ · Bất đồng bộ ──> · Trả về - -> · Khung alt & opt)",
     "howToRead": "Đọc **từ trên xuống dưới**: **Nét liền đầu đặc (`──▶`)** = gọi đồng bộ (`POST`, `SQL`, `BRPOP`); **Nét liền đầu hở (`──>`)** = đẩy bất đồng bộ (`LPUSH`, `FCM`); **Nét đứt (`- ->`)** = trả về (`202`, `200`, `401`, `400`). Chú ý khung **`opt [Đang mở Màn 04]`** hỏi trạng thái 10–15s và 3 khung **`alt`** rẽ nhánh Thành công / Lỗi!",
     "sqlTables": [
