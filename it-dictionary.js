@@ -20,7 +20,7 @@ window.IT_DICTIONARY = [
     },
     "tabTarget": {
       "pageId": "p01_arch",
-      "label": "Tab 07 · Architecture (Khối 3 · Nginx)"
+      "label": "Tab 07 · 7A Vùng 1 (Nginx :443)"
     },
     "flow": "Client gửi HTTPS :443 → Nginx mở khóa TLS → lọc spam (429) & cỡ file >100MB (413) → bơm HTTP nội bộ vào `FastAPI :8000` → nhận kết quả mã hóa lại HTTPS trả Client."
   },
@@ -55,7 +55,7 @@ window.IT_DICTIONARY = [
     },
     "tabTarget": {
       "pageId": "p01_arch",
-      "label": "Tab 07 · Architecture (Khối 4 · Backend)"
+      "label": "Tab 07 · 7A Vùng 2 (FastAPI :8000)"
     },
     "flow": "Nginx chuyển HTTP vào `:8000` → `router.py` kiểm định dạng Pydantic → `service.py` kiểm JWT/IDOR & chạy nghiệp vụ → `repository.py` gọi SQL/MinIO/Redis → trả JSON/HTTP 202 về Nginx."
   },
@@ -76,7 +76,7 @@ window.IT_DICTIONARY = [
     },
     "tabTarget": {
       "pageId": "p01_arch",
-      "label": "Tab 07 · Architecture (Khối 7 · MinIO)"
+      "label": "Tab 07 · 7A Vùng 3 (Hình trụ MinIO)"
     },
     "flow": "Ghi: FastAPI đẩy `.m4a` vào bucket kín `ghiam-audio`. Đọc/Tua loa: FastAPI ký `Presigned URL` 60p → App gọi thẳng MinIO với header `Range` → MinIO trả đúng đoạn byte (`HTTP 206`)."
   },
@@ -111,7 +111,7 @@ window.IT_DICTIONARY = [
     ],
     "cat": "Hàng đợi việc trên RAM",
     "plain": "Cơ chế dùng cấu trúc danh sách (`List`) của Redis làm hàng đợi việc trung gian giữa FastAPI trên VPS và PC GPU tại nhà.",
-    "inApp": "• Nằm ở **Khối 5** trên VPS (cổng nội bộ `:6379`).\n• Tách hẳn phần nhận file (< 1 giây) khỏi phần chạy AI (6–8 phút) để sinh viên không bao giờ phải đứng chờ.",
+    "inApp": "• Nằm ở **Ống Redis 7 (Vùng 2 Tab 07)** trên VPS (cổng nội bộ `:6379`).\n• Tách hẳn phần nhận file (< 1 giây) khỏi phần chạy AI (6–8 phút) để sinh viên không bao giờ phải đứng chờ.",
     "learnAt": {
       "id": "c3_1",
       "label": "Bài 3.1: Hàng Đợi Việc (Queue) & Worker Nền"
@@ -140,7 +140,7 @@ window.IT_DICTIONARY = [
     },
     "tabTarget": {
       "pageId": "p01_arch",
-      "label": "Tab 07 · Architecture (Khối 5 · Redis 7)"
+      "label": "Tab 07 · 7A Vùng 2 (Ống Redis 7)"
     },
     "flow": "Đọc/Ghi khóa: App gọi `GET/SET key + TTL` trên RAM (~1ms) hoặc `DEL` khi đăng xuất/đổi VIP. Làm Queue: FastAPI `LPUSH` phiếu → GPU Worker `BRPOP` kéo việc."
   },
@@ -160,7 +160,7 @@ window.IT_DICTIONARY = [
     },
     "tabTarget": {
       "pageId": "p01_arch",
-      "label": "Tab 07 · Architecture (Khối 1 · App Mobile)"
+      "label": "Tab 07 · 7A Vùng 1 (App Mobile)"
     },
     "flow": "Code màn hình React/TS (`mobile/src/features/`) → gọi API gốc của điện thoại (Mic `Foreground Service`, `SQLite`, `SecureStore`, `FCM`) → gửi `HTTPS :443` lên Nginx."
   },
@@ -377,7 +377,7 @@ window.IT_DICTIONARY = [
     ],
     "cat": "Kho tìm kiếm theo ý nghĩa cho AI",
     "plain": "Cơ sở dữ liệu Vector (`:6333`, dùng ở GĐ 3) lưu các đoạn bài giảng đã số hóa thành vector để tìm kiếm nhanh theo **ý nghĩa** thay vì khớp từng từ.",
-    "inApp": "• Chưa bật ở MVP để tiết kiệm RAM cho VPS; mở từ **GĐ 3** ở cổng nội bộ `:6333` phục vụ tính năng **Thi thử 40–60 câu cả môn** (Tab 07 & Tab 07).",
+    "inApp": "• Chưa bật ở MVP để tiết kiệm RAM cho VPS; mở từ **GĐ 3** ở cổng nội bộ `:6333` phục vụ tính năng **Thi thử 40–60 câu cả môn** (Tab 07).",
     "learnAt": {
       "id": "c5_2",
       "label": "Bài 5.2: RAG & Tìm Kiếm Theo Ngữ Nghĩa"
@@ -479,7 +479,7 @@ window.IT_DICTIONARY = [
     ],
     "cat": "Hạ tầng cốt lõi",
     "plain": "Máy tính trung tâm hoạt động liên tục trên mạng để tiếp nhận yêu cầu từ Client, thực thi luật nghiệp vụ, bảo mật và quản lý kho dữ liệu.",
-    "inApp": "Gồm Cloud VPS (xử lý HTTP API, giữ 3 kho dữ liệu, chạy Cron cứu hộ) và PC GPU Worker ở nhà (chạy 4 Trạm AI nặng) (Tab 07, Tab 07).",
+    "inApp": "Gồm Cloud VPS (xử lý HTTP API, giữ 3 kho dữ liệu, chạy Cron cứu hộ) và PC GPU Worker ở nhà (chạy 4 Trạm AI nặng) (Tab 07).",
     "learnAt": {
       "id": "c0_1",
       "label": "Bài 0.1: Client vs Server"
@@ -524,7 +524,7 @@ window.IT_DICTIONARY = [
     ],
     "cat": "Phân tầng phần mềm",
     "plain": "Phần chương trình chạy ngầm trên máy chủ (Server) xử lý xác thực, phân quyền, nghiệp vụ, kết nối Database và điều phối dịch vụ nền.",
-    "inApp": "Thư mục `backend/app/` viết bằng FastAPI (Task 01–04, 07–08) theo chuẩn Modular Monolith + Layered 3 tầng (Tab 07, Tab 07).",
+    "inApp": "Thư mục `backend/app/` viết bằng FastAPI (Task 01–04, 07–08) theo chuẩn Modular Monolith + Layered 3 tầng (Tab 07).",
     "learnAt": {
       "id": "c0_1",
       "label": "Bài 0.1: Frontend vs Backend"
@@ -588,7 +588,7 @@ window.IT_DICTIONARY = [
     ],
     "cat": "Phần cứng máy tính",
     "plain": "Bộ nhớ truy cập ngẫu nhiên siêu tốc (<1ms) lưu dữ liệu chương trình đang chạy; nhược điểm là mất sạch dữ liệu ngay khi tắt nguồn/cúp điện.",
-    "inApp": "Redis chạy trên RAM để đẩy/kéo hàng đợi AI siêu nhanh — chính vì RAM mất khi cúp điện nên ta PHẢI bật `--appendonly yes` (AOF) ghi nhật ký ra ổ cứng (Tab 07, Tab 07).",
+    "inApp": "Redis chạy trên RAM để đẩy/kéo hàng đợi AI siêu nhanh — chính vì RAM mất khi cúp điện nên ta PHẢI bật `--appendonly yes` (AOF) ghi nhật ký ra ổ cứng (Tab 07).",
     "learnAt": {
       "id": "c0_1",
       "label": "Bài 0.1: RAM vs Ổ Cứng"
@@ -772,7 +772,7 @@ window.IT_DICTIONARY = [
     ],
     "cat": "Kiểu cột dữ liệu linh hoạt trong PostgreSQL",
     "plain": "Kiểu cột JSON nhị phân độc quyền của PostgreSQL: lưu cấu trúc cây/mảng linh hoạt mà vẫn nén gọn và đánh Index tìm kiếm nhanh được.",
-    "inApp": "Dùng cho `ai_outputs.mindmap_json` (cây sơ đồ tư duy), `recording_questions.options_json` (4 đáp án A/B/C/D) và `exam_results.weak_chapters_json` (Tab 05, Tab 05).",
+    "inApp": "Dùng cho `ai_outputs.mindmap_json` (cây sơ đồ tư duy), `recording_questions.options_json` (4 đáp án A/B/C/D) và `exam_results.weak_chapters_json` (Tab 05).",
     "learnAt": {
       "id": "c2_1",
       "label": "Bài 2.1: Kiểu Dữ Liệu Chuẩn & Cột JSONB"
@@ -809,7 +809,7 @@ window.IT_DICTIONARY = [
     ],
     "cat": "Ngôn ngữ giao tiếp Web",
     "plain": "Giao thức truyền tin chuẩn giữa Client và Server (`HTTP` truyền chữ rõ, `HTTPS` bọc thêm lớp mã hóa `TLS` ở cổng `:443` chống đọc trộm và sửa gói tin trên đường truyền).",
-    "inApp": "100% lưu lượng từ App Mobile, Web Share và Webhook MoMo đều bắt buộc đi qua **HTTPS `:443`** tại Nginx (Tab 07, Tab 07).",
+    "inApp": "100% lưu lượng từ App Mobile, Web Share và Webhook MoMo đều bắt buộc đi qua **HTTPS `:443`** tại Nginx (Tab 07).",
     "learnAt": {
       "id": "c1_2",
       "label": "Bài 1.2: 4 Phần HTTP Request & Ổ Khóa HTTPS/TLS"
@@ -894,14 +894,14 @@ window.IT_DICTIONARY = [
     ],
     "cat": "Kiến trúc cổng mạng",
     "plain": "Phần mềm chạy độc lập (`Nginx`) đứng đại diện cho phía Server ở cổng `:443` để giấu kín toàn bộ Backend & kho dữ liệu bên trong. Client chỉ thấy địa chỉ Proxy, không bao giờ biết cổng `:8000` phía sau.",
-    "inApp": "Chính là **Khối 3 (`nginx:1.27-alpine`)** chắn trước `ghiam_backend:8000` giúp ẩn toàn bộ mạng Docker nội bộ kín khỏi hacker (Tab 07, Tab 07).",
+    "inApp": "Chính là **Nginx Reverse Proxy (`nginx:1.27-alpine` · Vùng 1 Tab 07)** chắn trước `ghiam_backend:8000` giúp ẩn toàn bộ mạng Docker nội bộ kín khỏi hacker .",
     "learnAt": {
       "id": "c1_2",
       "label": "Bài 1.2: Reverse Proxy & Nginx"
     },
     "tabTarget": {
       "pageId": "p01_arch",
-      "label": "Tab 07 · Architecture (Khối 3 · Nginx)"
+      "label": "Tab 07 · 7A Vùng 1 (Nginx :443)"
     },
     "flow": "App/Web gửi HTTPS :443 → Reverse Proxy giải mã TLS & kiểm luật lọc (sai tự trả 429/413, Backend không bị đụng tới) → mở kết nối nội bộ `proxy_pass` vào Backend → nhận response mã hóa HTTPS trả ngược ra."
   },
@@ -954,7 +954,7 @@ window.IT_DICTIONARY = [
       "id": "c1_3",
       "label": "Bài 1.3: So Sánh 5 Kiểu Cập Nhật Kết Quả"
     },
-    "flow": "Cách cũ: App cứ 2–3 giây lại gọi `GET /status` hỏi Server 'xong chưa?' → tốn pin & spam VPS → dự án bỏ Polling, dùng `Push FCM` cho AI chạy 6–8 phút."
+    "flow": "Cách cũ: App cứ 2–3 giây lại gọi `GET /status` hỏi Server 'xong chưa?' → tốn pin & spam VPS → dự án dùng `Push FCM` làm chính khi đóng App, chỉ bật `opt Polling` nhẹ 10–15s khi mở Màn 04 chờ."
   },
   {
     "key": "websocket",
@@ -1041,7 +1041,7 @@ window.IT_DICTIONARY = [
     ],
     "cat": "Thiết kế Database",
     "plain": "Bản thiết kế cấu trúc chi tiết của Database: gồm danh sách bảng, từng tên cột, kiểu dữ liệu, ràng buộc (`PK/FK/UQ/NN`), ENUM và Index.",
-    "inApp": "Được giải phẫu 1-đối-1 ở **Tab 05** (10 bảng MVP) và **Tab 05** (9 bảng Mở rộng & 8 ENUM), khớp từng chữ với `database/001_schema.sql`.",
+    "inApp": "Được giải phẫu 1-đối-1 ở **Tab 05** (1 bản ERD duy nhất: nửa trên 10 bảng MVP · nửa dưới 9 bảng Mở rộng & 8 ENUM), khớp từng chữ với `database/001_schema.sql`.",
     "learnAt": {
       "id": "c2_1",
       "label": "Bài 2.1: Thiết Kế Bảng & Schema 6 Cụm"
@@ -1112,14 +1112,14 @@ window.IT_DICTIONARY = [
     ],
     "cat": "Tối ưu tốc độ",
     "plain": "Lớp lưu bản sao dữ liệu hay đọc trên bộ nhớ tốc độ cao (RAM Redis `~1ms` hoặc SQLite máy `~0ms`) để đỡ phải chọc xuống ổ cứng Database (`~20–50ms`) lặp lại.",
-    "inApp": "• `Redis` đóng vai trò kho nhớ tốc độ cao giữ phiên đăng nhập (`Refresh Token`) và hàng đợi bài AI (Tab 07 & Tab 07).",
+    "inApp": "• `Redis` đóng vai trò kho nhớ tốc độ cao giữ phiên đăng nhập (`Refresh Token`) và hàng đợi bài AI (Tab 07).",
     "learnAt": {
       "id": "c2_4",
       "label": "Bài 2.4: Chiến Lược Redis Cache"
     },
     "tabTarget": {
       "pageId": "p01_arch",
-      "label": "Tab 07 · Architecture (Khối 5 · Redis 7)"
+      "label": "Tab 07 · 7A Vùng 2 (Ống Redis 7)"
     },
     "flow": "App hỏi Cache trước → có sẵn (`HIT`) trả ngay ~1ms; chưa có (`MISS`) xuống DB đọc → lưu bản sao vào Cache kèm `TTL`; khi DB đổi dữ liệu thì gọi `DEL` xóa bản cũ."
   },
@@ -1229,14 +1229,14 @@ window.IT_DICTIONARY = [
     ],
     "cat": "Lưu trữ file nặng",
     "plain": "Kiến trúc lưu trữ dữ liệu phi cấu trúc (file âm thanh, ảnh, video, PDF) dưới dạng các đối tượng (Object) nằm trong các xô (Bucket) thay vì bảng SQL.",
-    "inApp": "Sử dụng **MinIO** (chuẩn S3) chứa bucket `ghiam-audio` lưu `.m4a/.opus` và Slide PDF để PostgreSQL luôn nhẹ nhàng và phát tua loa qua HTTP Range (Tab 07, Tab 07).",
+    "inApp": "Sử dụng **MinIO** (chuẩn S3) chứa bucket `ghiam-audio` lưu `.m4a/.opus` và Slide PDF để PostgreSQL luôn nhẹ nhàng và phát tua loa qua HTTP Range (Tab 07).",
     "learnAt": {
       "id": "c1_5",
       "label": "Bài 1.5: Vì Sao Phải Tách File Nặng Sang MinIO"
     },
     "tabTarget": {
       "pageId": "p01_arch",
-      "label": "Tab 07 · Architecture (Khối 7 · MinIO)"
+      "label": "Tab 07 · 7A Vùng 3 (Hình trụ MinIO)"
     },
     "flow": "Kho lưu file theo cấu trúc phẳng `Bucket + Object Key` (MinIO chuẩn S3) → tách file nặng `.m4a`/PDF khỏi Postgres để DB gọn nhẹ và hỗ trợ tua loa `HTTP 206`."
   },
@@ -1322,7 +1322,7 @@ window.IT_DICTIONARY = [
     ],
     "cat": "Kiến trúc xử lý bất đồng bộ",
     "plain": "Hàng đợi trung gian lưu các thông điệp/phiếu việc theo thứ tự (FIFO hoặc Ưu tiên) giúp tách rời bên gửi việc nhanh và bên xử lý nặng.",
-    "inApp": "**Khối 5 (`Redis 7 AOF`)**: hứng sóng sinh viên nộp bài đồng loạt sau giờ tan học để GPU Worker rút từng bài xử lý êm ái (Tab 07, Tab 06).",
+    "inApp": "**Ống Queue `Redis 7 AOF` (Vùng 2 Tab 07)**: hứng sóng sinh viên nộp bài đồng loạt sau giờ tan học để GPU Worker rút từng bài xử lý êm ái (Tab 06, Tab 06).",
     "learnAt": {
       "id": "c3_1",
       "label": "Bài 3.1: Hàng Đợi Việc (Queue) & Worker"
@@ -1338,7 +1338,7 @@ window.IT_DICTIONARY = [
     ],
     "cat": "Xử lý tác vụ nặng",
     "plain": "Tiến trình/máy chủ chạy ngầm độc lập ở hậu trường, liên tục lắng nghe Hàng đợi (Queue) để bốc các tác vụ nặng ra xử lý mà không chặn API người dùng.",
-    "inApp": "**Khối 6 (`GPU Worker Host`)** đặt tại PC RTX 8GB ở nhà chạy dây chuyền 4 Trạm AI (`worker/` — Task 05–06) (Tab 07, Tab 03, Tab 07).",
+    "inApp": "**`PC GPU Worker` (Vùng 2 Tab 07)** đặt tại PC RTX 8GB ở nhà chạy dây chuyền 4 Trạm AI (`worker/` — Task 05–06) (Hạ tầng 7A/7B & Tab 03).",
     "learnAt": {
       "id": "c3_1",
       "label": "Bài 3.1: Queue & GPU Worker Chạy Nền"
@@ -1526,7 +1526,7 @@ window.IT_DICTIONARY = [
     ],
     "cat": "Lỗ hổng bảo mật kinh điển",
     "plain": "Lỗ hổng bảo mật khi người dùng A đổi mã ID bài học/môn học trên đường dẫn URL sang ID của người B để xem hoặc xóa trộm dữ liệu không phải của mình.",
-    "inApp": "• Luật thép ở **Tab 03 Luồng B**: mọi API mở môn học hay mở bài ghi âm đều phải kiểm đúng chủ (`subjects.user_id == người đang đăng nhập`), sai chủ chặn ngay bằng lỗi `403 Forbidden`!",
+    "inApp": "• Luật thép ở **Tab 03 Luồng 2 (IDOR & Zero Raw Audio)**: mọi API mở môn học hay mở bài ghi âm đều phải kiểm đúng chủ (`subjects.user_id == người đang đăng nhập`), sai chủ chặn ngay bằng lỗi `403 Forbidden`!",
     "learnAt": {
       "id": "c4_1",
       "label": "Bài 4.1: Chống Xem Trộm IDOR Bằng Kiểm Tra Chủ Sở Hữu"
@@ -1587,14 +1587,14 @@ window.IT_DICTIONARY = [
     ],
     "cat": "Chống spam & quá tải",
     "plain": "Cơ chế giới hạn số lần gọi tối đa của mỗi IP trong một khung thời gian ngắn ngay tại cổng biên Nginx (`limit_req_zone`) để chống dò mật khẩu và chống spam sập server.",
-    "inApp": "Đặt ngay tại **Nginx** (`Khối 3`) bảo vệ cổng đăng nhập `/auth/login`, API upload và link `/share/{token}` chống tool tự động quét trộm (Tab 07, Tab 03, Tab 07).",
+    "inApp": "Đặt ngay tại **Nginx** (`Vùng 1 Tab 07`) bảo vệ cổng đăng nhập `/auth/login`, API upload và link `/share/{token}` chống tool tự động quét trộm (Hạ tầng 7A/7B & Tab 03).",
     "learnAt": {
       "id": "c1_2",
       "label": "Bài 1.2: Cổng Nginx & Rate Limiting"
     },
     "tabTarget": {
       "pageId": "p01_arch",
-      "label": "Tab 07 · Architecture (Khối 3 · Nginx)"
+      "label": "Tab 07 · 7A Vùng 1 (Nginx :443)"
     },
     "flow": "Request từ IP X vào `:443` → Nginx kiểm bộ đếm IP X trong RAM → trong ngưỡng cho đi tiếp vào `:8000`; vượt ngưỡng trả thẳng `HTTP 429` ngay tại cửa biên."
   },
@@ -1613,7 +1613,7 @@ window.IT_DICTIONARY = [
     },
     "tabTarget": {
       "pageId": "p01_arch",
-      "label": "Tab 07 · Architecture (Khối 3 · Nginx)"
+      "label": "Tab 07 · 7A Vùng 1 (Nginx :443)"
     },
     "flow": "Kẻ xấu huy động hàng loạt máy bắn lượng request khổng lồ làm nghẽn mạng/server → chặn vòng ngoài bằng Rate Limit Nginx (`HTTP 429`) và Firewall/Cloudflare."
   },
@@ -1729,11 +1729,11 @@ window.IT_DICTIONARY = [
     "inApp": "Đường cắt đỏ **RELEASE CUT** trên **Tab 01**: khóa chặt MVP trong **12 Task** (Android + 10 bảng lõi + 4 Trạm AI + 4 Tab tua loa), đẩy Slide/RAG/MoMo sang GĐ 2–4.",
     "learnAt": {
       "id": "c0_4",
-      "label": "Bài 0.5: Cắt Phạm Vi MVP (Story Map)"
+      "label": "Tab 01 · Use Case & Cắt Phạm Vi MVP"
     },
     "tabTarget": {
       "pageId": "p06_story",
-      "label": "Tab 01 · Story Map & Phạm Vi MVP"
+      "label": "Tab 01 · Use Case & Khóa MVP"
     },
     "flow": "Phiên bản gọn nhất nhưng giải quyết trọn vẹn nỗi đau cốt lõi (12 Task · 10 bảng lõi: Thu âm 90p Offline → 4 Tab AI & Tua loa) để ra mắt test thật trước khi làm GĐ 2–5."
   },
@@ -1827,7 +1827,7 @@ window.IT_DICTIONARY = [
     ],
     "cat": "Loại sơ đồ kỹ thuật",
     "plain": "Là lưu đồ quyết định gồm các ô hành động và các hình thoi câu hỏi *'Có mạng không?'*, *'Đúng chủ bài không?'* giúp lập trình viên không bao giờ bỏ sót nhánh xử lý lỗi.",
-    "inApp": "• Chính là **Tab 03** với 2 lưu đồ sống còn: Luồng A (Xử lý rớt 4G bằng SQLite) và Luồng B (Chặn xem trộm IDOR & Zero Raw Audio).",
+    "inApp": "• Chính là **Tab 03** với 4 lưu đồ ISO 5807 (>3 nhánh IF/ELSE): Luồng 1 (Offline 4G), Luồng 2 (IDOR & Zero Raw Audio), Luồng 3 (AI 4 Trạm + Checkpoint 24h) và Luồng 4 (RAG GĐ 3).",
     "learnAt": {
       "id": "c0_4",
       "label": "Bài 0.5: 6 Loại Sơ Đồ Chuẩn Trong System Design"
@@ -1847,14 +1847,14 @@ window.IT_DICTIONARY = [
     ],
     "cat": "Bản vẽ tổng thể",
     "plain": "Bản vẽ kiến trúc cấp cao (C4 Container) thể hiện toàn bộ các khối phần mềm/kho dữ liệu tồn tại trong hệ thống, ranh giới vùng và đường nối giữa chúng.",
-    "inApp": "Chính là **Tab 07 (Architecture — 9 Khối & 4 Trục)** giúp bạn thấy bức tranh tĩnh toàn dự án trước khi đi sâu vào DB và các luồng động.",
+    "inApp": "Chính là **Tab 07 (7A System Architecture & 7B AI Pipeline)** giúp bạn thấy bức tranh tĩnh toàn dự án trước khi đi sâu vào DB và các luồng động.",
     "learnAt": {
       "id": "c1_lab",
       "label": "Bài Thực Hành Ch.1: Tự Vẽ Tab 01 Architecture"
     },
     "tabTarget": {
       "pageId": "p01_arch",
-      "label": "Tab 07 · Architecture (9 Khối)"
+      "label": "Tab 07 · Architecture (7A) + AI Pipeline (7B)"
     },
     "flow": "Bản vẽ toàn cảnh (`C4 Container` — Tab 07) cho thấy hệ thống gồm mấy khối độc lập, đặt ở vùng nào và nối chuyện nhau qua giao thức/cổng nào."
   },
@@ -1964,7 +1964,7 @@ window.IT_DICTIONARY = [
     ],
     "cat": "Giám sát vận hành",
     "plain": "Endpoint kiểm tra sức khỏe tự động (như `GET /api/v1/health`) thử kết nối nhanh tới các kho phụ thuộc để xác nhận toàn dịch vụ còn sống khỏe.",
-    "inApp": "FastAPI mở sẵn `GET /api/v1/health` kiểm sống cùng lúc **PostgreSQL + Redis + MinIO** (Khối 4 Tab 07 & `ghiam_backend` Tab 07).",
+    "inApp": "FastAPI mở sẵn `GET /api/v1/health` kiểm sống cùng lúc **PostgreSQL + Redis + MinIO** (`FastAPI :8000` (Vùng 2 Tab 07)).",
     "learnAt": {
       "id": "c6_2",
       "label": "Bài 6.2: Docker Healthcheck & Tự Khởi Động Lại"
@@ -2130,11 +2130,11 @@ window.IT_DICTIONARY = [
     "inApp": "• Chính là **Tab 01** — chốt gọn 12 Task MVP (Đăng nhập & Môn → Thu âm 90p → 4 Tab AI & Tua loa) và đẩy Slide PDF, Thi thử, Thanh toán sang GĐ 2–5.",
     "learnAt": {
       "id": "c0_4",
-      "label": "Bài 0.5 & Thực Hành Ch.0: Vẽ Tab 05 Story Map"
+      "label": "Tab 01 · Use Case & Đường Cắt RELEASE CUT"
     },
     "tabTarget": {
       "pageId": "p06_story",
-      "label": "Tab 01 · Story Map & Phạm Vi MVP"
+      "label": "Tab 01 · Use Case & Khóa MVP"
     },
     "flow": "Bản đồ 2 chiều (Tab 01): trục ngang là hành trình người dùng từ đầu tới cuối kỳ, trục dọc là độ ưu tiên — vạch 1 đường đỏ `Release Cut` chốt rõ việc làm ngay ở MVP vs làm sau."
   },
@@ -2146,12 +2146,12 @@ window.IT_DICTIONARY = [
     ],
     "cat": "Phương pháp học hệ thống",
     "plain": "Phương pháp học và thiết kế đi từ bức tranh tổng thể (tòa nhà làm gì, gồm mấy khối) xuống dần chi tiết từng phòng, từng dòng code.",
-    "inApp": "Chính là mạch bố trí **Tab 01 → Tab 07** của dự án: từ Story Map → Architecture 9 khối → DB 6 Cụm → từng cột 19 bảng → từng luồng động & AI → Deployment!",
+    "inApp": "Chính là mạch bố trí **Tab 01 → Tab 07** của dự án: từ Use Case → User Flow → Flowchart → State → ERD 19 bảng → Sequence → Architecture 7A + AI Pipeline 7B → từng cột 19 bảng → từng luồng động & AI → Deployment!",
     "learnAt": {
       "id": "c0_1",
       "label": "Bài 0.1: Bức Tranh Toàn Cảnh 6 Mảnh Ghép"
     },
-    "flow": "Phương pháp học & thiết kế từ bức tranh tổng thể (Story Map → C4 Container → 6 Cụm DB) rồi mới soi sâu xuống từng luồng, từng cột SQL và từng dòng code."
+    "flow": "Phương pháp học & thiết kế từ bức tranh tổng thể (Use Case → User Flow → ERD 6 Cụm → Architecture 7A + 7B) rồi mới soi sâu xuống từng luồng, từng cột SQL và từng dòng code."
   },
   {
     "key": "ssh_nat",
@@ -2179,7 +2179,7 @@ window.IT_DICTIONARY = [
     ],
     "cat": "Kiến trúc Backend (Trục 1)",
     "plain": "Kiến trúc chạy chung 1 ứng dụng Backend duy nhất (`1 container FastAPI`) nhưng chia mã nguồn thành các ngăn nghiệp vụ độc lập (`auth/`, `subjects/`, `recordings/`, `system/`), mỗi ngăn làm chủ nhóm bảng DB riêng và cấm import chéo `repository.py`.",
-    "inApp": "• Kiến trúc chuẩn cho toàn bộ `backend/app/` trong dự án `/home/khang/APP-GHI-AM` (Tab 07 & Tab 07): rất vừa sức 1 người làm nhanh mà vẫn đạt chuẩn kỹ sư chuyên nghiệp.",
+    "inApp": "• Kiến trúc chuẩn cho toàn bộ `backend/app/` trong dự án `/home/khang/APP-GHI-AM` (Tab 07): rất vừa sức 1 người làm nhanh mà vẫn đạt chuẩn kỹ sư chuyên nghiệp.",
     "learnAt": {
       "id": "c0_arch",
       "label": "Bài 0.4: Bản Đồ 6 Kiến Trúc Backend (4 Trục)"
@@ -2246,7 +2246,7 @@ window.IT_DICTIONARY = [
     },
     "tabTarget": {
       "pageId": "p06_story",
-      "label": "Tab 01 · Story Map (Ô 2 · Thu Âm 90p)"
+      "label": "Tab 01 · Use Case (Thu Âm 90p)"
     },
     "flow": "Nút đánh dấu 1 chạm ngay khi đang thu âm (hoặc lúc nghe lại) → gửi kèm mốc giây lưu vào bảng `flagged_segments` để khi ôn bài nhảy thẳng tới đoạn khó hiểu."
   },
@@ -2266,7 +2266,7 @@ window.IT_DICTIONARY = [
     },
     "tabTarget": {
       "pageId": "p06_story",
-      "label": "Tab 01 · Story Map (Rủi Ro Số 1)"
+      "label": "Tab 01 · Use Case (Rủi Ro Số 1)"
     },
     "flow": "Sinh viên bấm Ghi âm → App bật `FOREGROUND_SERVICE_MICROPHONE` ghim thông báo `'Đang ghi âm...'` → khóa màn hình 90p Android vẫn giữ mic thu âm liên tục không ngắt."
   },
@@ -2315,14 +2315,14 @@ window.IT_DICTIONARY = [
     ],
     "cat": "Quản lý phạm vi dự án",
     "plain": "**Release Cut** là vạch đỏ khóa cứng phạm vi của phiên bản sắp ra mắt; **Scope Creep** là căn bệnh đang làm lại tự vẽ thêm tính năng ngoài kế hoạch khiến dự án trễ vô hạn.",
-    "inApp": "Đường kẻ đỏ ngang giữa Slice 1 và Slice 2 trên **Tab 01 Story Map**, giúp bạn hoàn thành gọn **12 Task MVP** trước rồi mới mở GĐ 2–5.",
+    "inApp": "Đường kẻ đỏ ngang ngang giữa 9 Use Case MVP và 5 Use Case GĐ 2–4 trên **Tab 01 Use Case Diagram**, giúp bạn hoàn thành gọn **12 Task MVP** trước rồi mới mở GĐ 2–5.",
     "learnAt": {
       "id": "c0_1",
       "label": "Tab 01"
     },
     "tabTarget": {
       "pageId": "p06_story",
-      "label": "Tab 01 · Story Map & Phạm Vi MVP"
+      "label": "Tab 01 · Use Case & Khóa MVP"
     },
     "flow": "Đường vạch ranh giới trên Story Map (Tab 01): mọi thứ TRÊN vạch là phạm vi MVP làm ngay (12 Task), mọi thứ DƯỚI vạch để GĐ 2–5 — chặn bệnh `Scope Creep` phình tính năng làm mãi không xong."
   },
@@ -2343,7 +2343,7 @@ window.IT_DICTIONARY = [
     },
     "tabTarget": {
       "pageId": "p06_story",
-      "label": "Tab 01 · Story Map & Phạm Vi MVP"
+      "label": "Tab 01 · Use Case & Khóa MVP"
     },
     "flow": "Tài liệu đề bài gốc chốt bài toán sinh viên, các tính năng, chỉ tiêu tốc độ `≤10p` và bảng giá 4 gói — là căn cứ gốc để vẽ ra toàn bộ 7 Tab System Design."
   },
@@ -2356,14 +2356,14 @@ window.IT_DICTIONARY = [
     ],
     "cat": "Kiến trúc Web Frontend",
     "plain": "Ứng dụng Web tải giao diện 1 lần duy nhất rồi chỉ gọi API lấy JSON đổ dữ liệu vào trang mà không phải tải lại cả trang web (mượt như app).",
-    "inApp": "Khối 2 trên **Tab 07** (GĐ 2): trang Web mở link chia sẻ `GET /api/v1/share/{token}` cho bạn cùng lớp xem tóm tắt mà không cần đăng nhập.",
+    "inApp": "Vùng 1 trên **Tab 07** (`Web Share SPA`) (GĐ 2): trang Web mở link chia sẻ `GET /api/v1/share/{token}` cho bạn cùng lớp xem tóm tắt mà không cần đăng nhập.",
     "learnAt": {
       "id": "c1_1",
       "label": "Tab 02"
     },
     "tabTarget": {
       "pageId": "p01_arch",
-      "label": "Tab 07 · Architecture (Khối 2 · Web Share)"
+      "label": "Tab 07 · 7A Vùng 1 (Web Share SPA · GĐ 2)"
     },
     "flow": "Ứng dụng Web trang đơn (GĐ 2 — Web Share): tải khung trang 1 lần, gọi `GET /api/v1/share/{token}` lấy JSON vẽ nhanh 3 Tab bài học trên trình duyệt bạn bè mà không cần đăng nhập."
   },
@@ -2422,7 +2422,7 @@ window.IT_DICTIONARY = [
     ],
     "cat": "Máy chủ chạy Python",
     "plain": "Máy chủ web ASGI chạy trực tiếp ứng dụng Python `FastAPI` ở cổng nội bộ `:8000`, dùng vòng lặp sự kiện `Event Loop` để tiếp nhiều request đồng thời mà không bị nghẽn I/O.",
-    "inApp": "Chạy bên trong container `ghiam_backend` trên cổng nội bộ `:8000` (`2–4 workers`) để xử lý đồng thời nhiều sinh viên nộp bài (**Tab 07**, **Tab 07**).",
+    "inApp": "Chạy bên trong container `ghiam_backend` trên cổng nội bộ `:8000` (`2–4 workers`) để xử lý đồng thời nhiều sinh viên nộp bài (**Tab 07 Vùng 3 (`Hình trụ Qdrant :6333`)**).",
     "learnAt": {
       "id": "c1_3",
       "label": "Tab 02"
@@ -2510,7 +2510,7 @@ window.IT_DICTIONARY = [
     ],
     "cat": "Kỹ thuật chống quá tải khi thử lại",
     "plain": "Thuật toán tự thử lại khi rớt mạng bằng cách tăng dần thời gian nghỉ sau mỗi lần thất bại (`10s → 30s → 2p`) để đỡ hao pin máy khách và tránh spam server.",
-    "inApp": "• Chạy trong vòng lặp tự đẩy bù file âm thanh từ `SQLite` khi giảng đường chập chờn sóng 4G (**Tab 03 Luồng A**).",
+    "inApp": "• Chạy trong vòng lặp tự đẩy bù file âm thanh từ `SQLite` khi giảng đường chập chờn sóng 4G (**Tab 03 Luồng 1 (Offline 4G)**).",
     "learnAt": {
       "id": "c4_3",
       "label": "Tab 07"
@@ -2529,7 +2529,7 @@ window.IT_DICTIONARY = [
     ],
     "cat": "Luật bảo vệ bản quyền (GĐ 2)",
     "plain": "Chính sách bảo mật ở GĐ 2 (Web Share công khai): máy chủ cắt bỏ 100% file ghi âm gốc (`audio_url`) lẫn lời giảng thô (`transcript_lines`), chỉ trả nội dung AI đã tổng hợp.",
-    "inApp": "• Áp dụng ở **Khối 2 (Web Share SPA · GĐ 2)** và **Tab 03 Luồng B**: chỉ trả Tóm tắt, Mindmap & Câu hỏi ôn tập.",
+    "inApp": "• Áp dụng ở **Web Share SPA (Vùng 1 Tab 07 · GĐ 2)** và **Tab 03 Luồng 2 (IDOR & Zero Raw Audio)**: chỉ trả Tóm tắt, Mindmap & Câu hỏi ôn tập.",
     "learnAt": {
       "id": "c4_3",
       "label": "Tab 07"
@@ -2614,7 +2614,7 @@ window.IT_DICTIONARY = [
     ],
     "cat": "Chuẩn nén âm thanh",
     "plain": "`.wav` là âm thanh thô không nén (90p nặng ~500MB); `.m4a` (mã hóa **AAC 24–32kbps**) và `.opus` là chuẩn nén chuyên giọng nói giảm dung lượng ~30 lần xuống chỉ **~15MB** mà AI vẫn nghe rõ.",
-    "inApp": "Bước 1 Luồng A trên **Tab 03** & Khối 1 **Tab 07**: nén ngay trên điện thoại trước khi cất SQLite hoặc upload qua Nginx (≤100MB).",
+    "inApp": "Bước đầu Luồng 1 trên **Tab 03** & Vùng 1 **Tab 07** (`App Mobile`): nén ngay trên điện thoại trước khi cất SQLite hoặc upload qua Nginx (≤100MB).",
     "learnAt": {
       "id": "c4_3",
       "label": "Tab 07"
@@ -2711,12 +2711,12 @@ window.IT_DICTIONARY = [
     ],
     "cat": "Loại sơ đồ Database",
     "plain": "Sơ đồ thực thể – liên kết thể hiện toàn bộ các bảng, cột, khóa chính/khóa ngoại và đường nối quan hệ (`1-1`, `1-N`, `N-N`) của cơ sở dữ liệu.",
-    "inApp": "**Tab 05** là Conceptual ERD (toàn cảnh 6 Cụm), còn **Tab 05** & **Tab 05** là Physical ERD chi tiết từng cột & Index của cả 19 bảng.",
+    "inApp": "**Tab 05** gộp trọn cả toàn cảnh 6 Cụm lẫn Physical ERD chi tiết từng cột, 27 FK & Index của cả 19 bảng.",
     "learnAt": {
       "id": "c2_1",
       "label": "Tab 03"
     },
-    "flow": "Sơ đồ Thực thể – Quan hệ (`Conceptual ERD` Tab 05 · `Physical ERD` Tab 05) biểu diễn các bảng dữ liệu, cột, khóa chính/ngoại và quan hệ `1-1 / 1-N / N-N` trước khi chạy SQL."
+    "flow": "Sơ đồ Thực thể – Quan hệ (`Unified ERD` Tab 05 — 6 Cụm · 19 Bảng · 27 FK) biểu diễn các bảng dữ liệu, cột, khóa chính/ngoại và quan hệ `1-1 / 1-N / N-N` trước khi chạy SQL."
   },
   {
     "key": "norm_123nf",
@@ -2797,7 +2797,7 @@ window.IT_DICTIONARY = [
     ],
     "cat": "Kiểu dữ liệu PostgreSQL",
     "plain": "`varchar`/`text` lưu chuỗi chữ ngắn/dài · `int` số nguyên · `decimal(p,s)` số thập phân chính xác tuyệt đối (khác `float` bị lẻ) · `boolean` đúng/sai · `timestamptz` ngày giờ chuẩn múi giờ UTC · `date` chỉ ngày.",
-    "inApp": "Giải phẫu chi tiết ở **Tab 05** & **Tab 05**: `decimal(10,3)` cho tua loa mili-giây, `decimal(12,0)` cho tiền VND 149k, `timestamptz` tránh lệch 7 tiếng giữa VPS và VN!",
+    "inApp": "Giải phẫu chi tiết trên **Tab 05 (ERD 19 Bảng)**: `decimal(10,3)` cho tua loa mili-giây, `decimal(12,0)` cho tiền VND 149k, `timestamptz` tránh lệch 7 tiếng giữa VPS và VN!",
     "learnAt": {
       "id": "c2_2",
       "label": "Tab 03"
@@ -2963,7 +2963,7 @@ window.IT_DICTIONARY = [
     ],
     "cat": "Cơ chế Offline Mobile",
     "plain": "Bảng nhỏ nằm trong SQLite ngay trên bộ nhớ điện thoại chứa đường dẫn file `.m4a`, `subject_id`, `recorded_at`, `client_uuid` của các bài chưa gửi được lên Server.",
-    "inApp": "Ô số 2 trên **Tab 04** & Luồng A **Tab 03** (`Task 10`): bảo hiểm chống mất bài giảng khi giảng đường tầng hầm mất sóng 4G!",
+    "inApp": "Màn 03–04 **Tab 02** & Luồng 1 **Tab 03** (nằm trước dấu ● của Tab 04) (`Task 10`): bảo hiểm chống mất bài giảng khi giảng đường tầng hầm mất sóng 4G!",
     "learnAt": {
       "id": "c4_3",
       "label": "Tab 07"
@@ -2991,7 +2991,7 @@ window.IT_DICTIONARY = [
     ],
     "cat": "Cột trọng yếu trong 19 Bảng",
     "plain": "`client_uuid` chống nộp đúp Offline · `updated_at` cho Cron đo mốc kẹt `>15p` · `recorded_at` lưu giờ thu gốc · `deactivated_at` khóa mềm user · `share_token` link chia sẻ Web · `push_token` mã nhận FCM · `error_message` ghi lý do lỗi · `next_review_at` hẹn ôn mỗi sáng.",
-    "inApp": "Được giải thích chi tiết từng cột ngay trên **Tab 05** (10 bảng MVP) & **Tab 05** (9 bảng Mở rộng).",
+    "inApp": "Được giải thích chi tiết từng cột ngay trên **Tab 05** (nửa trên 10 bảng MVP · nửa dưới 9 bảng Mở rộng).",
     "learnAt": {
       "id": "c2_2",
       "label": "Tab 03"
@@ -3183,7 +3183,7 @@ window.IT_DICTIONARY = [
     ],
     "cat": "Bảng DB (12/19 · Cụm 4)",
     "plain": "Bảng tách từng trang Slide PDF (`page_number`) và nối `matched_segment_id → transcript_lines` bằng **`ON DELETE SET NULL`**.",
-    "inApp": "Dùng ở **GĐ 2** (**Tab 05**, **Tab 05**) giúp sinh viên bấm xem trang slide nào loa tua đúng đoạn giảng trang đó!",
+    "inApp": "Dùng ở **GĐ 2** (**Tab 05 · ERD 19 Bảng**) giúp sinh viên bấm xem trang slide nào loa tua đúng đoạn giảng trang đó!",
     "learnAt": {
       "id": "c2_4",
       "label": "Tab 04"
@@ -3295,7 +3295,7 @@ window.IT_DICTIONARY = [
     ],
     "cat": "Bảng DB (15/19 · Cụm 5)",
     "plain": "Bảng trung gian tách quan hệ N-N cho Gói Nhóm 399k (tối đa 4 sinh viên), dùng Khóa chính kép `PRIMARY KEY (subscription_id, user_id)`.",
-    "inApp": "Dùng ở **GĐ 4** (**Tab 05**, **Tab 05**) có `INDEX(user_id)` kiểm nhanh sinh viên có đang hưởng VIP nhóm không.",
+    "inApp": "Dùng ở **GĐ 4** (**Tab 05 · ERD 19 Bảng**) có `INDEX(user_id)` kiểm nhanh sinh viên có đang hưởng VIP nhóm không.",
     "learnAt": {
       "id": "c2_4",
       "label": "Tab 04"
@@ -3317,7 +3317,7 @@ window.IT_DICTIONARY = [
     ],
     "cat": "Cổng mạng chuẩn (Port)",
     "plain": "• **HTTPS** là chuẩn truyền dữ liệu Web có mã hóa ổ khóa (người ngồi chung Wi-Fi quán cà phê không đọc lén được).\n• **`:443`** là số cổng mặc định toàn cầu dành riêng cho HTTPS (như số nhà chuẩn để trình duyệt tự tìm tới).",
-    "inApp": "• Là **cổng DUY NHẤT** mà Nginx mở ra Internet trên VPS (Tab 07 & Tab 07).\n• Mọi cổng bên trong (`:8000`, `:5432`, `:6379`, `:9000`) đều đóng kín hoàn toàn khỏi bên ngoài!",
+    "inApp": "• Là **cổng DUY NHẤT** mà Nginx mở ra Internet trên VPS (Tab 07).\n• Mọi cổng bên trong (`:8000`, `:5432`, `:6379`, `:9000`) đều đóng kín hoàn toàn khỏi bên ngoài!",
     "learnAt": {
       "id": "c1_2",
       "label": "Tab 02"
@@ -3339,7 +3339,7 @@ window.IT_DICTIONARY = [
     ],
     "cat": "Cổng nội bộ Backend",
     "plain": "Số cổng nội bộ tiêu chuẩn nơi máy chủ Python **Uvicorn** lắng nghe để chạy code **FastAPI** — chỉ nhận yêu cầu do Nginx chuyển tiếp vào bên trong mạng Docker kín.",
-    "inApp": "Nginx (`:443`) lọc spam & SSL xong sẽ chuyển tiếp (Proxy) request vào `ghiam_backend:8000` (**Tab 07**, **Tab 07**).",
+    "inApp": "Nginx (`:443`) lọc spam & SSL xong sẽ chuyển tiếp (Proxy) request vào `ghiam_backend:8000` (**Tab 07 Vùng 3 (`Hình trụ Qdrant :6333`)**).",
     "learnAt": {
       "id": "c1_3",
       "label": "Tab 02"
@@ -3359,7 +3359,7 @@ window.IT_DICTIONARY = [
     ],
     "cat": "Cổng nội bộ Database",
     "plain": "**`5432`** là số cổng mặc định chuẩn quốc tế của hệ quản trị cơ sở dữ liệu **PostgreSQL**. Luôn phải khóa kín trong mạng nội bộ Docker/VPN, cấm mở ra Internet!",
-    "inApp": "Container `ghiam_postgres` chạy trên cổng nội bộ `:5432` (**Tab 07 Khối 8**, **Tab 07 Zone 2**).",
+    "inApp": "Container `ghiam_postgres` chạy trên cổng nội bộ `:5432` (**Tab 07 Vùng 3 (`Hình trụ PostgreSQL 16`)**).",
     "learnAt": {
       "id": "c6_1",
       "label": "Tab 07"
@@ -3379,7 +3379,7 @@ window.IT_DICTIONARY = [
     ],
     "cat": "Cổng nội bộ Hàng đợi",
     "plain": "**`6379`** là số cổng mặc định chuẩn toàn cầu của **Redis** (đặt theo phím điện thoại đánh vần tên nữ diễn viên MERZ). Cực kỳ nguy hiểm nếu mở ra `0.0.0.0` vì bot quét Internet sẽ chiếm quyền trong vài giờ!",
-    "inApp": "Container `ghiam_redis` chạy trên cổng nội bộ `:6379` để FastAPI `LPUSH` và PC GPU xuyên hầm VPN vào `BRPOP` (**Tab 07 Khối 5**, **Tab 07**).",
+    "inApp": "Container `ghiam_redis` chạy trên cổng nội bộ `:6379` để FastAPI `LPUSH` và PC GPU xuyên hầm VPN vào `BRPOP` (**Tab 07 Vùng 2 (`Redis 7`)**).",
     "learnAt": {
       "id": "c6_1",
       "label": "Tab 07"
@@ -3399,7 +3399,7 @@ window.IT_DICTIONARY = [
     ],
     "cat": "Cổng nội bộ Kho File",
     "plain": "**`9000`** là số cổng chuẩn của **MinIO S3 API** dùng để tải lên (`PUT`) và phát lại (`GET` + HTTP Range) các file ghi âm `.m4a` và Slide PDF.",
-    "inApp": "Container `ghiam_minio` (`chainguard/minio`) lắng nghe cổng nội bộ `:9000` giữ bucket `ghiam-audio` (**Tab 07 Khối 7**, **Tab 07**).",
+    "inApp": "Container `ghiam_minio` (`chainguard/minio`) lắng nghe cổng nội bộ `:9000` giữ bucket `ghiam-audio` (**Tab 07 Vùng 3 (`Hình trụ MinIO`)**).",
     "learnAt": {
       "id": "c6_1",
       "label": "Tab 07"
@@ -3418,7 +3418,7 @@ window.IT_DICTIONARY = [
     ],
     "cat": "Cổng nội bộ Vector DB",
     "plain": "**`6333`** là số cổng REST API mặc định của kho tìm kiếm ngữ nghĩa **Qdrant Vector DB**.",
-    "inApp": "Container `ghiam_qdrant` (`:6333`) chưa bật ở MVP — chỉ bật từ **GĐ 3** để sinh đề thi thử 40–60 câu (**Tab 07**, **Tab 07**).",
+    "inApp": "Container `ghiam_qdrant` (`:6333`) chưa bật ở MVP — chỉ bật từ **GĐ 3** để sinh đề thi thử 40–60 câu (**Tab 07 Vùng 3 (`Hình trụ Qdrant :6333`)**).",
     "learnAt": {
       "id": "c6_1",
       "label": "Tab 07"
@@ -3494,7 +3494,7 @@ window.IT_DICTIONARY = [
     ],
     "cat": "Chuẩn Backend Python",
     "plain": "Chuẩn giao tiếp hiện đại cho Python Web cho phép xử lý hàng trăm kết nối đồng thời kiểu bất đồng bộ (`async/await`) thay vì chuẩn WSGI cũ chỉ xử lý từng cái một.",
-    "inApp": "Chính nhờ chuẩn ASGI mà `Uvicorn + FastAPI + asyncpg` chạy cực mượt trên 1 VPS CPU nhỏ (**Tab 07**, **Tab 07**).",
+    "inApp": "Chính nhờ chuẩn ASGI mà `Uvicorn + FastAPI + asyncpg` chạy cực mượt trên 1 VPS CPU nhỏ (**Tab 07 Vùng 3 (`Hình trụ Qdrant :6333`)**).",
     "learnAt": {
       "id": "c1_3",
       "label": "Tab 02"
@@ -3642,7 +3642,7 @@ window.IT_DICTIONARY = [
     ],
     "cat": "Định dạng tài liệu",
     "plain": "Portable Document Format — định dạng tài liệu chuẩn giữ nguyên bố cục trang slide của giảng viên trên mọi thiết bị.",
-    "inApp": "Ở **GĐ 2** (**Tab 05**, **Tab 05**): lưu file PDF trên MinIO và tách từng trang vào bảng `slides` / `slide_pages` để bấm trang slide nào loa tua đúng đoạn thầy giảng trang đó!",
+    "inApp": "Ở **GĐ 2** (**Tab 05 · ERD 19 Bảng**): lưu file PDF trên MinIO và tách từng trang vào bảng `slides` / `slide_pages` để bấm trang slide nào loa tua đúng đoạn thầy giảng trang đó!",
     "learnAt": {
       "id": "c2_4",
       "label": "Tab 04"
@@ -3677,7 +3677,7 @@ window.IT_DICTIONARY = [
     "inApp": "• Dùng để xây toàn bộ App Mobile trong thư mục `mobile/` (`Task 09–11`).\n• Hỗ trợ thu âm nền 90p (`Foreground Service`), nén `.m4a`, lưu tạm `SQLite` và nhận chuông `FCM` (Tab 01 & Tab 07).",
     "tabTarget": {
       "pageId": "p06_story",
-      "label": "Tab 01 · Story Map (Rủi Ro Số 1)"
+      "label": "Tab 01 · Use Case (Rủi Ro Số 1)"
     },
     "flow": "Dev viết code TypeScript → dùng thư viện Expo gọi mic/SQLite/SecureStore → chạy `EAS Build` xuất app Android thật test khóa màn hình 90p."
   },
@@ -3694,7 +3694,7 @@ window.IT_DICTIONARY = [
     "inApp": "• Toàn bộ giao diện & gọi API trong thư mục `mobile/` được viết bằng **Expo (TypeScript)** (`Task 09–11`) để khớp chặt 100% với JSON mà FastAPI trả về (Tab 01 & Tab 07).",
     "tabTarget": {
       "pageId": "p01_arch",
-      "label": "Tab 07 · Architecture (Khối 1 · App Mobile)"
+      "label": "Tab 07 · 7A Vùng 1 (App Mobile)"
     },
     "flow": "Phiên bản JavaScript có ép kiểu dữ liệu tĩnh dùng cho toàn bộ App Mobile Expo → bắt lỗi gõ sai tên trường JSON từ API ngay lúc đang viết code trước khi chạy máy."
   },
@@ -3819,7 +3819,7 @@ window.IT_DICTIONARY = [
     "inApp": "• **MVP:** Dùng 1 hàng đợi FIFO gọn nhẹ trên Redis.\n• **GĐ 4:** Nâng cấp thêm làn ưu tiên trên Redis cho sinh viên mua gói VIP 149k/399k (Tab 01 & Tab 07).",
     "tabTarget": {
       "pageId": "p01_arch",
-      "label": "Tab 07 · Architecture (Khối 5 · Redis 7)"
+      "label": "Tab 07 · 7A Vùng 2 (Ống Redis 7)"
     },
     "flow": "Hàng đợi có làn ưu tiên: MVP dùng 1 hàng `FIFO` (đến trước làm trước); sang GĐ 4 thêm hàng `queue:vip` để PC GPU luôn `BRPOP` bài của khách VIP trước khách Free."
   },
@@ -3834,10 +3834,10 @@ window.IT_DICTIONARY = [
     ],
     "cat": "Kho chứa file nặng",
     "plain": "• **S3 (Amazon S3 API):** Là chuẩn chung toàn cầu để phần mềm tải lên/tải xuống file nặng. Vì **MinIO** nói cùng ngôn ngữ chuẩn S3 nên sau này muốn đổi từ MinIO sang Amazon S3 hay Cloudflare R2 hầu như không phải sửa code!\n• **Bucket:** Là chiếc thùng/thư mục gốc chứa file bên trong MinIO.",
-    "inApp": "• Toàn bộ file `.m4a` được cất trong bucket riêng `'ghiam-audio'` trên **MinIO (:9000)**, khóa kín không cho người ngoài tự tải (Tab 07 & Tab 07).",
+    "inApp": "• Toàn bộ file `.m4a` được cất trong bucket riêng `'ghiam-audio'` trên **MinIO (:9000)**, khóa kín không cho người ngoài tự tải (Tab 07).",
     "tabTarget": {
       "pageId": "p01_arch",
-      "label": "Tab 07 · Architecture (Khối 7 · MinIO)"
+      "label": "Tab 07 · 7A Vùng 3 (Hình trụ MinIO)"
     },
     "flow": "Chuẩn giao tiếp lưu trữ đối tượng (`S3 API`) tổ chức file theo từng thùng chứa gốc (`Bucket` như `ghiam-audio`) khóa kín private, dễ chuyển từ MinIO sang Cloudflare R2/AWS S3 không sửa code."
   },
@@ -3852,7 +3852,7 @@ window.IT_DICTIONARY = [
     ],
     "cat": "Tổ chức code Backend",
     "plain": "• **`router` (Lễ tân):** Nhận yêu cầu HTTP, kiểm khuôn dữ liệu đầu vào rồi trả JSON.\n• **`service` (Bộ não):** Xử lý luật nghiệp vụ (kiểm chủ bài, gọi MinIO, thả phiếu Redis).\n• **`repo` (Thủ kho):** Chỉ chạy câu lệnh đọc/ghi PostgreSQL.\n• **`platform/` (Đồ dùng chung):** Nơi đặt chung kết nối DB, Redis, MinIO, cấu hình & bảo mật JWT.",
-    "inApp": "• Cấu trúc bắt buộc cho cả 4 ngăn MVP (`auth`, `subjects`, `recordings`, `system`) trong `backend/app/` (Tab 07 & Tab 07).",
+    "inApp": "• Cấu trúc bắt buộc cho cả 4 ngăn MVP (`auth`, `subjects`, `recordings`, `system`) trong `backend/app/` (Tab 07).",
     "tabTarget": {
       "pageId": "p01_arch",
       "label": "Tab 07 · Architecture (4 Trục Kiến Trúc)"
@@ -3932,7 +3932,7 @@ window.IT_DICTIONARY = [
     ],
     "cat": "Kho tìm kiếm cho AI (GĐ 3)",
     "plain": "Tìm kiếm thường chỉ tìm chữ giống hệt (gõ *'bộ nhớ tạm'* sẽ không ra đoạn có chữ *'RAM'*). **Vector DB** (như `Qdrant`) chuyển câu nói thành tọa độ ý nghĩa — câu nào cùng ý thì đứng gần nhau, tìm cực chuẩn!",
-    "inApp": "• Dành riêng cho **GĐ 3 (Thi thử 40–60 câu cả môn)** với hộp `ghiam_qdrant (:6333)` — chưa bật ở MVP để tiết kiệm RAM VPS (Tab 07 & Tab 07).",
+    "inApp": "• Dành riêng cho **GĐ 3 (Thi thử 40–60 câu cả môn)** với hộp `ghiam_qdrant (:6333)` — chưa bật ở MVP để tiết kiệm RAM VPS (Tab 07).",
     "tabTarget": {
       "pageId": "p01_arch",
       "label": "Tab 07 · Hạ Tầng VPS Docker & WireGuard VPN"
@@ -3949,7 +3949,7 @@ window.IT_DICTIONARY = [
     ],
     "cat": "Bảo mật tài khoản",
     "plain": "• **Authentication (Xác thực):** Kiểm tra email + mật khẩu để xác nhận *'Bạn đúng là sinh viên Khang'* → cấp thẻ `JWT`.\n• **Authorization (Phân quyền):** Kiểm tra xem sinh viên Khang có quyền mở bài học X hay không (chống xem trộm `IDOR`).",
-    "inApp": "• Toàn bộ nằm trong ngăn `backend/app/auth/` (**Task 02** · Tab 06 Phần A) và hình thoi kiểm chủ môn ở **Tab 03 Luồng B**.",
+    "inApp": "• Toàn bộ nằm trong ngăn `backend/app/auth/` (**Task 02** · Tab 06 Phần A) và hình thoi kiểm chủ môn ở **Tab 03 Luồng 2 (IDOR & Zero Raw Audio)**.",
     "tabTarget": {
       "pageId": "p03a_seq_up",
       "label": "Tab 06 · Sequence (Upload & Auth/Webhook)"
@@ -4001,10 +4001,10 @@ window.IT_DICTIONARY = [
     ],
     "cat": "Cấu trúc Cache",
     "plain": "Chiến lược đọc Cache phổ biến nhất: code ứng dụng tự hỏi Redis trước, trượt thì tự xuống PostgreSQL đọc rồi nạp ngược bản sao lên Redis kèm hạn giờ `TTL`.",
-    "inApp": "Sẵn sàng áp dụng trên **Redis 7 (Khối 5 · Tab 07)** cho trang **Web Share (GĐ 2)** và trạng thái **gói VIP (GĐ 4)**.",
+    "inApp": "Sẵn sàng áp dụng trên **Ống `Redis 7` (Vùng 2 · Tab 07)** cho trang **Web Share (GĐ 2)** và trạng thái **gói VIP (GĐ 4)**.",
     "tabTarget": {
       "pageId": "p01_arch",
-      "label": "Tab 07 · Architecture (Khối 5 Redis)"
+      "label": "Tab 07 · 7A Vùng 2 (Ống Redis 7)"
     },
     "flow": "`GET key` ở Redis → `HIT` trả luôn (~1ms) | `MISS` → `SELECT` Postgres (~20ms) → `SET key value EX ttl` lên Redis → trả kết quả cho Client."
   },
@@ -4048,7 +4048,7 @@ window.IT_DICTIONARY = [
     ],
     "cat": "Mạng & Bảo mật",
     "plain": "Quy trình bắt tay 3 bước thiết lập kết nối HTTPS, và `TLS Termination` là kỹ thuật giải mã ngay tại Nginx để Backend bên trong chạy HTTP nội bộ nhẹ CPU.",
-    "inApp": "Chạy trực tiếp tại **Nginx `:443` (Let's Encrypt)** ở **Tab 07 & Tab 07**.",
+    "inApp": "Chạy trực tiếp tại **Nginx `:443` (Let's Encrypt)** ở **Tab 07**.",
     "tabTarget": {
       "pageId": "p01_arch",
       "label": "Tab 07 · Hạ Tầng VPS Docker & WireGuard VPN"
@@ -4064,7 +4064,7 @@ window.IT_DICTIONARY = [
     ],
     "cat": "Mã trạng thái HTTP",
     "plain": "Mã lỗi HTTP (`Too Many Requests`) do cổng Reverse Proxy trả về khi 1 địa chỉ IP gửi vượt quá số request cho phép trong 1 giây/phút.",
-    "inApp": "Nginx trả `429` nếu có người cố dò mật khẩu ở `/auth/login` hoặc spam nộp bài liên tục (**Tab 07 & Tab 07**).",
+    "inApp": "Nginx trả `429` nếu có người cố dò mật khẩu ở `/auth/login` hoặc spam nộp bài liên tục (**Tab 07**).",
     "tabTarget": {
       "pageId": "p01_arch",
       "label": "Tab 07 · Hạ Tầng VPS Docker & WireGuard VPN"

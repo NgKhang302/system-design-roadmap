@@ -50,18 +50,18 @@
 
   // Map legacy learnAt lesson IDs in it-dictionary.js to our exact 7 Tabs (Tab 01 -> Tab 07)
   const LEARN_ID_TO_TAB = {
-    c0_1: { pageId: "p06_story", label: "Tab 01 · Story Map & Phạm Vi MVP" },
+    c0_1: { pageId: "p06_story", label: "Tab 01 · Use Case & Khóa MVP" },
     p01_userflow: { pageId: "p01_userflow", label: "Tab 02 · User Flow (5 Màn Hình App Mobile)" },
     c0_2: { pageId: "p01_arch", label: "Tab 07 · System Architecture & VPS/VPN" },
     c0_3: { pageId: "p01_arch", label: "Tab 07 · System Architecture & VPS/VPN" },
     c0_4: { pageId: "p01_arch", label: "Tab 07 · System Architecture & VPS/VPN" },
     c0_arch: { pageId: "p01_arch", label: "Tab 07 · System Architecture & VPS/VPN" },
-    c1_1: { pageId: "p01_arch", label: "Tab 07 · System Architecture (9 Khối)" },
+    c1_1: { pageId: "p01_arch", label: "Tab 07 · System Architecture (7A) + AI Pipeline (7B)" },
     c1_2: { pageId: "p01_arch", label: "Tab 07 · System Architecture (Nginx & HTTPS)" },
     c1_3: { pageId: "p01_arch", label: "Tab 07 · System Architecture (FastAPI & REST)" },
     c1_4: { pageId: "p01_arch", label: "Tab 07 · System Architecture (3 Kho Dữ Liệu)" },
     c1_5: { pageId: "p01_arch", label: "Tab 07 · System Architecture (Modular Monolith)" },
-    c1_lab: { pageId: "p01_arch", label: "Tab 07 · System Architecture (9 Khối)" },
+    c1_lab: { pageId: "p01_arch", label: "Tab 07 · System Architecture (7A) + AI Pipeline (7B)" },
     c2_1: { pageId: "p02_db_5c", label: "Tab 05 · ERD Schema (6 Cụm · 19 Bảng)" },
     c2_2: { pageId: "p02_db_5c", label: "Tab 05 · ERD Schema (10 Bảng MVP & Index)" },
     c2_3: { pageId: "p02_db_5c", label: "Tab 05 · ERD Schema (CASCADE / RESTRICT)" },

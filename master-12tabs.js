@@ -1,5 +1,5 @@
 // ============================================================================
-// TRUNG TÂM HỌC & GIẢI THÍCH 7 TAB SYSTEM DESIGN CHUẨN BỐ CỤC & CÁCH VẼ (v39)
+// TRUNG TÂM HỌC & GIẢI THÍCH 7 TAB SYSTEM DESIGN — ĐỒNG BỘ 1-1 DRAW.IO (v40)
 // ============================================================================
 
 window.GDRIVE_DRAWIO_BASE = "https://app.diagrams.net/#G1-3HvZJdlGnU8xmN8QwV3MDZMwWJt5fn3";
@@ -13,7 +13,7 @@ window.MASTER_12TABS_STAGES = [
     "id": "st1",
     "code": "NHÓM 1",
     "title": "Chốt Ý Tưởng & Giao Diện (Tab 01 → Tab 02)",
-    "desc": "1. Story Map (3 Actors & đường cắt khóa MVP) · 2. User Flow (5 màn hình App Mobile đủ Empty / Loading / Error).",
+    "desc": "1. Use Case (2 Actor trái · 3 Hệ thống phụ phải · 9 MVP + 5 GĐ 2–4 & vạch đỏ RELEASE CUT) · 2. User Flow (5 màn phối màu ngữ nghĩa · ← Quay lại · đủ nhánh lỗi/gián đoạn).",
     "tabs": [
       "p06_story",
       "p01_userflow"
@@ -23,7 +23,7 @@ window.MASTER_12TABS_STAGES = [
     "id": "st2",
     "code": "NHÓM 2",
     "title": "Chốt Logic Nghiệp Vụ Để Không Sót Lỗi (Tab 03 → Tab 04)",
-    "desc": "3. Flowchart (Đủ 4 luồng >3 nhánh IF/ELSE: Offline 4G · IDOR · 4 Trạm AI 8GB · RAG GĐ 3) · 4. State Machine (5 trạng thái + Final State ◉).",
+    "desc": "3. Flowchart ISO 5807 (Đủ 4 Luồng >3 nhánh IF/ELSE · Bình hành ▱ I/O · Checkpoint 24h) · 4. State Diagram (1 đối tượng recordings.status · ● → 5 ENUM → ◉).",
     "tabs": [
       "p07_flow",
       "p04_state"
@@ -33,7 +33,7 @@ window.MASTER_12TABS_STAGES = [
     "id": "st3",
     "code": "NHÓM 3",
     "title": "Chốt Kỹ Thuật, Dữ Liệu & Kiến Trúc Sát Giờ Code (Tab 05 → Tab 07)",
-    "desc": "5. ERD 19 Bảng (24 cạnh Crow's Foot) · 6. Sequence Diagram 2 Phần (Upload 202/AI + Auth JWT/Webhook) · 7. System Architecture & VPS/VPN.",
+    "desc": "5. ERD 19 Bảng (27 FK · Crow's Foot) · 6. Sequence 6 Lifeline (Upload 202/opt/AI + Auth/Webhook) · 7. System Architecture (7A) + AI Pipeline (7B) & VPS/VPN.",
     "tabs": [
       "p02_db_5c",
       "p03a_seq_up",
@@ -48,93 +48,76 @@ window.MASTER_12TABS = [
     "pageId": "p06_story",
     "chain": {
       "fromTab": "Bắt đầu từ Bài toán thật trong Notion PRD (sinh viên thu âm 90p, giảng đường mất 4G, tận dụng PC GPU 8GB ở nhà).",
-      "whyNeed": "Chốt rõ AI DÙNG (3 Actors) & PHẠM VI (làm gì trước ở MVP, cắt gì sang GĐ 2–4) trước khi vẽ màn hình hay kiến trúc.",
-      "feedsTo": "Chuyển đúng 5 bước MVP trên vạch đỏ sang **Tab 02 (User Flow)** để vẽ từng màn hình bấm nút và trạng thái phụ."
+      "whyNeed": "Chốt rõ AI DÙNG & HỆ THỐNG PHỤ (2 Actor người dùng bên trái · 3 Hệ thống phụ bên phải) + PHẠM VI (9 Use Case MVP trên vạch đỏ vs 5 Use Case GĐ 2–4 dưới vạch đỏ) trước khi vẽ màn hình hay kiến trúc.",
+      "feedsTo": "Chuyển đúng 9 Use Case MVP trên vạch đỏ sang **Tab 02 (User Flow & Wireframe)** để vẽ 5 màn hình bấm nút, đường ← Quay lại và trạng thái lỗi."
     },
     "stageId": "st1",
     "tabCode": "Tab 01",
     "title": "Use Case Diagram — Ai Làm Được Gì & Đường Cắt Khóa MVP",
-    "oneLineGoal": "Chốt rõ 3 Tác nhân (Sinh viên Minh · Bạn xem link · Hệ thống Cron/MoMo), hành trình sử dụng và vạch đỏ Release Cut khóa phạm vi MVP.",
+    "oneLineGoal": "Chốt rõ 2 Actor người dùng (Trái), 3 Hệ thống phụ (Phải), 9 Use Case MVP (Trên vạch đỏ) vs 5 Use Case GĐ 2–4 (Dưới vạch đỏ) cùng quan hệ «include» / «extend».",
     "diagramType": "UML Use Case Diagram + Đường cắt đỏ RELEASE CUT (Actor ngoài khung · Hình bầu dục Động từ + Danh từ · «include» / «extend»)",
     "howToRead": "Nhìn **bên trái** là 2 Actor người dùng (`Sinh viên Minh`, `Bạn cùng lớp`), **bên phải** là 3 Hệ thống phụ (`FCM`, `Cron VPS`, `MoMo/VNPay`), **ở giữa** là Khung hệ thống chia 2 nửa bằng đường đỏ `RELEASE CUT`: **9 hình bầu dục viền liền ở trên = 12 Task MVP làm ngay**, **5 hình bầu dục nét đứt ở dưới = GĐ 2–4 để dành**.",
     "sqlTables": [],
     "foundations": [
       {
-        "term": "User Story Map (Bản đồ câu chuyện người dùng)",
-        "plain": "Cách vẽ danh sách tính năng theo 2 chiều (trái→phải là trình tự dùng app, trên→dưới là ưu tiên) thay vì viết 1 danh sách liệt kê dài dằng dặc.",
-        "whyHere": "Giúp bạn đảm bảo bản đầu tiên (MVP) đi trọn được 1 vòng từ đầu đến cuối (Đăng nhập → Thu âm → Xem 4 Tab) chứ không bị cụt giữa đường."
+        "term": "UML Use Case Diagram (Actor · System Boundary · Hình bầu dục Động từ + Danh từ)",
+        "plain": "Sơ đồ ranh giới chức năng chuẩn UML trả lời đúng 1 câu hỏi: **'Ai làm được gì trong hệ thống?'** — **Actor người dùng** đứng bên trái ngoài khung, **Hệ thống phụ** đứng bên phải ngoài khung, còn bên trong khung là các **hình bầu dục** đặt tên dạng **`Động từ + Danh từ`** (VD: `'Thu âm bài giảng 90 phút'`, không vẽ vụn từng nút bấm).",
+        "whyHere": "Chính là toàn bộ cấu trúc của Tab 01 — giúp liếc 5 giây biết ngay hệ thống có mấy nhóm tác nhân và những mục tiêu cốt lõi nào."
       },
       {
-        "term": "MVP (Minimum Viable Product — Sản phẩm khả dụng tối thiểu)",
-        "plain": "Phiên bản gọn nhất nhưng CHẠY THẬT ĐƯỢC và giải quyết đúng nỗi đau lớn nhất của người dùng (ở đây là 100 sinh viên đầu tiên).",
-        "whyHere": "Giúp 1 mình bạn ra sản phẩm thật nhanh thay vì ôm làm hết cả năm rồi bỏ cuộc."
+        "term": "Quan hệ `«include»` (Bắt buộc) vs `«extend»` (Tùy chọn có điều kiện)",
+        "plain": "• **`«include»` (nét đứt, Chính → Phần bắt buộc):** Hễ chạy Use Case chính thì **luôn phải** chạy kèm phần được gọi (VD: `Nộp file âm thanh ··«include»··> Xác thực thẻ JWT` và `··«include»··> Bóc chữ Việt–Anh & Sinh 4 Tab AI`).\n• **`«extend»` (nét đứt, Phần mở rộng → Chính):** Chỉ chạy khi thỏa điều kiện hoặc người dùng chủ động bấm thêm (VD: `Báo chữ sai / Thử lại ··«extend»··> Xem 4 Tab học tập`).",
+        "whyHere": "Trên Tab 01 có đúng **4 mũi tên `«include»`** và **4 mũi tên `«extend»`** — đọc đúng chiều giúp bạn không bao giờ vẽ ngược chuẩn UML."
       },
       {
-        "term": "Release Cut (Đường cắt phát hành) & Scope Creep (Bệnh phình phạm vi)",
-        "plain": "Release Cut là vạch đỏ khóa cứng phạm vi; Scope Creep là căn bệnh đang code tính năng A lại nổi hứng vẽ thêm B, C, D khiến dự án không bao giờ xong.",
-        "whyHere": "Trên Tab 01 có đường cắt đỏ đậm nằm giữa Slice 1 và Slice 2 để tự nhắc mình không đụng vào iOS, Slide PDF, Thi thử RAG, MoMo trước khi xong MVP."
+        "term": "Đường cắt đỏ `RELEASE CUT` (Khóa 12 Task MVP) & Bệnh `Scope Creep`",
+        "plain": "`RELEASE CUT` là vạch đỏ ngang giữa Khung hệ thống: **trên vạch đỏ là 9 hình bầu dục viền liền làm ngay ở 12 Task MVP**, **dưới vạch đỏ là 5 hình bầu dục nét đứt đẩy sang GĐ 2–4**. `Scope Creep` là căn bệnh đang code MVP lại nổi hứng làm thêm Slide PDF, Thi thử RAG hay MoMo khiến dự án mãi không ra mắt nổi.",
+        "whyHere": "Giúp 1 mình bạn hoàn thành gọn 12 Task MVP cho 100 sinh viên dùng thật trước khi mở rộng GĐ 2–4."
       },
       {
-        "term": "Android Foreground Service (Dịch vụ chạy nền ưu tiên)",
-        "plain": "Chế độ đặc biệt trên Android hiện 1 thanh thông báo đang ghi âm để hệ điều hành KHÔNG tự tắt app khi sinh viên khóa màn hình bỏ túi.",
-        "whyHere": "Nằm trong ô '[RỦI RO SỐ 1]' vì nếu thu âm thường bị Android giết sau 5 phút là mất cả buổi giảng 90 phút."
+        "term": "Android `Foreground Service` & `SQLite Offline` (Thu âm 90 phút không mất bài)",
+        "plain": "`Foreground Service` ghim thanh thông báo đang ghi âm để Android không tự tắt app khi sinh viên khóa màn hình bỏ túi. `SQLite` là kho nhỏ ngay trên điện thoại: giảng đường mất 4G thì cất tạm `.m4a (~15MB)` + `client_uuid` trên máy, có sóng tự gửi bù.",
+        "whyHere": "Nằm trong hình bầu dục **`Thu âm bài giảng 90 phút`** — rủi ro số 1 vì mất file ghi âm là mất trắng vĩnh viễn, còn AI lỗi vẫn bấm `Thử lại` được."
       },
       {
-        "term": "Offline-First & SQLite (Lưu cục bộ trên điện thoại)",
-        "plain": "SQLite là 1 cơ sở dữ liệu siêu nhỏ nằm ngay trong điện thoại. Mất Wi-Fi/4G thì cất tạm vào máy, có mạng tự đẩy bù lên server.",
-        "whyHere": "Giảng đường đại học sóng 4G cực yếu — không có Offline SQLite sinh viên mất file là xóa app ngay."
+        "term": "React Native · Expo (TypeScript) & `Zero Raw Audio` [GĐ 2]",
+        "plain": "• **Expo (TypeScript):** Bộ khung làm App Mobile cho Task 09–11 (có sẵn thu âm, `SecureStore`, `SQLite`, `FCM`).\n• **Zero Raw Audio:** Khi chia sẻ link Web cho `Bạn cùng lớp` ở GĐ 2, Server cắt sạch 100% file ghi âm gốc & lời giảng thô để bảo vệ bản quyền thầy cô.",
+        "whyHere": "Giải thích rõ công cụ làm App MVP và ranh giới bảo mật của Actor thứ 2 (`Bạn cùng lớp · GĐ 2`)."
       },
       {
-        "term": "React Native · Expo & TypeScript (TS) — Bộ công cụ làm App Mobile",
-        "plain": "• **React Native:** Khung lập trình giúp viết 1 bộ code duy nhất nhưng xuất được cả App Android lẫn iPhone.\n• **Expo:** Bộ đồ nghề lắp sẵn đi kèm React Native (có sẵn công cụ thu âm, chuông báo FCM, két bảo mật `SecureStore` và quét QR test ngay trên điện thoại thật).\n• **TypeScript (`TS`):** Bản nâng cấp an toàn của JavaScript — ép khai báo rõ kiểu dữ liệu (chữ, số, ngày giờ) để VS Code báo lỗi ngay lúc đang gõ code thay vì đợi tới lúc sinh viên mở App mới bị sập!",
-        "whyHere": "KHÔNG thừa chút nào! Toàn bộ thư mục `mobile/` của bạn (Task 09–11) được viết bằng chính bộ **React Native + Expo (TypeScript)** này để khớp chặt dữ liệu JSON với Backend FastAPI."
-      },
-      {
-        "term": "SLA ≤ 10 phút & Nút Bookmark trong giảng đường",
-        "plain": "• **SLA ≤ 10 phút (Cam kết tốc độ):** 1 buổi ghi âm dài 90 phút phải được 4 Trạm AI xử lý xong toàn bộ 4 Tab trong tối đa 10 phút.\n• **Bookmark:** Nút bấm 1 chạm ngay khi đang thu âm để đánh dấu đúng giây thầy giảng nhanh hoặc khó hiểu, giúp bạn mở lại nghe ngay sau buổi học.",
-        "whyHere": "Hai chỉ số sống còn tạo nên trải nghiệm 'mở ra là dùng được ngay' của sinh viên ở Cột 2 & Cột 3 trên Tab 01."
-      },
-      {
-        "term": "RAG / Qdrant Vector DB & Spaced Repetition (Lặp lại ngắt quãng)",
-        "plain": "RAG là kỹ thuật tìm các đoạn bài giảng liên quan nhất trong kho vector (Qdrant) để AI sinh đề thi thử; Spaced Repetition là thuật toán tự nhắc ôn lại câu hay làm sai vào đúng ngày sắp quên.",
-        "whyHere": "Xuất hiện ở Slice 2 (GĐ 2–3) — bạn chỉ cần hiểu khái niệm để giải thích với người nghe rằng 'em đã tính đường mở rộng sẵn, nhưng cố tình để GĐ 2–3'."
+        "term": "RAG / Qdrant Vector DB & Spaced Repetition [GĐ 3] · Gói VIP 49k–399k [GĐ 4]",
+        "plain": "**RAG (Qdrant)** gom 10–15 buổi học sinh đề thi thử 40–60 câu; **Spaced Repetition** nhắc ôn lại câu sai mỗi sáng; **4 gói VIP** (`49k · 149k · 279k · Nhóm 399k`) thanh toán qua `MoMo / VNPay` có đối soát `Webhook HMAC`.",
+        "whyHere": "Là 5 hình bầu dục nét đứt dưới vạch đỏ `RELEASE CUT` — đã tính sẵn đường mở rộng trong DB nhưng cố tình khóa lại chưa code ở MVP."
       }
     ],
     "elements": [
       {
-        "label": "Trục ngang 4 Cột: 1. Đầu kỳ → 2. Trong giảng đường (90p) → 3. Sau buổi học → 4. Học nhóm & Ôn thi",
-        "whatWritten": "4 tiêu đề cột trên cùng của Tab 01.",
-        "explain": "Đây là toàn bộ vòng đời học đại học của 1 sinh viên. Cột 1–3 giải quyết nhu cầu hằng tuần (MVP làm ngay); Cột 4 giải quyết nhu cầu lan truyền & cuối kỳ (để GĐ 2–4).",
-        "summary": "Xếp hành trình thật của sinh viên từ trái sang phải qua 4 giai đoạn để đảm bảo bản đầu tiên đi trọn 1 vòng học tập chứ không bị cụt giữa đường.",
-        "flow": "Đầu kỳ (tạo môn 1 lần) → Trong giảng đường (ghi âm 90p) → Sau buổi học (xem 4 Tab & tua loa) → Cuối kỳ (chia sẻ nhóm & thi thử 40–60 câu) ⇒ Cột 1–3 lặp lại hằng tuần nên làm MVP ngay; Cột 4 để GĐ 2–4."
+        "label": "Bên Ngoài Khung — 2 Actor Người Dùng (Trái) & 3 Hệ Thống Phụ (Phải)",
+        "whatWritten": "• **2 Actor người dùng (Trái):**\n  1. `Sinh viên Minh (Actor chính · MVP)` — người trực tiếp đăng nhập, tạo môn, thu âm 90p, nộp bài, xem 4 Tab & báo lỗi.\n  2. `Bạn cùng lớp (Xem link Web · GĐ 2)` — chỉ tương tác với 1 Use Case nét đứt `Chia sẻ link Web công khai`.\n• **3 Hệ thống phụ (Phải):**\n  1. `🔔 Firebase FCM [MVP]` — nhận lệnh bắn chuông Push khi AI xong hoặc lỗi.\n  2. `⏰ Cron Scheduler VPS [Task 08 & GĐ 3]` — quét 5p cứu bài kẹt >15p (MVP) & nhắc ôn mỗi sáng (GĐ 3).\n  3. `💳 Cổng MoMo / VNPay [GĐ 4]` — thanh toán QR & gọi IPN Webhook HMAC.",
+        "explain": "Đúng chuẩn UML: Actor luôn đứng NGOÀI khung hệ thống, tuyệt đối không nối mũi tên trực tiếp giữa 2 Actor với nhau, và tách rõ người bấm (trái) với hệ thống phụ hỗ trợ (phải).",
+        "summary": "Gồm đúng 5 tác nhân ngoài khung: 2 người dùng bên trái (Sinh viên Minh MVP · Bạn cùng lớp GĐ 2) và 3 hệ thống phụ bên phải (Firebase FCM · Cron VPS · MoMo/VNPay).",
+        "flow": "Actor trái (`Sinh viên Minh`) kích hoạt các Use Case trong khung bằng nét liền → Hệ thống gọi sang Hệ thống phụ phải (`FCM` báo chuông · `Cron VPS` cứu bài kẹt · `MoMo/VNPay` thanh toán GĐ 4)."
       },
       {
-        "label": "Ô MVP 1: Đăng nhập & Cây Môn Học",
-        "whatWritten": "🎯 **Mục đích:** Chuẩn bị tài khoản & danh sách môn học 1 lần đầu kỳ (`Task 01–03, 09`).\n**1. Tài khoản:** Đăng ký, đăng nhập nhận thẻ vào cửa (`JWT`) và lưu mã điện thoại để sau nhận chuông báo (`FCM`).\n**2. Môn học:** Tạo tên môn học + nhập sẵn từ chuyên ngành khó (`subject_keywords`) để AI nghe chuẩn.\n🔧 **Dòng đáy kỹ thuật:** Docker 3 kho · 19 bảng SQL · Argon2/JWT · FCM · Bảng `users`, `user_devices`, `subjects`, `subject_keywords` → Sang Ô 2.",
-        "explain": "Chú ý dòng đáy trên bản vẽ **Docker 3 kho · 19 bảng SQL** nghĩa là: trước khi làm tính năng đăng nhập và tạo môn, kỹ sư phải bật xong nền tảng hạ tầng (`Postgres + Redis + MinIO` ở `Task 01`) thì mới có chỗ lưu `users`, `user_devices`, `subjects`, `subject_keywords`. Không có bước này thì Ô 2 không biết lưu bài ghi âm vào môn nào và AI không có từ khóa chuyên ngành để nghe chuẩn từ khó (VD: `'Docker'`, `'Backpropagation'`).",
-        "summary": "Dựng xong nền tảng (Docker 3 kho + 19 bảng SQL), rồi cho sinh viên tạo tài khoản, bật nhận chuông thông báo và lập sẵn danh sách môn học + từ khó chuyên ngành trước khi đi học.",
-        "flow": "Dựng Docker 3 kho + 19 bảng SQL (`Task 01`) → SV Đăng ký/Login nhận thẻ JWT (`Task 02`) → App gửi mã điện thoại `push_token` lưu vào `user_devices` để nhận chuông FCM → SV tạo Môn học + thêm từ khóa `subject_keywords` (`Task 03`, App `Task 09`) ⇒ Có đủ `user_id`, `subject_id` và từ điển mớm cho Ô 2 thu âm & Trạm 2 AI nghe chuẩn!"
+        "label": "Nửa Trên Vạch Đỏ — 9 Hình Bầu Dục MVP (Khóa Cứng 12 Task MVP)",
+        "whatWritten": "**5 Use Case chính của Sinh viên Minh:**\n1. `Đăng ký & Đăng nhập tài khoản` (`Argon2id · JWT · Lưu thiết bị FCM` · Task 02, 09)\n2. `Quản lý môn học & Từ điển thuật ngữ` (`Tạo cây môn · Thêm từ khó cho AI` · Task 03, 09)\n3. `Thu âm bài giảng 90 phút` (`Foreground Service · Nén .m4a · SQLite Offline` · Task 10)\n4. `Nộp file âm thanh & Xếp hàng chờ` (`MinIO ≤100MB · Redis Queue · HTTP 202` · Task 04, 10)\n5. `Xem 4 Tab học tập & Chạm chữ tua loa` (`Presigned URL 60p · HTTP Range 206` · Task 07, 11)\n\n**4 Use Case lõi phụ trợ & tự cứu trong MVP:**\n6. `Xác thực thẻ JWT & Quyền chủ môn` (`Chặn IDOR 401/403` · Task 02–04)\n7. `Bóc chữ Việt–Anh & Sinh 4 Tab AI` (`4 Trạm GPU 8GB · 1 ACID Commit` · Task 05–07)\n8. `Báo chữ sai / Thử lại khi AI lỗi` (`Góp từ điển · POST /retry từ Checkpoint` · Task 07, 11)\n9. `Tự cứu bài kẹt >15p & Dọn rác >30 ngày` (`Đưa về failed · Xóa audio Free cũ` · Task 08)",
+        "explain": "Tất cả 9 hình bầu dục này đều vẽ viền liền và đặt tên chuẩn `Động từ + Danh từ` — tạo thành trọn vẹn 1 vòng khép kín cho 12 Task MVP.",
+        "summary": "Toàn bộ phạm vi 12 Task MVP gói gọn trong đúng 9 hình bầu dục viền liền phía trên vạch đỏ: 5 mục tiêu chính của sinh viên + 4 lõi xác thực/AI/báo lỗi/cứu kẹt.",
+        "flow": "Đăng nhập → Quản lý môn & từ điển → Thu âm 90p → Nộp file (`«include»` JWT & Bóc chữ AI → `FCM` rung chuông) → Xem 4 Tab & tua loa (nếu lỗi có `«extend»` Báo sai/Thử lại & `Cron` cứu kẹt >15p)."
       },
       {
-        "label": "Ô MVP 2: [RỦI RO SỐ 1] Thu Âm Nền 90p & Offline",
-        "whatWritten": "🎯 **Mục đích:** Ngồi trong giảng đường thu âm 90 phút an toàn tuyệt đối (`Task 10`).\n**1. Không bị ngắt:** Khóa màn hình bỏ túi vẫn thu bền (`Foreground Service`), có nút `Bookmark` đánh dấu chỗ khó.\n**2. Rớt 4G không mất:** Nén nhẹ còn ~15MB (`.m4a`); mất mạng tự giữ trong điện thoại (`SQLite`), có sóng tự gửi bù.\n🔧 **Dòng đáy kỹ thuật:** Expo (TypeScript) · Android `Foreground Service` · Nén `.m4a` (~15MB) · `SQLite` `pending_uploads` · Test thật trên máy Android → Sang Ô 3.",
-        "explain": "Dòng đáy nhắc **Test thật trên máy Android** rất quan trọng vì máy ảo giả lập trên PC không mô phỏng đúng việc điện thoại Android thật tiết kiệm pin và tự tắt app chạy ngầm! AI lỗi còn bấm **[Thử lại]** được, chứ mất file ghi âm 90 phút là mất trắng vĩnh viễn.",
-        "summary": "Bảo vệ tuyệt đối file ghi âm 90 phút trong giảng đường: tắt màn hình không đứt micro, nén siêu nhẹ ~15MB, và rớt mạng cũng tuyệt đối không mất bài.",
-        "flow": "Chọn Môn từ Ô 1 → Bấm Thu âm (bật Android Foreground Service) → Bấm Bookmark chỗ thầy giảng khó → Bấm Dừng → Nén `.m4a` (~15MB) → **[Có mạng]** gửi thẳng Server / **[Mất mạng]** cất SQLite chờ có 4G tự đẩy bù ⇒ Đưa nguyên vẹn file âm thanh sang Ô 3 cho AI xử lý!"
+        "label": "Vạch Đỏ `RELEASE CUT` & 5 Hình Bầu Dục Mở Rộng (GĐ 2–4 · Nét Đứt)",
+        "whatWritten": "✂️ **Đường cắt đỏ `RELEASE CUT · KHÓA MVP (TRÊN = 12 TASK · DƯỚI = GĐ 2–4)`:**\n1. `Chia sẻ link Web công khai` (`Zero Raw Audio — ẩn 100% giọng gốc` · **GĐ 2**, nối `Bạn cùng lớp`)\n2. `Đính kèm & Khớp trang Slide PDF` (`Ghép trang slide vào mốc câu giảng` · **GĐ 2**)\n3. `Tạo đề thi thử RAG & Nhắc ôn mỗi sáng` (`Qdrant 40–60 câu · Spaced Repetition` · **GĐ 3**, nối `Cron VPS`)\n4. `Mua gói VIP & Mở làn ưu tiên mùa thi` (`49k · 149k · 279k · Nhóm 399k` · **GĐ 4**, nối `MoMo/VNPay`)\n5. `Xuất bộ ghi chú ra PDF / Word` (`Quyền lợi in đề cương gói Học kỳ VIP` · **GĐ 4**)",
+        "explain": "Vẽ bằng hình bầu dục **viền tím nét đứt** dưới vạch đỏ để chứng minh tầm nhìn sản phẩm dài hạn nhưng kỷ luật khóa cứng 12 Task MVP không bị phình phạm vi.",
+        "summary": "Kẻ vạch đỏ khóa phạm vi 12 Task MVP ở trên và đẩy 5 tính năng mở rộng (Web Share, Slide PDF, Thi thử RAG, VIP MoMo/VNPay, Xuất PDF/Word) xuống dưới dạng nét đứt.",
+        "flow": "Hoàn thành 100% 9 Use Case MVP cho 100 sinh viên dùng thật → Mở GĐ 2 (Share Web + Slide PDF) → GĐ 3 (Thi thử RAG + Nhắc ôn) → GĐ 4 (4 gói VIP + Xuất PDF/Word)."
       },
       {
-        "label": "Ô MVP 3: 4 Tab AI, Chạm Chữ Tua Loa & Cứu Lỗi",
-        "whatWritten": "🎯 **Mục đích:** Biến buổi giảng 90 phút thành tài liệu ôn bài siêu nhanh (`Task 04–08, 11`).\n**1. Ra đủ 4 Tab:** Tóm tắt · Chi tiết · `Mindmap` · 10 câu hỏi ôn tập (nghe chuẩn cả tiếng Việt lẫn tiếng Anh).\n**2. Tiện & An toàn:** Bấm vào chữ nào loa phát đúng giây đó; tô vàng đoạn ồn (`flagged_segments`); có nút **[Báo sai]** và **[Thử lại]**.\n🔧 **Dòng đáy kỹ thuật:** `HTTP 202` · `Redis` · 4 Trạm AI · `Presigned URL` 60p · `HTTP Range` · `Cron` 5p cứu kẹt · Cam kết xong ≤ 10 phút (`SLA`).",
-        "explain": "Đây là giá trị cốt lõi khiến sinh viên quay lại dùng app mỗi tuần. Dòng đáy **Cam kết xong ≤ 10 phút** là SLA mục tiêu: sinh viên tan học đi ăn trưa xong mở máy lên là có đủ 4 Tab để ôn luôn.",
-        "summary": "Tự động biến buổi giảng dài 90 phút thành 4 Tab học bài trong dưới 10 phút, bấm vào bất kỳ chữ nào là loa phát đúng giây đó và có sẵn cơ chế cứu lỗi khi AI gặp trục trặc.",
-        "flow": "Nhận file `.m4a` từ Ô 2 → Upload `HTTP 202` (`Task 04`) → 4 Trạm AI xử lý (`Task 05–06`) → Lưu ACID 4 bảng & bắn chuông FCM (`Task 07`) → App mở 4 Tab + chạm chữ tua loa (`Task 11`) · Nếu kẹt `>15p` Cron cứu về `failed` (`Task 08`) → SV bấm **[Thử lại]**!"
-      },
-      {
-        "label": "Đường cắt đỏ RELEASE CUT + Slice 2 (GĐ 2–3) + Slice 3 (GĐ 4–5)",
-        "whatWritten": "✂️ **Đường cắt đỏ RELEASE CUT (khóa chặt bản MVP 12 Task):**\n**1. GĐ 2–3 (Giữ chân):** Đính kèm `Slide PDF` khớp từng câu giảng · Bản iPhone (iOS) + Nhắc ôn `mỗi sáng` (`Spaced Repetition`) & nhắc trước buổi học (`recorded_at`) · Chia sẻ link Web (ẩn 100% giọng gốc & lời thô `Zero Raw Audio`) · Thi thử `40–60 câu` cả môn (`Qdrant` RAG).\n**2. GĐ 4–5 (Thu tiền):** Làn hàng đợi ưu tiên cho khách VIP mùa thi · Xuất file `PDF` / Word · 4 gói VIP (`49k` Tháng · `149k` Học kỳ · `279k` Năm · `399k` Nhóm 4 bạn) qua `MoMo` / `VNPay` (gói Free từ GĐ 2+ giới hạn `15 buổi/tháng`, `5 câu/buổi`).",
-        "explain": "Cho thấy tầm nhìn sản phẩm dài hạn (có đường giữ chân user & kiếm tiền rõ ràng), nhưng giữ kỷ luật kỹ sư: làm xong MVP cho 100 sinh viên dùng thật trước!",
-        "summary": "Kẻ vạch đỏ khóa phạm vi bản MVP để hoàn thành nhanh trong 12 Task, nhưng vẫn định sẵn lộ trình rõ ràng cho các tính năng giữ chân (GĐ 2–3) và thu tiền (GĐ 4–5).",
-        "flow": "Hoàn thành 12 Task MVP (100 SV dùng thử) → Mở GĐ 2–3 (Slide PDF · Web Share ẩn audio · Thi thử RAG 40–60 câu · iOS + Nhắc mỗi sáng) → Mở GĐ 4–5 (Queue VIP · Xuất PDF/Word · 4 gói 49k/149k/279k/399k MoMo/VNPay) ⇒ Tăng trưởng bền mà không vỡ tiến độ bản đầu!"
+        "label": "Cách Đọc Đúng 4 Mũi Tên `«include»` & 4 Mũi Tên `«extend»` Trên Bản Vẽ",
+        "whatWritten": "• **4 mũi tên `«include»` (Bắt buộc chạy kèm — Chính → Phần được gọi):**\n  1. `Quản lý môn học` ··`«include»`··> `Xác thực thẻ JWT & Quyền chủ môn`\n  2. `Nộp file âm thanh` ··`«include»`··> `Xác thực thẻ JWT & Quyền chủ môn`\n  3. `Xem 4 Tab học tập` ··`«include»`··> `Xác thực thẻ JWT & Quyền chủ môn`\n  4. `Nộp file âm thanh` ··`«include»`··> `Bóc chữ Việt–Anh & Sinh 4 Tab AI`\n• **4 mũi tên `«extend»` (Tùy chọn có điều kiện — Phần mở rộng → Chính):**\n  1. `Báo chữ sai / Thử lại` ··`«extend»`··> `Xem 4 Tab học tập`\n  2. `Chia sẻ link Web` ··`«extend»`··> `Xem 4 Tab học tập`\n  3. `Đính kèm Slide PDF` ··`«extend»`··> `Xem 4 Tab học tập`\n  4. `Xuất PDF / Word` ··`«extend» [Gói Học kỳ]`··> `Xem 4 Tab học tập`",
+        "explain": "Nhớ mẹo: mũi tên `«include»` đi RA khỏi Use Case chính (vì nó cần gọi phần bắt buộc), còn mũi tên `«extend»` chĩa VÀO Use Case chính (vì nó là tính năng gắn thêm tùy chọn).",
+        "summary": "Khóa chuẩn chiều mũi tên UML: 4 đường `«include»` trỏ vào JWT/AI (bắt buộc chạy kèm), 4 đường `«extend»` trỏ ngược về `Xem 4 Tab` (tùy chọn khi cần hoặc khi có gói VIP).",
+        "flow": "Thao tác dữ liệu chính → bắt buộc `«include»` JWT & AI · Khi cần gắn thêm (Báo sai, Chia sẻ, Slide, Xuất PDF) → `«extend»` trỏ ngược về `Xem 4 Tab học tập`."
       }
     ],
     "tradeoffs": [
@@ -154,33 +137,33 @@ window.MASTER_12TABS = [
       }
     ],
     "ifMissing": [
-      "Không có Story Map + Đường cắt đỏ → dự án phình vô hạn, code 3 tháng vẫn chưa chạy trọn nổi 1 vòng từ ghi âm tới xem kết quả.",
-      "Không tách cột theo hành trình thời gian → dễ quên bước nhỏ sống còn (như nút Bookmark hay lưu Từ điển môn trước khi thu)."
+      "Không có Use Case + Vạch đỏ `RELEASE CUT` → dự án phình vô hạn (`Scope Creep`), ôm làm luôn Slide PDF / RAG / MoMo khiến 3 tháng vẫn chưa ra nổi bản MVP chạy thật.",
+      "Quên tách Hệ thống phụ bên phải (`Firebase FCM`, `Cron Scheduler VPS`) → khi code dễ quên mất cơ chế bắn chuông và đồng hồ cứu bài kẹt >15p!"
     ],
     "qaDrills": [
       {
-        "q": "Chỉ lên Tab 01 và tóm tắt trong 30 giây: Em đang xây app gì và MVP bản đầu làm đúng những gì?",
-        "a": "App ghi âm bài giảng AI cho sinh viên. Bản MVP tập trung trọn 3 việc: (1) Đăng nhập & tạo môn kèm từ điển thuật ngữ; (2) Thu âm nền 90p tắt màn hình không đứt + rớt 4G tự lưu SQLite đẩy bù; (3) AI bóc băng Việt–Anh sinh 4 Tab học tập kèm chạm chữ tua loa chuẩn giây & tự cứu khi lỗi."
+        "q": "Nhìn Tab 01 và tóm tắt trong 30 giây: Hệ thống có mấy Actor và 9 Use Case MVP làm đúng những gì?",
+        "a": "Có 2 Actor người dùng bên trái (Sinh viên Minh MVP · Bạn cùng lớp GĐ 2) và 3 Hệ thống phụ bên phải (Firebase FCM · Cron VPS · MoMo/VNPay GĐ 4). Phía trên vạch đỏ `RELEASE CUT` là 9 Use Case MVP: Đăng nhập, Quản lý môn & từ điển, Thu âm 90p bền nền/Offline, Nộp file `HTTP 202`, Xem 4 Tab & tua loa, kèm Xác thực JWT, Bóc chữ 4 Trạm AI, Báo sai/Thử lại từ Checkpoint, và Cron tự cứu kẹt >15p."
       },
       {
-        "q": "Tại sao có ô tô màu '[RỦI RO SỐ 1]' ở Cột 2 trong khi AI mới là thứ nghe có vẻ khó nhất?",
-        "a": "Vì AI chạy trên server có thể bấm [Thử lại] nếu lỗi, nhưng nếu app điện thoại bị Android giết lúc tắt màn hình hoặc rớt 4G làm mất file ghi âm 90 phút thì MẤT VĨNH VIỄN, không cứu lại được!"
+        "q": "Giữa `Nộp file âm thanh` và `Xác thực thẻ JWT` dùng mũi tên gì? Còn giữa `Báo chữ sai / Thử lại` và `Xem 4 Tab` dùng mũi tên gì?",
+        "a": "`Nộp file` ··`«include»`··> `Xác thực thẻ JWT` (nét đứt trỏ vào phần bắt buộc luôn phải chạy kèm). Còn `Báo chữ sai / Thử lại` ··`«extend»`··> `Xem 4 Tab` (nét đứt trỏ ngược từ phần mở rộng tùy chọn về Use Case chính)."
       },
       {
-        "q": "Tại sao Thanh toán VIP 149k và Đề thi thử RAG lại nằm dưới đường cắt đỏ?",
-        "a": "Vì phải chứng minh được sinh viên thực sự dùng app hằng tuần để học 4 Tab trước đã — chưa có người dùng mà làm cổng thanh toán MoMo hay dựng Qdrant Vector DB sẽ lãng phí thời gian."
+        "q": "Tại sao 5 hình bầu dục dưới vạch đỏ (Share Web, Slide PDF, Thi thử RAG, VIP MoMo, Xuất PDF) lại vẽ nét đứt chưa code ở MVP?",
+        "a": "Vì phải chứng minh được lõi 9 Use Case MVP (thu âm 90p không mất file → 4 Tab AI + tua loa) có sinh viên dùng hằng tuần trước đã — làm sớm RAG/MoMo khi chưa có user sẽ tốn thời gian và vỡ tiến độ."
       }
     ],
     "masteryChecks": [
-      "Tự giải thích được Story Map đọc 2 chiều thế nào (trái→phải = hành trình 4 cột · trên→dưới = đường cắt đỏ Release Cut).",
-      "Kể trôi chảy đúng 3 ô nằm TRÊN đường cắt đỏ MVP (Đăng nhập & Môn · Thu âm nền 90p + SQLite · 4 Tab AI + Tua loa) và lý do cắt các tính năng GĐ 2–5 xuống dưới.",
-      "Giải thích rõ tại sao `Android Foreground Service + Offline SQLite` là **[RỦI RO SỐ 1]** (mất file là mất vĩnh viễn, còn AI lỗi vẫn thử lại được).",
-      "Giải nghĩa được mọi chữ nhỏ trên trang (`MVP`, `SLA ≤ 10p`, `Bookmark`, `Expo (TypeScript)`, `RAG/Qdrant`, `Spaced Repetition`).",
-      "Nói được đầu ra của Tab 01 đưa sang Tab 03 (System Architecture) để làm gì (chốt phạm vi trước rồi mới chọn đúng 9 khối hạ tầng)."
+      "Đọc đúng bố cục UML Use Case Tab 01: **2 Actor người dùng (Trái)**, **3 Hệ thống phụ (Phải)**, Khung hệ thống ở giữa có vạch đỏ **`RELEASE CUT`** và quy tắc đặt tên **`Động từ + Danh từ`**.",
+      "Kể đủ **9 Use Case MVP** viền liền trên vạch đỏ và **5 Use Case GĐ 2–4** nét đứt dưới vạch đỏ (kèm lý do khóa cứng 12 Task MVP chống `Scope Creep`).",
+      "Phân biệt chuẩn chiều mũi tên nét đứt **`«include»`** (4 mũi tên trỏ sang JWT & AI) và **`«extend»`** (4 mũi tên trỏ ngược về `Xem 4 Tab học tập`).",
+      "Giải thích vì sao **`Thu âm bài giảng 90 phút` (`Foreground Service` + `SQLite Offline`)** là rủi ro số 1 của MVP (mất file là mất vĩnh viễn, còn AI lỗi vẫn bấm `Thử lại` từ Checkpoint được).",
+      "Nói được đầu ra của Tab 01 đưa sang **Tab 02 (User Flow & Wireframe)** để làm gì (biến các Use Case MVP thành 5 màn hình bấm nút cụ thể kèm trạng thái phụ)."
     ],
     "tldrFlow": {
-      "chain": "1. Đầu kỳ (Đăng nhập & tạo môn 1 lần) → 2. Trong giảng đường (Thu âm nền 90p + cất tạm SQLite khi mất 4G) → 3. Sau buổi học (AI sinh 4 Tab ≤ 10p + chạm chữ tua loa + tự cứu lỗi) ✂️ CẮT PHẠM VI MVP → 4. GĐ 2–5 (Slide PDF · Link Web ẩn giọng · Thi thử 40–60 câu · 4 Gói VIP 49k–399k)",
-      "takeaway": "Tóm lại Tab 01 giúp bạn khoanh tròn đúng 3 bước sinh viên làm đi làm lại mỗi tuần để đưa vào bản MVP (12 Task), còn mọi tính năng phụ đẩy hết xuống dưới đường cắt đỏ để không bị lan man."
+      "chain": "[Trái: Sinh viên Minh · Bạn cùng lớp] ──▶ [Khung Hệ Thống · 9 Use Case MVP trên vạch đỏ RELEASE CUT: Đăng nhập · Môn & Từ điển · Thu âm 90p · Nộp file · Xem 4 Tab + «include» JWT/AI + «extend» Báo sai/Thử lại + Cron cứu kẹt] ✂️ [Dưới vạch đỏ: 5 Use Case GĐ 2–4 nét đứt] ──▶ [Phải: Firebase FCM · Cron VPS · MoMo/VNPay]",
+      "takeaway": "Tóm lại Tab 01 khóa chặt câu hỏi 'Ai làm được gì?' theo đúng chuẩn UML Use Case: 2 Actor trái, 3 Hệ thống phụ phải, 9 bầu dục viền liền làm ngay ở 12 Task MVP và 5 bầu dục nét đứt để dành GĐ 2–4!"
     },
     "diagramQuestion": "Ai làm được gì trong hệ thống?",
     "diagramPurpose": "Chốt rõ các nhóm người dùng/hệ thống phụ (Actors), mục tiêu họ làm được (Động từ + Danh từ) và kéo vạch đỏ RELEASE CUT khóa phạm vi 12 Task MVP để không bị ôm đồm phình dự án.",
@@ -190,7 +173,7 @@ window.MASTER_12TABS = [
     "step": 2,
     "pageId": "p01_userflow",
     "chain": {
-      "fromTab": "Nhận 3 Actors & phạm vi MVP từ **Tab 01 (Story Map)**.",
+      "fromTab": "Nhận 2 Actor người dùng, 3 Hệ thống phụ & 9 Use Case MVP từ **Tab 01 (Use Case Diagram)**.",
       "whyNeed": "Chốt rõ App Mobile có đúng 5 màn hình MVP (4 thư mục `features/` không import chéo) kèm đủ **Empty / Loading / Error** để code Task 09–11 không sót edge case.",
       "feedsTo": "Đẩy các tính năng có **> 3 nhánh `Nếu... thì...`** sang **Tab 03 (Flowchart)** để khóa logic không sót lỗi."
     },
@@ -230,39 +213,39 @@ window.MASTER_12TABS = [
     ],
     "elements": [
       {
-        "label": "Màn 1 (`features/auth/`) & Màn 2 (`features/subjects/`) [Task 09]",
-        "whatWritten": "• **Màn 1 (Đăng nhập / Đăng ký):** Mở app đọc `JWT` trong `SecureStore` (còn hạn vào thẳng Màn 2). Chưa login nhập Email + Mật khẩu → lưu Access/Refresh JWT & gọi ngầm `POST /devices` gửi `FCM Token`.\n• **Màn 2 (Danh sách Môn & Từ điển AI):** Xem cây môn học theo kỳ, bấm `[+ Tạo môn]`, thêm từ chuyên ngành khó (`subject_keywords`) để AI nghe chuẩn.\n• **⚡ Trạng thái phụ (Màn 1–2):** Màn 1 `Loading` khóa nút chống bấm đúp · Màn 2 `Empty state` (chưa có môn → hiện nút lớn `[+ Tạo môn đầu tiên]`) + `Loading` skeleton + `Error` mất mạng.",
-        "explain": "Hai màn đầu kỳ chuẩn bị tài khoản, mã thiết bị nhận chuông và danh sách môn học trước khi bước vào lớp.",
-        "summary": "Vào app tự kiểm JWT trong `SecureStore` → đăng ký ngầm FCM Token → chọn đúng môn học + từ điển trước khi bấm thu âm.",
-        "flow": "Mở App → Màn 1 (`POST /auth/login` + `POST /devices`) → Màn 2 (`GET/POST /subjects` + `/keywords`) → Chọn môn nhảy sang Màn 3."
+        "label": "Màn 01 Xanh Dương (`features/auth/`) & Màn 02 Xanh Ngọc (`features/subjects/`) [Task 09]",
+        "whatWritten": "• **Màn 01 (`01. Đăng nhập / Đăng ký`):** Mở app kiểm `JWT` trong `SecureStore` (còn hạn tự vào thẳng Màn 02). Chưa login nhập Email + Mật khẩu → bấm `[Đăng nhập →]` hoặc `[Tạo tài khoản mới]` → lưu JWT & gọi ngầm `POST /devices` lưu FCM.\n• **⚡ Trạng thái phụ Màn 01:** `Đang tải` khóa nút chống bấm đúp · `Lỗi 401` báo chung `'Sai email hoặc mật khẩu'`.\n• **Màn 02 (`02. Danh sách Môn & Từ điển`):** Hiện cây môn học (`Giải tích 2`), `[+ Tạo môn mới]`, từ khóa mồi AI (`subject_keywords`), nút `[📂 Xem danh sách buổi đã thu]` (⇄ Màn 04) và nút **`[● Ghi âm môn này →]`** (sang Màn 03).\n• **⚡ Trạng thái phụ Màn 02:** `Màn trống (Empty)` hiện nút lớn `[+ Tạo môn đầu tiên]` · `Đang tải` Skeleton · `Lỗi mạng` hiện `[Thử lại]`.",
+        "explain": "Hai màn đầu kỳ chuẩn bị tài khoản, mã thiết bị nhận chuông và cây môn học + từ điển trước khi vào giảng đường.",
+        "summary": "Tự kiểm JWT trong `SecureStore` → đăng ký ngầm FCM Token → chọn môn học + từ điển rồi rẽ sang Thu âm (`Màn 03`) hoặc Xem buổi cũ (`Màn 04`).",
+        "flow": "Màn 01 `[Đăng nhập →]` (lỗi `401` hiện hộp dưới) → Màn 02 (`GET/POST /subjects` + `/keywords`) → Bấm `[● Ghi âm môn này →]` sang Màn 03 hoặc `[📂 Xem danh sách buổi]` sang Màn 04."
       },
       {
-        "label": "Màn 3 (`features/recording/`) & Rẽ Nhánh Mạng 4G / SQLite Offline [Task 10]",
-        "whatWritten": "• **Màn 3 (Thu âm nền 90p & Bookmark):** Bấm `[● Ghi âm]` bật `Foreground Service` ghim thanh thông báo (tắt màn hình không bị Android giết), nén `.m4a (~15MB)`, có nút `[⭐ Đánh dấu]` lưu mốc giây khó hiểu.\n• **Hình thoi `[Có mạng 4G/Wi-Fi?]`:** **Có** → `POST /recordings/upload` nhận `HTTP 202 <1s` nhảy sang Màn 4 · **Mất mạng** → lưu nháp vào **SQLite trên máy** + `client_uuid`, hiện badge `'Chờ có sóng tự gửi bù'`.\n• **⚡ Trạng thái phụ sống còn (Màn 3):** Xử lý rõ nhánh **Từ chối quyền Micro** (nhắc mở Cài đặt Android) & cảnh báo hết bộ nhớ máy.",
-        "explain": "Màn rủi ro số 1 của sản phẩm — thiết kế ưu tiên tuyệt đối việc KHÔNG BAO GIỜ mất file ghi âm 90 phút.",
-        "summary": "Thu âm nền bền 90 phút bằng `Foreground Service`, rớt mạng tự cất vào `SQLite` và tự đẩy bù khi có sóng (nhận `202` mới xóa nháp).",
-        "flow": "Màn 3 `[Dừng & Nộp]` → Có 4G (`HTTP 202`) đi thẳng Màn 4 | Mất 4G → SQLite Offline → Có sóng tự retry tới khi nhận `202` → Màn 4."
+        "label": "Màn 03 Đỏ Thu Âm (`features/recording/`) · Từ Chối Quyền, Gián Đoạn & Rẽ Nhánh 4G [Task 10]",
+        "whatWritten": "• **Màn 03 (`03. Đang ghi âm nền 90 phút`):** Có nút **`← Quay lại 02`**, sóng âm `.m4a (~15MB)`, `Foreground Service` ghim thông báo + **chốt file (flush) mỗi 30s**, nút `[⭐ Đánh dấu mốc đoạn khó]` và nút **`[■ Dừng & Lưu nộp bài]`**.\n• **🛑 Hộp đỏ hàng dưới — Từ chối quyền & Bị gián đoạn:** Từ chối quyền Micro → mở hộp thoại dẫn vào Cài đặt Android · Gián đoạn (Cuộc gọi đến / Tắt màn / Pin yếu) → `Foreground Service` giữ tiến trình + flush 30s không mất bài!\n• **◇ Hình thoi `Có sóng 4G / Wi-Fi?`:** **Có sóng** → `POST /upload → HTTP 202` lên thẳng Màn 04 · **Mất sóng 4G** → cất `.m4a + client_uuid` vào **SQLite Offline** (`10s → 30s → 2p`), chỉ xóa bản nháp sau khi nhận `HTTP 202`!",
+        "explain": "Màn rủi ro số 1 — vẽ đủ cả 3 lớp bảo hiểm thực tế ngoài giảng đường: từ chối quyền Micro, cuộc gọi đến/tắt màn (flush 30s) và mất sóng 4G (SQLite Offline).",
+        "summary": "Thu âm nền 90p có đường `← Quay lại 02`, chống mất bài khi có cuộc gọi/tắt màn (flush 30s) và tự đệm SQLite Offline khi giảng đường rớt 4G.",
+        "flow": "Màn 03 `[■ Dừng & Lưu nộp bài]` → `◇ Có sóng 4G/Wi-Fi?` → [Có: `POST /upload → 202` lên Màn 04] | [Mất sóng: SQLite Offline → Có sóng tự gửi bù `202` lên Màn 04]."
       },
       {
-        "label": "Màn 4 (Danh Sách Buổi 5 Trạng Thái) & Chuông Push FCM [Task 10–11]",
-        "whatWritten": "• **Màn 4:** Hiển thị live 5 trạng thái (`uploading` → `queued` → `processing` → `done ✅` / `failed ⚠️`). Bài `failed` hiện ngay nút **`[↻ Thử lại]`** (`POST /retry`) không cần thu lại.\n• **🔔 Push FCM:** Sau 6–8 phút AI xong, kể cả khi sinh viên tắt màn hình bỏ túi, điện thoại rung chuông — chạm vào mở thẳng Màn 5!",
-        "explain": "Cầu nối giữa pha nộp bài (<1s) và pha học bài sau 6–8 phút AI xử lý nền.",
-        "summary": "Cho sinh viên thấy rõ tiến độ 5 trạng thái, bấm `[Thử lại]` nếu lỗi, và mở thẳng kết quả bằng 1 chạm từ chuông Push FCM.",
-        "flow": "Màn 4 hiện `queued/processing` → AI xong bắn Push FCM → Sinh viên chạm thông báo (hoặc bấm bài `done ✅`) → Mở thẳng Màn 5."
+        "label": "Màn 04 Vàng Tiến Trình (5 Trạng Thái · Tự Hỏi 10–15s) & Chuông Push FCM [Task 10–11]",
+        "whatWritten": "• **Màn 04 (`04. Danh sách Buổi — 5 Trạng thái`):** Có nút **`← Quay lại 02`**, hiển thị `processing (AI chạy 6–8p)` kèm cơ chế **đang mở màn tự hỏi trạng thái mỗi `10–15s`** (dự phòng máy chặn Push), bài lỗi `failed` hiện nút **`[↻ Thử lại]`**, bài xong hiện **`[✅ Mở Buổi 7 (done) →]`**.\n• **🔔 Hộp Push FCM & Màn trống hàng dưới:** Chưa có buổi nào hiện nút `[● Thu buổi đầu tiên]`; khi AI xong (6–8p), kể cả đã đóng App, điện thoại nổ chuông **FCM** → chạm chuông mở thẳng Màn 05!",
+        "explain": "Kết hợp thông minh cả **Push FCM** (khi tắt màn hình bỏ túi) lẫn **tự làm mới nhẹ `10–15s`** (khi sinh viên đang mở trực tiếp Màn 04 chờ).",
+        "summary": "Theo dõi 5 trạng thái buổi học (tự cập nhật 10–15s khi đang mở màn), có `[↻ Thử lại]` khi lỗi, và 1 chạm từ chuông Push FCM mở thẳng Màn 05.",
+        "flow": "Màn 04 (5 trạng thái + `10–15s` khi mở màn) → AI xong bắn `Push FCM` → Chạm chuông (hoặc bấm `[✅ Mở Buổi (done) →]`) → Mở thẳng Màn 05!"
       },
       {
-        "label": "Màn 5 (`features/lecture-detail/`) — 4 Tab AI, Tua Loa & Báo Sai [Task 11]",
-        "whatWritten": "• **4 Tab học tập:** `1. Tóm tắt` (5–10 ý chính) · `2. Chi tiết` (gắn mốc `[12:34]`) · `3. Sơ đồ tư duy (Mindmap)` · `4. Câu hỏi ôn tập` (10 câu).\n• **Audio Sync & Sửa sai:** Chạm vào dòng chữ nào loa tua đúng mili-giây (`Presigned URL + HTTP Range 206`); gặp chữ AI nghe nhầm bấm **`[🚩 Báo chữ sai]`** (`POST /reports`).\n• **⚡ Trạng thái phụ (Màn 5):** `Loading` khi tải 4 Tab · `Error` khi Presigned URL hết hạn 60p → tự gọi API xin link mới.",
-        "explain": "Màn tạo ra giá trị học tập cốt lõi nhất cho sinh viên sau mỗi buổi giảng.",
-        "summary": "Gom đủ 4 sản phẩm AI trong 1 màn hình có trình phát tua loa tức thì theo từng dòng chữ và nút báo lỗi cải thiện từ điển.",
-        "flow": "Mở Màn 5 (`GET /recordings/{id}`) → Chạm chữ tua thẳng MinIO (`HTTP 206`) · Thấy lỗi chữ bấm `[🚩 Báo sai]` (`POST /reports`)."
+        "label": "Màn 05 Xanh Lá (`features/lecture-detail/`) — 4 Tab AI, Tua Loa & Xin Lại Link 60p [Task 11]",
+        "whatWritten": "• **Màn 05 (`05. Chi tiết 4 Tab AI & Tua loa`):** Có nút **`← Quay lại 04`**, đủ 4 Tab `[1.Tóm tắt] [2.Chi tiết] [3.Mindmap] [4.Câu hỏi]`, chạm dòng chữ `[12:34]` loa tua đúng giây (`Presigned GET URL 60p + HTTP Range 206`), thanh phát `[1.25x]` và nút **`[🚩 Báo chữ sai]`**.\n• **⚡ Trạng thái phụ Màn 05 (hàng dưới):** `Đang tải` hiện khung Skeleton tải JSON 4 Tab · `Quá hạn link nghe (>60p)` tự gọi API xin Presigned URL mới không làm gián đoạn tua loa.",
+        "explain": "Màn đích mang lại giá trị học tập cốt lõi nhất, có đủ đường lùi `← Quay lại 04` và tự làm mới link nghe khi quá 60 phút.",
+        "summary": "Gom trọn 4 Tab AI + tua loa tức thì theo dòng chữ + báo lỗi sửa từ điển, tự động xin lại Presigned URL nếu nghe quá 60 phút.",
+        "flow": "Màn 05 (`GET /recordings/{id}`) → Chạm dòng chữ tua thẳng MinIO (`HTTP 206`, quá 60p tự xin link mới) · Bấm `[🚩 Báo chữ sai]` hoặc `← Quay lại 04`."
       },
       {
-        "label": "Khung Nét Đứt — 3 Màn Mở Rộng Khóa Cứng GĐ 2–4 (Cấm Code Ở MVP)",
-        "whatWritten": "• **GĐ 2:** Nút `[🔗 Chia sẻ]` → Web SPA không cần login (khóa 100% audio gốc `Zero Raw Audio`).\n• **GĐ 3:** Phòng `[📝 Thi thử cuối kỳ RAG]` (40–60 câu đếm ngược 60p, chỉ chương yếu + nhắc ôn câu sai).\n• **GĐ 4:** Màn `[💎 Paywall VIP]` (49k / 149k Kỳ / 279k / 399k Nhóm 4 · MoMo / VNPay QR).",
-        "explain": "Vẽ sẵn điểm cắm nối từ Màn 2 & Màn 5 bằng nét đứt để biết vị trí nâng cấp sau này nhưng khóa cứng không code ở 12 Task MVP.",
-        "summary": "Vẽ sẵn 3 cánh cửa chờ GĐ 2–4 (Web Share, Thi thử RAG, Paywall VIP) nhưng đánh dấu nét đứt cấm code sớm.",
-        "flow": "MVP hoàn thành xanh 5 màn trên trước → GĐ 2 mới mở nút `[Chia sẻ]` ở Màn 5 → GĐ 3 mở `[Thi thử]` ở Màn 2 → GĐ 4 mở Paywall."
+        "label": "Dải Tím Nét Đứt Ở Đáy — 3 Luồng Màn Hình Mở Rộng Khóa Cứng GĐ 2–4 (Cấm Code MVP)",
+        "whatWritten": "• **[GĐ 2] Từ Màn 05 bấm `[Chia sẻ]` → Web SPA:** Bạn học mở trên trình duyệt không cần đăng nhập; khóa 100% giọng gốc (`Zero Raw Audio`).\n• **[GĐ 3] Từ Màn 02 bấm `[Thi thử]` → Phòng Thi RAG:** Qdrant gom 10–15 buổi sinh đề 40–60 câu đếm ngược 60p, chỉ chương yếu & nhắc ôn mỗi sáng.\n• **[GĐ 4] Chạm giới hạn Free → Màn Paywall Gói VIP:** 49k · 149k (Học kỳ) · 279k · 399k (Nhóm 4), mở Deeplink MoMo/VNPay QR đợi Webhook HMAC.",
+        "explain": "Đặt gọn thành 1 dải tím nét đứt ở đáy để giữ chỗ điểm nối mà không kéo dây cắt chéo làm rối 5 màn hình MVP phía trên.",
+        "summary": "Khóa cứng 3 màn hình mở rộng GĐ 2–4 (Web Share, Phòng Thi RAG, Paywall VIP) bằng khung tím nét đứt ở đáy — cấm code ở 12 Task MVP.",
+        "flow": "Hoàn thành 5 màn MVP (`01 → 05`) trước → GĐ 2 mở Web Share từ Màn 05 → GĐ 3 mở Phòng Thi RAG từ Màn 02 → GĐ 4 mở Paywall VIP."
       }
     ],
     "tradeoffs": [
@@ -300,15 +283,15 @@ window.MASTER_12TABS = [
       }
     ],
     "masteryChecks": [
-      "Kể trôi chảy hành trình qua đủ **5 màn hình MVP** (`Đăng nhập → Môn học & Từ điển → Thu âm 90p → Danh sách 5 trạng thái → 4 Tab AI & Tua loa`) và thư mục `features/` tương ứng.",
+      "Kể trôi chảy hành trình qua **5 màn hình MVP phối màu ngữ nghĩa** (`01 Auth → 02 Môn & Từ điển → 03 Thu âm 90p → 04 5 Trạng thái → 05 4 Tab & Tua loa`), thư mục `features/` tương ứng và các đường **`← Quay lại`**.",
       "Giải thích được tại sao bắt buộc chọn Môn học trước khi Ghi âm và gọi ngầm `POST /devices` ngay sau khi đăng nhập.",
-      "Trình bày rõ 2 nhánh tại hình thoi **`Có mạng 4G/Wi-Fi?`** giữa Màn 3 và Màn 4 (nhánh `HTTP 202` vs nhánh `SQLite Offline`).",
-      "Giải thích được cách sinh viên xử lý khi bài bị `failed` (`[↻ Thử lại]`), khi AI nghe nhầm (`[🚩 Báo chữ sai]`), và đường nhảy từ chuông **Push FCM** vào Màn 5.",
-      "Phân biệt rạch ròi 5 màn hình MVP (code ở Task 09–11) với **3 luồng GĐ 2–4** khóa nét đứt (Web Share, Thi thử RAG, Paywall VIP)."
+      "Trình bày đủ hàng dưới xử lý sự cố: **Lỗi 401 Màn 01**, **Màn trống Màn 02/04**, **Từ chối Micro & Gián đoạn cuộc gọi (flush 30s) Màn 03**, **nhánh `SQLite Offline`** khi mất 4G, và **xin lại link >60p Màn 05**.",
+      "Giải thích cơ chế kết hợp trên Màn 04: **tự hỏi trạng thái `10–15s`** khi đang mở màn chờ + **chuông Push FCM** khi đã đóng app + nút **`[↻ Thử lại]`** khi `failed`.",
+      "Phân biệt rạch ròi 5 màn hình MVP (Task 09–11) với **dải tím nét đứt 3 luồng GĐ 2–4** ở đáy (Web Share, Phòng Thi RAG, Paywall VIP)."
     ],
     "tldrFlow": {
-      "chain": "Màn 1 Đăng nhập (JWT + FCM) → Màn 2 Chọn Môn & Từ điển → Màn 3 Thu âm nền 90p + Bookmark → [Có 4G: HTTP 202 | Mất 4G: SQLite gửi bù] → Màn 4 Theo dõi 5 trạng thái / Nhận chuông Push FCM → Màn 5 Xem 4 Tab AI + Chạm chữ tua loa + Báo sai!",
-      "takeaway": "Tóm lại bản MVP chỉ cần làm cực chắc đúng **5 màn hình Android** gom trong 4 thư mục `features/` độc lập — còn Web Share, Thi thử RAG và Paywall VIP khóa nét đứt chờ GĐ 2–4."
+      "chain": "01 Auth (JWT + FCM · Lỗi 401) → 02 Môn & Từ điển (Empty/Skeleton) ⇄ 03 Thu âm 90p (Từ chối Micro · Gián đoạn flush 30s) → [Có 4G: HTTP 202 | Mất 4G: SQLite gửi bù] → 04 Danh sách 5 trạng thái (Tự hỏi 10–15s · Push FCM · [↻ Thử lại]) ⇄ 05 Chi tiết 4 Tab AI & Tua loa (Tự xin lại link >60p)!",
+      "takeaway": "Tóm lại Tab 02 chốt chặt 5 màn hình Android MVP phối màu theo ngữ nghĩa, mũi tên thẳng từ đúng nút bấm, có đủ đường `← Quay lại` và hàng xử lý sự cố ở dưới — còn 3 luồng GĐ 2–4 khóa gọn vào dải tím nét đứt ở đáy."
     },
     "diagramQuestion": "Người dùng đi qua những màn hình nào?",
     "diagramPurpose": "Chốt trình tự chuyển màn hình khi bấm nút, đường ← Quay lại và toàn bộ màn phụ/nhánh lỗi trước khi code giao diện để không bị màn hình cụt đường hay sót trạng thái mất mạng/mất quyền.",
@@ -337,73 +320,59 @@ window.MASTER_12TABS = [
     ],
     "foundations": [
       {
-        "term": "Nén âm thanh `.m4a` (AAC 24–32kbps) / `.opus`",
-        "plain": "File ghi âm thô `.wav` dài 90 phút nặng tới ~500MB (gửi 4G là chết chắc). Nén bằng chuẩn giọng nói AAC 24–32kbps hoặc Opus kéo dung lượng tụt xuống chỉ còn **~15MB** mà AI vẫn nghe rõ từng chữ!",
-        "whyHere": "Là Bước 1 của Luồng A — nén ngay trên điện thoại trước khi cất SQLite hay upload."
+        "term": "4 Hình Khối Chuẩn ISO 5807 (`⬭` Viên thuốc · `▭` Xử lý · `▱` Bình hành I/O · `◇` Điều kiện)",
+        "plain": "• **Viên thuốc `⬭`:** 1 điểm Bắt đầu duy nhất, có thể có nhiều điểm Kết thúc (xanh thành công / đỏ lỗi).\n• **Chữ nhật `▭`:** Bước xử lý / tính toán bên trong.\n• **Hình bình hành `▱` (I/O):** Mọi bước **Đọc/Ghi ra ngoài** (ghi SQLite, gọi HTTP API, lưu Checkpoint Redis, COMMIT/ROLLBACK DB).\n• **Hình thoi `◇`:** Câu hỏi rẽ nhánh bắt buộc đủ `Có / Không`, 0 ngõ cụt và 0 lặp vô tận.",
+        "whyHere": "Toàn bộ 4 Luồng trên Tab 03 tuân thủ nghiêm ngặt đúng 4 hình khối chuẩn ISO 5807 này."
       },
       {
-        "term": "Exponential Backoff (`10s → 30s → 2p`) · Chống `Retry Storm` · `client_uuid`",
-        "plain": "Khi mạng yếu hoặc server đang bận (`5xx`), App KHÔNG gửi liên tục mỗi 1 giây (sẽ tạo **Retry Storm** — hàng trăm máy đồng loạt dội bom làm sập hẳn VPS!), mà giãn dần: `10s → 30s → 2p`. Kèm theo mã **`client_uuid`** duy nhất cho mỗi bản thu để lỡ lần 1 đã lên server nhưng App chưa kịp nhận `202`, lần 2 gửi lại server nhận ra ngay không tạo bài trùng!",
-        "whyHere": "Nằm ngay trong ô 'Giữ nguyên file & Chờ thử lại' ở Luồng A."
+        "term": "Nén `.m4a` (~15MB) · `Exponential Backoff` (`10s → 30s → 2p`) · Chốt thoát `> 5 lần` · `client_uuid`",
+        "plain": "Nén 90p giọng nói xuống ~15MB (`.m4a`), kẹp mã chống trùng `client_uuid`. Khi lỗi mạng/`5xx`, giãn thời gian `10s → 30s → 2p` chống `Retry Storm`; và bắt buộc có hình thoi **`Lỗi 4xx hoặc thử lại > 5 lần?`** làm chốt thoát chống vòng lặp vô tận!",
+        "whyHere": "Là xương sống bảo vệ file ghi âm ở **Luồng 1 (Offline 4G)**."
       },
       {
-        "term": "Mã lỗi HTTP `401` vs `403` vs `404`",
-        "plain": "`401 Unauthorized` = Chưa có thẻ ra vào hoặc thẻ JWT hết hạn/giả ('Bạn là ai?'). `403 Forbidden` = Biết bạn là ai rồi, nhưng bài này KHÔNG phải của bạn ('Không có quyền vào!'). `404 Not Found` = Không tồn tại mã `share_token` đó.",
-        "whyHere": "Xuất hiện ở 2 hộp đỏ chặn bảo mật của Luồng B."
+        "term": "Tách `401` vs `403 (IDOR)` vs `404` & Bộ Lọc `Zero Raw Audio` [GĐ 2]",
+        "plain": "`401` = Chưa login / JWT hết hạn · `403` = Đã login nhưng xem trộm bài người khác (**IDOR**: `subjects.user_id != JWT`) · `404` = Sai `share_token` (kèm `Nginx Rate Limit`). **Zero Raw Audio** chỉ `SELECT` 4 Tab ở Server, cắt sạch 100% `audio_url` & `transcript_lines`.",
+        "whyHere": "Là 3 điểm kết thúc lỗi và bộ lọc bảo mật ở **Luồng 2**."
       },
       {
-        "term": "Lỗ hổng IDOR (Insecure Direct Object Reference)",
-        "plain": "Lỗi bảo mật cực phổ biến: User A đăng nhập hợp lệ, nhưng sửa ID trên URL từ `/recordings/id-cua-A` sang `/recordings/id-cua-B` mà server quên kiểm tra `subjects.user_id = current_user.id` nên trả luôn bài của B cho A!",
-        "whyHere": "Hình thoi **JWT hợp lệ & đúng chủ môn?** ở Luồng B sinh ra để diệt tận gốc lỗi này."
+        "term": "`Subprocess` Xả Sạch 2GB VRAM · **Checkpoint Redis 24h Sau Trạm 3** · Khối `finally`",
+        "plain": "Trạm 2 (`PhoWhisper ~2GB`) chạy trong `subprocess` riêng để thoát xong trả sạch VRAM về `0GB` trước khi nạp Trạm 3 (`Qwen 4-bit ~5.7GB`). Sau Trạm 3, Worker lưu **Checkpoint Transcript sạch lên Redis (TTL 24h)** — nếu Trạm 4 lỗi mạng/JSON thì bấm `[↻ Thử lại]` nhảy thẳng Trạm 4 (~15 giây, không cày lại GPU 5 phút!). Khối **`finally`** chạy ở cả 2 nhánh xóa sạch `/tmp`.",
+        "whyHere": "Là điểm đột phá tiết kiệm GPU & chống treo ổ cứng ngay trong **Luồng 3 (AI 4 Trạm 8GB VRAM)**."
       },
       {
-        "term": "Zero Raw Audio (Chặn 100% âm thanh gốc & lời giảng thô ở Server)",
-        "plain": "Khi chia sẻ link Web cho bạn cùng lớp (GĐ 2), Server chỉ `SELECT ai_outputs & recording_questions` — TUYỆT ĐỐI không trả `audio_url` hay `transcript_lines` trong JSON (chứ không phải trả về rồi ẩn bằng CSS trên trình duyệt!).",
-        "whyHere": "Ô lọc bảo mật ở nhánh phải Luồng B — bảo vệ bản quyền bài giảng của thầy cô."
+        "term": "RAG trên Qdrant (`:6333`) & Thuật Toán `Spaced Repetition` [GĐ 3]",
+        "plain": "Chỉ tài khoản VIP (`subscriptions.status='active'`) mới qua được cổng vào Qdrant gom 10–15 buổi sinh đề 40–60 câu; nộp bài lưu `weak_chapters_json` rồi chia 2 nhánh: **Câu Đúng** giãn lịch (`+24h → +3d → +7d`), **Câu Sai** kéo về gần (`+12h`), Cron mỗi sáng quét bắn FCM.",
+        "whyHere": "Vẽ sẵn bằng khung nét đứt ở **Luồng 4 [GĐ 3]** để sau mở ra code thẳng không phải vẽ lại."
       }
     ],
     "elements": [
       {
-        "label": "LUỒNG A (Trái) · Bước 1 → Hình thoi **[Có Wi-Fi/4G?]** → SQLite Queue",
-        "whatWritten": "**Bước 1 · Nén Nhỏ File Ngay Trên Điện Thoại:**\n• Nén buổi học 90 phút từ hàng trăm MB xuống còn ~15MB (`.m4a` AAC 24–32kbps) & ghi chốt giờ thu gốc `recorded_at`.\n\n**Nhánh [Mất mạng] · Cất Tạm Vào Bộ Nhớ Máy (`SQLite`):**\n• Lưu đường dẫn file, mã môn học, `client_uuid`, `recorded_at` & danh sách `Bookmark` (đổ vào `flagged_segments`) vào máy.\n• App tự lắng nghe sóng: hễ có Wi-Fi/4G trở lại là tự động lấy ra đẩy lên Server!\n• **Chốt thoát chống vòng lặp vô tận (ISO 5807):** Thêm hình thoi **`Lỗi 4xx (file/JWT) hay quá 5 lần thử?`** → ĐÚNG dừng tự động (`OVAL đỏ`), giữ file trong SQLite báo sinh viên gửi lại tay; SAI (lỗi mạng/`5xx` ≤5 lần) mới chờ Backoff `10s→30s→2p`!",
-        "explain": "Giảng đường rớt sóng không bao giờ báo lỗi văng app — file nằm yên trong máy chờ có sóng là tự đi.",
-        "summary": "Luật bảo vệ 1 của Luồng A (`Task 10`): nén file siêu nhẹ ngay trên máy, và nếu giảng đường rớt sóng thì cất ngay vào sổ tạm SQLite chờ có mạng tự gửi bù.",
-        "flow": "Bấm Dừng → Nén `.m4a/.opus` (~15MB) + chốt `recorded_at` & `client_uuid` → Hình thoi **[Có Wi-Fi/4G?]** → **[Không]** Lưu hàng chờ SQLite `pending_uploads`, lắng nghe sự kiện có mạng để tự đẩy bù · **[Có]** Đi thẳng sang Bước 2 gửi Server!"
+        "label": "LUỒNG 1 [MVP · Task 04 & 10] · Thu Âm, Đệm SQLite & Đẩy Bù Offline (Có Chốt Thoát >5 Lần)",
+        "whatWritten": "• **Khởi đầu & Xử lý (`⬭` → `▭`):** Bấm `[■ Dừng & Lưu nộp bài]` → Nén `.m4a (~15MB)` + chốt `recorded_at` & `client_uuid`.\n• **Hình thoi 1 `◇ Có sóng 4G / Wi-Fi?`:** `Không` → **`▱ I/O: Ghi vào SQLite pending_uploads`** chờ có sóng lại · `Có` → **`▱ I/O: POST /api/v1/recordings/upload`**.\n• **Hình thoi 2 `◇ Server trả HTTP 202?`:** `Có (202 OK)` → **`▱ I/O: Xóa bản nháp tạm SQLite`** → `⬭ Kết thúc: Bài đã vào Redis Queue an toàn`.\n• **Hình thoi 3 `◇ Lỗi 4xx hoặc thử lại > 5 lần?` (Chốt thoát chống lặp vô tận):** `Có (Dừng lặp)` → `⬭ Kết thúc lỗi: Giữ file SQLite & báo SV gửi lại tay` · `Không (5xx/Mạng ≤5 lần)` → `▭ Chờ Exponential Backoff (10s → 30s → 2p)` tăng `retry_count + 1` rồi thử lại!",
+        "explain": "Khóa kín cả 2 lỗi kinh điển: tuyệt đối không xóa bản nháp trước khi có `HTTP 202`, và không bao giờ rơi vào vòng lặp retry vô tận.",
+        "summary": "Luồng 1 (`Task 04, 10`): nén `.m4a` + `client_uuid`, rớt sóng cất `▱ SQLite`, có sóng đẩy `▱ POST /upload`, lỗi `4xx/>5 lần` dừng an toàn, chỉ xóa nháp khi nhận `202`.",
+        "flow": "Dừng thu → Nén `.m4a` + `client_uuid` → `◇ Có sóng?` [Không: `▱ SQLite`] → `▱ POST /upload` → `◇ 202?` [Có: `▱ Xóa SQLite` → Xong | Không: `◇ 4xx/>5 lần?` (Có: Dừng giữ file | Không: Backoff `10s→30s→2p`)]!"
       },
       {
-        "label": "LUỒNG A (Trái) · Bước 2 → Hình thoi **[Server trả HTTP 202?]** → Backoff / Bước 3",
-        "whatWritten": "**Bước 2 · Gửi File Lên Server (`POST /api/v1/recordings/upload`):**\n• Gửi file `.m4a` kèm mã chống trùng `client_uuid` (để lỡ gửi 2 lần Server cũng không tạo 2 bài giống nhau).\n\n**Nhánh [Lỗi mạng / Server bận 5xx]:**\n• Giữ nguyên file trên máy, tự chờ giãn thời gian (**10 giây → 30 giây → 2 phút**, `Exponential Backoff`) rồi gửi lại.\n\n**Bước 3 · Nhận `'HTTP 202 OK'` → Mới Xóa Bản Nháp:**\n• CHỈ xóa file tạm & bản nháp SQLite (nếu có) trên điện thoại SAU KHI Server xác nhận đã cất xong vào `MinIO` & `Redis`, rồi lưu `recording_id` chờ chuông `FCM`!\n• **Tách 2 chốt chặn riêng (0 ngõ cụt):** Chốt 1 `JWT hợp lệ?` → Sai kết thúc `OVAL 401 Unauthorized` · Chốt 2 `Đúng chủ môn?` → Sai kết thúc `OVAL 403 Forbidden` (chặn IDOR).",
-        "explain": "Nguyên tắc bất di bất dịch: **CHỈ XÓA file tạm trên điện thoại SAU KHI Server xác nhận `HTTP 202`!**",
-        "summary": "Luật bảo vệ 2 của Luồng A: tuyệt đối không xóa file tạm trên điện thoại khi chưa nhận được giấy hẹn `HTTP 202` từ Server, và biết chờ giãn thời gian khi mạng yếu.",
-        "flow": "Gửi `POST /upload` → Hình thoi **[Server trả HTTP 202?]** → **[Lỗi mạng / 5xx]** Giữ nguyên file & chờ giãn dần `10s → 30s → 2p` (Exponential Backoff chống Retry Storm) · **[Nhận 202 OK]** Mới xóa bản nháp SQLite và chờ chuông FCM!"
+        "label": "LUỒNG 2 [MVP + GĐ 2] · Kiểm Quyền Chống IDOR (`401` vs `403`) & Bộ Lọc `Zero Raw Audio`",
+        "whatWritten": "• **Hình thoi 0 `◇ Gọi qua cổng API nào?`** tách 2 nhánh song song:\n  1. **Nhánh App (`/recordings/{id}` · MVP):** `◇ Thẻ JWT hợp lệ?` (`Không` → `⬭ HTTP 401`) → `◇ Đúng chủ môn? (user_id == JWT)` (`Không` → `⬭ HTTP 403 chặn IDOR!`) → **`▱ I/O: Trả đủ 4 Tab + transcript_lines + Presigned URL 60p`**.\n  2. **Nhánh Web (`/share/{token}` · GĐ 2):** `◇ share_token tồn tại?` (`Không` → `⬭ HTTP 404 + Nginx Rate Limit`) → **`▱ I/O: Bộ lọc Zero Raw Audio`** (chỉ SELECT 4 Tab, cắt 100% `audio_url` & lời thô).\n• **Điểm kết chung:** `⬭ Kết thúc: Trả JSON đúng phạm vi quyền hạn`.",
+        "explain": "Tách bạch 3 điểm kết thúc lỗi đỏ (`401`, `403`, `404`) và khóa bộ lọc `Zero Raw Audio` ngay tại câu SELECT của Server.",
+        "summary": "Luồng 2 (`Task 02–04, 07` + GĐ 2): chặn đứng xem trộm bằng 2 chốt `401 (JWT)` → `403 (IDOR)`, và nhánh Web Share cắt sạch 100% giọng gốc thầy cô tại Server.",
+        "flow": "`◇ Cổng API?` → [App: `◇ JWT?` (`401`) → `◇ Chủ môn?` (`403`) → `▱ 4 Tab + Presigned URL`] | [Web GĐ 2: `◇ share_token?` (`404`) → `▱ Zero Raw Audio`] → Trả JSON!"
       },
       {
-        "label": "LUỒNG B (Phải) · Nhánh App (`/recordings/{id}`): Kiểm JWT & Chống IDOR",
-        "whatWritten": "**Kiểm tra: Thẻ `JWT` hợp lệ & đúng chủ sở hữu môn học?**\n• **Nhánh [Sai thẻ / Khác chủ]:** Chặn đứng ngay lập tức bằng lỗi `401` (chưa đăng nhập) hoặc `403` (cấm xem bài người khác — chống lỗ hổng `IDOR`).\n• **Nhánh [Đúng chính chủ]:** Trả đầy đủ 4 Tab học bài, toàn bộ câu có mốc giây (`transcript_lines`) và link nghe tạm 60 phút (`Presigned URL`).",
-        "explain": "Chặn đứng mọi hành vi xem trộm bài của sinh viên khác ngay tại tầng Backend.",
-        "summary": "Luật bảo vệ 1 của Luồng B (`Task 03, 04, 07`): luôn đối chiếu cả thẻ đăng nhập `JWT` lẫn quyền sở hữu môn học để không ai có thể đổi ID trên đường dẫn để xem trộm bài của người khác.",
-        "flow": "Request `GET /recordings/{id}` → Hình thoi **[JWT hợp lệ & subjects.user_id == current_user.id?]** → **[Chưa đăng nhập/Token sai]** Chặn `401` · **[Đúng token nhưng khác chủ]** Chặn `403` (diệt IDOR) · **[Đúng chủ]** Trả trọn 4 Tab + `transcript_lines` + `Presigned URL 60p`!"
+        "label": "LUỒNG 3 [MVP · Task 05–07] · 4 Trạm AI 8GB VRAM (Checkpoint Redis 24h · Pydantic · `finally`)",
+        "whatWritten": "• **Bắt đầu & Nhánh tắt Checkpoint:** `⬭ GPU Worker BRPOP → Tải .m4a về /tmp` → **`◇ Có sẵn Checkpoint Trạm 3 (Redis 24h)?`**:\n  - **`Có` (Bấm Thử lại sau lỗi Trạm 4):** Nhảy thẳng tới **Trạm 4 (~15 giây!)**, bỏ qua 5 phút chạy GPU!\n  - **`Không` (Bài mới):** `▭ Trạm 1 Silero VAD (CPU ~5MB, cắt lặng >500ms, cụm ≤20s, Offset Map)` → `▭ Trạm 2 PhoWhisper int8 (~2GB VRAM · Subprocess riêng → thoát trả sạch 2GB về 0GB!)` → `▭ Trạm 3 Qwen2.5-7B 4-bit (~5.7GB VRAM · temp=0.1 + từ điển môn + cờ Mức B/C)` → **`▱ I/O: Lưu Checkpoint Transcript sạch (Redis TTL 24h)`**.\n• **Trạm 4 & KCS:** `▭ Trạm 4 LLM Main (Prompt V5 · Chia khúc ≤15p chống tràn token)` → **`◇ KCS Pydantic JSON hợp lệ?`**:\n  - `Có`: **`▱ I/O: 1 ACID Commit 4 bảng SQL + status='done' + Push FCM`**.\n  - `Không / Lỗi`: **`▱ I/O: ROLLBACK + Xả CUDA + status='failed' + ghi [TRẠM_X] + Push FCM`**.\n• **Chốt dọn rác bắt buộc:** Cả 2 nhánh đều hội tụ về **`▭ Khối finally: Xóa sạch file tạm /tmp`** rồi mới tách ra `⬭ done ✅` và `⬭ failed ⚠️`!",
+        "explain": "Điểm nâng cấp cực đáng giá trên Draw.io: nhờ `▱ Checkpoint Redis 24h` sau Trạm 3, nếu LLM API Trạm 4 đứt mạng thì sinh viên bấm `[↻ Thử lại]` chỉ mất ~15 giây!",
+        "summary": "Luồng 3 (`Task 05–07`): kiểm `◇ Checkpoint Redis 24h` trước, chạy tuần tự 4 Trạm (xả sạch 2GB bằng `subprocess`, lưu Checkpoint sau Trạm 3), KCS `Pydantic`, và `finally` luôn xóa `/tmp`.",
+        "flow": "BRPOP tải `/tmp` → `◇ Có Checkpoint 24h?` [Có: nhảy thẳng Trạm 4 ~15s | Không: VAD → PhoWhisper (2GB→0GB) → Qwen 4-bit → `▱ Lưu Checkpoint 24h`] → Trạm 4 V5 → `◇ Pydantic?` [ACID `done` vs ROLLBACK `failed`] → `finally` xóa `/tmp`!"
       },
       {
-        "label": "LUỒNG B (Phải) · Nhánh Web (`/share/{token}`): Rate Limit & Zero Raw Audio [GĐ 2]",
-        "whatWritten": "**Tạo link (`POST /api/v1/recordings/{id}/share` lũy đẳng: giữ nguyên GUID cũ nếu đã có) & Kiểm tra `share_token` có tồn tại? (GĐ 2)**\n• **Nhánh [Không khớp]:** Báo `404` kèm `Nginx Rate Limit` chặn kẻ xấu dùng tool quét thử hàng nghìn mã.\n• **Nhánh [Hợp lệ] — Bộ Lọc Bảo Vệ Giọng Thầy (`Zero Raw Audio`):** Server CHỈ lấy nội dung từ `ai_outputs` & `recording_questions` — **cắt sạch `audio_url` & lời giảng thô ngay tại Server** trước khi gửi ra trình duyệt!",
-        "explain": "Bạn cùng lớp xem được Tóm tắt, Mindmap & Câu hỏi ôn tập mà không thể tải lậu giọng ghi âm gốc của giảng viên.",
-        "summary": "Luật bảo vệ 2 của Luồng B (GĐ 2): cho bạn cùng lớp mở link xem tóm tắt mà không cần đăng nhập, nhưng giấu kín 100% file ghi âm gốc để bảo vệ bản quyền giảng viên.",
-        "flow": "Trình duyệt mở `/share/{token}` → Nginx áp Rate Limit chống tool dò → Hình thoi **[Token tồn tại?]** → **[Không]** Trả `404` · **[Có]** Chạy **Bộ lọc Zero Raw Audio** trên Server (chỉ `SELECT ai_outputs & recording_questions`, cắt sạch 100% `audio_url` & `transcript_lines`)!"
-      },
-      {
-        "label": "Luồng 3 [MVP · Task 05–07] · Dây Chuyền 4 Trạm AI 8GB VRAM (Subprocess · Mức A/B/C · Pydantic · finally)",
-        "whatWritten": "• **Trạm 1 (`Silero VAD`):** Cắt im lặng `>500ms`, gom cụm `≤20s`, lập sổ `Offset Map` giữ nguyên mốc giây tua loa.\n• **Trạm 2 (`PhoWhisper CT2 int8` — `subprocess` riêng):** Bóc chữ Việt–Anh (`~2GB VRAM`) + nạp từ điển `subject_keywords` → tắt hẳn tiến trình con trả sạch VRAM về `0GB` chống `CUDA OOM`.\n• **Trạm 3 (`Qwen2.5-7B 4-bit` · `~5.7GB` · `temp=0.1`) & Luật Mức A/B/C:** Mức A tự sửa · Mức B giữ + gắn cờ `flagged_segments` · Mức C cấm đoán vào tóm tắt, chỉ ghi `flagged_segments`.\n• **Trạm 4 (`Prompt V5` + Anti-Injection) → KCS `Pydantic`:** Đạt → `1 ACID COMMIT` 4 bảng (`done`) + Push FCM | Sai/Lỗi → `ROLLBACK` (`failed`) + Push báo lỗi | **Cả 2 nhánh đều chạy `finally:` xóa `/tmp`!**",
-        "explain": "Gộp trọn lõi kỹ thuật sống còn nhất của Task 05–07 vào Luồng 3 trên Tab 03 Flowchart để xem thông suốt mọi rẽ nhánh nghiệp vụ.",
-        "summary": "File `.m4a` đi qua 4 Trạm AI (xả 2GB VRAM bằng `subprocess`, lọc Mức A/B/C chống bịa, kiểm khuôn `Pydantic`), lưu ACID hoặc ROLLBACK và luôn xóa `/tmp` bằng `finally`.",
-        "flow": "BRPOP tải `/tmp` → Trạm 1 VAD (`Offset Map`) → Trạm 2 PhoWhisper (`subprocess` → 0GB) → Trạm 3 Qwen (Mức A/B/C) → Trạm 4 V5 → `Pydantic?` [Đạt: ACID `done` | Lỗi: ROLLBACK `failed`] → `finally` xóa `/tmp`!"
-      },
-      {
-        "label": "Luồng 4 [GĐ 3 · Nét Đứt Vẽ Sẵn] · Thi Thử Cuối Kỳ RAG & Nhắc Ôn Ngắt Quãng (Notion Page 3)",
-        "whatWritten": "• **Cổng VIP (`subscriptions.status='active'`):** Không phải VIP → chặn trước cổng Qdrant & kết thúc mở **Paywall VIP** (GĐ 4).\n• **Sinh đề RAG (`Qdrant :6333`):** Truy vấn Cosine lấy Top-K đoạn trọng tâm từ 10–15 buổi → LLM sinh 40–60 câu đếm ngược 60 phút.\n• **Chấm điểm & `Spaced Repetition`:** Nộp bài lưu `exam_results` + `weak_chapters_json` → hình thoi từng câu **`Đúng hay Sai?`**: Đúng giãn lịch (`+24h → +3d → +7d`) · Sai kéo lịch về gần (`+12h`) trong `question_responses` → **Cron mỗi sáng** quét Index `(user_id, next_review_at)` bắn Push FCM!",
-        "explain": "Vẽ sẵn 1 lần bằng khung nét đứt chuẩn Notion Page 3 (chưa code ở MVP) để sau sang GĐ 3 chỉ việc mở ra code thẳng.",
-        "summary": "Gác cổng VIP → RAG trên Qdrant sinh đề 40–60 câu → chấm điểm chỉ chương yếu → chia 2 nhánh giãn/kéo lịch ôn cho từng câu → Cron 8AM nhắc ôn.",
-        "flow": "Bấm Thi thử → `VIP?` [Không: Paywall | Có: Qdrant RAG → Chấm điểm → `Câu đúng?` (+24h/+3d/+7d vs +12h) → Cron 8AM Push FCM]."
+        "label": "LUỒNG 4 [GĐ 3 · Nét Đứt] · Thi Thử Cuối Kỳ RAG & Nhắc Ôn Ngắt Quãng",
+        "whatWritten": "• **Cổng VIP (`◇ Tài khoản VIP đang active?`):** `Không (Free)` → `⬭ Kết thúc (Chặn Free): Mở màn Paywall gói VIP [GĐ 4]`.\n• **Sinh đề & Chấm điểm (`▱ I/O`):** `Có (VIP)` → **`▱ Truy vấn Cosine Qdrant (:6333)`** (gom 10–15 buổi sinh đề 40–60 câu) → **`▱ Nộp bài & Ghi exam_results`** (tính điểm + `weak_chapters_json`).\n• **Spaced Repetition (`◇ Từng câu trả lời Đúng hay Sai?`):** `Đúng` → `▭ Giãn lịch ôn (+24h → +3d → +7d)` · `Sai` → `▭ Kéo lịch về gần (+12h vào question_responses)` → **`▱ Cron quét lịch mỗi sáng (Index kép ~1ms)`** bắn Push FCM → `⬭ Kết thúc`!",
+        "explain": "Vẽ sẵn 1 lần bằng khung nét đứt chuẩn ISO 5807 (chưa code ở MVP) để sang GĐ 3 mở ra thi công thẳng.",
+        "summary": "Luồng 4 (GĐ 3 nét đứt): gác cổng VIP → `▱ Qdrant RAG` sinh đề 40–60 câu → `▱ chấm điểm` chỉ chương yếu → giãn/kéo lịch ôn → `▱ Cron mỗi sáng` bắn FCM.",
+        "flow": "Bấm Thi thử → `◇ VIP?` [Không: Paywall | Có: `▱ Qdrant RAG` → `▱ exam_results` → `◇ Câu đúng?` (+24h/+3d/+7d vs +12h) → `▱ Cron mỗi sáng FCM`]."
       }
     ],
     "tradeoffs": [
@@ -436,28 +405,28 @@ window.MASTER_12TABS = [
     ],
     "qaDrills": [
       {
-        "q": "Nhìn Luồng A trên Tab 03: Tại sao ở ô 'Giữ nguyên file & Chờ thử lại' mình lại ghi giãn dần `10s, 30s, 2p` thay vì thử lại mỗi 1 giây?",
-        "a": "Đó là kỹ thuật Exponential Backoff! Khi server đang quá tải hoặc 4G đang chập chờn, 100 điện thoại cùng thử lại mỗi 1 giây sẽ tạo cơn bão request (Retry Storm) làm sập hẳn VPS và hao pin máy."
+        "q": "Nhìn Luồng 1 trên Tab 03: Tại sao ngoài `Exponential Backoff (10s → 30s → 2p)`, mình bắt buộc phải có thêm hình thoi `Lỗi 4xx hoặc thử lại > 5 lần?`?",
+        "a": "Để diệt vòng lặp vô tận theo chuẩn ISO 5807! Nếu JWT hết hạn (`401`) hoặc file lỗi (`400/413`), thử lại 1000 lần vẫn lỗi — chốt thoát sẽ dừng retry tự động, giữ nguyên file trong SQLite và báo sinh viên đăng nhập / gửi lại tay."
       },
       {
-        "q": "Phân biệt giúp mình 3 mã lỗi `401`, `403`, `404` đang nằm trong 2 hộp đỏ của Luồng B!",
-        "a": "`401` là chưa đăng nhập hoặc thẻ JWT sai/hết hạn; `403` là đã đăng nhập đúng nhưng cố mở ID bài của người khác (chặn IDOR); `404` là mã `share_token` không tồn tại trên hệ thống."
+        "q": "Phân biệt 3 mã lỗi `401`, `403`, `404` và bộ lọc `Zero Raw Audio` trong Luồng 2!",
+        "a": "`401` = JWT sai/hết hạn; `403` = đã login nhưng mở bài người khác (chặn IDOR); `404` = sai `share_token` (kèm Rate Limit). Bộ lọc `Zero Raw Audio` chỉ `SELECT` 4 Tab ở Server, cắt sạch 100% `audio_url` & `transcript_lines`."
       },
       {
-        "q": "Tại sao Bộ Lọc `Zero Raw Audio` phải đặt ở Server (câu SELECT) chứ không ẩn nút loa trên giao diện Web?",
-        "a": "Vì nếu Server vẫn gửi `audio_url` xuống trình duyệt, bất kỳ ai mở DevTools (F12 → Network) đều thấy và tải lậu được file ghi âm gốc!"
+        "q": "Trong Luồng 3, vì sao phải lưu `Checkpoint Transcript sạch (Redis TTL 24h)` ngay sau Trạm 3 Qwen?",
+        "a": "Vì Trạm 1–3 chạy GPU mất ~5–6 phút, còn Trạm 4 gọi LLM API chỉ mất ~15 giây nhưng dễ lỗi mạng/JSON. Có Checkpoint 24h thì khi Trạm 4 lỗi, sinh viên bấm `[↻ Thử lại]` sẽ nhảy thẳng qua Trạm 4 trong ~15 giây thay vì chạy lại GPU từ đầu!"
       }
     ],
     "masteryChecks": [
-      "Áp dụng được **mẹo lọc Flowchart (`> 3 câu Nếu... thì...`)** để giải thích vì sao chỉ vẽ 4 luồng này và KHÔNG vẽ Flowchart cho CRUD/Login.",
-      "Đọc trọn **Luồng 1 (Offline 4G)**: nén `.m4a`, chốt `client_uuid`, lưu SQLite, **chốt thoát `Lỗi 4xx hoặc quá 5 lần thử` chống lặp vô tận**, chỉ xóa nháp khi nhận `HTTP 202`.",
-      "Phân biệt rạch ròi 3 mã dừng lỗi ở **Luồng 2**: `401` (JWT sai/hết hạn) vs `403` (IDOR khác chủ) vs `404` (sai `share_token`), và luật **Zero Raw Audio** cắt sạch cả audio lẫn transcript thô.",
-      "Giải thích trọn **Luồng 3 (4 Trạm AI 8GB VRAM)**: vì sao Trạm 2 chạy `subprocess` xả sạch 2GB về `0GB`, phân biệt **Mức A / B / C** chống bịa, chốt `Pydantic` và khối `finally` xóa `/tmp`.",
-      "Trình bày gọn **Luồng 4 [GĐ 3 nét đứt]**: gác cổng VIP trước Qdrant RAG, `weak_chapters_json`, và 2 nhánh giãn (`+24h/+3d/+7d`) vs kéo (`+12h`) lịch ôn của `Spaced Repetition`."
+      "Áp dụng được **mẹo lọc Flowchart (`> 3 câu Nếu... thì...`)** và phân biệt đúng **4 hình khối chuẩn ISO 5807** (đặc biệt vai trò **Hình bình hành `▱` I/O**).",
+      "Đọc trọn **Luồng 1 (Offline 4G)**: nén `.m4a` + `client_uuid`, `▱ SQLite`, `▱ POST /upload`, **chốt thoát `Lỗi 4xx hoặc > 5 lần`** chống lặp vô tận, chỉ xóa nháp sau `HTTP 202`.",
+      "Phân biệt rạch ròi 3 điểm dừng lỗi ở **Luồng 2**: `401` (JWT) vs `403` (IDOR) vs `404` (sai `share_token`), và luật **Zero Raw Audio** cắt sạch cả audio lẫn lời thô tại Server.",
+      "Giải thích trọn **Luồng 3 (4 Trạm AI 8GB VRAM)**: hình thoi **`◇ Checkpoint Trạm 3 (Redis 24h)`** giúp retry ~15s, `subprocess` xả 2GB→`0GB`, lọc Mức A/B/C, `Pydantic` và khối **`finally`** xóa `/tmp`.",
+      "Trình bày gọn **Luồng 4 [GĐ 3 nét đứt]**: gác cổng VIP trước `▱ Qdrant RAG`, `weak_chapters_json`, 2 nhánh giãn (`+24h/+3d/+7d`) vs kéo (`+12h`) và `▱ Cron mỗi sáng`."
     ],
     "tldrFlow": {
-      "chain": "[LUỒNG A · Offline 4G] Dừng thu → Nén .m4a → Có mạng? (Không → SQLite chờ có sóng · Có → Upload) → Nhận HTTP 202? (Lỗi → Backoff 10s→30s→2p · 202 OK → Mới xóa file máy!) ═══ [LUỒNG B · Bảo mật] App (/recordings/{id}) → Kiểm JWT & Chủ môn (Sai → 401/403 IDOR · Đúng → 4 Tab + Presigned URL) | Web (/share/{token}) → Tồn tại? (Sai → 404 + Rate Limit · Đúng → Zero Raw Audio cắt sạch audio/transcript tại Server!)",
-      "takeaway": "Tóm lại Tab 03 giải quyết 2 bài toán có nhiều nhánh `IF / ELSE` nhất: Không bao giờ mất file khi giảng đường rớt 4G (Luồng A) và Không bao giờ lộ bài giảng / giọng thầy cho người lạ (Luồng B)!"
+      "chain": "[LUỒNG 1 · Offline 4G] Dừng → Nén .m4a → ◇ Có sóng? (▱ SQLite) → ▱ POST /upload → ◇ 202? (▱ Xóa SQLite | ◇ 4xx/>5 lần? Dừng vs Backoff) ═══ [LUỒNG 2 · Bảo mật] App: 401/403 IDOR → ▱ 4 Tab | Web GĐ 2: 404 → ▱ Zero Raw Audio ═══ [LUỒNG 3 · AI 8GB] ◇ Checkpoint 24h? (Nhảy Trạm 4 ~15s | VAD → PhoWhisper 2GB→0GB → Qwen → ▱ Lưu Checkpoint) → Trạm 4 V5 → ◇ Pydantic (ACID vs ROLLBACK) → finally xóa /tmp ═══ [LUỒNG 4 · GĐ 3] ◇ VIP? → ▱ Qdrant RAG → ◇ Đúng/Sai (+24h/+3d/+7d vs +12h) → ▱ Cron mỗi sáng!",
+      "takeaway": "Tóm lại Tab 03 khóa kín trọn bộ 4 thuật toán có >3 nhánh IF/ELSE của cả dự án bằng đúng 4 hình khối ISO 5807 (có Hình bình hành `▱` I/O và Checkpoint Redis 24h), đảm bảo 0 ngõ cụt và 0 lặp vô tận!"
     },
     "diagramQuestion": "Thuật toán rẽ nhánh chạy sao?",
     "diagramPurpose": "Chỉ lôi ra vẽ cho tính năng phức tạp (>3 câu 'Nếu... thì...') để khóa kín mọi nhánh Có/Không, triệt tiêu ngõ cụt và vòng lặp vô tận trước khi viết if/else trong code.",
@@ -474,7 +443,7 @@ window.MASTER_12TABS = [
     "stageId": "st2",
     "tabCode": "Tab 04",
     "title": "State Diagram (FSM) — Vòng Đời recordings.status (● → 5 ENUM → ◉)",
-    "oneLineGoal": "Giải thích mạch lạc hành trình bài giảng từ Offline trên máy → 5 trạng thái Postgres (`uploading → queued → processing → done / failed`) → Cron cứu hộ `>15p` & nút **[Thử lại]**.",
+    "oneLineGoal": "Khóa chặt vòng đời đúng 1 đối tượng `recordings.status` trong PostgreSQL (`● → uploading → queued → processing → done → ◉` + `failed` ở dưới kèm Cron cứu kẹt >15p & nút `[↻ Thử lại]`).",
     "diagramType": "UML State Diagram khóa đúng 1 đối tượng `recordings.status` (● → uploading → queued → processing → done → ◉, failed ở dưới có đường Thử lại)",
     "howToRead": "Đi từ **chấm đen `●`** bên trái qua 4 trạng thái chính tới **chấm có viền `◉`** bên phải; nhìn xuống dưới thấy trạng thái dừng an toàn **`failed`** nhận 2 nhánh lỗi từ `processing` ('ngoại lệ AI' & *Cron VPS >15p*) và vòng sang trái lên lại `queued` khi bấm **`[↻ Thử lại]`** theo đúng cú pháp `sự kiện [điều kiện] / hành động`.",
     "sqlTables": [
@@ -482,59 +451,59 @@ window.MASTER_12TABS = [
     ],
     "foundations": [
       {
-        "term": "State Machine (Máy trạng thái hữu hạn)",
-        "plain": "Thiết kế luật cứng: 1 đối tượng chỉ có thể đứng ở 1 trong đúng 5 trạng thái đã định sẵn và chỉ được chuyển bước theo đúng các mũi tên hợp lệ (VD: không được nhảy thẳng từ `uploading` sang `done`).",
-        "whyHere": "Giúp App, FastAPI, GPU Worker và Cron luôn đồng nhất tuyệt đối, không bao giờ giẫm chân nhau."
+        "term": "UML State Diagram cho ĐÚNG 1 Đối Tượng (`recordings.status`) & Ranh Giới Dấu `●`",
+        "plain": "Một State Diagram chuẩn chỉ theo dõi vòng đời của **1 đối tượng duy nhất** (`recordings.status` với 5 giá trị ENUM SQL). Mọi trạng thái thu âm hay đợi sóng 4G trên điện thoại (`SQLite pending_uploads`) nằm ở Local App **trước dấu `●`** (xem Tab 02 & 03) — chỉ khi request chạm FastAPI thì bản ghi `recordings` mới sinh ra ở `uploading`!",
+        "whyHere": "Giúp Tab 04 cực sạch và khớp 100% từng chữ với ENUM `recording_status` trên Tab 05."
       },
       {
-        "term": "SQLite `pending_uploads` (Hàng chờ cục bộ trên điện thoại)",
-        "plain": "1 bảng nhỏ nằm ngay trong bộ nhớ điện thoại chứa danh sách các file `.m4a` chưa gửi được lên server do mất mạng, kèm giờ thu gốc `recorded_at`.",
-        "whyHere": "Là ô số 2 bên trái Tab 04 — đảm bảo giảng đường mất sóng 4G không bao giờ mất bài."
+        "term": "Cú Pháp Nhãn Mũi Tên `sự kiện [điều kiện] / hành động` & Luật `Single Writer`",
+        "plain": "Khối bo góc chỉ ghi **tên Trạng thái (ENUM)**, KHÔNG vẽ hành động thành hộp riêng! Hành động (`POST /upload`, `Cron 5p`, `POST /retry`) được ghi chuẩn trên mũi tên: **`sự kiện [điều kiện] / hành động`** (VD: `cron_5p_vps [now() - updated_at > 15p] / gỡ bài kẹt`). Mỗi trạng thái chỉ có đúng 1 bên được quyền ghi (`Single Writer`).",
+        "whyHere": "Tránh lỗi sơ đẳng hay gặp nhất khi vẽ State Diagram là nhầm Hành động thành Trạng thái."
       },
       {
-        "term": "Lỗi mềm (`try/except`) vs Lỗi cứng (`kill -9` / Cúp điện đột ngột)",
-        "plain": "Lỗi mềm là lỗi Python bắt được (sai JSON, tràn VRAM) nên kịp chạy `except` để đổi `status = 'failed'`. Lỗi cứng là rút dây điện hoặc hệ điều hành giết nóng `kill -9` → code Python chết đứng tại chỗ, `except` KHÔNG KỊP CHẠY!",
-        "whyHere": "Chính vì `kill -9` / cúp điện không chạy được `except` nên ta BẮT BUỘC phải có **Cronjob Cứu Hộ** trên VPS!"
+        "term": "Lỗi Mềm (`try/except`) vs Lỗi Cứng (`kill -9` / Cúp Điện) & Cron VPS 5p (`>15p` theo `updated_at`)",
+        "plain": "Lỗi mềm Python kịp chạy `except` đưa về `failed`. Lỗi cứng (PC GPU cúp điện, `kill -9`) khiến code chết đứng ngay lập tức không chạy `except` → bắt buộc có **Cron `ghiam_scheduler` trên VPS 24/7** cứ 5p quét `status='processing' AND now() - updated_at > 15p` (nhờ Index kép `(status, updated_at)`) kéo bài kẹt về `failed`.",
+        "whyHere": "Là 2 mũi tên sự kiện từ `processing` trỏ xuống `failed` trên Tab 04."
       },
       {
-        "term": "Cronjob (`APScheduler` 5p/lần) · Mốc **> 15 phút** theo `updated_at` · Cột `error_message`",
-        "plain": "Cronjob là lịch chạy tự động định kỳ trên VPS 24/7. Cứ 5 phút quét Postgres 1 lần bằng Index `(status, updated_at)` tìm bài ở `processing` quá 15 phút → ép về `failed` và ghi lý do vào cột `error_message` (VD: `'GPU Worker timeout >15m'`).",
-        "whyHere": "Là hộp vàng phía dưới Tab 04 — bảo hiểm sống còn chống tình trạng App quay vòng mãi mãi."
+        "term": "Trạng Thái `failed` An Toàn · Guard `WHERE status='failed'` & Checkpoint Trạm 3 (Redis 24h)",
+        "plain": "Khi hạ cánh về `failed`, file `.m4a` gốc **VẪN CÒN trên MinIO** (và nếu đã qua Trạm 3 thì còn sẵn **Checkpoint trên Redis 24h**). Nút `[↻ Thử lại]` (`POST /retry`) khóa điều kiện `[status == 'failed' & file MinIO còn sẵn]` để chống bấm đúp 5 lần sinh 5 job, rồi đẩy ngược lên `queued`!",
+        "whyHere": "Là mũi tên vòng từ `failed` quay lên `queued` — hồi sinh bài lỗi mà không cần sinh viên thu âm hay upload lại."
       },
       {
-        "term": "Nút **[Thử lại]** (`POST /recordings/{id}/retry`) không cần upload lại",
-        "plain": "Vì file âm thanh gốc vẫn nằm nguyên vẹn trên MinIO kể cả khi AI lỗi, nút Thử lại chỉ chạy `UPDATE ... SET status='queued' WHERE id=... AND status='failed'` và thả lại vé JSON vào Redis!",
-        "whyHere": "Là hộp xanh góc dưới trái Tab 04 — cực kỳ tiện cho sinh viên khi bấm sửa lỗi."
+        "term": "Điểm Đầu `●` & Điểm Cuối `◉` (`Final State` — Không Quay Ngược)",
+        "plain": "Chấm đen `●` chỉ có mũi tên đi ra (khởi tạo bản ghi ở `uploading`). Chấm có viền `◉` gắn sau `done` là trạng thái kết thúc vĩnh viễn — bài đã `done` không bao giờ quay ngược lại `processing` hay `failed`.",
+        "whyHere": "Chốt khóa vòng đời hợp lệ theo chuẩn UML FSM."
       }
     ],
     "elements": [
       {
-        "label": "Vùng 1 (Điện thoại): **1. Đang thu âm nền (90p)** & **2. Lưu tạm SQLite (pending_uploads)**",
-        "whatWritten": "**1. Đang Thu Âm Trong Giảng Đường (90p):**\n• Chạy chế độ ưu tiên (`Foreground Service`) giữ micro khi khóa màn hình + cho bấm `Bookmark` chỗ khó.\n\n**2. Mất 4G → Cất Tạm Vào Máy (SQLite):**\n• Nén gọn còn ~15MB (`.m4a`), lưu vào bảng `pending_uploads` trên điện thoại.\n• Vừa bắt lại được Wi-Fi/4G là App tự động gửi bù lên Server (chỉ xóa bản nháp SAU KHI Server báo `HTTP 202`).",
-        "explain": "Giai đoạn trước khi file chạm tới Server — giải quyết triệt để rủi ro mất sóng trong giảng đường.",
-        "summary": "Hai bước bảo vệ ngay trên điện thoại (`Task 10`): đảm bảo thu trọn 90 phút không bị Android ngắt app, và dù giảng đường tầng hầm mất sóng 4G cũng tuyệt đối không mất file.",
-        "flow": "Bấm Thu (Foreground Service giữ micro 90p + Bookmark) → Bấm Dừng & nén `.m4a` (~15MB) → **[Có mạng]** gửi thẳng `POST /upload` · **[Mất 4G]** cất vào SQLite `pending_uploads` chờ có sóng tự đẩy bù!"
+        "label": "Điểm Đầu `●` & Thanh Ranh Giới Đối Tượng (`recordings.status`)",
+        "whatWritten": "• **Mũi tên khởi tạo từ `●`:** `POST /upload [JWT chủ môn & ≤100MB] / INSERT uploading`.\n• **📌 Thanh ghi chú ranh giới đáy bản vẽ:** Trạng thái thu âm & đợi sóng trên điện thoại (`SQLite pending_uploads`) nằm ở Local App **trước dấu `●`** (xem Tab 02 & 03) — chỉ khi gói tin chạm FastAPI thì bản ghi `recordings` trong PostgreSQL mới sinh ra ở `uploading`. Mọi tên trạng thái trên Tab 04 khớp 100% từng chữ với ENUM `recording_status` ở Tab 05!",
+        "explain": "Giữ đúng chuẩn UML '1 State Diagram = 1 đối tượng' để không trộn lẫn trạng thái Local điện thoại với trạng thái bảng PostgreSQL.",
+        "summary": "Đánh dấu điểm sinh ra của bản ghi `recordings` ngay khi request chạm FastAPI (`● → uploading`), tách bạch rạch ròi với phần Local SQLite trên điện thoại.",
+        "flow": "[Trước ●: Thu âm & SQLite trên App (Tab 02–03)] ──▶ ● `POST /upload [JWT & ≤100MB] / INSERT uploading` → Vào vòng đời 5 ENUM SQL!"
       },
       {
-        "label": "STATE 1 `uploading` & STATE 2 `queued` (Quyền ghi: FastAPI)",
-        "whatWritten": "**TRẠNG THÁI 1 · `uploading` (Đang Nhận File — Quyền ghi: FastAPI):**\n• Vừa tạo dòng phiếu trong bảng `recordings` (đánh số buổi `MAX+1`) và đang đổ file vào kho `MinIO`.\n• Chưa thả vé vào `Redis` nên nếu rớt mạng giữa chừng cũng không gây lỗi AI.\n\n**TRẠNG THÁI 2 · `queued` (Đang Xếp Hàng Chờ — Quyền ghi: FastAPI):**\n• File đã nằm an toàn trên `MinIO`, đã thả phiếu việc vào `Redis` và trả `HTTP 202` cho App hiện ''Đang chờ AI xử lý''.",
-        "explain": "Mỗi bước chỉ đúng 1 thành phần được quyền ghi — FastAPI chịu trách nhiệm đưa bài an toàn tới `queued`.",
-        "summary": "Hai trạng thái đầu do duy nhất FastAPI (`Task 04`) ghi để phân tách rõ lúc file đang bay lên MinIO với lúc file đã cất xong và xếp hàng an toàn.",
-        "flow": "Bắt đầu nhận file → `uploading` (đang stream vào MinIO) → Xong MinIO + `LPUSH` Redis → `queued` (trả `HTTP 202`) ⇒ Nếu rớt mạng giữa lúc `uploading`, bài không bị nhét nhầm vào Redis!"
+        "label": "Trạng Thái `uploading` → `queued` (Quyền ghi: FastAPI · Task 04, 07)",
+        "whatWritten": "• **`uploading`:** Đang truyền file `.m4a` vào kho MinIO; chống tạo trùng bằng khóa `client_uuid`; Người ghi: **FastAPI (Task 04)**.\n• **Mũi tên chuyển:** `PUT MinIO xong [file lưu an toàn] / LPUSH Redis & trả 202`.\n• **`queued`:** File đã an toàn trên MinIO; đang nằm trong Redis Queue (AOF) chờ tới lượt GPU; Người ghi: **FastAPI (Task 04, 07)**.",
+        "explain": "Tách riêng `uploading` và `queued` để nếu rớt mạng giữa chừng khi đang ghi MinIO thì phiếu chưa bị đẩy nhầm vào Redis.",
+        "summary": "Hai trạng thái đầu do duy nhất FastAPI ghi: cất file xong vào MinIO mới `LPUSH` sang `queued` và trả `HTTP 202`.",
+        "flow": "`uploading` (đang stream MinIO, khóa `client_uuid`) ── `PUT MinIO xong / LPUSH Redis & 202` ──▶ `queued` (an toàn trong Redis AOF)!"
       },
       {
-        "label": "STATE 3 `processing` → STATE 4A `done` (Quyền ghi: GPU Worker ≤ 15p)",
-        "whatWritten": "**TRẠNG THÁI 3 · `processing` (Máy GPU Đang Chạy AI — Quyền ghi: Worker):**\n• Máy GPU vừa rút phiếu từ `Redis`, cập nhật đồng hồ `updated_at = now()` và chạy lần lượt 4 Trạm AI (~5–8 phút).\n\n**TRẠNG THÁI 4A · `done` (Hoàn Tất 4 Tab! — Quyền ghi: Worker):**\n• Ghi trọn 4 bảng kết quả AI cùng 1 lượt `ACID Transaction` rồi bắn chuông `FCM` gọi sinh viên vào xem 4 Tab & tua loa.",
-        "explain": "Là đường đẹp (Happy Path) mà 99% bài giảng sẽ đi qua.",
-        "summary": "Hai trạng thái xử lý do máy GPU Worker (`Task 05–07`) điều khiển từ giây nhận phiếu đến khi chốt xong cả 4 Tab học bài và bắn chuông báo.",
-        "flow": "Worker `BRPOP` → Đổi `processing` (+ ghi `updated_at = now()`) → Chạy 4 Trạm AI ≤ 10p → Ghi ACID 4 bảng thành công → Đổi `done` + bắn Push FCM ⇒ Hoàn thành Happy Path!"
+        "label": "Trạng Thái `processing` → `done` → `◉` (Quyền ghi: GPU Worker · Task 05–07)",
+        "whatWritten": "• **Mũi tên vào `processing`:** `Worker BRPOP [PC GPU rảnh] / updated_at = now()`.\n• **`processing`:** PC GPU đang chạy 4 Trạm AI; đóng dấu `updated_at = now()` để làm mốc tính giờ chống treo; Người ghi: **GPU Worker (Task 05–06)**.\n• **Mũi tên sang `done`:** `4 Trạm AI xong [JSON đạt Pydantic] / ACID Commit + FCM`.\n• **`done` → `◉` (khóa vòng đời):** Đã ghi trọn 4 bảng AI (`1 ACID Tx`), sẵn sàng mở 4 Tab & tua loa; chạm chấm có viền **`◉ Final State`** không bao giờ quay ngược!",
+        "explain": "Là Happy Path đi thẳng từ trái sang phải qua 4 khối rồi khóa lại ở `◉ Final State`.",
+        "summary": "GPU Worker kéo việc, đóng dấu `updated_at = now()`, chạy xong 4 Trạm AI thì `1 ACID Commit` sang `done` và chốt `◉ Final State`.",
+        "flow": "`queued` ── `Worker BRPOP / updated_at=now()` ──▶ `processing` ── `4 Trạm xong [Pydantic] / ACID + FCM` ──▶ `done` ──▶ `◉`!"
       },
       {
-        "label": "STATE 4B `failed` + Cronjob 5p cứu kẹt `>15p` + Nút **[Thử lại]**",
-        "whatWritten": "**TRẠNG THÁI 4B · `failed` (Gặp Sự Cố — An Toàn):**\n• Dù gặp lỗi mềm hay sập nguồn đột ngột, bài đều hạ cánh an toàn về đây: hủy dữ liệu ghi dở (`ROLLBACK`), ghi lý do vào `error_message` và **giữ nguyên file `.m4a` trên `MinIO`**.\n\n**Đồng Hồ Tự Cứu Hộ Mỗi 5 Phút (`Cron` VPS):**\n• Quét bảng `recordings` xem bài nào kẹt ở `'processing'` quá 15 phút (`updated_at < now() - 15p`) → tự động kéo về `'failed'` để sinh viên không bị treo vĩnh viễn.\n\n**Sinh Viên Bấm Nút **[Thử Lại]**:**\n• Gọi `POST /recordings/{id}/retry` (chỉ nhận khi đang `'failed'`) → đổi ngược về `'queued'` & thả lại phiếu vào `Redis`!",
-        "explain": "Đảm bảo 100% không có 'bài ma' treo vĩnh viễn và không bao giờ bắt sinh viên upload lại file ~15MB.",
-        "summary": "Cơ chế hạ cánh an toàn và tự hồi sinh (`Task 07–08, 11`): kể cả PC GPU ở nhà cúp điện đột ngột giữa chừng, đồng hồ 5 phút trên VPS vẫn tự gỡ treo và sinh viên chỉ việc bấm **[Thử lại]**.",
-        "flow": "Lỗi mềm (`try/except`) HOẶC PC GPU mất điện (Cron VPS 5p thấy `processing` quá `15p` theo `updated_at`) → Ép về `failed` (giữ nguyên `.m4a` trên MinIO) → SV bấm **[Thử lại]** (`POST /retry WHERE status='failed'`) → Đổi ngược về `queued` + `LPUSH` lại Redis!"
+        "label": "Trạng Thái `failed` (Phía Dưới) · 2 Đường Lỗi & Vòng Quay Lại `POST /retry`",
+        "whatWritten": "• **2 mũi tên từ `processing` đi xuống `failed`:**\n  1. **Lỗi mềm:** `ngoại lệ AI / tràn VRAM [try/except bắt được] / ROLLBACK + bắn FCM lỗi`.\n  2. **Lỗi cứng (Cúp điện GPU):** `cron_5p_vps [now() - updated_at > 15p] / gỡ bài kẹt khi GPU cúp điện`.\n• **Khối `failed (Trạng thái dừng lỗi an toàn)`:** File âm thanh gốc **VẪN CÒN trên MinIO** (+ **Checkpoint Trạm 3 trên Redis 24h** nếu đã qua ASR); cột `error_message` ghi rõ `[TRẠM_X]`.\n• **Mũi tên hồi sinh quay lên `queued`:** `bấm [↻ Thử lại] (POST /retry) [status == 'failed' & file MinIO còn sẵn] / LPUSH Redis (tận dụng Checkpoint Trạm 3 nếu có)`!",
+        "explain": "Vừa không để bài treo vĩnh viễn khi PC GPU nhà cúp điện, vừa không bắt sinh viên upload lại 15MB hay cày lại GPU nếu đã có Checkpoint Trạm 3.",
+        "summary": "Hạ cánh an toàn về `failed` qua 2 nhánh (lỗi mềm & Cron VPS >15p), giữ nguyên `.m4a` + Checkpoint 24h và hồi sinh bằng `POST /retry` có khóa Guard.",
+        "flow": "`processing` ── [Lỗi mềm `try/except` HOẶC `cron_5p_vps >15p`] ──▶ `failed` (còn `.m4a` + Checkpoint 24h) ── `POST /retry [status=='failed'] / LPUSH` ──▶ `queued`!"
       }
     ],
     "tradeoffs": [
@@ -568,15 +537,15 @@ window.MASTER_12TABS = [
       }
     ],
     "masteryChecks": [
-      "Kể đúng thứ tự 5 trạng thái DB (`uploading → queued → processing → done / failed`) và nói rõ AI/máy nào được quyền ghi từng trạng thái.",
-      "Giải thích mạch lạc 2 ô Local trên điện thoại (Thu âm nền 90p & SQLite `pending_uploads`) trước khi file chạm Server.",
-      "Phân biệt được Lỗi mềm (`try/except`) vs Lỗi cứng (`kill -9` / cúp điện) và TẠI SAO Cron cứu hộ bắt buộc phải chạy trên VPS 24/7.",
-      "Giải thích vì sao mốc cứu hộ là **> 15 phút** tính theo cột **`updated_at`** (chứ không phải `created_at`) và dùng Index `(status, updated_at)`.",
-      "Giải thích vì sao nút **[Thử lại]** không phải upload lại audio và bắt buộc khóa `WHERE status = 'failed'` chống spam trùng job."
+      "Kể đúng thứ tự 5 trạng thái ENUM (`● → uploading → queued → processing → done → ◉` + `failed` phía dưới) và nói rõ ai được quyền ghi từng trạng thái (`Single Writer`).",
+      "Giải thích nguyên tắc **1 State Diagram = 1 đối tượng** (vì sao SQLite điện thoại nằm trước dấu `●` ở Tab 02–03) và cú pháp nhãn mũi tên **`sự kiện [điều kiện] / hành động`**.",
+      "Phân biệt Lỗi mềm (`try/except`) vs Lỗi cứng (`kill -9` / cúp điện) và TẠI SAO `cron_5p_vps` bắt buộc phải chạy trên VPS 24/7.",
+      "Giải thích vì sao mốc cứu hộ là **`> 15 phút`** tính theo **`updated_at`** (không phải `created_at`) và dùng Index kép `(status, updated_at)`.",
+      "Giải thích vì sao nút **`[↻ Thử lại]`** không cần upload lại audio, tận dụng được **Checkpoint Trạm 3 (Redis 24h)**, và bắt buộc khóa `[status == 'failed']` chống spam trùng job."
     ],
     "tldrFlow": {
-      "chain": "[Điện thoại] Thu âm nền 90p → (Mất 4G) SQLite pending_uploads ═══ [Server DB] uploading → queued → processing → done (Thành công) / failed (Lỗi mềm hoặc Cron 5p cứu kẹt >15p) ═══ [Hồi sinh] Nút [Thử lại] đẩy ngược failed → queued!",
-      "takeaway": "Tóm lại Tab 04 khóa chặt đường đi hợp lệ của cột `recordings.status` (5 trạng thái ENUM) và vẽ rõ 2 lớp bảo hiểm chống treo vĩnh viễn: Cron VPS 5p cứu kẹt `>15p` + nút **[Thử lại]** không cần gửi lại file!"
+      "chain": "● → uploading (FastAPI) → queued (FastAPI · Redis AOF) → processing (GPU Worker · updated_at=now()) → done (1 ACID Tx + FCM) → ◉ Final State | [Sự cố: Lỗi mềm try/except HOẶC cron_5p_vps >15p] → failed (còn .m4a + Checkpoint 24h) → [POST /retry · Guard status=='failed'] → quay lại queued!",
+      "takeaway": "Tóm lại Tab 04 khóa chặt vòng đời của đúng 1 đối tượng `recordings.status` (khớp 100% 5 ENUM SQL), ghi rõ mọi hành động bằng cú pháp `sự kiện [điều kiện] / hành động` và gắn 2 lớp bảo hiểm chống treo vĩnh viễn!"
     },
     "diagramQuestion": "Một đối tượng đổi trạng thái ra sao?",
     "diagramPurpose": "Khóa chặt vòng đời của đúng 1 đối tượng sống còn (recordings.status) để cấm nhảy cóc trạng thái, chống bấm đúp chạy trùng job AI và gắn cửa thoát hiểm khi máy GPU sập nguồn.",
@@ -587,15 +556,15 @@ window.MASTER_12TABS = [
     "pageId": "p02_db_5c",
     "chain": {
       "fromTab": "Nhận thực thể, 5 trạng thái & luật nghiệp vụ đã khóa ở **Nhóm 1 & Nhóm 2 (Tab 01 → Tab 04)**.",
-      "whyNeed": "Gộp trọn 6 Cụm · 19 Bảng · 8 ENUM · 24 cạnh Crow's Foot & Index kép vào **DUY NHẤT 1 bản ERD** khớp 100% `database/001_schema.sql`.",
+      "whyNeed": "Gộp trọn 6 Cụm · 19 Bảng · 8 ENUM · **27 Khóa ngoại SQL** (24 đường chân chim Crow's Foot chính + 3 FK phụ về `users` ghi tại cột chống rối dây) vào **DUY NHẤT 1 bản ERD** khớp 100% `database/001_schema.sql`.",
       "feedsTo": "Cung cấp đúng tên bảng, cột & ràng buộc ACID cho cả 2 luồng API ở **Tab 06 (Sequence Diagram)**."
     },
     "stageId": "st3",
     "tabCode": "Tab 05",
     "title": "ERD Schema Duy Nhất — 6 Cụm · 19 Bảng · 27 FK (Chân Chim Crow's Foot)",
     "oneLineGoal": "Khóa trọn 10 bảng MVP + 9 bảng mở rộng + 8 ENUM + 27 Khóa ngoại (24 cạnh chân chim chính + 3 FK phụ về users ghi tại cột chống rối dây) khớp 100% file 001_schema.sql.",
-    "diagramType": "Conceptual ERD / Clustered Domain Map (Bản đồ phân vùng 6 Cụm sở hữu dữ liệu)",
-    "howToRead": "Đọc 1 bản ERD duy nhất chia 2 nửa: **Cụm 1–3 (10 bảng MVP)** và **Cụm 4–6 (9 bảng GĐ 2–4 + 8 ENUM)**. Cả 24 mũi tên đã dùng chuẩn chân chim **Crow's Foot** (`||` = 1 bắt buộc · `o|` = 0..1 tùy chọn · `o<` = 0..nhiều) kèm màu luật xóa `CASCADE / SET NULL / RESTRICT`.",
+    "diagramType": "Unified ERD / Database Schema (Conceptual 6 Cụm + Physical 19 Bảng · 27 FK SQL · Chân chim Crow's Foot)",
+    "howToRead": "Đọc 1 bản ERD duy nhất chia 2 nửa: **Cụm 1–3 (10 bảng MVP)** và **Cụm 4–6 (9 bảng GĐ 2–4 + 8 ENUM)**. Tổng cộng **27 Khóa ngoại SQL** = **24 đường chân chim Crow's Foot chính** (`||` = 1 bắt buộc · `o|` = 0..1 tùy chọn · `o<` = 0..nhiều) + **3 FK phụ về `users (CASCADE)`** ghi thẳng tại cột (`transcript_reports`, `exam_results`, `question_responses`) để hạn chế dây cắt chéo.",
     "sqlTables": [
       "users",
       "user_devices",
@@ -782,13 +751,13 @@ window.MASTER_12TABS = [
     "chain": {
       "fromTab": "Ghép 19 bảng ở **Tab 05 (ERD)** + 5 trạng thái ở **Tab 04 (State)** vào trục thời gian gọi API giữa FE, BE, Redis, GPU, DB & Đối tác.",
       "whyNeed": "Gộp cả 2 kịch bản API sống còn (Upload 202/AI & Auth JWT/Webhook) vào **1 trang Sequence duy nhất** chuẩn UML: nét liền Request, nét đứt Response, khung ALT Thành công/Lỗi, không bao giờ cho FE gọi thẳng DB.",
-      "feedsTo": "Đặt toàn bộ các thành phần tham gia gọi nhau trên 2 phần Sequence này lên bức tranh 9 Khối & Hạ tầng VPS/VPN ở **Tab 07 (System Architecture)**."
+      "feedsTo": "Đặt toàn bộ 6 thành phần tham gia gọi nhau trên 2 phần Sequence này lên bức tranh **7A System Architecture (3 Vùng) + 7B AI Pipeline** ở **Tab 07**."
     },
     "stageId": "st3",
     "tabCode": "Tab 06",
     "title": "Sequence Diagram — Phần A (Upload 202 · opt Polling · AI) + Phần B (Auth & Webhook)",
     "oneLineGoal": "Nắm trọn trục thời gian gọi API của cả hệ thống trên 1 trang Sequence (nét liền = Request · nét đứt = Response · khung ALT): Phần A Upload/AI/Tua loa & Phần B Auth Argon2/JWT (+ 401) & Webhook MoMo.",
-    "diagramType": "UML Sequence Diagram (5 cột dọc = 5 nhân vật · Trục thời gian chạy từ TRÊN xuống DƯỚI · Async HTTP 202 + Khung ALT Thành công / Lỗi)",
+    "diagramType": "UML Sequence Diagram (6 cột Lifeline gồm Firebase FCM · Trục thời gian trên → dưới · 3 loại mũi tên: Đồng bộ ──▶ · Bất đồng bộ ──> · Trả về - -> · Khung alt & opt)",
     "howToRead": "Đọc **từ trên xuống dưới**: **Nét liền đầu đặc (`──▶`)** = gọi đồng bộ (`POST`, `SQL`, `BRPOP`); **Nét liền đầu hở (`──>`)** = đẩy bất đồng bộ (`LPUSH`, `FCM`); **Nét đứt (`- ->`)** = trả về (`202`, `200`, `401`, `400`). Chú ý khung **`opt [Đang mở Màn 04]`** hỏi trạng thái 10–15s và 3 khung **`alt`** rẽ nhánh Thành công / Lỗi!",
     "sqlTables": [
       "users",
@@ -852,53 +821,39 @@ window.MASTER_12TABS = [
     ],
     "elements": [
       {
-        "label": "Mũi tên 1 → 5 · Pha Tiếp Nhận Nhanh (**< 1 giây** · HTTP 202)",
-        "whatWritten": "**1.** App gửi file `.m4a` + thẻ `JWT` + mã môn học (`POST /api/v1/recordings/upload`).\n**2.** Backend kiểm tra đúng chủ môn → cất file vào `MinIO` → tạo phiếu mới trong `recordings` (`uploading`, tự đánh số buổi `MAX+1`).\n**3.** Thả 1 tờ phiếu việc vào hàng đợi `Redis` (`LPUSH`).\n**4.** Đổi trạng thái phiếu sang `'queued'`.\n**5.** Trả ngay **`HTTP 202 Accepted`** (dưới 1 giây) để sinh viên cất điện thoại đi làm việc khác.",
-        "explain": "Thứ tự sống còn: **PUT MinIO & INSERT DB xong rồi mới LPUSH Redis!** Làm ngược lại là Worker rút vé ngay lập tức mà file chưa kịp lên MinIO sẽ văng lỗi 404 (Race Condition).",
-        "summary": "Pha tiếp nhận siêu nhanh dưới 1 giây: kiểm quyền, cất file an toàn vào MinIO, nhét phiếu vào hàng đợi Redis rồi thả điện thoại tự do ngay mà không bắt người dùng đứng chờ.",
-        "flow": "(1) App gửi `POST /upload` kèm JWT → (2) FastAPI kiểm chủ môn + PUT `.m4a` lên MinIO + INSERT **recordings(uploading, buổi MAX+1)** → (3) `LPUSH` vé JSON vào Redis → (4) UPDATE `status='queued'` → (5) Trả ngay `HTTP 202 {recording_id}` (<1s) ⇒ Thứ tự 2→3 tuyệt đối không được đảo ngược kẻo dính Race Condition!"
+        "label": "Phần A · Bước 1 → 5: Pha Tiếp Nhận Nhanh (< 1 giây · HTTP 202) & Khung `opt` (`5b/5c` · 10–15s)",
+        "whatWritten": "• **1 (`──▶` Đồng bộ):** `App → FastAPI`: `POST /api/v1/recordings/upload` (`JWT + .m4a ≤100MB + subject_id + client_uuid`).\n• **2 (`──▶` Đồng bộ):** `FastAPI → Postgres & MinIO`: Kiểm chủ môn → PUT file vào MinIO + `INSERT recordings (status='uploading')`.\n• **3 (`──>` Bất đồng bộ):** `FastAPI → Redis Queue`: `LPUSH` phiếu việc JSON (`recording_id, audio_url, subject_id`).\n• **4 (`──▶` Đồng bộ):** `FastAPI → Postgres`: `UPDATE recordings SET status='queued'`.\n• **5 (`- ->` Trả về):** `FastAPI ⇢ App`: `HTTP 202 Accepted {recording_id}` (`<1s` giải phóng điện thoại).\n• **Khung `opt [Sinh viên đang mở trực tiếp Màn 04 chờ]`:** **`5b`** (`──▶` Mỗi `10–15s`): `GET /api/v1/subjects/{id}/recordings` → **`5c`** (`- ->`): Trả danh sách & `status` mới nhất (dự phòng máy Android chặn Push FCM!).",
+        "explain": "Thứ tự sống còn: **PUT MinIO + INSERT DB (bước 2) xong rồi mới LPUSH Redis (bước 3)** để chống Race Condition! Còn khung `opt 5b/5c` chỉ chạy khi sinh viên mở trực tiếp Màn 04.",
+        "summary": "Nhận bài dưới 1 giây (`1→5`) trả `HTTP 202`, kết hợp khung `opt 5b/5c` hỏi nhẹ mỗi `10–15s` khi đang mở Màn 04 chờ.",
+        "flow": "(1) POST `/upload` → (2) PUT MinIO + INSERT `uploading` → (3) `──>` `LPUSH` Redis → (4) UPDATE `queued` → (5) `- ->` `HTTP 202 <1s` · [`opt` Màn 04: `5b/5c` GET status mỗi `10–15s`]."
       },
       {
-        "label": "Mũi tên 6 → 7 · GPU Worker Nhận Việc",
-        "whatWritten": "**6.** Khi card GPU ở nhà rảnh, Worker tự rút 1 tờ phiếu từ `Redis` (`BRPOP`).\n**7.** Đổi trạng thái bài sang `'processing'` (ghi mốc giờ `updated_at`), tải file âm thanh về ổ tạm `/tmp`, lấy danh sách từ khó của môn (`subject_keywords`) rồi chạy lần lượt 4 Trạm AI.",
-        "explain": "GPU Worker chạy hoàn toàn độc lập ở PC nhà — mỗi lần chỉ bốc 1 bài để không bao giờ bị 2 bài cùng tranh 8GB VRAM.",
-        "summary": "Máy GPU ở nhà chỉ nhận đúng 1 bài mỗi lượt khi đang rảnh, báo lên Database là 'đang làm' rồi kéo đủ file ghi âm + từ điển chuyên ngành về chạy 4 Trạm AI.",
-        "flow": "(6) GPU Worker dùng `BRPOP` đứng chờ êm → Rút 1 phiếu JSON → (7) UPDATE `status='processing'` (+ `updated_at`) + tải `.m4a` về `/tmp` + `SELECT subject_keywords` ⇒ Bắt đầu chạy tuần tự 4 Trạm AI (Tab 03)."
+        "label": "Phần A · Bước 6 → 7 & Khung `alt` (`8a/9a` Thành Công vs `8b/9b` Lỗi · Checkpoint 24h)",
+        "whatWritten": "• **6 (`──▶` Đồng bộ):** `PC GPU Worker → Redis Queue`: `BRPOP` kéo 1 phiếu việc (chỉ kéo khi PC GPU đang rảnh — tuyệt đối không để Queue tự đẩy!).\n• **7 (`──▶` Đồng bộ):** `Worker → Postgres & MinIO`: `UPDATE status='processing', updated_at=now()` + tải `.m4a` về `/tmp` → Chạy 4 Trạm AI (**lưu Checkpoint Redis 24h sau Trạm 3**).\n• **Khung `alt [4 Trạm AI thành công & JSON đạt Pydantic]`:**\n  - **`8a` (`──▶`):** `1 ACID Transaction`: COMMIT đủ 4 bảng kết quả AI + `UPDATE status='done'`.\n  - **`9a` (`──>` Bất đồng bộ):** `Worker → Firebase FCM → App`: Bắn Push FCM hoàn tất đánh thức App mở 4 Tab!\n• **`[else: Tràn VRAM / Lỗi model hoặc mạng LLM → finally vẫn xóa sạch /tmp]`:**\n  - **`8b` (`──▶`):** `ROLLBACK` sạch + `UPDATE status='failed', error_message='[TRẠM_X]...'`.\n  - **`9b` (`──>` Bất đồng bộ):** Bắn FCM báo lỗi → bấm `[↻ Thử lại]` (**nạp nhanh từ Checkpoint Trạm 3**).",
+        "explain": "Chú ý chuẩn UML trên Draw.io: **`BRPOP` (bước 6)** là nét liền đầu đặc (Worker chủ động kéo), còn **`LPUSH` (bước 3)** và **`Push FCM` (bước 9a/9b)** là nét liền đầu hở (`──>` bất đồng bộ)!",
+        "summary": "Worker kéo `BRPOP`, chạy 4 Trạm có Checkpoint 24h, rồi rẽ nhánh `alt`: COMMIT 4 bảng + Push FCM (`8a/9a`) hoặc ROLLBACK + `failed` + Push báo Thử lại (`8b/9b`).",
+        "flow": "(6) `BRPOP` → (7) `processing` + 4 Trạm (Checkpoint 24h) → `alt` [`8a` ACID `done` + `9a ──>` FCM | `8b` ROLLBACK `failed` + `9b ──>` FCM retry Checkpoint]."
       },
       {
-        "label": "Khung ALT — Nhánh 8a & 9a (Thành công)",
-        "whatWritten": "**8a (Thành công):** Gom cả 4 bảng kết quả AI + đổi trạng thái `'done'` ghi vào `PostgreSQL` trong **1 gói `ACID Transaction` duy nhất**.\n**9a:** Bắn chuông `Firebase FCM` về điện thoại: ''Buổi học đã tóm tắt xong, bấm mở 4 Tab!''",
-        "explain": "Chỉ khi DB đã `COMMIT` bền vững xong hết mới bắn Push FCM — tránh cảnh điện thoại rung chuông mà bấm vào lại thấy trang trắng!",
-        "summary": "Nhánh thành công: chốt sạch cả 4 bảng kết quả vào Database cùng 1 lượt (không bao giờ có cảnh Tab này có chữ, Tab kia trắng trơn) rồi mới báo chuông cho sinh viên.",
-        "flow": "4 Trạm AI + Pydantic OK → (8a) Mở 1 ACID Transaction ghi đủ `transcript_lines`, `ai_outputs`, `recording_questions`, `flagged_segments` + UPDATE `status='done'` → `COMMIT` → (9a) Bắn Push FCM ⇒ Đảm bảo SV bấm chuông vào là thấy đủ 4 Tab ngay!"
+        "label": "Phần A · Bước 10 → 12: Mở Xem 4 Tab & Nghe Tua Loa (`Presigned URL 60p + HTTP Range 206`)",
+        "whatWritten": "• **10 (`──▶`):** `App → FastAPI`: `GET /api/v1/recordings/{id}` (kèm thẻ Bearer JWT chính chủ).\n• **11 (`──▶`):** `FastAPI → Postgres & MinIO`: Đọc 4 bảng AI + ký `Presigned GET URL` (MinIO sống 60 phút).\n• **12 (`- ->` Trả về):** `FastAPI ⇢ App`: Trả JSON 4 Tab + `Presigned URL` (chạm chữ tua giây thẳng MinIO bằng **`HTTP Range 206`**).",
+        "explain": "Chính chủ tải JSON chữ cực nhẹ qua FastAPI, còn audio nặng đọc thẳng từ MinIO qua Presigned URL để FastAPI không bị nghẽn băng thông.",
+        "summary": "Mở bài trả JSON 4 Tab + `Presigned GET URL (60p)` để chạm dòng chữ nào loa tua đúng giây đó bằng `HTTP Range 206`.",
+        "flow": "(10) GET `/recordings/{id}` + JWT → (11) Đọc 4 bảng + Ký Presigned URL 60p → (12) `- ->` Trả JSON 4 Tab + link tua thẳng `HTTP Range 206`!"
       },
       {
-        "label": "Khung ALT — Nhánh 8b & 9b (Gặp lỗi mềm: tràn VRAM / lỗi JSON)",
-        "whatWritten": "**8b (Gặp lỗi mềm — tràn VRAM / AI trả sai khuôn JSON):** Hủy sạch phần ghi dở (`ROLLBACK`), xả bộ nhớ card đồ họa (`CUDA`), ghi lý do vào `error_message` và đổi trạng thái về `'failed'`.\n**9b:** Bắn chuông `FCM` báo lỗi để sinh viên bấm nút **[Thử lại]** (`POST /recordings/{id}/retry`) mà không cần thu âm lại.",
-        "explain": "Hạ cánh an toàn, không làm chết Worker (Worker vẫn sống để chạy bài của sinh viên tiếp theo) và không làm mất file âm thanh đã nằm sẵn trên MinIO.",
-        "summary": "Nhánh gặp sự cố mềm: tự dọn sạch rác DB, giải phóng card đồ họa để Worker vẫn sống chạy tiếp bài người khác, còn sinh viên chỉ cần bấm **[Thử lại]** từ file gốc đã cất sẵn trên MinIO.",
-        "flow": "Gặp lỗi ở bất kỳ trạm nào → (8b) `ROLLBACK` sạch DB + xả cache CUDA + UPDATE `status='failed'` (+ `error_message`) → (9b) Bắn FCM báo lỗi ⇒ Worker vẫn sống chạy tiếp bài người khác, còn SV bấm **[Thử lại]** chạy lại từ file trên MinIO!"
+        "label": "Phần B1 [MVP · Task 02] · Đăng Nhập Argon2id, Khung `alt` (`3a/3b` vs `3c: 401`) & `/devices`",
+        "whatWritten": "• **1–2 (`──▶`):** `POST /api/v1/auth/login` → Chuẩn hóa `email.lower().strip()` → `SELECT users` & kiểm **`Argon2id`**.\n• **Khung `alt [Mật khẩu khớp Argon2id & tài khoản hoạt động]`:**\n  - **`3a` (`──▶`):** Lưu `Refresh Token` kèm `TTL` trên **Redis Cache** (để Logout thu hồi ngay).\n  - **`3b` (`- ->`):** `HTTP 200 OK`: `Access JWT (15–30p)` + `Refresh Token` (cất vào `SecureStore`).\n• **`[else: Sai email hoặc sai mật khẩu — chống dò tài khoản]`:**\n  - **`3c` (`- ->`):** `HTTP 401 Unauthorized` (`'Sai email hoặc mật khẩu'`).\n• **4–5 (`──▶`):** `POST /api/v1/devices (push_token)` → `INSERT user_devices ON CONFLICT (push_token) DO UPDATE` (chống trùng máy).",
+        "explain": "Khớp từng số bước trên Draw.io Page 06 Phần B: `3a` ghi Redis, `3b` trả `200 OK`, `3c` trả `401 Unauthorized`.",
+        "summary": "Chuẩn hóa email → đối chiếu `Argon2id` → `alt` [`3a/3b` Redis TTL + `200 OK` | `3c` `401` chống dò email] → Upsert `FCM Token` lũy đẳng.",
+        "flow": "(1–2) Login + `Argon2id` → `alt` [`3a` Redis Refresh + `3b` `200 OK` | `3c` `401`] → (4–5) `POST /devices` (`ON CONFLICT DO UPDATE`)."
       },
       {
-        "label": "Mũi tên 10 → 12 · Mở Xem 4 Tab & Nghe Tua Chữ",
-        "whatWritten": "**10.** Sinh viên mở bài học → App gửi `GET /api/v1/recordings/{id}` kèm thẻ `JWT`.\n**11.** Backend kiểm tra đúng chủ bài học (chống `IDOR`), đọc đủ 4 bảng kết quả và ký 1 link nghe tạm sống 60 phút (`Presigned URL`).\n**12.** Trả JSON 4 Tab + danh sách câu có mốc giây (`transcript_lines`) + link tạm hỗ trợ tua thẳng (`HTTP Range`).",
-        "explain": "Chính chủ mở bài sẽ tải JSON chữ cực nhẹ qua FastAPI, còn luồng âm thanh nặng thì App đọc thẳng từ MinIO qua Presigned URL!",
-        "summary": "Luồng mở bài & tua loa cực mượt: phần chữ nhẹ đi qua FastAPI, còn khi chạm vào chữ phút 70, điện thoại tải thẳng vài trăm KB âm thanh từ MinIO và phát loa tức thì.",
-        "flow": "(10) App gửi `GET /recordings/{id}` + JWT → (11) FastAPI kiểm chủ môn (chống IDOR) + đọc 4 bảng + ký `Presigned URL` 60p → (12) Trả JSON 4 Tab + link tạm ⇒ SV chạm chữ phút 70, App gửi `HTTP Range` tải đúng vài trăm KB phát loa ngay!"
-      },
-      {
-        "label": "Phần B1 [MVP · Task 02] · Đăng Nhập Argon2id, Access/Refresh JWT (+ Nhánh Lỗi 401) & Upsert /devices",
-        "whatWritten": "• **Bước 1–3a (Thành công):** `POST /api/v1/auth/login` → chuẩn hóa `email.lower().strip()` → so khớp `Argon2id` → trả `Access JWT (15–30p)` + lưu `Refresh Token` trên Redis có `TTL` (đăng xuất xóa ngay).\n• **Bước 3b (Nhánh lỗi mới vá):** Sai email hoặc sai mật khẩu → trả nét đứt **`HTTP 401 ('Sai email hoặc mật khẩu')`** chống hacker dò email tồn tại!\n• **Bước 4–5 (Thiết bị FCM):** `POST /api/v1/devices` chạy `INSERT ... ON CONFLICT (push_token) DO UPDATE` lũy đẳng.",
-        "explain": "Luồng bảo mật đầu tiên code ngay ở Task 02 MVP — khóa chặt đăng nhập và đăng ký địa chỉ nhận chuông Push FCM.",
-        "summary": "Chuẩn hóa email → đối chiếu `Argon2id` (sai trả chung `401`) → cấp `Access/Refresh JWT` (Redis TTL) → Upsert `FCM Token`.",
-        "flow": "POST `/auth/login` → `Argon2id` [Sai: `401` | Đúng: `Access JWT` + Redis `Refresh TTL`] → POST `/devices` (`ON CONFLICT DO UPDATE`)."
-      },
-      {
-        "label": "Phần B2 [GĐ 4 · Khóa Chưa Code MVP] · Tạo Đơn 149k & Đối Soát Webhook MoMo (SOLID POST + ALT HMAC)",
-        "whatWritten": "• **Bước 6–9 (Tạo đơn):** `POST /payments/create-order` tra giá **149.000đ trên Server** (không tin giá Client gửi lên!) → tạo `orders (status='pending')` → mở Deeplink sang ví MoMo/VNPay.\n• **Bước 10 (Nét liền Request):** MoMo/VNPay gọi ngầm `POST /api/v1/payments/webhook` về Server.\n• **Khung ALT (`11a/12a/13a` vs `11b`):** Khớp chữ ký **`HMAC-SHA256`** & đúng 149k → `1 ACID Tx` với `WHERE status='pending'` (chống bắn lặp) mở VIP + trả `200 OK` + Push FCM | Sai chữ ký → chặn ngay **`HTTP 400`**!",
-        "explain": "Tuyệt đối không mở VIP theo tín hiệu từ App điện thoại — chỉ mở khi cổng thanh toán gọi Server-to-Server có chữ ký mật mã HMAC.",
-        "summary": "Giá 149k lấy trên Server → tạo đơn `pending` → MoMo gọi `POST /webhook` (nét liền) → kiểm `HMAC` + `WHERE status='pending'` trong 1 ACID Tx.",
-        "flow": "POST `/create-order` (`pending`) → Ví MoMo → **SOLID POST** `/webhook` → ALT [`HMAC` đúng: ACID `paid` + `200` + FCM | Sai: `400`]."
+        "label": "Phần B2 [GĐ 4 · Nét Đứt] · Tạo Đơn 149k & Đối Soát Webhook MoMo/VNPay (`SOLID POST` + `alt` HMAC)",
+        "whatWritten": "• **6–9 (Tạo đơn):** `POST /api/v1/payments/create-order` → lấy giá chuẩn **149.000đ tại Server** → `INSERT orders (status='pending')` → khởi tạo phiên thanh toán HTTPS → trả `pay_url` mở Deeplink ví MoMo (App không chạm thẻ/PIN).\n• **10 (`──▶` Nét liền đầu đặc):** MoMo gọi Server-to-Server `POST /api/v1/payments/webhook` (kèm chữ ký `HMAC-SHA256`).\n• **Khung `alt [Khớp chữ ký HMAC-SHA256 & khớp đúng 149.000đ]`:**\n  - **`11a` (`──▶`):** `1 ACID Tx`: `UPDATE orders SET status='paid' WHERE status='pending'` + `INSERT subscriptions`.\n  - **`12a` (`- ->`):** Trả `HTTP 200 OK` để cổng ví ngừng bắn lặp (`WHERE status='pending'` khóa lũy đẳng).\n  - **`13a` (`──>` Bất đồng bộ):** Bắn **Firebase FCM** mở khóa ngay Thi thử RAG & Làn ưu tiên VIP!\n• **`[else: Sai chữ ký HMAC hoặc sai số tiền]`:** **`11b` (`- ->`)** từ chối ngay **`HTTP 400 Bad Request`** + ghi cảnh báo bảo mật.",
+        "explain": "Mũi tên `10.` là yêu cầu chủ động từ MoMo gọi vào Server nên bắt buộc vẽ **nét liền đầu đặc**, còn `13a` bắn chuông FCM là **nét liền đầu hở** bất đồng bộ.",
+        "summary": "Giá 149k lấy tại Server → tạo đơn `pending` → MoMo gọi `──▶ POST /webhook` → `alt` [`11a–13a` HMAC đúng + ACID + `200` + FCM | `11b` `400`].",
+        "flow": "(6–9) `/create-order` (`pending`) → Deeplink MoMo → (10) `──▶ POST /webhook` → `alt` [`11a` ACID `paid` + `12a` `200` + `13a ──>` FCM | `11b` `400`]."
       }
     ],
     "tradeoffs": [
@@ -958,15 +913,15 @@ window.MASTER_12TABS = [
       }
     ],
     "masteryChecks": [
-      "Đọc trôi chảy **Phần A (Upload 202 & AI)**: thứ tự bắt buộc **PUT MinIO + INSERT DB trước → LPUSH Redis sau** (trả `202 <1s`) và **COMMIT 4 bảng trước → Push FCM sau**.",
-      "Giải thích khung **ALT Phần A** (`8a/9a` COMMIT `done` + FCM vs `8b/9b` ROLLBACK + `failed` + FCM báo `[Thử lại]`) và cơ chế tua loa **`Presigned URL 60p + HTTP Range 206`** đi thẳng MinIO.",
-      "Đọc trôi chảy **Phần B1 (Auth MVP · Task 02)**: `email.lower().strip()`, băm **`Argon2id`**, nhánh lỗi **`3b · HTTP 401`** báo chung chống dò email, `Refresh Token` lưu Redis TTL và `ON CONFLICT DO UPDATE` cho `/devices`.",
-      "Giải thích khung **ALT Phần B2 (Webhook GĐ 4)**: vì sao giá 149k phải lấy trên Server, mũi tên `POST /webhook` là **nét liền Request**, và bộ đôi **`HMAC-SHA256` + `WHERE status='pending'` ACID** chống giả mạo & bắn lặp.",
-      "Nắm vững quy tắc UML Sequence: **Nét liền = Request**, **Nét đứt = Response**, trục thời gian từ trên xuống, **tuyệt đối không cho Frontend gọi thẳng vào Database**!"
+      "Đọc trôi chảy **6 cột Lifeline của Phần A (Upload 202 · `opt` Polling · AI)**: thứ tự bắt buộc **PUT MinIO + INSERT DB (2) trước → `LPUSH` Redis (3) sau**, trả `HTTP 202 <1s` (5), và khung **`opt` (`5b/5c`)** tự hỏi `10–15s` khi mở Màn 04.",
+      "Giải thích khung **`alt` Phần A** (`8a/9a` ACID 4 bảng `done` + FCM vs `8b/9b` ROLLBACK + `failed` + FCM retry từ **Checkpoint 24h**) và tua loa **`Presigned URL 60p + HTTP Range 206`** (10–12).",
+      "Đọc trôi chảy **Phần B1 (Auth MVP · Task 02)**: `email.lower().strip()`, **`Argon2id`**, khung `alt` (**`3a` Redis Refresh TTL + `3b` 200 OK** vs **`3c` HTTP 401** chống dò email) và `ON CONFLICT DO UPDATE` cho `/devices`.",
+      "Giải thích khung **`alt` Phần B2 (Webhook GĐ 4)**: giá 149k lấy tại Server, `10. POST /webhook` là nét liền đồng bộ, và **`HMAC-SHA256` + `WHERE status='pending'` ACID** (`11a–13a` vs `11b: 400`).",
+      "Phân biệt chuẩn **3 loại mũi tên UML Sequence**: **Đồng bộ (`──▶` nét liền đầu đặc: `POST`, `SQL`, `BRPOP`)**, **Bất đồng bộ (`──>` nét liền đầu hở: `LPUSH`, `Push FCM`)**, **Trả về (`- ->` nét đứt: `202`, `200`, `401`, `400`)** và cấm FE gọi thẳng DB!"
     ],
     "tldrFlow": {
-      "chain": "[Pha <1s] App POST .m4a (1) → Check chủ môn + PUT MinIO + INSERT DB (2) → Redis LPUSH (3) → DB='queued' (4) → Trả HTTP 202 (5) ═══ [Pha AI Nền] GPU BRPOP (6) → DB='processing' & Chạy 4 Trạm (7) → ALT Thành công: ACID 4 bảng + FCM (8a–9a) / Lỗi: ROLLBACK + failed + FCM (8b–9b) ═══ [Pha Xem] GET 4 Tab + Presigned URL 60p tua HTTP Range (10–12)",
-      "takeaway": "Tóm lại Tab 06 ghép 5 nhân vật chạy theo trục thời gian từ trên xuống dưới (1 → 12), giải quyết 3 bài toán sống còn: Upload <1s không đơ App, Xử lý lỗi AI an toàn không hỏng DB, và Chạm chữ tua loa tức thì!"
+      "chain": "[PHẦN A · 6 Lifeline] (1–5) Upload → MinIO/DB → ──> LPUSH → HTTP 202 <1s · [opt Màn 04: 5b/5c GET 10–15s] · (6–7) Worker ──▶ BRPOP → 4 Trạm AI (Checkpoint 24h) → alt [8a/9a ACID done + ──> FCM | 8b/9b ROLLBACK failed + ──> FCM] · (10–12) GET 4 Tab + Presigned URL 60p ═══ [PHẦN B · 6 Lifeline] (1–5) Login Argon2id → alt [3a/3b Redis+200 | 3c 401] → Upsert /devices · (6–13 GĐ 4) Create-order 149k → MoMo ──▶ POST /webhook → alt [11a–13a HMAC+ACID+200+FCM | 11b 400]",
+      "takeaway": "Tóm lại Tab 06 ghép đủ 6 cột Lifeline (kể cả `Firebase FCM`) với 3 chuẩn mũi tên UML (`──▶` đồng bộ · `──>` bất đồng bộ · `- ->` trả về) cùng khung `opt` và 3 khung `alt` rẽ nhánh thành công/lỗi!"
     },
     "diagramQuestion": "Các thành phần gọi nhau theo thứ tự nào?",
     "diagramPurpose": "Khóa thứ tự trước–sau theo trục thời gian giữa App – Backend – DB/MinIO – Queue – Worker – Đối tác ngoài (chống lỗi đẩy Queue trước khi cất xong file!) và chốt hợp đồng API.",
@@ -977,7 +932,7 @@ window.MASTER_12TABS = [
     "pageId": "p01_arch",
     "chain": {
       "fromTab": "Tổng hợp trọn bộ Màn hình (**Tab 02**), 4 Luồng Logic (**Tab 03**), 5 Trạng thái (**Tab 04**), 19 Bảng ERD (**Tab 05**) và 2 Luồng API Sequence (**Tab 06**).",
-      "whyNeed": "Đặt toàn bộ phần mềm lên 9 khối (3 vùng bảo mật) & 2 máy vật lý thật (VPS Docker kín + PC GPU nhà qua WireGuard VPN), tách rõ **luồng dữ liệu nóng (API :443→:8000)** và **luồng file tĩnh nặng (MinIO Presigned URL · HTTP Range 206)**.",
+      "whyNeed": "Đặt toàn bộ hệ thống lên **7A System Architecture (3 Vùng môi trường · 3 Hình trụ lưu trữ · Ống Queue Redis · Mũi tên giao thức thật)**, tách riêng **7B AI Pipeline (6 ô ngang + Checkpoint 24h)** và **Dải Hạ Tầng 2 Máy** ở đáy.",
       "feedsTo": "Cầm trọn bộ **7 Tab (01 → 07)** mở `/home/khang/APP-GHI-AM` bắt tay thi công **12 Task MVP** (`Task 01 → Task 12`) theo đúng `AGENTS.md`!"
     },
     "stageId": "st3",
@@ -985,7 +940,7 @@ window.MASTER_12TABS = [
     "title": "System Architecture (7A) + AI Pipeline (7B) — 3 Vùng Mạng & 4 Trạm AI 8GB",
     "oneLineGoal": "Nắm trọn bản đồ hạ tầng 7A (3 vùng mạng, cổng :443 duy nhất, hình trụ Postgres/MinIO, WireGuard VPN) và dây chuyền 7B (4 Trạm AI trên 8GB VRAM kèm giới hạn & Checkpoint Redis 24h).",
     "diagramType": "7A. System Architecture (Khung nét đứt môi trường · Service chữ nhật · DB/Storage hình trụ · Queue ống) + 7B. AI Pipeline (Input → Model [Giới hạn] → Output → Checkpoint)",
-    "howToRead": "Đọc từ **TRÁI sang PHẢI qua 3 VÙNG** (`Vùng 1 Client & Nginx → Vùng 2 FastAPI/Redis/GPU → Vùng 3 MinIO/Postgres/Ngoài`), rồi nhìn xuống **Dải Hạ Tầng 2 Máy ở đáy hình** để thấy cách khóa port Docker, gắn 3 ổ đĩa Volume và nối hầm WireGuard VPN từ PC GPU nhà lên VPS.",
+    "howToRead": "Đọc theo **3 tầng từ trên xuống**: ① **7A · System Architecture** đọc từ Trái → Phải qua 3 vùng mạng nét đứt (`Vùng 1 Public & Nginx :443 → Vùng 2 VPS Docker & PC GPU VPN → Vùng 3 3 Hình trụ kín & Đối tác ngoài`), chú ý mũi tên thẳng **`HTTPS Range 206`** từ App tới MinIO; ② **7B · AI Pipeline** đọc ngang 6 ô (`Input → Trạm 1..4 → Output`) + thanh chịu lỗi Checkpoint 24h; ③ **Dải Hạ Tầng 2 Máy** ở đáy.",
     "sqlTables": [
       "users",
       "subjects",
@@ -994,83 +949,71 @@ window.MASTER_12TABS = [
     ],
     "foundations": [
       {
-        "term": "Client – Server & HTTPS :443 (Tại sao là số 443?)",
-        "plain": "**Client** (App Mobile / Trình duyệt) gửi yêu cầu qua mạng tới **Server** (VPS). **HTTPS** là HTTP có bọc mã hóa TLS chống nghe lén trên Wi-Fi/4G, chạy ở cổng chuẩn quốc tế **`:443`**. **Luồng:** `App/Web → HTTPS :443 (cổng duy nhất mở ra Internet) → vào trong mới đi tới các cổng nội bộ khóa kín (:8000 FastAPI · :5432 Postgres · :6379 Redis · :9000 MinIO)`.",
-        "whyHere": "Mọi mũi tên từ Vùng 1 đi vào Vùng 2 (A1, A2, A11) đều bắt buộc đi qua đúng cổng `HTTPS :443` duy nhất."
+        "term": "Ký Hiệu Chuẩn Kiến Trúc (7A): Chữ Nhật · Hình Trụ (`Cylinder`) · Ống Queue · Khung Nét Đứt",
+        "plain": "• **Khung nét đứt:** Ranh giới vùng mạng bảo mật (`Public Internet` vs `Mạng kín Docker/VPN`) và khối mở rộng `GĐ 2–4`.\n• **Hình chữ nhật:** Service / Client (`App Mobile`, `Nginx`, `FastAPI`, `PC GPU Worker`).\n• **Hình trụ (`Cylinder`):** Kho lưu trữ bền (`MinIO :9000`, `PostgreSQL 16 :5432`, `Qdrant :6333 [GĐ 3]`).\n• **Ống Queue:** Hàng đợi `Redis 7 AOF (:6379)`.",
+        "whyHere": "Giúp nhìn 3 giây trên 7A phân biệt ngay đâu là Service chạy logic, đâu là Kho dữ liệu bền và đâu là Hàng đợi."
       },
       {
-        "term": "Reverse Proxy (Nginx) & Rate Limit",
-        "plain": "**Nginx** là phần mềm C độc lập (~10MB RAM) ngồi nghe cổng `:443`, đứng đại diện phía Server ẩn toàn bộ Backend bên trong. **Luồng chạy:** `App gửi HTTPS :443 → Nginx mở khóa TLS → lọc spam theo IP (vượt trả HTTP 429) & kiểm cỡ file (vượt 100MB trả HTTP 413) → bơm HTTP nội bộ (proxy_pass) vào FastAPI :8000 → nhận kết quả mã hóa lại HTTPS trả về App`.",
-        "whyHere": "Là Khối 3 trên Tab 07 — lá chắn đầu tiên giúp FastAPI không bị đánh sập trực tiếp."
+        "term": "Cổng Biên Duy Nhất `Nginx Reverse Proxy (:443)` & Tách 2 Luồng Nóng vs Tĩnh",
+        "plain": "**Nginx (`:443`)** mở khóa TLS/SSL (`Let's Encrypt`), Rate Limit chống spam (`429`) và chặn upload `>100MB (413)` trước khi bơm HTTP nội bộ vào `FastAPI :8000`. Còn **luồng phát loa tĩnh nặng** đi theo mũi tên nét đứt thẳng **`HTTPS Range 206 (Presigned URL 60p)`** từ App vào `MinIO`, không đi qua FastAPI!",
+        "whyHere": "Nằm ở **Vùng 1** trên 7A — vừa bảo vệ VPS vừa không làm nghẽn băng thông Backend khi tua loa."
       },
       {
-        "term": "Vùng 2 (Ô 4) · Modular Monolith + Layered 3 Tầng (`router → service → repo`)",
-        "plain": "Vùng 2 tách 3 container (`Ô 4 FastAPI` · `Ô 5 Redis` · `Ô 6 GPU`), trong đó mọi API nhanh (`<1s`) gom chung 1 container **`Ô 4 FastAPI` (Modular Monolith)** chia 4 ngăn độc lập (`auth/`, `subjects/`, `recordings/`, `system/`) đặt trên tầng đáy `platform/`. **Luồng chạy trong Ô 4:** `Nginx :8000 → router.py (Pydantic, sai→422) → service.py (luật + gọi chéo service ngăn khác, sai→403) → repository.py + platform/ → Ô 7 MinIO / Ô 8 Postgres / Ô 5 Redis → trả HTTP 202`.",
-        "whyHere": "Là Khối 4 trung tâm của Vùng 2 trên Tab 07 — gọn 1 container cho lưu lượng `<5 req/s`, nhưng khóa ranh giới sạch như Microservices."
+        "term": "Modular Monolith (`FastAPI :8000` · 4 module × 3 tầng) + `Cron VPS` (`ghiam_scheduler`)",
+        "plain": "Mọi API nhanh (`<1s`) gom vào 1 container `FastAPI + Uvicorn (:8000)` chia 4 module độc lập (`auth · subjects · recordings · system`) theo 3 tầng `router → service → repository` + `asyncpg` + `GET /api/v1/health`. Đi cùng là `ghiam_scheduler` chạy 24/7 trên VPS để quét 5p cứu bài kẹt `>15p` và dọn rác Free `>30d`.",
+        "whyHere": "Là trái tim của **Vùng 2** trên 7A — gọn 1 container cho lưu lượng `<5 QPS` nhưng sạch ranh giới như Microservices."
       },
       {
-        "term": "`Uvicorn :8000` · `asyncpg` · `GET /api/v1/health`",
-        "plain": "`Uvicorn` là động cơ ASGI chạy code FastAPI ở cổng nội bộ `:8000`. `asyncpg` là driver bất đồng bộ siêu nhanh giúp Python nói chuyện với PostgreSQL mà không làm đứng các request khác. `GET /api/v1/health` là cổng kiểm tra sức khỏe tự động ping cả 3 kho (Postgres, Redis, MinIO) để biết server còn sống hay đã đứt kết nối kho nào.",
-        "whyHere": "Là dòng chú thích kỹ thuật ngay đáy Khối 4 (`Uvicorn :8000`, `GET /api/v1/health`) và đáy Khối 8 (`asyncpg`) trên Tab 07."
+        "term": "Hàng Đợi `Redis 7 AOF (:6379)` & Đường Hầm `WireGuard VPN` 1 Chiều (`UDP :51820`)",
+        "plain": "`Redis 7 AOF` giữ hàng đợi phiếu việc (`LPUSH`/`BRPOP`), `Refresh Token TTL` và **Checkpoint Trạm 3 (24h)**. Vì mạng gia đình bị nhà mạng chặn `CGNAT`, **PC GPU RTX 8GB ở nhà chủ động mở đường hầm WireGuard VPN 1 chiều lên VPS** — vừa vượt CGNAT vừa **0 mở port modem nhà**, 0đ tiền thuê GPU Cloud!",
+        "whyHere": "Là cầu nối giữa VPS 24/7 với PC GPU tại nhà trong **Vùng 2** và **Dải Hạ Tầng 2 Máy**."
       },
       {
-        "term": "Event-Driven nhẹ & Message Queue (Redis AOF: `LPUSH`/`BRPOP` · FIFO vs Priority)",
-        "plain": "Thay vì bắt FastAPI tự chạy AI 8 phút gây treo server, FastAPI chỉ cất file rồi ném 1 'tờ phiếu việc' vào hàng đợi Redis (`LPUSH`) và trả `HTTP 202` (<1s). Máy GPU rảnh thì móc phiếu ra làm (`BRPOP`). Bật AOF (`--appendonly yes`) để ghi nhật ký ra ổ cứng, cúp điện không mất phiếu chờ. Bản MVP dùng 1 làn **FIFO** (vào trước làm trước); GĐ 4 thêm làn **Priority Queue** cho VIP chạy trước.",
-        "whyHere": "Là Khối 5 nối Khối 4 sang Khối 6 — chìa khóa giúp điện thoại không bị đơ."
+        "term": "Tách 3 Kho Dữ Liệu Hình Trụ (`PostgreSQL 16` · `MinIO S3` · `Qdrant [GĐ 3]`)",
+        "plain": "`PostgreSQL 16 (:5432)` giữ 19 bảng quan hệ chuẩn ACID; `MinIO (:9000)` giữ file `.m4a`/PDF nặng phát tua loa Range 206; **`Qdrant Vector (:6333 · GĐ 3)`** tách thành hình trụ nét đứt riêng cho kho tọa độ Cosine thi thử RAG.",
+        "whyHere": "Là 3 hình trụ đặt gọn trong **Vùng 3** trên 7A — mỗi loại dữ liệu vào đúng kho chuyên dụng."
       },
       {
-        "term": "Tách 3 Kho Dữ Liệu (PostgreSQL vs MinIO vs Redis)",
-        "plain": "Mỗi kho giỏi 1 việc: PostgreSQL lưu dữ liệu bảng/chữ có quan hệ chặt (ACID); MinIO (chuẩn S3) chuyên cất file nhị phân nặng (âm thanh .m4a, PDF); Redis nằm trên RAM nên tốc độ đẩy/kéo hàng đợi tính bằng mili-giây.",
-        "whyHere": "Là Khối 5, 7, 8 — nguyên tắc kinh điển của System Design: không nhét tất cả vào 1 kho."
-      },
-      {
-        "term": "Cron Cứu Hộ (APScheduler 5m trên VPS) & Presigned URL + HTTP Range",
-        "plain": "Cron là đồng hồ báo thức tự chạy mỗi 5 phút trên VPS 24/7 để cứu bài kẹt >15p nếu PC GPU nhà cúp điện. Presigned URL là link tạm có chữ ký (sống 60p) cho phép điện thoại tải thẳng audio từ MinIO; HTTP Range cho phép nhảy thẳng tới phút 45 mà không cần tải cả file 90 phút.",
-        "whyHere": "Nằm ở Khối 4 (Cron VPS) và Khối 7 (MinIO) — giải thích cách hệ thống tự sống khỏe & phát loa siêu mượt."
+        "term": "AI Pipeline (7B) Tách Riêng: Input → 4 Trạm [Giới Hạn] → Output + Checkpoint Redis 24h",
+        "plain": "Tách riêng dải **7B** bên dưới 7A để zoom vào bụng PC GPU 8GB VRAM: ghi rõ từng trạm **Input · Model [Giới hạn file ≤100MB, VRAM 2GB→0GB / 5.7GB, khúc ≤15p] · Output · Checkpoint Redis 24h sau Trạm 3** và cơ chế chịu lỗi (`ROLLBACK` + `[TRẠM_X]` + `finally /tmp`).",
+        "whyHere": "Giải quyết triệt để lỗi vẽ kiến trúc hay quên giới hạn token/VRAM và không lưu kết quả trung gian."
       }
     ],
     "elements": [
       {
-        "label": "Khối 1 · App Mobile (React Native / Expo) & Khối 2 · Web Share SPA [GĐ 2]",
-        "whatWritten": "**Khối 1 · App Điện Thoại (React Native / Expo) [Task 09–11]:**\n1. Thu âm 90p: Tắt màn hình không bị Android ngắt (`Foreground Service`), có nút đánh dấu đoạn khó (`Bookmark`).\n2. Chống mất file: Nén nhẹ ~15MB (`.m4a`); mất 4G tự lưu tạm vào máy (`SQLite`), có sóng tự gửi.\n3. Xem & Tua loa: Nhận chuông báo (`FCM`) → mở 4 Tab, chạm vào chữ nào loa phát đúng giây đó.\n🔧 **Công cụ:** React Native (`Expo` + `TypeScript`) · `Foreground Service` · `.m4a` · `SQLite` · `SecureStore` `JWT` · `FCM`.\n\n**Khối 2 · Trang Web Xem Link Chia Sẻ (SPA) [GĐ 2]:**\n1. Được xem: Tóm tắt, `Mindmap` & Câu hỏi ôn tập không cần đăng nhập.\n2. Bị khóa kín: Chặn 100% file ghi âm gốc & lời giảng thô ngay tại Server (`Zero Raw Audio`).\n🔧 **Công cụ:** Web `SPA` · `GET /api/v1/share/{share_token}` · Chặn giọng gốc (`Zero Raw Audio`).",
-        "explain": "Hai cửa giao diện: MVP làm Khối 1 trước; Khối 2 (GĐ 2) ẩn 100% file ghi âm gốc để bảo vệ bản quyền giảng viên.",
-        "summary": "Hai giao diện trực tiếp cho người dùng: bản MVP tập trung làm thật chắc App Android thu âm & học 4 Tab; sang GĐ 2 thêm trang Web chia sẻ cho bạn cùng lớp nhưng tuyệt đối giấu giọng gốc thầy cô.",
-        "flow": "Người dùng thao tác trên App/Web → Gửi request qua mũi tên `A1` / `A2` (`HTTPS :443`) tới Khối 3 (Nginx) ⇒ Không bao giờ gọi trực tiếp vào Database hay MinIO kín!"
+        "label": "7A · Vùng 1: Public Internet & Cổng Biên (`App Mobile` · `Web SPA [GĐ 2]` · `Tường lửa :443` · `Nginx`)",
+        "whatWritten": "• **`App Mobile [React Native / Expo TS]`:** Thu âm nền 90p (`Foreground Service`, `.m4a ~15MB`), đệm SQLite Offline khi rớt 4G, chạm chữ tua loa.\n• **`Web SPA Xem Link Share [GĐ 2 · nét đứt]`:** Bạn cùng lớp mở trên trình duyệt không cần login, chỉ nhận JSON 4 Tab (`Zero Raw Audio`).\n• **`🧱 Tường lửa VPS (Mở :443)` → `Nginx Reverse Proxy [Nginx 1.27 · :443]`:** Giải mã TLS/SSL (`Let's Encrypt`), Rate Limit chống spam & chặn upload `>100MB (413)` → chuyển tiếp `HTTP nội bộ :8000` vào FastAPI.\n• **Tách 2 luồng chuẩn kiến trúc:** Dữ liệu nóng đi `HTTPS :443 (REST + Multipart)` qua Nginx; còn **luồng tua loa tĩnh** đi theo đường nét đứt thẳng **`HTTPS Range 206 (Presigned URL tua loa)`** từ App tới `MinIO`!",
+        "explain": "Khóa duy nhất cổng `:443` ra Internet, đồng thời tách rõ luồng dữ liệu nóng (API) với luồng phát audio tĩnh nặng (`Range 206`).",
+        "summary": "Vùng 1 gồm 2 Client (`App Mobile` MVP · `Web SPA` GĐ 2) và cổng bảo vệ duy nhất `Nginx :443`, kèm luồng tua loa thẳng `HTTPS Range 206` tới MinIO.",
+        "flow": "`App Mobile` / `Web SPA` ── `HTTPS :443` ──▶ `Nginx :443` ── `HTTP nội bộ :8000` ──▶ `FastAPI` · Song song: `App Mobile` ╌ `HTTPS Range 206` ╌▶ `MinIO`!"
       },
       {
-        "label": "Khối 3 · Nginx Reverse Proxy (:443 → :8000)",
-        "whatWritten": "**Khối 3 · Cổng Bảo Vệ Nginx (Reverse Proxy) [Task 12]:**\n🎯 **Mục đích:** Cánh cửa DUY NHẤT mở ra Internet — mọi yêu cầu đều phải qua đây kiểm tra trước.\n1. Bật ổ khóa `HTTPS :443`: Mã hóa toàn bộ dữ liệu đi trên Wi-Fi/4G, tự gia hạn chứng chỉ `SSL` miễn phí (`Let's Encrypt`).\n2. Chặn phá hoại: Giới hạn tốc độ bấm chống spam (`Rate Limit`) và chặn file tải lên nặng quá `100MB`.\n3. Dẫn vào trong: Chuyển tiếp yêu cầu sạch vào bộ não `FastAPI` ở cổng nội bộ `:8000`.\n🔧 **Công cụ:** `Nginx` 1.27 · Mở duy nhất `HTTPS :443` · `Rate Limit` · Max 100MB → Proxy `:8000`.",
-        "explain": "Mọi request (A1 từ App, A2 từ Web, A11 từ MoMo) đều bị lọc ở đây trước khi chạm vào FastAPI.",
-        "summary": "Lớp cổng bảo vệ duy nhất tiếp xúc với Internet: tự bật khóa mã hóa HTTPS, chặn kẻ xấu spam và chặn file quá 100MB trước khi dẫn vào bên trong.",
-        "flow": "Mọi lưu lượng ngoài (`A1` App · `A2` Web · `A11` Webhook MoMo) → Qua cổng `:443` Nginx lọc sạch → Chuyển tiếp nội bộ qua mũi tên `A3` vào Khối 4 (`FastAPI :8000`)."
+        "label": "7A · Vùng 2: Mạng Kín VPS Docker & PC GPU (`FastAPI + Cron` · Ống `Redis 7` · `PC GPU Worker VPN`)",
+        "whatWritten": "• **`FastAPI Backend + Cron VPS [Python · :8000]`:** Modular Monolith 4 module (`auth · subjects · recordings · system`), xác thực `Argon2id/JWT`, nhận upload trả `HTTP 202 (<1s)`, ký Presigned URL; kèm `ghiam_scheduler` 24/7 trên VPS quét 5p cứu kẹt `>15p`, dọn rác `>30d`.\n• **Ống Queue `Redis Queue & Cache [Redis 7 AOF · :6379]`:** Hàng đợi phiếu việc AI (`TCP :6379 · LPUSH` / `BRPOP`) + Lưu `Refresh Token TTL` & **Checkpoint Trạm 3 (24h)**.\n• **`PC GPU Worker [Python 3.12 · RTX 8GB · Đặt tại nhà]`:** Nối 1 chiều lên VPS qua hầm **`WireGuard VPN`** (xuyên CGNAT, 0 mở port nhà), chủ động kéo việc `BRPOP` → chạy dây chuyền 4 Trạm AI (xem 7B).",
+        "explain": "Tách phần nhận đơn nhẹ (`<1s` trên VPS 24/7) khỏi phần chạy AI nặng (`6–8p` trên PC GPU ở nhà) nhờ ống Queue `Redis` ở giữa.",
+        "summary": "Vùng 2 kết nối `FastAPI + Cron VPS` → Ống `Redis 7 AOF` ← `PC GPU Worker` qua hầm WireGuard VPN 1 chiều.",
+        "flow": "`FastAPI :8000` ── `LPUSH :6379` ──▶ `Redis 7 AOF` ◄── `WireGuard VPN · BRPOP` ── `PC GPU Worker` → tải `.m4a` (`S3 GET`) & ghi `1 ACID Tx` (`SQL :5432`)!"
       },
       {
-        "label": "Khối 4 · FastAPI Backend (Modular Monolith · Layered 3 Tầng) & Cron VPS",
-        "whatWritten": "**Khối 4 · Bộ Não Backend (FastAPI + Cron VPS) [Task 01–04, 07–08]:**\n🎯 **Mục đích:** Tiếp mọi yêu cầu từ App (dưới 1 giây) & tự kiểm tra cứu bài bị treo 24/7.\n1. Đăng nhập & Quyền: Kiểm mật khẩu (`Argon2id`), cấp thẻ vào cửa (`JWT`) và chỉ cho mở đúng bài của mình (chống xem trộm `IDOR`).\n2. Nhận file siêu nhanh: Cất `.m4a` vào `MinIO`, ghi phiếu `PostgreSQL`, thả giấy hẹn vào `Redis` rồi trả ngay 'Đã nhận' (`HTTP 202`) để App không phải chờ.\n3. Mở 4 Tab & Sửa lỗi: Trả nội dung 4 Tab AI, cấp link nghe tạm 60 phút (`Presigned URL`) và xử lý nút **[Thử lại]** / **[Báo sai]**.\n4. Tự cứu hộ mỗi 5 phút (`Cron` VPS): Gỡ bài bị kẹt quá 15p (khi PC GPU cúp điện) về trạng thái lỗi (`failed`) để bấm chạy lại; tự xóa audio gói Free quá 30 ngày.\n🔧 **Công cụ:** `FastAPI` + `Uvicorn` (`:8000`) · `GET /api/v1/health` · `Modular Monolith` (4 module `router`→`service`→`repo`) · `Argon2id`/`JWT` · `APScheduler` 5p.",
-        "explain": "Trung tâm điều phối chạy 24/7 trên VPS. Chỉ làm việc nhẹ (<1s) và giữ Cron cứu hộ để kể cả khi PC GPU nhà sập, hệ thống vẫn không treo!",
-        "summary": "Bộ não điều phối chạy 24/7 trên VPS (tổ chức theo `Modular Monolith` 3 tầng `router → service → repo`): xử lý các việc nhẹ dưới 1 giây và tự động chạy đồng hồ cứu bài kẹt mỗi 5 phút.",
-        "flow": "Nhận request từ Nginx (`A3`) → Kiểm JWT & chủ môn → Cất file MinIO (`A4`) + Lưu phiếu Postgres (`A5`) + Ném vé Redis (`A6`) → Trả `HTTP 202` (<1s) · Song song: Cron 5p quét Postgres cứu bài kẹt `>15p`!"
+        "label": "7A · Vùng 3: 3 Hình Trụ Lưu Trữ Kín (`MinIO` · `PostgreSQL 16` · `Qdrant [GĐ 3]`) & Đối Tác Ngoài",
+        "whatWritten": "• **Hình trụ 1 — `MinIO Storage [S3 · :9000]`:** Bucket kín `ghiam-audio` (`.m4a`, PDF); cấp Presigned GET URL 60p (`Range 206`).\n• **Hình trụ 2 — `PostgreSQL 16 [:5432]`:** 6 Cụm · 19 Bảng · 8 ENUM; khóa `ACID Transaction` toàn vẹn.\n• **Hình trụ 3 (nét đứt) — `Qdrant Vector [:6333 · GĐ 3]`:** Kho tọa độ Cosine phục vụ thi thử RAG.\n• **`Dịch Vụ Đối Tác Ngoài (HTTPS TLS 1.3)`:** `Firebase FCM [MVP]` (bắn chuông) · `LLM Main API [MVP]` (Prompt V5 sinh 4 Tab) · `MoMo / VNPay [GĐ 4]` (gọi ngược `HTTPS :443 · IPN Webhook HMAC-SHA256` vào Nginx).",
+        "explain": "Tách rõ 3 kho lưu trữ nội bộ (hình trụ Cylinder) với khối dịch vụ đối tác bên ngoài (HTTPS TLS 1.3), trong đó `Qdrant` được tách riêng thành hình trụ nét đứt của GĐ 3.",
+        "summary": "Vùng 3 gồm đúng 3 Hình trụ kho dữ liệu kín (`MinIO`, `PostgreSQL 16`, `Qdrant GĐ 3`) và 1 khối Đối tác ngoài (`FCM`, `LLM API`, `MoMo/VNPay`).",
+        "flow": "File nặng → `MinIO :9000` · Bảng ACID → `PostgreSQL :5432` · Vector RAG [GĐ 3] → `Qdrant :6333` · Chuông/LLM/Tiền → Đối tác ngoài (`HTTPS TLS 1.3`, Webhook đi ngược vào `Nginx :443`)."
       },
       {
-        "label": "Khối 5 · Redis 7 (AOF) & Khối 6 · Cụm GPU Worker (4 Trạm AI)",
-        "whatWritten": "**Khối 5 · Hàng Đợi Việc Redis 7 (Kệ Xếp Phiếu) [Task 01, 04]:**\n1. Xếp hàng gọn: `FastAPI` nhận file xong thả 1 tờ phiếu vào đây (`LPUSH`); máy GPU rảnh thì rút từng tờ (`BRPOP`) làm lần lượt.\n2. Chống mất phiếu: Bật ghi nhật ký ra ổ cứng (`AOF`: `--appendonly yes`) để VPS khởi động lại không mất bài đang chờ.\n3. Giữ phiên đăng nhập: Lưu `Refresh Token` có thời hạn (`TTL`) để bấm Đăng xuất là hủy phiên ngay.\n🔧 **Công cụ:** `Redis` 7 · Cổng kín `:6379` · `LPUSH`/`BRPOP` · `AOF` · `TTL` · Ổ đĩa `redis_data`.\n\n**Khối 6 · Máy GPU Chạy 4 Trạm AI (Đặt Ở Nhà) [Task 05–06]:**\n1. Trạm 1 (`Silero VAD`): Cắt bỏ đoạn im lặng & tiếng quạt, ghi sổ quy đổi mốc giây gốc (`Offset Map`).\n2. Trạm 2 (`PhoWhisper`): Chép giọng Việt–Anh thành chữ (~2GB `VRAM`) trong tiến trình riêng (`subprocess`) → xong tắt hẳn trả sạch 2GB!\n3. Trạm 3 (`Qwen` 4-bit): Dọn từ đệm 'ờ, à' và thêm dấu câu (~5.7GB `VRAM`), giữ nguyên 100% mốc giây gốc.\n4. Trạm 4 (`Prompt V5` + `Pydantic`): Sinh 4 Tab học bài, kiểm chặt khuôn `JSON` rồi ghi trọn 4 bảng DB (`ACID`) & xóa rác `/tmp`.\n🔧 **Công cụ:** PC `RTX` 8GB+ · `Python` 3.12 · `WireGuard VPN` · 0đ tiền thuê GPU.",
-        "explain": "Tách hẳn phần nặng (chạy AI) ra máy GPU riêng ở nhà. Nhờ có Redis ở giữa, 20 sinh viên nộp bài cùng lúc sau giờ tan học vẫn không làm sập máy GPU (xếp hàng chạy lần lượt).",
-        "summary": "Tách hẳn phần AI nặng 6–8 phút sang máy PC GPU tại nhà (~0đ tiền thuê GPU) nhờ hàng đợi `Redis` đứng đệm ở giữa — 20 sinh viên nộp bài cùng lúc vẫn xếp hàng êm ru, nhà cúp điện VPS vẫn chạy 24/7.",
-        "flow": "FastAPI `LPUSH` vé vào Khối 5 (Redis) → GPU Worker Khối 6 rảnh thì `BRPOP` rút vé (`A7`) → Tải audio từ MinIO (`A8`) → Chạy 4 Trạm AI → Ghi trọn 1 ACID Transaction 4 bảng vào Postgres (`A9`) → Bắn Push FCM (`A10`)!"
+        "label": "7B · AI Pipeline (Zoom-In Máy GPU 8GB VRAM): 6 Ô Ngang Biến Đổi Dữ Liệu & Checkpoint 24h",
+        "whatWritten": "1. **`Đầu vào (Input)`:** File `.m4a (12–16MB)`, giới hạn `≤ 100MB`, tải về `/tmp` (xóa ở `finally`).\n2. **`Trạm 1: Silero VAD`:** Chạy CPU (`~5MB RAM`), cắt lặng `>500ms`, cụm `≤20s` → Ra: Audio sạch + `Offset Map`.\n3. **`Trạm 2: PhoWhisper int8`:** **`Subprocess` riêng (`~2GB VRAM`)** → xong thoát trả sạch về `0GB`! → Ra: Raw Transcript Việt–Anh + mili-giây.\n4. **`Trạm 3: Qwen2.5-7B 4-bit`:** `~5.7GB VRAM · temp=0.1` + từ điển môn → Ra: Clean Transcript + Cờ Mức B/C + **Lưu Checkpoint Redis 24h!**\n5. **`Trạm 4: LLM Main (Prompt V5)`:** Giới hạn chia khúc `≤15p` chống tràn token, ép khuôn `Pydantic JSON` → Ra: Tóm tắt · Chi tiết · Mindmap · Quiz.\n6. **`Đầu ra (Output)`:** `1 ACID Tx` ghi 4 bảng SQL · `[GĐ 3]` Embedding → `Qdrant`.\n• **🛡️ Thanh chịu lỗi Pipeline:** Lỗi bất kỳ trạm nào → `ROLLBACK` + ghi `[TRẠM_X]` vào `error_message` + xóa `/tmp` trong `finally`. Nhờ **Checkpoint Redis 24h sau Trạm 3**, lỗi Trạm 4 bấm `[↻ Thử lại]` chỉ chạy lại Trạm 4 (**~15 giây**, không cày lại GPU 5 phút)!",
+        "explain": "Dải 7B vẽ tách riêng ngay dưới 7A đúng chuẩn quy trình: mỗi bước ghi đủ Đầu vào, Model/Giới hạn, Đầu ra, và cơ chế Checkpoint trung gian chống chạy lại từ đầu.",
+        "summary": "Dải 7B zoom sâu vào 4 Trạm AI trên card 8GB VRAM: xả sạch 2GB bằng `subprocess`, cắt khúc `≤15p` chống tràn token, và lưu Checkpoint Redis 24h sau Trạm 3.",
+        "flow": "`.m4a ≤100MB` → `Silero VAD` → `PhoWhisper (2GB→0GB)` → `Qwen 4-bit (5.7GB) + Checkpoint Redis 24h` → `LLM V5 (≤15p + Pydantic)` → `1 ACID Tx 4 bảng` (+ `[GĐ 3] Qdrant`)!"
       },
       {
-        "label": "Khối 7 · MinIO (:9000) · Khối 8 · PostgreSQL 16 (:5432) · Khối 9 · Dịch vụ ngoài",
-        "whatWritten": "**Khối 7 · Kho Chứa File MinIO [Task 01, 04, 07]:**\n1. Lưu kín: Toàn bộ file `.m4a` cất trong `bucket` riêng `'ghiam-audio'`, người ngoài không tự mở link được.\n2. Tua loa tức thì: Backend ký link tạm sống 60p (`Presigned URL`) cho App tua thẳng tới đúng giây (`HTTP Range`).\n🔧 **Công cụ:** `MinIO` (chuẩn `S3`) · Cổng kín `:9000` · `minio_data`.\n\n**Khối 8 · Kho Bảng PostgreSQL 16 [Task 01–07]:**\n1. Lưu đủ 6 cụm dữ liệu chữ & số (**19 Bảng** & `8 ENUM`) · 2. Ghi trọn gói an toàn `ACID Transaction`.\n🔧 **Công cụ:** `PostgreSQL` 16 · Cổng kín `:5432` · `asyncpg` · `Alembic` · `pg_data`.\n\n**Khối 9 · Dịch Vụ Đối Tác Ngoài & Mở Rộng:**\n🔧 **Dịch vụ:** `Firebase FCM` (MVP · Chuông báo) · `LLM API` Trạm 4 (MVP · Prompt V5) · `Qdrant` `:6333` nội bộ trên VPS (GĐ 3 · Thi thử `Vector DB`) · `MoMo`/`VNPay` `HMAC` (GĐ 4) · `HTTPS` `TLS 1.3`.",
-        "explain": "Vùng lưu trữ kín trong mạng nội bộ Docker (riêng `Qdrant :6333` cũng là container nội bộ VPS mở từ GĐ 3). Ở MVP dùng ngay `Firebase FCM` (chuông báo) & `LLM API` Trạm 4!",
-        "summary": "Mỗi loại dữ liệu đặt đúng kho chuyên dụng: chữ số quan hệ chặt vào `PostgreSQL`, file âm thanh nặng vào `MinIO`, và tận dụng dịch vụ sẵn có (`FCM`, `Qdrant`, `MoMo`) thay vì tự làm lại từ đầu.",
-        "flow": "Dữ liệu bảng/ACID → Khối 8 (Postgres) · File `.m4a`/PDF nặng → Khối 7 (MinIO phát tua loa qua HTTP Range) · Thông báo/LLM Trạm 4/Thi thử/Tiền bạc → Khối 9 (MVP dùng ngay FCM & LLM API Trạm 4!)."
-      },
-      {
-        "label": "Dải Hạ Tầng Đáy Hình · VPS Docker Kín, 3 Named Volume & WireGuard VPN [Task 01, 08 & 12]",
-        "whatWritten": "• **1. Cloud VPS (Docker Bridge Kín):** Chỉ mở duy nhất **`Nginx :443` (SSL Let's Encrypt)** ra Internet; khóa kín `FastAPI :8000` (Multi-stage Dockerfile không chạy `root`), `Postgres :5432`, `Redis :6379` (`AOF`), `MinIO :9000` sau `healthcheck`.\n• **2. 3 Ổ Đĩa Bền (`Named Volume`) & Backup 2AM:** `pg_data`, `redis_data`, `minio_data` tách khỏi container để restart không mất dữ liệu; `ghiam_scheduler` trên VPS cứu kẹt `>15p` mỗi 5p + dọn Free `>30d` + `pg_dump` lúc 2:00 AM.\n• **3. Đường Hầm `WireGuard VPN` 1 Chiều (`UDP :51820`):** PC GPU nhà chủ động nối 1 chiều lên VPS vượt CGNAT nhà mạng (**0 mở port modem nhà**, 0đ tiền thuê GPU), kéo `BRPOP`, tải `.m4a` và ghi ACID qua hầm mã hóa kín!",
-        "explain": "Gộp gọn toàn bộ phần hạ tầng thật của dự án (Task 01 & Task 12) ngay đáy bản đồ Kiến trúc — bỏ sạch lý thuyết Scale 1 triệu người không có trong Notion!",
-        "summary": "VPS mở duy nhất cổng `:443`, giấu kín 3 kho + 3 Named Volume trong Docker Bridge, và PC GPU nhà chủ động đục hầm WireGuard 1 chiều lên lấy việc.",
-        "flow": "Internet `:443` → Nginx → Docker Bridge kín (`FastAPI` · `Postgres` · `Redis` · `MinIO` + 3 Volume) ◄── Hầm `WireGuard UDP :51820` ── PC GPU nhà!"
+        "label": "Dải Hạ Tầng Triển Khai 2 Máy Ở Đáy (Task 01, Task 08 & Task 12 — 0đ Thuê Cloud GPU)",
+        "whatWritten": "• **`1. Cloud VPS 24/7 (Ubuntu · Docker Bridge Kín)` [Task 01, 12]:** Mở duy nhất cổng `HTTPS :443` (`Nginx`); khóa kín nội bộ `:8000, :5432, :6379, :9000`; Multi-stage Dockerfile (user thường, không chạy `root`) + `healthcheck`.\n• **`2. 3 Ổ Đĩa Bền (Named Volume) & Cron Cứu Hộ` [Task 01, 08]:** Tách 3 ổ đĩa `pg_data · redis_data (AOF) · minio_data` khỏi vòng đời container; `ghiam_scheduler` trên VPS quét 5p cứu kẹt `>15p`, xóa audio Free `>30d`, backup `pg_dump` 2h sáng.\n• **`3. Đường Hầm WireGuard VPN 1 Chiều — PC GPU Nhà` [Task 05–06, 12]:** PC RTX 8GB ở nhà chủ động nối `UDP :51820` lên VPS → xuyên CGNAT, **0 mở port modem nhà**, kéo việc Redis, tải audio MinIO và ghi ACID vào Postgres an toàn.",
+        "explain": "Gộp gọn toàn bộ hạ tầng triển khai thực tế của 2 máy (VPS + PC GPU nhà) ngay đáy Tab 07, sạch 100% rác lý thuyết scale 1 triệu user.",
+        "summary": "VPS mở duy nhất `:443`, tách 3 Named Volume bền + `pg_dump` 2AM, và PC GPU nhà đục hầm WireGuard 1 chiều lên lấy việc.",
+        "flow": "Internet `:443` → `Nginx` → Docker Bridge kín (`FastAPI · Postgres · Redis · MinIO` + 3 Volume) ◄── `WireGuard UDP :51820` ── PC GPU nhà!"
       }
     ],
     "tradeoffs": [
@@ -1139,34 +1082,35 @@ window.MASTER_12TABS = [
       }
     ],
     "ifMissing": [
-      "Bỏ Khối 3 (Nginx) → FastAPI hứng trực tiếp file 5GB / spam request, sập RAM VPS ngay lập tức.",
-      "Bỏ Khối 5 (Redis Queue) → App quay vòng 8 phút chờ AI rồi lỗi Timeout 504; 3 người nộp cùng lúc treo cả server.",
-      "Đặt sai Cron sang Khối 6 → cúp điện PC GPU là bài giảng kẹt ở 'processing' vĩnh viễn."
+      "Bỏ `Nginx Reverse Proxy (:443)` → FastAPI hứng trực tiếp file 5GB / spam request, sập RAM VPS ngay lập tức.",
+      "Bỏ `Redis Queue (:6379)` → App quay vòng 8 phút chờ AI rồi lỗi Timeout `504`; 3 người nộp cùng lúc treo cả server.",
+      "Đặt sai `ghiam_scheduler` sang PC GPU thay vì VPS 24/7 → cúp điện PC GPU là bài giảng kẹt ở `processing` vĩnh viễn.",
+      "Quên lưu `Checkpoint Redis 24h` sau Trạm 3 ở dải 7B → LLM API Trạm 4 đứt mạng phải cày lại 5 phút GPU từ đầu!"
     ],
     "qaDrills": [
       {
-        "q": "Nhìn Tab 07, hệ thống của bạn dùng kiến trúc gì? Tại sao không dùng Microservices cho 'xịn'?",
-        "a": "Dùng Kiến trúc 4 Trục: Modular Monolith + Layered 3 tầng cho Backend, Event-Driven nhẹ qua Redis Queue nối sang GPU Worker, trên 2 máy (VPS + PC GPU). Không dùng Microservices vì lưu lượng MVP nhỏ (<5 QPS) — tách nhiều service chỉ tốn RAM, tăng lỗi mạng và chậm tiến độ mà ranh giới module bên trong Modular Monolith đã đủ sạch để sau này tách nếu lớn."
+        "q": "Nhìn Tab 07 (7A), hệ thống của bạn dùng kiến trúc gì? Tại sao không dùng Microservices cho 'xịn'?",
+        "a": "Backend dùng `Modular Monolith` (1 container `FastAPI :8000` chia 4 module `auth · subjects · recordings · system` × 3 tầng), tách phần AI nặng sang `PC GPU Worker` qua `Redis Queue` (`Event-Driven` nhẹ) trên mô hình 2 máy (VPS + PC nhà). Lưu lượng MVP `<5 QPS` và 1 người code nên không tách Microservices gây nặng RAM & chậm tiến độ."
       },
       {
-        "q": "Đọc theo mũi tên A1 → A10, kể nhanh đường đi của 1 file ghi âm từ lúc sinh viên bấm Nộp tới lúc điện thoại rung chuông!",
-        "a": "App gửi file qua HTTPS :443 (A1) → Nginx lọc ≤100MB đẩy vào FastAPI :8000 (A3) → FastAPI cất file lên MinIO (A4), lưu phiếu Postgres (A5), LPUSH vào Redis và trả HTTP 202 <1s (A6) → GPU Worker BRPOP kéo việc (A7), tải file MinIO (A8), chạy 4 Trạm AI → ghi 1 ACID Transaction 4 bảng vào Postgres (A9) → bắn Push FCM về điện thoại (A10)."
+        "q": "Chỉ lên 7A, kể nhanh đường đi của 1 file ghi âm từ lúc bấm Nộp tới lúc tua loa trên điện thoại!",
+        "a": "App gửi `HTTPS :443` → `Nginx` lọc `≤100MB` đẩy `HTTP :8000` vào `FastAPI` → cất file `MinIO (:9000)`, lưu `PostgreSQL (:5432)`, `LPUSH` vào ống `Redis (:6379)` trả `HTTP 202 <1s` → `PC GPU Worker` qua `WireGuard VPN` kéo `BRPOP`, tải `.m4a`, chạy 4 Trạm 7B → ghi `1 ACID Tx` vào Postgres → bắn `Firebase FCM`. Khi mở xem, App tua loa thẳng từ `MinIO` qua mũi tên `HTTPS Range 206`!"
       },
       {
-        "q": "Tại sao hệ thống cần tới 3 kho dữ liệu (Postgres, MinIO, Redis) chứ không dùng 1 cái cho gọn?",
-        "a": "Vì 3 loại dữ liệu có bản chất khác nhau: Postgres giữ quan hệ & giao dịch ACID cho dữ liệu chữ; MinIO chứa file âm thanh lớn và phát tua giây trực tiếp qua Presigned URL; Redis chạy trên RAM làm hàng đợi FIFO siêu nhanh không khóa bảng DB."
+        "q": "Nhìn dải 7B AI Pipeline: làm sao card RTX 8GB chạy lọt cả `PhoWhisper` lẫn `Qwen2.5-7B` và tối ưu khi Trạm 4 lỗi?",
+        "a": "Trạm 2 (`PhoWhisper ~2GB`) chạy trong `subprocess` riêng — xong thoát tiến trình trả sạch VRAM về `0GB` rồi mới nạp Trạm 3 (`Qwen 4-bit ~5.7GB`). Sau Trạm 3 lưu ngay **Checkpoint Transcript sạch lên Redis (24h)**, nên nếu Trạm 4 (`LLM V5`, chia khúc `≤15p`) lỗi mạng thì bấm `[↻ Thử lại]` chỉ chạy lại Trạm 4 trong ~15 giây!"
       }
     ],
     "masteryChecks": [
-      "Vẽ & đọc trôi chảy **3 Vùng · 9 Khối** (`Vùng 1` Client/Nginx · `Vùng 2` FastAPI/Redis/GPU · `Vùng 3` MinIO/Postgres/Ngoài) và mạch `A1 → A10` trả `HTTP 202 <1s`.",
-      "Giải thích rõ Kiến trúc 4 Trục (**Modular Monolith 4 ngăn × 3 tầng** + Event-Driven Redis Queue + 2 máy VPS/GPU) và TẠI SAO không tách Microservices cho MVP.",
-      "Giải thích được vì sao phải tách 3 kho (`Postgres` vs `MinIO` vs `Redis`) và vì sao **Cron cứu hộ (`ghiam_scheduler`)** phải đặt trên VPS 24/7 chứ không đặt trên PC GPU.",
-      "Trình bày rõ **Dải Hạ Tầng 2 Máy (Task 01 & 12)**: chỉ mở duy nhất `Nginx :443`, khóa kín `:5432/:6379/:9000` trong Docker Bridge, gắn 3 `Named Volume` (`pg_data`, `redis_data`, `minio_data`) + `pg_dump` 2AM.",
-      "Giải thích được vì sao dùng **WireGuard VPN 1 chiều (`UDP :51820`)** từ PC GPU nhà gọi lên VPS (vượt CGNAT, 0 mở port modem nhà, 0đ thuê GPU)."
+      "Đọc trôi chảy **7A · System Architecture (3 Vùng môi trường)**: ký hiệu chuẩn (Chữ nhật Service · 3 Hình trụ `MinIO/Postgres/Qdrant` · Ống `Redis`), giao thức trên mũi tên và tách **luồng nóng API (:443→:8000)** vs **luồng tĩnh tua loa (`HTTPS Range 206`)**.",
+      "Giải thích **Kiến trúc Backend (`Modular Monolith` 4 module × 3 tầng)** + `Redis Queue` + `PC GPU Worker` và TẠI SAO không tách Microservices ở MVP.",
+      "Giải thích trọn **7B · AI Pipeline (6 ô ngang)**: Input `≤100MB` → Silero VAD (`≤20s`) → PhoWhisper (`subprocess 2GB→0GB`) → Qwen 4-bit (`5.7GB` + **Checkpoint Redis 24h**) → LLM V5 (`≤15p` + `Pydantic`) → `1 ACID Tx` & thanh chịu lỗi `finally /tmp`.",
+      "Trình bày rõ **Dải Hạ Tầng 2 Máy (Task 01, 08, 12)**: mở duy nhất `Nginx :443`, khóa kín `:8000/:5432/:6379/:9000` trong Docker Bridge, gắn 3 `Named Volume` (`pg_data`, `redis_data`, `minio_data`) + `ghiam_scheduler` VPS + `pg_dump` 2AM.",
+      "Giải thích vì sao dùng **WireGuard VPN 1 chiều (`UDP :51820`)** từ PC GPU nhà gọi lên VPS (xuyên CGNAT, 0 mở port modem nhà, 0đ thuê GPU)."
     ],
     "tldrFlow": {
-      "chain": "1. App Điện Thoại / Web Share (HTTPS :443) → 2. Cổng Bảo Vệ Nginx (lọc SSL & chặn spam) → 3. Bộ Não FastAPI + Cron VPS (trả HTTP 202 dưới 1 giây) → 4. Kệ Xếp Phiếu Redis (LPUSH / BRPOP) → 5. Máy GPU Tại Nhà (4 Trạm AI qua WireGuard VPN) → 6. Lưu vào 2 kho MinIO (file nặng) & PostgreSQL (19 bảng) → 7. Bắn chuông Firebase FCM về điện thoại!",
-      "takeaway": "Tóm lại Tab 07 chia cả hệ thống thành 9 khối rõ việc: App nhẹ thu âm, Nginx đứng gác, FastAPI trả lời siêu nhanh dưới 1 giây, Redis đứng đệm xếp hàng, còn máy GPU ở nhà âm thầm làm phần AI nặng 6–8 phút."
+      "chain": "[7A Kiến trúc] App/Web (HTTPS :443) → Nginx :443 → FastAPI :8000 + Cron VPS → Ống Redis :6379 ◄── WireGuard VPN ── PC GPU Worker → 3 Hình trụ kín (MinIO :9000 · PostgreSQL :5432 · Qdrant :6333 [GĐ 3]) & Đối tác ngoài (FCM · LLM · MoMo) · App tua loa thẳng MinIO (HTTPS Range 206) ═══ [7B AI Pipeline] .m4a ≤100MB → Silero VAD → PhoWhisper (2GB→0GB) → Qwen 4-bit + Checkpoint 24h → LLM V5 (≤15p + Pydantic) → 1 ACID Tx 4 bảng!",
+      "takeaway": "Tóm lại Tab 07 tách mạch lạc 2 góc nhìn: **7A** chốt 3 vùng mạng, 3 hình trụ lưu trữ & giao thức hạ tầng 2 máy; **7B** zoom vào 4 Trạm AI trên 8GB VRAM kèm giới hạn & Checkpoint Redis 24h!"
     },
     "diagramQuestion": "Hệ thống gồm những khối nào & dữ liệu AI biến đổi ra sao?",
     "diagramPurpose": "Cho thấy toàn cảnh hệ thống chạy trên mấy máy, vùng mạng nào mở/khóa, nối bằng giao thức gì để triển khai VPS/Docker/VPN; đồng thời tách rõ 4 trạm AI kèm giới hạn & Checkpoint.",
