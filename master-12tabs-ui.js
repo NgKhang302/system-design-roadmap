@@ -111,13 +111,13 @@
     if (resumeBtn) {
       const next = getNextRecommendedTab();
       if (!next) {
-        resumeBtn.textContent = "▶️ Bắt đầu học 12 Tab";
+        resumeBtn.textContent = `▶️ Bắt đầu học ${TABS.length} Tab`;
       } else if (done === TABS.length) {
-        resumeBtn.textContent = "🎓 Xem lại Tab 12 · Master Map";
+        resumeBtn.textContent = "🎓 Xem lại Tab 09 · System Architecture";
       } else if (done === 0 && doing === 0) {
-        resumeBtn.textContent = `▶️ Bắt đầu ${next.tabCode} / 12`;
+        resumeBtn.textContent = `▶️ Bắt đầu ${next.tabCode} / ${TABS.length}`;
       } else {
-        resumeBtn.textContent = `▶️ Học tiếp ${next.tabCode} / 12`;
+        resumeBtn.textContent = `▶️ Học tiếp ${next.tabCode} / ${TABS.length}`;
       }
     }
   };
@@ -146,12 +146,12 @@
     const nextTab = getNextRecommendedTab();
     const nextPageId = nextTab && getTabStatus(nextTab.pageId) !== "done" ? nextTab.pageId : null;
 
-    // 1. Left Quick Nav (5 Stages)
+    // 1. Left Quick Nav (3 Groups)
     if (nav) {
       nav.innerHTML = "";
       const title = document.createElement("div");
       title.className = "mq-title";
-      title.textContent = "5 Chặng · 12 Tab Bản Chính";
+      title.textContent = `3 Nhóm · ${TABS.length} Tab Thực Chiến`;
       nav.appendChild(title);
 
       const list = document.createElement("div");
@@ -181,7 +181,7 @@
 
       const tip = document.createElement("div");
       tip.className = "mq-tip";
-      tip.innerHTML = `<strong>🎯 Cách học chuẩn 12 Tab:</strong><br/>1. Bấm <strong>🌐 Mở Drive ↗</strong> để 2 cửa sổ song song.<br/>2. Đọc <strong>Bước 1 (Nền)</strong> để hiểu hết chữ trong Tab.<br/>3. Soi <strong>Bước 2 (Từng Ô)</strong> &amp; <strong>Bước 3 (Trade-off)</strong>.<br/>4. Vượt <strong>Bước 4 (Hỏi vặn)</strong> &amp; tick đủ <strong>Bước 5 (Kiến thức cần đạt)</strong> rồi mới sang Tab tiếp theo!`;
+      tip.innerHTML = `<strong>🎯 Cách học chuẩn ${TABS.length} Tab (3 Nhóm):</strong><br/>1. Bấm <strong>🌐 Mở Drive ↗</strong> để 2 cửa sổ song song.<br/>2. Đọc <strong>Bước 1 (Nền)</strong> để hiểu hết chữ trong Tab.<br/>3. Soi <strong>Bước 2 (Từng Ô)</strong> &amp; <strong>Bước 3 (Trade-off)</strong>.<br/>4. Vượt <strong>Bước 4 (Hỏi vặn)</strong> &amp; tick đủ <strong>Bước 5 (Kiến thức cần đạt)</strong> rồi sang Tab tiếp theo!`;
       nav.appendChild(tip);
     }
 
@@ -252,9 +252,9 @@
       rmPanel.innerHTML = `
         <div class="rm-panel-head">
           <div class="rm-panel-head-left">
-            <div class="t12-intro-kicker">🗺️ LỘ TRÌNH HỌC SYSTEM DESIGN CHUẨN 5 CHẶNG · HỌC XONG BÀI NÀO = TỰ ĐỘNG TICK XONG BÀI ĐÓ</div>
-            <h3 class="rm-panel-title">Đi Trọn ${totalStepsAll} Bước (17 Kiến Trúc Gốc + 12 Tab Dự Án · Tổng ~6.5 Giờ)</h3>
-            <p class="rm-panel-sub">Cứ bấm theo đúng mũi tên từ trái sang phải: học <strong>🧱 Kiến trúc gốc</strong> (đánh dấu <em>Đã nắm</em>) → ghép ngay vào <strong>📘 Tab dự án</strong> (tick đủ <em>Kiến thức cần đạt</em>). Học xong bước nào ô đó <strong>tự động chuyển xanh ✅</strong> và mở bước kế tiếp!</p>
+            <div class="t12-intro-kicker">🗺️ LỘ TRÌNH HỌC SYSTEM DESIGN CHUẨN 3 NHÓM (0 RÁC) · HỌC XONG BÀI NÀO = TỰ ĐỘNG TICK XONG BÀI ĐÓ</div>
+            <h3 class="rm-panel-title">Đi Trọn ${totalStepsAll} Bước (17 Kiến Trúc Gốc + ${TABS.length} Tab Dự Án · Tổng ~5.5 Giờ)</h3>
+            <p class="rm-panel-sub">Đi đúng quy trình thực chiến từ trái sang phải: <strong>Nhóm 1 (Ý tưởng &amp; Màn hình) → Nhóm 2 (Logic &amp; AI) → Nhóm 3 (ERD, API &amp; Kiến trúc VPS/VPN)</strong>. Học xong bước nào ô đó <strong>tự động chuyển xanh ✅</strong> và mở bước kế tiếp!</p>
           </div>
           <div class="rm-panel-head-actions">
             <div class="rm-panel-meter">
@@ -281,7 +281,7 @@
       });
     }
 
-    // 3. Render 5 Stages × 12 Tab Cards
+    // 3. Render 5 Stages × 9 Tab Cards
     const flow = document.createElement("div");
     flow.className = "rm-v-flow";
     let shownCount = 0;
@@ -335,7 +335,7 @@
           <div class="t12-step-badge ${s === "done" ? "done" : ""}">${s === "done" ? "✓" : tab.step}</div>
           <div class="t12-card-main">
             <div class="t12-card-top">
-              <span class="t12-tab-pill">${esc(tab.tabCode)} / 12</span>
+              <span class="t12-tab-pill">${esc(tab.tabCode)} / ${TABS.length}</span>
               ${isNext ? `<span class="rm-next-pill">👉 HỌC TIẾP</span>` : ""}
               <span class="t12-status-pill st-${s}">${statusBadgeText(s)}</span>
               ${stItems.length ? `<span class="t12-orig-chip ${stAllDone ? "is-done" : ""}">🧱 Gốc: ${stDone}/${stItems.length}</span>` : ""}
@@ -601,8 +601,8 @@
     main.innerHTML = `
       <div class="lesson-top-nav">
         <div class="lesson-top-left">
-          <button type="button" id="t12BackBtn" class="btn-back">← Về Bản Đồ 12 Tab</button>
-          <button type="button" id="t12ToggleSbBtn" class="btn-back mobile-only-btn">☰ 12 Tab</button>
+          <button type="button" id="t12BackBtn" class="btn-back">← Về Bản Đồ ${TABS.length} Tab</button>
+          <button type="button" id="t12ToggleSbBtn" class="btn-back mobile-only-btn">☰ ${TABS.length} Tab</button>
         </div>
         <div class="lesson-status-bar" role="group" aria-label="Trạng thái làm chủ Tab">
           <button type="button" class="st-btn t12-st-btn" data-status="todo">⬜ Chưa học</button>
@@ -752,7 +752,7 @@
         if (isUnlocked) {
           nextBtn.textContent = nextTab
             ? `✅ Đã đạt & Sang Bước ${nextTab.step}: ${nextTab.tabCode} →`
-            : "🎓 Hoàn Thành 12/12 Tab System Design!";
+            : `🎓 Hoàn Thành ${TABS.length}/${TABS.length} Tab System Design!`;
         } else {
           nextBtn.textContent = nextTab
             ? `🔒 Đạt ${doneCnt}/${total} để sang ${nextTab.tabCode}`
@@ -885,7 +885,7 @@
       copyBtn.addEventListener("click", () => {
         const userNote = noteEl ? noteEl.value.trim() : "";
         const msg = [
-          `Mình vừa học xong **${tab.tabCode}: ${tab.title}** (Bước ${tab.step}/12) trên bản vẽ gốc Draw.io:`,
+          `Mình vừa học xong **${tab.tabCode}: ${tab.title}** (Bước ${tab.step}/${TABS.length}) trên bản vẽ gốc Draw.io:`,
           userNote ? `- Ghi chú tự tóm tắt của mình:\n${userNote}` : `- (Mình đã đọc xong Kiến thức nền, từng Ô/Bảng và Trade-off của ${tab.tabCode})`,
           `- Nhờ bạn đóng vai Tech Lead/Giảng viên **chỉ tay hỏi xoáy mình TỪNG CÂU MỘT** theo đúng bộ ${checksList.length} tiêu chí Kiến thức cần đạt của ${tab.tabCode} cho tới khi mình giải thích trôi chảy 100%!`
         ].join("\n");

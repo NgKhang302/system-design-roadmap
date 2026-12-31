@@ -142,15 +142,15 @@
     root.innerHTML = `
       <div class="sd-shell">
         <div class="sd-top-bar">
-          <button type="button" class="btn-back" id="sdBackToMapBtn">← Về Bản Đồ 12 Tab Dự Án</button>
+          <button type="button" class="btn-back" id="sdBackToMapBtn">← Về Bản Đồ 9 Tab Dự Án</button>
           <div class="sd-prog-chip">🧱 Tiến độ Cấu Trúc Gốc: <strong>${prog.done}/${prog.total}</strong> (${pct}%)</div>
         </div>
         <header class="sd-hero">
           <div class="t12-intro-kicker">🔄 HỌC CUỐN CHIẾU 2 TẦNG: NẮM KIẾN TRÚC GỐC THUẦN CHUẨN → LẮP GHÉP NGAY VÀO TỪNG TAB</div>
-          <h2>Thư Viện 17 Cấu Trúc Gốc System Design (Chuẩn Gốc → Áp Dụng)</h2>
-          <p><strong>Cách học thông minh (không cần cày hết 17 bài trước!):</strong> Bạn cứ học cuốn chiếu từ <strong>Tab 01 → Tab 12</strong>. Tới Tab nào, mở đúng <strong>1–4 Cấu Trúc Gốc</strong> của Tab đó ngay tại Bước 0 (hoặc theo đúng thứ tự bên dưới) để nắm <strong>Sơ đồ Kiến trúc Gốc thuần chuẩn</strong> rồi xem <strong>Bảng Ánh Xạ 1-đối-1 cách áp dụng vào App Ghi Âm AI</strong>!</p>
+          <h2>Thư Viện 17 Cấu Trúc Gốc System Design (Chuẩn 3 Nhóm · 0 Rác)</h2>
+          <p><strong>Cách học thông minh (không cần cày hết 17 bài trước!):</strong> Bạn cứ học cuốn chiếu từ <strong>Tab 01 → Tab 09</strong> theo đúng 3 Nhóm. Tới Tab nào, mở đúng <strong>1–5 Cấu Trúc Gốc</strong> của Tab đó ngay tại Bước 0 để nắm <strong>Bản chất → Luồng chạy thật → Chọn công nghệ</strong> rồi ghép vào App Ghi Âm AI!</p>
           <div class="sd-mode-switch" role="tablist" aria-label="Chế độ xem 17 cấu trúc">
-            <button type="button" class="sd-mode-btn ${overviewMode === "rolling" ? "active" : ""}" data-mode="rolling">🔄 Theo Lộ Trình Cuốn Chiếu (Tab 01 → 11 · Khuyên dùng)</button>
+            <button type="button" class="sd-mode-btn ${overviewMode === "rolling" ? "active" : ""}" data-mode="rolling">🔄 Theo Lộ Trình Cuốn Chiếu (Tab 01 → 09 · Khuyên dùng)</button>
             <button type="button" class="sd-mode-btn ${overviewMode === "type" ? "active" : ""}" data-mode="type">📚 Nhóm Theo Loại (7 Sơ Đồ · 10 Kỹ Thuật)</button>
           </div>
         </header>
@@ -259,7 +259,7 @@
       `<button type="button" class="btn-ref btn-ref-green js-jump-tab" data-page-id="${esc(t.pageId)}">${esc(t.label)}</button>`
     ).join("") + (primaryTabMeta ? `<a href="${driveUrl(primaryTabMeta.pageId)}" target="_blank" rel="noopener noreferrer" class="btn-ref btn-ref-drive">🌐 Mở ${esc(primaryTabMeta.tabCode)} Trên Drive Draw.io ↗</a>` : "");
 
-    const dictCount = Array.isArray(window.IT_DICTIONARY) ? window.IT_DICTIONARY.length : 254;
+    const dictCount = Array.isArray(window.IT_DICTIONARY) ? window.IT_DICTIONARY.length : 246;
 
     const flowSteps = Array.isArray(item.realFlow) && item.realFlow.length
       ? item.realFlow
@@ -313,7 +313,7 @@
                 ? `<button type="button" class="btn-ref btn-ref-green js-jump-tab" data-page-id="${esc(fromTab.pageId)}">← Quay lại áp dụng vào ${esc(fromTab.tabCode)}</button>`
                 : `<button type="button" class="btn-back" id="sdBackOverviewBtn">← Lộ trình 17 Cấu Trúc</button>`
               }
-              <button type="button" class="btn-back" id="sdBackMapBtn2">🗺️ 12 Tab Dự Án</button>
+              <button type="button" class="btn-back" id="sdBackMapBtn2">🗺️ 9 Tab Dự Án</button>
             </div>
             <div class="lesson-status-bar">
               <button type="button" id="sdToggleDoneBtn" class="st-btn ${isDone ? "active-done" : ""}">

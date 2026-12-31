@@ -3,25 +3,25 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>App Ghi Âm AI — Học &amp; Giải Thích Trọn 12 Tab System Design (01 → 12)</title>
-  <link rel="stylesheet" href="styles.css?v=20261231v36" />
+  <title>App Ghi Âm AI — System Design 9 Tab Chuẩn 3 Nhóm (01 → 09)</title>
+  <link rel="stylesheet" href="styles.css?v=20261231v37" />
 </head>
 <body>
   <header class="topbar">
     <div class="topbar-inner">
-      <div class="brand" id="goHomeBtn" role="button" tabindex="0" aria-label="Về trang chủ 12 Tab">
+      <div class="brand" id="goHomeBtn" role="button" tabindex="0" aria-label="Về trang chủ 9 Tab">
         <span class="brand-logo" aria-hidden="true">🏗️</span>
         <div>
-          <h1>System Design — 12 Tab Chuẩn Quy Trình</h1>
-          <p>Học thẳng theo đúng thứ tự thiết kế &amp; build thật: Tab 01 → Tab 12</p>
+          <h1>System Design — 9 Tab Chuẩn 3 Nhóm</h1>
+          <p>Đúng quy trình thực chiến: Ý tưởng &amp; Màn hình → Logic → Kỹ thuật &amp; Dữ liệu (01 → 09)</p>
         </div>
       </div>
 
       <div class="topbar-actions">
-        <button id="openStructuresBtn" class="btn-ghost btn-ghost-struct" type="button" title="Học 7 Cấu trúc Sơ đồ + 10 Cấu trúc Kỹ thuật Lõi (Client/Proxy, Modular Monolith, Cache, Queue, B-Tree, JWT...)">🧱 Cấu Trúc Gốc (17)</button>
-        <button id="openReportBtn" class="btn-ghost btn-ghost-accent" type="button" title="Mở trực tiếp 12 Tab Draw.io ngay trên web">📋 Xem 12 Tab Draw.io</button>
+        <button id="openStructuresBtn" class="btn-ghost btn-ghost-struct" type="button" title="Học 7 Loại Sơ đồ + 10 Cấu trúc Kỹ thuật chạy thật trong dự án">🧱 Cấu Trúc Gốc (17)</button>
+        <button id="openReportBtn" class="btn-ghost btn-ghost-accent" type="button" title="Mở trực tiếp 9 Tab Draw.io ngay trên web">📋 Xem 9 Tab Draw.io</button>
         <button id="openSqlBtn" class="btn-ghost" type="button" title="Tra nhanh 6 Cụm · 19 Bảng SQL thật">🗄️ 19 Bảng SQL</button>
-        <button id="openDictBtn" class="btn-ghost btn-ghost-dict" type="button" title="Tra cứu nhanh 254 thuật ngữ IT &amp; 19 bảng DB (Bản chất → Luồng chạy → Ứng dụng)">📖 Từ Điển IT (254)</button>
+        <button id="openDictBtn" class="btn-ghost btn-ghost-dict" type="button" title="Tra cứu nhanh 246 thuật ngữ IT &amp; 19 bảng DB (Bản chất → Luồng chạy → Ứng dụng)">📖 Từ Điển IT (246)</button>
         <div class="backup-group">
           <button id="exportBtn" class="btn-ghost btn-icon" type="button" title="Sao lưu tiến độ &amp; ghi chú ra file JSON">💾 Sao lưu</button>
           <button id="importBtn" class="btn-ghost btn-icon" type="button" title="Nạp lại file sao lưu JSON">📂 Nạp</button>
@@ -31,7 +31,7 @@
     </div>
   </header>
 
-  <!-- VIEW 1: 12-TAB MASTER MAP (TAB 01 -> TAB 12) -->
+  <!-- VIEW 1: 9-TAB PRACTICAL ROADMAP (TAB 01 -> TAB 09) -->
   <main id="viewMap" class="view-map">
     <section class="study-cmd-bar">
       <div class="cmd-row-top">
@@ -39,11 +39,11 @@
           <button id="resumeLearnBtn" class="btn-resume" type="button" title="Nhảy thẳng vào Tab đang học dở hoặc Tab kế tiếp">▶️ Bắt đầu Tab 01</button>
           <div class="cmd-progress-meta">
             <div class="p-stats">
-              <span>✅ Đã làm chủ: <strong id="statDone">0</strong>/<span id="statTotal">12</span> Tab</span>
+              <span>✅ Đã làm chủ: <strong id="statDone">0</strong>/<span id="statTotal">9</span> Tab</span>
               <span>🟡 Đang học: <strong id="statDoing">0</strong></span>
               <span>📝 Ghi chú: <strong id="statNotes">0</strong></span>
             </div>
-            <div class="p-track" title="Tiến độ làm chủ 12 Tab">
+            <div class="p-track" title="Tiến độ làm chủ 9 Tab">
               <div id="pFill" class="p-fill"></div>
             </div>
           </div>
@@ -51,7 +51,7 @@
 
         <div class="cmd-controls">
           <div class="search-wrap">
-            <input id="searchInput" class="search-box" type="text" aria-label="Tìm Tab, ô, khái niệm hoặc bảng SQL" placeholder="Tìm Tab, khái niệm, bảng SQL (VD: VRAM, IDOR, HTTP 202...)" />
+            <input id="searchInput" class="search-box" type="text" aria-label="Tìm Tab, ô, khái niệm hoặc bảng SQL" placeholder="Tìm Tab, khái niệm, bảng SQL (VD: User Flow, VRAM, IDOR, HTTP 202...)" />
             <button id="clearSearchBtn" class="search-clear-btn hidden" type="button" aria-label="Xóa tìm kiếm">&times;</button>
           </div>
         </div>
@@ -59,28 +59,28 @@
     </section>
 
     <div class="map-layout">
-      <aside id="mapQuickNav" class="map-quick-nav" aria-label="Mục lục 5 Chặng"></aside>
+      <aside id="mapQuickNav" class="map-quick-nav" aria-label="Mục lục 3 Nhóm"></aside>
       <div id="mapTree" class="org-tree-canvas"></div>
     </div>
   </main>
 
   <!-- VIEW 2: FULL-PAGE TAB MASTERY STUDY (5 STEPS) -->
   <main id="viewTabStudy" class="view-lesson hidden">
-    <aside class="lesson-sidebar" id="tabStudySidebar" aria-label="Danh sách 12 Tab (Tab 01 đến Tab 12)"></aside>
+    <aside class="lesson-sidebar" id="tabStudySidebar" aria-label="Danh sách 9 Tab (Tab 01 đến Tab 09)"></aside>
     <article class="lesson-main" id="tabStudyMain"></article>
   </main>
 
   <!-- VIEW 3: 17 CORE SYSTEM DESIGN STRUCTURES -->
   <main id="viewStructures" class="hidden"></main>
 
-  <!-- LIVE INTERACTIVE 12-TAB DRAW.IO, 19-TABLE SQL & IT DICTIONARY MODAL -->
+  <!-- LIVE INTERACTIVE 9-TAB DRAW.IO, 19-TABLE SQL & IT DICTIONARY MODAL -->
   <div id="refBackdrop" class="modal-backdrop hidden"></div>
-  <section id="refModal" class="ref-modal hidden" role="dialog" aria-modal="true" aria-label="Xem Sơ Đồ 12 Tab, 19 Bảng SQL và Từ Điển IT" aria-hidden="true">
+  <section id="refModal" class="ref-modal hidden" role="dialog" aria-modal="true" aria-label="Xem Sơ Đồ 9 Tab, 19 Bảng SQL và Từ Điển IT" aria-hidden="true">
     <div class="ref-modal-head">
       <div class="ref-mode-tabs" role="tablist">
-        <button class="ref-mode-btn active" data-mode="report" role="tab">📋 Bản Chốt 12 Tab Draw.io (01 → 12)</button>
+        <button class="ref-mode-btn active" data-mode="report" role="tab">📋 Bản Chốt 9 Tab Draw.io (01 → 09)</button>
         <button class="ref-mode-btn" data-mode="db" role="tab">🗄️ 6 Cụm · 19 Bảng SQL Thật</button>
-        <button class="ref-mode-btn" data-mode="dict" role="tab">📖 Từ Điển IT (254 Từ)</button>
+        <button class="ref-mode-btn" data-mode="dict" role="tab">📖 Từ Điển IT (246 Từ)</button>
       </div>
       <button id="closeRefModal" class="close-modal-btn" aria-label="Đóng cửa sổ">&times;</button>
     </div>
@@ -90,13 +90,13 @@
   <!-- INLINE CLICKABLE IT TERM POPOVER -->
   <div id="itTermPopover" class="it-popover hidden" role="dialog" aria-label="Giải nghĩa nhanh thuật ngữ IT"></div>
 
-  <script src="real-project-refs.js?v=20261231v36"></script>
-  <script src="master-12tabs.js?v=20261231v36"></script>
-  <script src="mastery-answers.js?v=20261231v36"></script>
-  <script src="it-dictionary.js?v=20261231v36"></script>
-  <script src="structures-data.js?v=20261231v36"></script>
-  <script src="structures-ui.js?v=20261231v36"></script>
-  <script src="master-12tabs-ui.js?v=20261231v36"></script>
-  <script src="app.js?v=20261231v36"></script>
+  <script src="real-project-refs.js?v=20261231v37"></script>
+  <script src="master-12tabs.js?v=20261231v37"></script>
+  <script src="mastery-answers.js?v=20261231v37"></script>
+  <script src="it-dictionary.js?v=20261231v37"></script>
+  <script src="structures-data.js?v=20261231v37"></script>
+  <script src="structures-ui.js?v=20261231v37"></script>
+  <script src="master-12tabs-ui.js?v=20261231v37"></script>
+  <script src="app.js?v=20261231v37"></script>
 </body>
 </html>

@@ -48,46 +48,48 @@
     ? new RegExp(`(?<![\\p{L}\\p{N}_])(${IT_ALL_ALIASES.map(escapeRegex).join("|")})(?![\\p{L}\\p{N}_])`, "giu")
     : null;
 
-  // Map legacy learnAt lesson IDs in it-dictionary.js to our exact 12 Tabs (Tab 01 -> Tab 12)
+  // Map legacy learnAt lesson IDs in it-dictionary.js to our exact 9 Tabs (Tab 01 -> Tab 09)
   const LEARN_ID_TO_TAB = {
     c0_1: { pageId: "p06_story", label: "Tab 01 · Story Map & Phạm Vi MVP" },
-    c0_2: { pageId: "p01_arch", label: "Tab 02 · Architecture (9 Khối & 4 Trục)" },
-    c0_3: { pageId: "p00_master", label: "Tab 12 · Master Map (Tổng Hợp 12 Tab)" },
-    c0_4: { pageId: "p01_arch", label: "Tab 02 · Architecture (9 Khối & 4 Trục)" },
-    c0_arch: { pageId: "p01_arch", label: "Tab 02 · Architecture (9 Khối & 4 Trục)" },
-    c1_1: { pageId: "p01_arch", label: "Tab 02 · Architecture (9 Khối & 4 Trục)" },
-    c1_2: { pageId: "p01_arch", label: "Tab 02 · Architecture (Nginx & HTTPS)" },
-    c1_3: { pageId: "p01_arch", label: "Tab 02 · Architecture (FastAPI & REST)" },
-    c1_4: { pageId: "p01_arch", label: "Tab 02 · Architecture (3 Kho Dữ Liệu)" },
-    c1_5: { pageId: "p01_arch", label: "Tab 02 · Architecture (Modular Monolith)" },
-    c1_lab: { pageId: "p01_arch", label: "Tab 02 · Architecture (9 Khối & 4 Trục)" },
-    c2_1: { pageId: "p02_db_5c", label: "Tab 03 · DB Toàn Cảnh (6 Cụm · 19 Bảng)" },
-    c2_2: { pageId: "p02a_db_mvp", label: "Tab 04 · DB Schema MVP (10 Bảng Lõi)" },
-    c2_3: { pageId: "p02_db_5c", label: "Tab 03 · DB Toàn Cảnh (CASCADE / RESTRICT)" },
-    c2_4: { pageId: "p02b_db_ext", label: "Tab 05 · DB Mở Rộng (9 Bảng & 8 ENUM)" },
-    c3_1: { pageId: "p03a_seq_up", label: "Tab 06 · Sequence Upload 202 & AI" },
-    c3_2: { pageId: "p04_state", label: "Tab 07 · State Machine & Cron 5p" },
-    c3_3: { pageId: "p03a_seq_up", label: "Tab 06 · Sequence Upload 202 & ACID" },
+    p01_userflow: { pageId: "p01_userflow", label: "Tab 02 · User Flow (5 Màn Hình App Mobile)" },
+    c0_2: { pageId: "p01_arch", label: "Tab 09 · System Architecture & VPS/VPN" },
+    c0_3: { pageId: "p01_arch", label: "Tab 09 · System Architecture & VPS/VPN" },
+    c0_4: { pageId: "p01_arch", label: "Tab 09 · System Architecture & VPS/VPN" },
+    c0_arch: { pageId: "p01_arch", label: "Tab 09 · System Architecture & VPS/VPN" },
+    c1_1: { pageId: "p01_arch", label: "Tab 09 · System Architecture (9 Khối)" },
+    c1_2: { pageId: "p01_arch", label: "Tab 09 · System Architecture (Nginx & HTTPS)" },
+    c1_3: { pageId: "p01_arch", label: "Tab 09 · System Architecture (FastAPI & REST)" },
+    c1_4: { pageId: "p01_arch", label: "Tab 09 · System Architecture (3 Kho Dữ Liệu)" },
+    c1_5: { pageId: "p01_arch", label: "Tab 09 · System Architecture (Modular Monolith)" },
+    c1_lab: { pageId: "p01_arch", label: "Tab 09 · System Architecture (9 Khối)" },
+    c2_1: { pageId: "p02_db_5c", label: "Tab 06 · ERD Schema (6 Cụm · 19 Bảng)" },
+    c2_2: { pageId: "p02_db_5c", label: "Tab 06 · ERD Schema (10 Bảng MVP & Index)" },
+    c2_3: { pageId: "p02_db_5c", label: "Tab 06 · ERD Schema (CASCADE / RESTRICT)" },
+    c2_4: { pageId: "p02_db_5c", label: "Tab 06 · ERD Schema (9 Bảng Mở Rộng & 8 ENUM)" },
+    c3_1: { pageId: "p03a_seq_up", label: "Tab 07 · Sequence Upload 202 & AI" },
+    c3_2: { pageId: "p04_state", label: "Tab 05 · State Machine & Cron 5p" },
+    c3_3: { pageId: "p03a_seq_up", label: "Tab 07 · Sequence Upload 202 & ACID" },
     c4_1: { pageId: "p03b_seq_auth", label: "Tab 08 · Sequence Auth JWT & HMAC" },
     c4_2: { pageId: "p03b_seq_auth", label: "Tab 08 · Sequence Thanh Toán Webhook" },
-    c4_3: { pageId: "p07_flow", label: "Tab 09 · Flowchart Offline 4G & IDOR" },
-    c5_1: { pageId: "p05_dflow", label: "Tab 10 · Data Flow 4 Trạm AI & 8GB VRAM" },
-    c5_2: { pageId: "p05_dflow", label: "Tab 10 · Data Flow AI (Pydantic & Prompt)" },
-    c6_1: { pageId: "p08_deploy", label: "Tab 11 · Deployment VPS Docker & VPN" },
-    c6_2: { pageId: "p08_deploy", label: "Tab 11 · Deployment (Backup & Giám sát)" },
-    s01: { pageId: "p01_arch", label: "Tab 02 · Architecture (9 Khối)" },
-    s02: { pageId: "p08_deploy", label: "Tab 11 · Deployment VPS" },
-    s03: { pageId: "p01_arch", label: "Tab 02 · Architecture (Redis)" },
-    s04: { pageId: "p02a_db_mvp", label: "Tab 04 · DB Schema MVP" },
-    s06: { pageId: "p08_deploy", label: "Tab 11 · Deployment & Monitoring" },
-    s07: { pageId: "p05_dflow", label: "Tab 10 · Data Flow AI" }
+    c4_3: { pageId: "p07_flow", label: "Tab 03 · Flowchart Offline 4G & IDOR" },
+    c5_1: { pageId: "p05_dflow", label: "Tab 04 · AI Pipeline (4 Trạm · 8GB VRAM)" },
+    c5_2: { pageId: "p05_dflow", label: "Tab 04 · AI Pipeline (Pydantic & Prompt V5)" },
+    c6_1: { pageId: "p01_arch", label: "Tab 09 · Hạ Tầng VPS Docker & WireGuard VPN" },
+    c6_2: { pageId: "p01_arch", label: "Tab 09 · Hạ Tầng VPS & Backup 2AM" },
+    s01: { pageId: "p01_arch", label: "Tab 09 · System Architecture" },
+    s02: { pageId: "p01_arch", label: "Tab 09 · Hạ Tầng VPS Docker & VPN" },
+    s03: { pageId: "p01_arch", label: "Tab 09 · System Architecture (Redis)" },
+    s04: { pageId: "p02_db_5c", label: "Tab 06 · ERD Schema (19 Bảng)" },
+    s06: { pageId: "p01_arch", label: "Tab 09 · Hạ Tầng VPS & Cron 5p" },
+    s07: { pageId: "p05_dflow", label: "Tab 04 · AI Pipeline (4 Trạm)" }
   };
 
   function resolveTermTargetTab(entry) {
     if (!entry) return null;
     if (entry.tabTarget && entry.tabTarget.pageId) return entry.tabTarget;
-    if (!entry.learnAt || !entry.learnAt.id) return null;
-    return LEARN_ID_TO_TAB[entry.learnAt.id] || null;
+    if (!entry.learnAt) return null;
+    const key = typeof entry.learnAt === "string" ? entry.learnAt : entry.learnAt.id;
+    return key ? (LEARN_ID_TO_TAB[key] || null) : null;
   }
 
   function linkifyItTermsInHtml(html) {
@@ -299,7 +301,7 @@
 
   async function fetchReportDoc() {
     if (cachedDoc) return cachedDoc;
-    const res = await fetch(`${REPORT_FILE.url}?v=20261231v36`, { cache: "no-cache" });
+    const res = await fetch(`${REPORT_FILE.url}?v=20261231v37`, { cache: "no-cache" });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     cachedDoc = parseDrawioXml(await res.text());
     return cachedDoc;
@@ -437,7 +439,7 @@
 
     const pillsHtml = doc.diagrams.map(d =>
       `<button class="ref-tab-pill ${d.id === chosenId ? "active" : ""}" data-tid="${escapeHtml(d.id)}">${escapeHtml(d.name)}</button>`
-    ).join("") + `<button class="ref-tab-pill ${chosenId === "ALL" ? "active" : ""}" data-tid="ALL">📚 Cả 12 Tab</button>`;
+    ).join("") + `<button class="ref-tab-pill ${chosenId === "ALL" ? "active" : ""}" data-tid="ALL">📚 Cả ${doc.diagrams.length} Tab</button>`;
 
     const driveHref = getDriveUrl(chosenId === "ALL" ? "p06_story" : chosenId);
     const existingIframe = document.getElementById("drawioEmbedFrame");
@@ -456,7 +458,7 @@
             <a href="${REPORT_FILE.url}" download class="btn-ref btn-ref-blue">⬇️ Tải .drawio</a>
           </div>
         </div>
-        <div class="drawio-hint-strip"><span>📋 Bản Chốt 12 Tab đã xếp chuẩn thứ tự <strong>Tab 01 → Tab 12</strong> (khớp 100% quy trình thiết kế thật).</span><span>💡 Cuộn chuột để Zoom · Kéo nền để di chuyển.</span></div>
+        <div class="drawio-hint-strip"><span>📋 Bản Chốt ${doc.diagrams.length} Tab chuẩn 3 Nhóm: <strong>Tab 01 → Tab 09</strong> (Ý tưởng &amp; Màn hình → Logic → Kỹ thuật &amp; Dữ liệu).</span><span>💡 Cuộn chuột để Zoom · Kéo nền để di chuyển.</span></div>
         <div class="drawio-stage-wrap">
           <div id="drawioLoadingOverlay" class="drawio-loading-overlay">
             <div>⏳ Đang nạp sơ đồ Draw.io trực tiếp...</div>
