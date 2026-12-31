@@ -249,12 +249,13 @@
         `;
       }).join("");
 
+      const structTotal = Array.isArray(window.SD_STRUCTURES) ? window.SD_STRUCTURES.length : 17;
       rmPanel.innerHTML = `
         <div class="rm-panel-head">
           <div class="rm-panel-head-left">
             <div class="t12-intro-kicker">🗺️ LỘ TRÌNH HỌC SYSTEM DESIGN CHUẨN 3 NHÓM · ĐÚNG 7 LOẠI SƠ ĐỒ (0 RÁC)</div>
-            <h3 class="rm-panel-title">Đi Trọn ${totalStepsAll} Bước (16 Kiến Trúc Gốc + ${TABS.length} Tab Dự Án · Tổng ~5 Giờ)</h3>
-            <p class="rm-panel-sub">Đi đúng quy trình thực chiến từ trái sang phải: <strong>Nhóm 1 (Ý tưởng &amp; Màn hình) → Nhóm 2 (Logic &amp; Trạng thái) → Nhóm 3 (ERD, Sequence &amp; Kiến trúc VPS/VPN)</strong>. Học xong bước nào ô đó <strong>tự động chuyển xanh ✅</strong> và mở bước kế tiếp!</p>
+            <h3 class="rm-panel-title">Đi Trọn ${totalStepsAll} Bước (${structTotal} Kiến Trúc Gốc + ${TABS.length} Tab Dự Án · Tổng ~5 Giờ)</h3>
+            <p class="rm-panel-sub">Đi đúng quy trình thực chiến từ trái sang phải: <strong>Nhóm 1 (Use Case &amp; Wireframe) → Nhóm 2 (Flowchart &amp; State) → Nhóm 3 (ERD, Sequence &amp; Architecture + AI Pipeline)</strong>. Học xong bước nào ô đó <strong>tự động chuyển xanh ✅</strong> và mở bước kế tiếp!</p>
           </div>
           <div class="rm-panel-head-actions">
             <div class="rm-panel-meter">
@@ -263,7 +264,7 @@
             </div>
             <div class="rm-panel-btns">
               ${firstTodoStep ? `<button type="button" class="btn-ref btn-ref-green" id="rmNextStepBtn">👉 Học tiếp: ${esc(firstTodoStep.label)}</button>` : `<span class="rm-stage-prog is-complete">🎓 ĐÃ HOÀN THÀNH 100% LỘ TRÌNH!</span>`}
-              <button type="button" class="btn-ref btn-ref-struct" id="mapOpenStructBtn">🧱 16 Kiến Trúc Gốc</button>
+              <button type="button" class="btn-ref btn-ref-struct" id="mapOpenStructBtn">🧱 ${structTotal} Kiến Trúc Gốc</button>
               <a href="${driveUrl("p06_story")}" target="_blank" rel="noopener noreferrer" class="btn-ref btn-ref-drive">🌐 Mở Drive Draw.io ↗</a>
             </div>
           </div>
@@ -279,6 +280,70 @@
       rmPanel.querySelectorAll(".rm-step-pill").forEach(btn => {
         btn.addEventListener("click", () => { location.hash = btn.dataset.hash; });
       });
+
+      // 2B. 7-Diagram Purpose, Layout & Drawing Cheat-Sheet Panel ("Vẽ ra để làm chi?")
+      const GUIDE7 = window.SD_7_DIAGRAMS_GUIDE;
+      if (GUIDE7 && Array.isArray(GUIDE7.items)) {
+        const isCollapsed = sessionStorage.getItem("sd7_guide_collapsed") === "1";
+        const gPanel = document.createElement("section");
+        gPanel.id = "sd7DiagramsGuide";
+        gPanel.className = "sd7-guide-panel";
+
+        const cards7Html = GUIDE7.items.map(g => `
+          <article class="sd7-card">
+            <div class="sd7-card-head">
+              <span class="sd7-num">${esc(g.num)}. ${esc(g.name)}</span>
+              <span class="sd7-tab-tag">${esc(g.tabCode)}</span>
+            </div>
+            <div class="sd7-q"><strong>❓ Trả lời câu hỏi:</strong> ${esc(g.question)}</div>
+            <div class="sd7-purpose"><strong>🎯 Vẽ ra để làm chi?</strong> ${esc(g.purpose)}</div>
+            <div class="sd7-layout"><strong>📐 Bố cục:</strong> ${esc(g.layout)}</div>
+            <div class="sd7-how"><strong>✏️ Cách vẽ:</strong> ${esc(g.howToDraw)}</div>
+            <div class="sd7-pit"><strong>⚠️ Lỗi hay gặp:</strong> ${esc(g.pitfall)}</div>
+            <div class="sd7-actions">
+              <button type="button" class="btn-ref btn-ref-struct js-sd7-nav" data-hash="#struct/${esc(g.structId)}?from=${esc(g.pageId)}">🧱 Học lý thuyết gốc</button>
+              <button type="button" class="btn-ref btn-ref-blue js-sd7-nav" data-hash="#tab/${esc(g.pageId)}">📘 Xem ${esc(g.tabCode)} →</button>
+            </div>
+          </article>
+        `).join("");
+
+        const uniHtml = (GUIDE7.universalRules || []).map(r => `<span class="sd7-rule-chip">✓ ${esc(r)}</span>`).join("");
+        const chkHtml = (GUIDE7.finalCrossCheck || []).map(c => `<span class="sd7-chk-chip">🔎 ${esc(c)}</span>`).join("");
+
+        gPanel.innerHTML = `
+          <div class="sd7-top">
+            <div>
+              <div class="t12-intro-kicker">🎯 CẨM NANG 7 LOẠI SƠ ĐỒ CHUẨN QUY TRÌNH · ĐỌC 1 PHÚT HIỂU NGAY VẼ RA ĐỂ LÀM CHI</div>
+              <h3 class="sd7-title">Công Dụng · Bố Cục · Cách Vẽ Của Đủ 7 Sơ Đồ (01. Use Case → 07. System Arch + AI Pipeline)</h3>
+            </div>
+            <button type="button" class="btn-back" id="toggleSd7GuideBtn" aria-expanded="${!isCollapsed}">
+              ${isCollapsed ? "👁️ Mở xem bảng 7 sơ đồ" : "🔼 Thu gọn bảng"}
+            </button>
+          </div>
+          <div id="sd7GuideBody" class="${isCollapsed ? "hidden" : ""}">
+            <div class="sd7-rules-row">
+              <div><strong>📏 Áp dụng chung mọi sơ đồ:</strong> ${uniHtml}</div>
+              <div style="margin-top:6px;"><strong>✅ Kiểm tra chéo cuối cùng:</strong> ${chkHtml}</div>
+            </div>
+            <div class="sd7-grid">${cards7Html}</div>
+          </div>
+        `;
+        container.appendChild(gPanel);
+
+        const tglBtn = gPanel.querySelector("#toggleSd7GuideBtn");
+        const gBody = gPanel.querySelector("#sd7GuideBody");
+        if (tglBtn && gBody) {
+          tglBtn.addEventListener("click", () => {
+            const nowHidden = gBody.classList.toggle("hidden");
+            sessionStorage.setItem("sd7_guide_collapsed", nowHidden ? "1" : "0");
+            tglBtn.setAttribute("aria-expanded", String(!nowHidden));
+            tglBtn.textContent = nowHidden ? "👁️ Mở xem bảng 7 sơ đồ" : "🔼 Thu gọn bảng";
+          });
+        }
+        gPanel.querySelectorAll(".js-sd7-nav").forEach(btn => {
+          btn.addEventListener("click", () => { location.hash = btn.dataset.hash; });
+        });
+      }
     }
 
     // 3. Render 3 Groups × 7 Tab Cards
@@ -615,6 +680,13 @@
         <div class="l-breadcrumb">${esc(stage ? stage.code + " · " + stage.title : "")} · ${esc(tab.tabCode)} / ${TABS.length}</div>
         <h2>${esc(tab.tabCode)}: ${esc(tab.title)}</h2>
         <div class="l-focus-box"><strong>🎯 Mục tiêu sau khi học xong trang này:</strong> ${fmt(tab.oneLineGoal)}</div>
+        ${tab.diagramPurpose ? `
+          <div class="t12-purpose-box">
+            <div><strong>💡 Công dụng thật — Vẽ loại sơ đồ này ra để làm chi?</strong> <em>(Trả lời: ${esc(tab.diagramQuestion || "")})</em></div>
+            <div style="margin-top:4px;">${fmt(tab.diagramPurpose)}</div>
+            ${tab.layoutStandard ? `<div style="margin-top:6px;padding-top:6px;border-top:1px dashed rgba(52,211,153,0.3);color:#bae6fd;">${fmt(tab.layoutStandard)}</div>` : ""}
+          </div>
+        ` : ""}
         ${chainHtml}
         <div class="quick-drive-bar">
           <span class="quick-drive-label">📐 Mở song song bản vẽ thật rồi học từ Bước 0 → 5:</span>

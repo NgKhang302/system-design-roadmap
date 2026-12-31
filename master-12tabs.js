@@ -1,13 +1,12 @@
+// ============================================================================
+// TRUNG TÂM HỌC & GIẢI THÍCH 7 TAB SYSTEM DESIGN CHUẨN BỐ CỤC & CÁCH VẼ (v39)
+// ============================================================================
+
 window.GDRIVE_DRAWIO_BASE = "https://app.diagrams.net/#G1-3HvZJdlGnU8xmN8QwV3MDZMwWJt5fn3";
 window.getGDriveTabUrl = function (pageId) {
-  const pid = pageId || "p06_story";
-  return `${window.GDRIVE_DRAWIO_BASE}#%7B%22pageId%22%3A%22${encodeURIComponent(pid)}%22%7D`;
+  if (!pageId) return window.GDRIVE_DRAWIO_BASE;
+  return window.GDRIVE_DRAWIO_BASE + '#' + encodeURIComponent(JSON.stringify({ pageId: pageId }));
 };
-
-// ============================================================================
-// TRUNG TÂM HỌC & GIẢI THÍCH 1-ĐỐI-1 TRỌN BỘ 7 TAB CHUẨN 3 NHÓM (v38 — ZERO RÁC)
-// Nhóm 1 (Tab 01-02) · Nhóm 2 (Tab 03-04) · Nhóm 3 (Tab 05-07)
-// ============================================================================
 
 window.MASTER_12TABS_STAGES = [
   {
@@ -54,10 +53,10 @@ window.MASTER_12TABS = [
     },
     "stageId": "st1",
     "tabCode": "Tab 01",
-    "title": "Story Map & Use Case — 3 Tác Nhân & Đường Cắt Khóa MVP",
+    "title": "Use Case Diagram — Ai Làm Được Gì & Đường Cắt Khóa MVP",
     "oneLineGoal": "Chốt rõ 3 Tác nhân (Sinh viên Minh · Bạn xem link · Hệ thống Cron/MoMo), hành trình sử dụng và vạch đỏ Release Cut khóa phạm vi MVP.",
-    "diagramType": "User Story Map (Bản đồ 2 chiều: Ngang = Hành trình thời gian · Dọc = Mức độ ưu tiên phát hành)",
-    "howToRead": "Đọc từ **TRÁI sang PHẢI** theo 4 bước sinh viên đi học từ đầu kỳ đến cuối kỳ. Nhìn **đường cắt đỏ RELEASE CUT**: mọi ô nằm **TRÊN** đường đỏ là việc làm ngay ở GĐ 1 (MVP — 12 Task), mọi ô nằm **DƯỚI** đường đỏ là khóa cứng để dành GĐ 2–5.",
+    "diagramType": "UML Use Case Diagram + Đường cắt đỏ RELEASE CUT (Actor ngoài khung · Hình bầu dục Động từ + Danh từ · «include» / «extend»)",
+    "howToRead": "Nhìn **bên trái** là 2 Actor người dùng (`Sinh viên Minh`, `Bạn cùng lớp`), **bên phải** là 3 Hệ thống phụ (`FCM`, `Cron VPS`, `MoMo/VNPay`), **ở giữa** là Khung hệ thống chia 2 nửa bằng đường đỏ `RELEASE CUT`: **9 hình bầu dục viền liền ở trên = 12 Task MVP làm ngay**, **5 hình bầu dục nét đứt ở dưới = GĐ 2–4 để dành**.",
     "sqlTables": [],
     "foundations": [
       {
@@ -132,10 +131,10 @@ window.MASTER_12TABS = [
       },
       {
         "label": "Đường cắt đỏ RELEASE CUT + Slice 2 (GĐ 2–3) + Slice 3 (GĐ 4–5)",
-        "whatWritten": "✂️ **Đường cắt đỏ RELEASE CUT (khóa chặt bản MVP 12 Task):**\n**1. GĐ 2–3 (Giữ chân):** Đính kèm `Slide PDF` khớp từng câu giảng · Bản iPhone (iOS) + Nhắc ôn `8:00 AM` (`Spaced Repetition`) & nhắc trước buổi học (`recorded_at`) · Chia sẻ link Web (ẩn 100% giọng gốc & lời thô `Zero Raw Audio`) · Thi thử `40–60 câu` cả môn (`Qdrant` RAG).\n**2. GĐ 4–5 (Thu tiền):** Làn hàng đợi ưu tiên cho khách VIP mùa thi · Xuất file `PDF` / Word · 4 gói VIP (`49k` Tháng · `149k` Học kỳ · `279k` Năm · `399k` Nhóm 4 bạn) qua `MoMo` / `VNPay` (gói Free từ GĐ 2+ giới hạn `15 buổi/tháng`, `5 câu/buổi`).",
+        "whatWritten": "✂️ **Đường cắt đỏ RELEASE CUT (khóa chặt bản MVP 12 Task):**\n**1. GĐ 2–3 (Giữ chân):** Đính kèm `Slide PDF` khớp từng câu giảng · Bản iPhone (iOS) + Nhắc ôn `mỗi sáng` (`Spaced Repetition`) & nhắc trước buổi học (`recorded_at`) · Chia sẻ link Web (ẩn 100% giọng gốc & lời thô `Zero Raw Audio`) · Thi thử `40–60 câu` cả môn (`Qdrant` RAG).\n**2. GĐ 4–5 (Thu tiền):** Làn hàng đợi ưu tiên cho khách VIP mùa thi · Xuất file `PDF` / Word · 4 gói VIP (`49k` Tháng · `149k` Học kỳ · `279k` Năm · `399k` Nhóm 4 bạn) qua `MoMo` / `VNPay` (gói Free từ GĐ 2+ giới hạn `15 buổi/tháng`, `5 câu/buổi`).",
         "explain": "Cho thấy tầm nhìn sản phẩm dài hạn (có đường giữ chân user & kiếm tiền rõ ràng), nhưng giữ kỷ luật kỹ sư: làm xong MVP cho 100 sinh viên dùng thật trước!",
         "summary": "Kẻ vạch đỏ khóa phạm vi bản MVP để hoàn thành nhanh trong 12 Task, nhưng vẫn định sẵn lộ trình rõ ràng cho các tính năng giữ chân (GĐ 2–3) và thu tiền (GĐ 4–5).",
-        "flow": "Hoàn thành 12 Task MVP (100 SV dùng thử) → Mở GĐ 2–3 (Slide PDF · Web Share ẩn audio · Thi thử RAG 40–60 câu · iOS + Nhắc 8:00 AM) → Mở GĐ 4–5 (Queue VIP · Xuất PDF/Word · 4 gói 49k/149k/279k/399k MoMo/VNPay) ⇒ Tăng trưởng bền mà không vỡ tiến độ bản đầu!"
+        "flow": "Hoàn thành 12 Task MVP (100 SV dùng thử) → Mở GĐ 2–3 (Slide PDF · Web Share ẩn audio · Thi thử RAG 40–60 câu · iOS + Nhắc mỗi sáng) → Mở GĐ 4–5 (Queue VIP · Xuất PDF/Word · 4 gói 49k/149k/279k/399k MoMo/VNPay) ⇒ Tăng trưởng bền mà không vỡ tiến độ bản đầu!"
       }
     ],
     "tradeoffs": [
@@ -182,7 +181,10 @@ window.MASTER_12TABS = [
     "tldrFlow": {
       "chain": "1. Đầu kỳ (Đăng nhập & tạo môn 1 lần) → 2. Trong giảng đường (Thu âm nền 90p + cất tạm SQLite khi mất 4G) → 3. Sau buổi học (AI sinh 4 Tab ≤ 10p + chạm chữ tua loa + tự cứu lỗi) ✂️ CẮT PHẠM VI MVP → 4. GĐ 2–5 (Slide PDF · Link Web ẩn giọng · Thi thử 40–60 câu · 4 Gói VIP 49k–399k)",
       "takeaway": "Tóm lại Tab 01 giúp bạn khoanh tròn đúng 3 bước sinh viên làm đi làm lại mỗi tuần để đưa vào bản MVP (12 Task), còn mọi tính năng phụ đẩy hết xuống dưới đường cắt đỏ để không bị lan man."
-    }
+    },
+    "diagramQuestion": "Ai làm được gì trong hệ thống?",
+    "diagramPurpose": "Chốt rõ các nhóm người dùng/hệ thống phụ (Actors), mục tiêu họ làm được (Động từ + Danh từ) và kéo vạch đỏ RELEASE CUT khóa phạm vi 12 Task MVP để không bị ôm đồm phình dự án.",
+    "layoutStandard": "**Bố cục:** Khung hệ thống ở giữa (tên App trên đỉnh, vạch đỏ cắt MVP vs GĐ 2–4); Actor người dùng bên trái, Hệ thống phụ bên phải; các hình bầu dục Use Case nằm trong khung. — **Cách vẽ:** Tên dạng 'Động từ + Danh từ'; Actor nối Use Case bằng nét liền; «include» (nét đứt: chính → phần bắt buộc); «extend» (nét đứt: phần mở rộng → chính)."
   },
   {
     "step": 2,
@@ -194,10 +196,10 @@ window.MASTER_12TABS = [
     },
     "stageId": "st1",
     "tabCode": "Tab 02",
-    "title": "User Flow — 5 Màn Hình App Mobile (Đủ Empty / Loading / Error)",
+    "title": "Wireframe / User Flow — 5 Màn Hình Đơn Sắc, Nút Bấm & Nhánh Lỗi",
     "oneLineGoal": "Chốt luồng chuyển màn hình MVP (Task 09–11), nhánh rớt 4G SQLite, chuông Push FCM và đủ trạng thái phụ Empty / Loading / Error (gồm từ chối quyền Micro).",
-    "diagramType": "User Flow / Wireframe Luồng Màn Hình (Nhóm 1 · Mục #2 trong quy trình chuẩn)",
-    "howToRead": "Đọc từ **TRÁI sang PHẢI** qua 5 màn hình lõi MVP (`Màn 1 Đăng nhập → Màn 2 Môn học → Màn 3 Thu âm 90p → Màn 4 Danh sách Buổi → Màn 5 4 Tab AI & Tua loa`). Giữa Màn 3 và Màn 4 có hình thoi **`Có mạng 4G/Wi-Fi?`** tách nhánh Offline SQLite; dưới đáy là **khung nét đứt khóa 3 màn GĐ 2–4** chưa code ở MVP.",
+    "diagramType": "Monochrome Wireframe / User Flow (Đơn sắc Trắng–Đen–Xám · Mũi tên xuất phát từ nút bấm · Hàng lỗi bên dưới)",
+    "howToRead": "Đọc **hàng trên từ Trái sang Phải (`01 → 05`)**: mỗi mũi tên đi ra từ đúng **Nút bấm** và có nút **`← Quay lại`**; sau đó liếc xuống **hàng dưới** để kiểm đủ 5 tình huống thực chiến (*Đang tải · Trống · Từ chối Micro · Gián đoạn cuộc gọi/tắt màn hình · Rớt 4G SQLite & Chuông FCM*).",
     "sqlTables": [
       "users",
       "user_devices",
@@ -307,7 +309,10 @@ window.MASTER_12TABS = [
     "tldrFlow": {
       "chain": "Màn 1 Đăng nhập (JWT + FCM) → Màn 2 Chọn Môn & Từ điển → Màn 3 Thu âm nền 90p + Bookmark → [Có 4G: HTTP 202 | Mất 4G: SQLite gửi bù] → Màn 4 Theo dõi 5 trạng thái / Nhận chuông Push FCM → Màn 5 Xem 4 Tab AI + Chạm chữ tua loa + Báo sai!",
       "takeaway": "Tóm lại bản MVP chỉ cần làm cực chắc đúng **5 màn hình Android** gom trong 4 thư mục `features/` độc lập — còn Web Share, Thi thử RAG và Paywall VIP khóa nét đứt chờ GĐ 2–4."
-    }
+    },
+    "diagramQuestion": "Người dùng đi qua những màn hình nào?",
+    "diagramPurpose": "Chốt trình tự chuyển màn hình khi bấm nút, đường ← Quay lại và toàn bộ màn phụ/nhánh lỗi trước khi code giao diện để không bị màn hình cụt đường hay sót trạng thái mất mạng/mất quyền.",
+    "layoutStandard": "**Bố cục:** Các khung màn hình đánh số 01 → 05 xếp từ Trái sang Phải theo thao tác; toàn bộ nhánh lỗi và trạng thái phụ đặt gọn ở hàng bên dưới. — **Cách vẽ:** Chỉ dùng đơn sắc Trắng – Đen – Xám; mũi tên bắt buộc xuất phát từ đúng nút bấm; có đủ Đang tải, Trống, Lỗi, Từ chối quyền, Bị gián đoạn & ← Quay lại."
   },
   {
     "step": 3,
@@ -319,10 +324,10 @@ window.MASTER_12TABS = [
     },
     "stageId": "st2",
     "tabCode": "Tab 03",
-    "title": "Flowchart (ISO 5807) — Đủ 4 Luồng >3 Nhánh IF/ELSE (Offline · IDOR · AI 8GB · RAG GĐ 3)",
+    "title": "Flowchart (ISO 5807) — 4 Luồng >3 Nhánh IF/ELSE (Bình Hành I/O & Checkpoint)",
     "oneLineGoal": "Khóa chặt toàn bộ 4 luồng nghiệp vụ phức tạp (>3 câu 'Nếu... thì...') của cả dự án với 0 ngõ cụt và 0 vòng lặp vô tận.",
-    "diagramType": "Flowchart / Activity Diagram chuẩn ISO 5807 (Nhóm 2 · Mục #3)",
-    "howToRead": "Đọc theo **lưới 2×2** (1 điểm Bắt đầu Elip → hình thoi `IF/ELSE` ≥2 nhánh có nhãn → các điểm Kết thúc Elip xanh/đỏ, **0 ngõ cụt**): **Hàng trên** là ① Offline 4G (có chốt thoát `4xx`/5 lần retry) & ② IDOR (tách `401` vs `403`) + Zero Raw Audio. **Hàng dưới** là ③ Dây chuyền 4 Trạm AI 8GB VRAM (MVP) & ④ Thi thử RAG + Nhắc ôn ngắt quãng (GĐ 3 nét đứt).",
+    "diagramType": "ISO 5807 Flowchart (Viên thuốc ⬭ Đầu/Cuối · Chữ nhật ▭ Xử lý · Bình hành ▱ I/O · Hình thoi ◇ Điều kiện — chảy thẳng từ trên xuống)",
+    "howToRead": "Mỗi khung là 1 thuật toán có **>3 nhánh `Nếu... thì...`** chảy một chiều **từ Trên xuống Dưới**: chú ý các khối **Hình bình hành `▱`** đánh dấu bước Đọc/Ghi (SQLite, HTTP API, DB, Redis Checkpoint 24h sau Trạm 3) và mọi Hình thoi đều có đủ 2 nhánh `Có / Không`.",
     "sqlTables": [
       "recordings",
       "subjects",
@@ -395,7 +400,7 @@ window.MASTER_12TABS = [
       },
       {
         "label": "Luồng 4 [GĐ 3 · Nét Đứt Vẽ Sẵn] · Thi Thử Cuối Kỳ RAG & Nhắc Ôn Ngắt Quãng (Notion Page 3)",
-        "whatWritten": "• **Cổng VIP (`subscriptions.status='active'`):** Không phải VIP → chặn trước cổng Qdrant & kết thúc mở **Paywall VIP** (GĐ 4).\n• **Sinh đề RAG (`Qdrant :6333`):** Truy vấn Cosine lấy Top-K đoạn trọng tâm từ 10–15 buổi → LLM sinh 40–60 câu đếm ngược 60 phút.\n• **Chấm điểm & `Spaced Repetition`:** Nộp bài lưu `exam_results` + `weak_chapters_json` → hình thoi từng câu **`Đúng hay Sai?`**: Đúng giãn lịch (`+24h → +3d → +7d`) · Sai kéo lịch về gần (`+12h`) trong `question_responses` → **Cron 8:00 AM** quét Index `(user_id, next_review_at)` bắn Push FCM!",
+        "whatWritten": "• **Cổng VIP (`subscriptions.status='active'`):** Không phải VIP → chặn trước cổng Qdrant & kết thúc mở **Paywall VIP** (GĐ 4).\n• **Sinh đề RAG (`Qdrant :6333`):** Truy vấn Cosine lấy Top-K đoạn trọng tâm từ 10–15 buổi → LLM sinh 40–60 câu đếm ngược 60 phút.\n• **Chấm điểm & `Spaced Repetition`:** Nộp bài lưu `exam_results` + `weak_chapters_json` → hình thoi từng câu **`Đúng hay Sai?`**: Đúng giãn lịch (`+24h → +3d → +7d`) · Sai kéo lịch về gần (`+12h`) trong `question_responses` → **Cron mỗi sáng** quét Index `(user_id, next_review_at)` bắn Push FCM!",
         "explain": "Vẽ sẵn 1 lần bằng khung nét đứt chuẩn Notion Page 3 (chưa code ở MVP) để sau sang GĐ 3 chỉ việc mở ra code thẳng.",
         "summary": "Gác cổng VIP → RAG trên Qdrant sinh đề 40–60 câu → chấm điểm chỉ chương yếu → chia 2 nhánh giãn/kéo lịch ôn cho từng câu → Cron 8AM nhắc ôn.",
         "flow": "Bấm Thi thử → `VIP?` [Không: Paywall | Có: Qdrant RAG → Chấm điểm → `Câu đúng?` (+24h/+3d/+7d vs +12h) → Cron 8AM Push FCM]."
@@ -453,7 +458,10 @@ window.MASTER_12TABS = [
     "tldrFlow": {
       "chain": "[LUỒNG A · Offline 4G] Dừng thu → Nén .m4a → Có mạng? (Không → SQLite chờ có sóng · Có → Upload) → Nhận HTTP 202? (Lỗi → Backoff 10s→30s→2p · 202 OK → Mới xóa file máy!) ═══ [LUỒNG B · Bảo mật] App (/recordings/{id}) → Kiểm JWT & Chủ môn (Sai → 401/403 IDOR · Đúng → 4 Tab + Presigned URL) | Web (/share/{token}) → Tồn tại? (Sai → 404 + Rate Limit · Đúng → Zero Raw Audio cắt sạch audio/transcript tại Server!)",
       "takeaway": "Tóm lại Tab 03 giải quyết 2 bài toán có nhiều nhánh `IF / ELSE` nhất: Không bao giờ mất file khi giảng đường rớt 4G (Luồng A) và Không bao giờ lộ bài giảng / giọng thầy cho người lạ (Luồng B)!"
-    }
+    },
+    "diagramQuestion": "Thuật toán rẽ nhánh chạy sao?",
+    "diagramPurpose": "Chỉ lôi ra vẽ cho tính năng phức tạp (>3 câu 'Nếu... thì...') để khóa kín mọi nhánh Có/Không, triệt tiêu ngõ cụt và vòng lặp vô tận trước khi viết if/else trong code.",
+    "layoutStandard": "**Bố cục:** Chảy nhất quán từ Trên xuống Dưới (nhánh chính bên trái, nhánh lỗi tách bên phải); dùng Swimlane (3B Activity) khi có nhiều bên cùng xử lý. — **Cách vẽ:** Viên thuốc ⬭ (Đầu/Cuối), Chữ nhật ▭ (Xử lý), Bình hành ▱ (Vào/Ra I/O), Hình thoi ◇ (Điều kiện đủ nhánh Có / Không); vòng lặp thử lại phải có chốt thoát."
   },
   {
     "step": 4,
@@ -465,10 +473,10 @@ window.MASTER_12TABS = [
     },
     "stageId": "st2",
     "tabCode": "Tab 04",
-    "title": "State Machine (FSM) — 5 Trạng Thái DB, Final State (◉) & Tự Cứu Hộ",
+    "title": "State Diagram (FSM) — Vòng Đời recordings.status (● → 5 ENUM → ◉)",
     "oneLineGoal": "Giải thích mạch lạc hành trình bài giảng từ Offline trên máy → 5 trạng thái Postgres (`uploading → queued → processing → done / failed`) → Cron cứu hộ `>15p` & nút **[Thử lại]**.",
-    "diagramType": "Finite State Machine (FSM) Diagram (3 Vùng: Local Điện thoại · 5 Trạng thái DB Server · Vòng Tự Cứu Hộ & Guard/Timeout Rescue)",
-    "howToRead": "Đọc vòng đời 5 trạng thái của `recordings.status` (`uploading → queued → processing → done / failed`). **`done` nối ra vòng tròn kép `◉ Final State`** (không bao giờ quay ngược); còn `Cron 5p` và `Nút [Thử lại]` là **hộp chú thích Sự kiện (Note nét đứt)** kích hoạt mũi tên chuyển trạng thái thật!",
+    "diagramType": "UML State Diagram khóa đúng 1 đối tượng `recordings.status` (● → uploading → queued → processing → done → ◉, failed ở dưới có đường Thử lại)",
+    "howToRead": "Đi từ **chấm đen `●`** bên trái qua 4 trạng thái chính tới **chấm có viền `◉`** bên phải; nhìn xuống dưới thấy trạng thái dừng an toàn **`failed`** nhận 2 nhánh lỗi từ `processing` ('ngoại lệ AI' & *Cron VPS >15p*) và vòng sang trái lên lại `queued` khi bấm **`[↻ Thử lại]`** theo đúng cú pháp `sự kiện [điều kiện] / hành động`.",
     "sqlTables": [
       "recordings"
     ],
@@ -509,7 +517,7 @@ window.MASTER_12TABS = [
       },
       {
         "label": "STATE 1 `uploading` & STATE 2 `queued` (Quyền ghi: FastAPI)",
-        "whatWritten": "**TRẠNG THÁI 1 · `uploading` (Đang Nhận File — Quyền ghi: FastAPI):**\n• Vừa tạo dòng phiếu trong bảng `recordings` (đánh số buổi `MAX+1`) và đang đổ file vào kho `MinIO`.\n• Chưa thả vé vào `Redis` nên nếu rớt mạng giữa chừng cũng không gây lỗi AI.\n\n**TRẠNG THÁI 2 · `queued` (Đang Xếp Hàng Chờ — Quyền ghi: FastAPI):**\n• File đã nằm an toàn trên `MinIO`, đã thả phiếu việc vào `Redis` và trả `HTTP 202` cho App hiện *'Đang chờ AI xử lý'*.",
+        "whatWritten": "**TRẠNG THÁI 1 · `uploading` (Đang Nhận File — Quyền ghi: FastAPI):**\n• Vừa tạo dòng phiếu trong bảng `recordings` (đánh số buổi `MAX+1`) và đang đổ file vào kho `MinIO`.\n• Chưa thả vé vào `Redis` nên nếu rớt mạng giữa chừng cũng không gây lỗi AI.\n\n**TRẠNG THÁI 2 · `queued` (Đang Xếp Hàng Chờ — Quyền ghi: FastAPI):**\n• File đã nằm an toàn trên `MinIO`, đã thả phiếu việc vào `Redis` và trả `HTTP 202` cho App hiện ''Đang chờ AI xử lý''.",
         "explain": "Mỗi bước chỉ đúng 1 thành phần được quyền ghi — FastAPI chịu trách nhiệm đưa bài an toàn tới `queued`.",
         "summary": "Hai trạng thái đầu do duy nhất FastAPI (`Task 04`) ghi để phân tách rõ lúc file đang bay lên MinIO với lúc file đã cất xong và xếp hàng an toàn.",
         "flow": "Bắt đầu nhận file → `uploading` (đang stream vào MinIO) → Xong MinIO + `LPUSH` Redis → `queued` (trả `HTTP 202`) ⇒ Nếu rớt mạng giữa lúc `uploading`, bài không bị nhét nhầm vào Redis!"
@@ -569,7 +577,10 @@ window.MASTER_12TABS = [
     "tldrFlow": {
       "chain": "[Điện thoại] Thu âm nền 90p → (Mất 4G) SQLite pending_uploads ═══ [Server DB] uploading → queued → processing → done (Thành công) / failed (Lỗi mềm hoặc Cron 5p cứu kẹt >15p) ═══ [Hồi sinh] Nút [Thử lại] đẩy ngược failed → queued!",
       "takeaway": "Tóm lại Tab 04 khóa chặt đường đi hợp lệ của cột `recordings.status` (5 trạng thái ENUM) và vẽ rõ 2 lớp bảo hiểm chống treo vĩnh viễn: Cron VPS 5p cứu kẹt `>15p` + nút **[Thử lại]** không cần gửi lại file!"
-    }
+    },
+    "diagramQuestion": "Một đối tượng đổi trạng thái ra sao?",
+    "diagramPurpose": "Khóa chặt vòng đời của đúng 1 đối tượng sống còn (recordings.status) để cấm nhảy cóc trạng thái, chống bấm đúp chạy trùng job AI và gắn cửa thoát hiểm khi máy GPU sập nguồn.",
+    "layoutStandard": "**Bố cục:** Chỉ chọn 1 đối tượng; vòng đời chính xếp Trái → Phải (● → các trạng thái → ◉); trạng thái lỗi (failed) đặt phía dưới kèm vòng quay lại Thử lại. — **Cách vẽ:** Chấm đen ● (chỉ có mũi tên ra) → Khối bo góc tên ENUM → Chấm có viền ◉ (chỉ có mũi tên vào); trên mũi tên ghi chuẩn: sự kiện [điều kiện] / hành động."
   },
   {
     "step": 5,
@@ -581,8 +592,8 @@ window.MASTER_12TABS = [
     },
     "stageId": "st3",
     "tabCode": "Tab 05",
-    "title": "ERD Schema Duy Nhất — 6 Cụm · 19 Bảng · 8 ENUM (Chân Chim Crow's Foot)",
-    "oneLineGoal": "Gộp trọn 10 bảng MVP + 9 bảng mở rộng + 8 ENUM + Index kép & 3 luật xóa vào đúng 1 bản ERD duy nhất khớp 100% file 001_schema.sql.",
+    "title": "ERD Schema Duy Nhất — 6 Cụm · 19 Bảng · 27 FK (Chân Chim Crow's Foot)",
+    "oneLineGoal": "Khóa trọn 10 bảng MVP + 9 bảng mở rộng + 8 ENUM + 27 Khóa ngoại (24 cạnh chân chim chính + 3 FK phụ về users ghi tại cột chống rối dây) khớp 100% file 001_schema.sql.",
     "diagramType": "Conceptual ERD / Clustered Domain Map (Bản đồ phân vùng 6 Cụm sở hữu dữ liệu)",
     "howToRead": "Đọc 1 bản ERD duy nhất chia 2 nửa: **Cụm 1–3 (10 bảng MVP)** và **Cụm 4–6 (9 bảng GĐ 2–4 + 8 ENUM)**. Cả 24 mũi tên đã dùng chuẩn chân chim **Crow's Foot** (`||` = 1 bắt buộc · `o|` = 0..1 tùy chọn · `o<` = 0..nhiều) kèm màu luật xóa `CASCADE / SET NULL / RESTRICT`.",
     "sqlTables": [
@@ -610,7 +621,7 @@ window.MASTER_12TABS = [
     "foundations": [
       {
         "term": "Thực thể (Entity) · Bảng (Table) · Dòng (Row) · Cột (Column) · Giá trị `NULL`",
-        "plain": "Mỗi đối tượng nghiệp vụ (`users`, `subjects`, `recordings`...) thành 1 **Bảng**; mỗi **Dòng** là 1 bản ghi cụ thể; mỗi **Cột** là 1 thuộc tính có kiểu cứng. **`NULL`** = *chưa có / không áp dụng* (khác `0` và `\"\"` — VD: `deactivated_at = NULL` nghĩa là tài khoản còn hoạt động).",
+        "plain": "Mỗi đối tượng nghiệp vụ (`users`, `subjects`, `recordings`...) thành 1 **Bảng**; mỗi **Dòng** là 1 bản ghi cụ thể; mỗi **Cột** là 1 thuộc tính có kiểu cứng. **`NULL`** = 'chưa có / không áp dụng' (khác `0` và `\"\"` — VD: `deactivated_at = NULL` nghĩa là tài khoản còn hoạt động).",
         "whyHere": "Nền tảng đọc mọi hộp bảng trên Tab 05 — biết cột nào bắt buộc có dữ liệu (`NOT NULL`) và cột nào cố tình cho phép `NULL`."
       },
       {
@@ -687,9 +698,9 @@ window.MASTER_12TABS = [
       },
       {
         "label": "Cụm 6 · Phòng Thi Thử RAG & Nhắc Ôn Ngắt Quãng (4 bảng — GĐ 3 · `SET NULL`)",
-        "whatWritten": "🧱 **4 Thực thể (Bảng) sinh ra (nằm gọn dưới-giữa bản vẽ):** `exams` (Đề thi thử tổng hợp cả môn) · `exam_questions` (Ngân hàng 40–60 câu trong đề) · `exam_results` (Điểm chấm & chương yếu `weak_chapters_json`) · `question_responses` (Nhật ký trả lời đúng/sai & lịch nhắc ôn `next_review_at`).\n🔗 **4 Mối quan hệ cần nhớ:**\n1. `subjects` **`1 — N`** `exams` (`CASCADE`): 1 môn học sinh được nhiều đợt đề thi thử từ 10–15 buổi học (`Qdrant` `RAG`).\n2. `exams` **`1 — N`** `exam_questions` (`CASCADE`) & `recordings` **`1 — N`** `exam_questions` (**`SET NULL`** qua `source_recording_id` `>?`): Ghi dấu câu hỏi trích từ buổi nào.\n3. `exams` & `users` **`1 — N`** `exam_results` (`CASCADE`): 1 sinh viên có thể thi thử nhiều lần, lưu điểm `decimal(5,2)` & chương yếu.\n4. `question_responses` nối **`N — 1`** tới `users`, `recording_questions` (`>?`), `exam_questions` (`>?`), `exam_results` (`>?`): Gom chung mọi lượt làm bài để `Cron` 8:00 AM quét `next_review_at` nhắc ôn.",
-        "summary": "Chức năng mở rộng GĐ 3: tổng hợp 10–15 buổi học thành đề thi thử `RAG`, chỉ điểm chương yếu và tự nhắc ôn lại câu hay sai lúc 8:00 AM (`Spaced Repetition`).",
-        "flow": "`subjects` (`1`) → `exams` (`N`) → `exam_questions` (`N`, trỏ `recordings` bằng **`SET NULL`**) & `exam_results` (`N`) → dồn mọi lượt trả lời vào `question_responses` (`next_review_at`) → `Cron` 8:00 AM nhắc ôn!",
+        "whatWritten": "🧱 **4 Thực thể (Bảng) sinh ra (nằm gọn dưới-giữa bản vẽ):** `exams` (Đề thi thử tổng hợp cả môn) · `exam_questions` (Ngân hàng 40–60 câu trong đề) · `exam_results` (Điểm chấm & chương yếu `weak_chapters_json`) · `question_responses` (Nhật ký trả lời đúng/sai & lịch nhắc ôn `next_review_at`).\n🔗 **4 Mối quan hệ cần nhớ:**\n1. `subjects` **`1 — N`** `exams` (`CASCADE`): 1 môn học sinh được nhiều đợt đề thi thử từ 10–15 buổi học (`Qdrant` `RAG`).\n2. `exams` **`1 — N`** `exam_questions` (`CASCADE`) & `recordings` **`1 — N`** `exam_questions` (**`SET NULL`** qua `source_recording_id` `>?`): Ghi dấu câu hỏi trích từ buổi nào.\n3. `exams` & `users` **`1 — N`** `exam_results` (`CASCADE`): 1 sinh viên có thể thi thử nhiều lần, lưu điểm `decimal(5,2)` & chương yếu.\n4. `question_responses` nối **`N — 1`** tới `users`, `recording_questions` (`>?`), `exam_questions` (`>?`), `exam_results` (`>?`): Gom chung mọi lượt làm bài để `Cron` mỗi sáng quét `next_review_at` nhắc ôn.",
+        "summary": "Chức năng mở rộng GĐ 3: tổng hợp 10–15 buổi học thành đề thi thử `RAG`, chỉ điểm chương yếu và tự nhắc ôn lại câu hay sai lúc mỗi sáng (`Spaced Repetition`).",
+        "flow": "`subjects` (`1`) → `exams` (`N`) → `exam_questions` (`N`, trỏ `recordings` bằng **`SET NULL`**) & `exam_results` (`N`) → dồn mọi lượt trả lời vào `question_responses` (`next_review_at`) → `Cron` mỗi sáng nhắc ôn!",
         "explain": "**Điểm nắm ý để tự giải thích:**\n• **Tại sao `exam_questions.source_recording_id` dùng `SET NULL`?** Để lỡ sinh viên xóa 1 buổi ghi âm cũ cho nhẹ dung lượng thì bộ đề thi thử đã tạo vẫn còn nguyên vẹn câu hỏi!\n• **Tại sao `question_responses` có 2 khóa ngoại đều cho phép `NULL` (`recording_question_id` & `exam_question_id`)?** Vì sinh viên có thể trả lời câu hỏi từ 1 trong 2 nguồn (ôn 1 buổi lẻ HOẶC thi thử cả môn) — cột `source_type` (`ENUM`) sẽ chỉ rõ dòng đó đến từ nguồn nào."
       },
       {
@@ -760,7 +771,10 @@ window.MASTER_12TABS = [
       "chain": "Bước 1: Nắm chắc 8 kiến thức nền (Bảng/PK/FK → 1-1/1-N/N-N → 3NF → CASCADE/SET NULL/RESTRICT → DBML) → Bước 2: Tư duy 19 bảng theo đúng 6 Cụm bản gốc dbdiagram.io (① Định danh & Thiết bị · ② Môn học & Từ điển · ③ Bài giảng AI Core · ④ Slide PDF · ⑤ Kế toán VIP · ⑥ Thi thử RAG & Nhắc ôn)",
       "takeaway": "Cách nắm ý để TỰ GIẢI THÍCH được cả 6 cụm ERD bằng lời của mình (không học vẹt): Với mỗi Cụm, chỉ cần nhớ đúng 3 ý neo — ① Chức năng này làm gì? → ② Đẻ ra những Thực thể (bảng) nào? → ③ Nối nhau kiểu 1-1 / 1-N / N-N & Luật xóa là gì + Tại sao?"
     },
-    "shortTitle": "DB Toàn Cảnh (6 Cụm · 19 Bảng)"
+    "shortTitle": "DB Toàn Cảnh (6 Cụm · 19 Bảng)",
+    "diagramQuestion": "Lưu dữ liệu gì, liên hệ với nhau ra sao?",
+    "diagramPurpose": "Chốt bảng, cột, kiểu dữ liệu, PK/FK và 3 luật xóa (CASCADE / SET NULL / RESTRICT) trước khi gõ SQL để dữ liệu không trùng rác, không bay mất hóa đơn tiền khi xóa user.",
+    "layoutStandard": "**Bố cục:** Các bảng trung tâm (users, subjects, recordings) ở trục giữa, các bảng chi tiết tỏa ra 6 Cụm xung quanh sao cho hạn chế tối đa dây cắt chéo nhau. — **Cách vẽ:** Tên bảng tiếng Anh, số nhiều, snake_case; ghi rõ PK, FK, kiểu & ràng buộc; nối bằng chân chim (||, o|, |<, o<); FK luôn đặt ở phía 'nhiều'; N–N tách bảng trung gian."
   },
   {
     "step": 6,
@@ -772,10 +786,10 @@ window.MASTER_12TABS = [
     },
     "stageId": "st3",
     "tabCode": "Tab 06",
-    "title": "Sequence Diagram — Phần A (Upload 202 & AI) + Phần B (Auth JWT & Webhook)",
+    "title": "Sequence Diagram — Phần A (Upload 202 · opt Polling · AI) + Phần B (Auth & Webhook)",
     "oneLineGoal": "Nắm trọn trục thời gian gọi API của cả hệ thống trên 1 trang Sequence (nét liền = Request · nét đứt = Response · khung ALT): Phần A Upload/AI/Tua loa & Phần B Auth Argon2/JWT (+ 401) & Webhook MoMo.",
     "diagramType": "UML Sequence Diagram (5 cột dọc = 5 nhân vật · Trục thời gian chạy từ TRÊN xuống DƯỚI · Async HTTP 202 + Khung ALT Thành công / Lỗi)",
-    "howToRead": "Đọc từ **TRÊN xuống DƯỚI** theo 2 phần xếp dọc: **Phần A [MVP · Task 04–07, 11]** là luồng Upload `HTTP 202`, GPU AI (`ALT`) & Tua loa `HTTP Range 206`. **Phần B [MVP Task 02 + GĐ 4]** là Đăng nhập `Argon2id/JWT` (có nhánh lỗi `3b · HTTP 401`) + Upsert `/devices` và Webhook MoMo `POST` (nét liền) + `ALT HMAC-SHA256`.",
+    "howToRead": "Đọc **từ trên xuống dưới**: **Nét liền đầu đặc (`──▶`)** = gọi đồng bộ (`POST`, `SQL`, `BRPOP`); **Nét liền đầu hở (`──>`)** = đẩy bất đồng bộ (`LPUSH`, `FCM`); **Nét đứt (`- ->`)** = trả về (`202`, `200`, `401`, `400`). Chú ý khung **`opt [Đang mở Màn 04]`** hỏi trạng thái 10–15s và 3 khung **`alt`** rẽ nhánh Thành công / Lỗi!",
     "sqlTables": [
       "users",
       "user_devices",
@@ -853,7 +867,7 @@ window.MASTER_12TABS = [
       },
       {
         "label": "Khung ALT — Nhánh 8a & 9a (Thành công)",
-        "whatWritten": "**8a (Thành công):** Gom cả 4 bảng kết quả AI + đổi trạng thái `'done'` ghi vào `PostgreSQL` trong **1 gói `ACID Transaction` duy nhất**.\n**9a:** Bắn chuông `Firebase FCM` về điện thoại: *'Buổi học đã tóm tắt xong, bấm mở 4 Tab!'*",
+        "whatWritten": "**8a (Thành công):** Gom cả 4 bảng kết quả AI + đổi trạng thái `'done'` ghi vào `PostgreSQL` trong **1 gói `ACID Transaction` duy nhất**.\n**9a:** Bắn chuông `Firebase FCM` về điện thoại: ''Buổi học đã tóm tắt xong, bấm mở 4 Tab!''",
         "explain": "Chỉ khi DB đã `COMMIT` bền vững xong hết mới bắn Push FCM — tránh cảnh điện thoại rung chuông mà bấm vào lại thấy trang trắng!",
         "summary": "Nhánh thành công: chốt sạch cả 4 bảng kết quả vào Database cùng 1 lượt (không bao giờ có cảnh Tab này có chữ, Tab kia trắng trơn) rồi mới báo chuông cho sinh viên.",
         "flow": "4 Trạm AI + Pydantic OK → (8a) Mở 1 ACID Transaction ghi đủ `transcript_lines`, `ai_outputs`, `recording_questions`, `flagged_segments` + UPDATE `status='done'` → `COMMIT` → (9a) Bắn Push FCM ⇒ Đảm bảo SV bấm chuông vào là thấy đủ 4 Tab ngay!"
@@ -894,6 +908,13 @@ window.MASTER_12TABS = [
         "why": "4G & Nginx tự cắt kết nối sau 60s (`504 Timeout`), còn App hỏi lặp liên tục đốt pin & spam VPS → tách Queue trả `202 <1s` + báo `Push FCM` là chuẩn nhất.",
         "cost": "Phải dựng thêm 3 thứ: Redis Queue, 5 trạng thái DB và cơ chế bắn thông báo FCM.",
         "whenSwitch": "Chỉ gọi đồng bộ (`HTTP 200` chờ ngay) cho tác vụ dưới `1–2s` (Login, Xem danh sách)."
+      },
+      {
+        "pick": "Upload file `.m4a` (`~15MB`, `≤100MB`) bằng `Multipart POST /recordings/upload` qua Nginx `:443` → FastAPI stream vào MinIO nội bộ; kết hợp `Push FCM` + `opt Polling 10–15s` khi mở Màn 04",
+        "skip": "Mở cổng MinIO ra Internet để App `Presigned PUT` trực tiếp ở MVP, hoặc chỉ phụ thuộc 100% vào Push FCM",
+        "why": "File ghi âm nén `.m4a` 90p chỉ nặng `12–16MB` nên tải qua Nginx mất vài giây mà giữ được **MinIO khóa kín 100% trong mạng nội bộ Docker** (không phải mở domain/CORS MinIO + viết 3 API xin link/PUT/complete); còn `opt Polling 10–15s` cứu ngay các máy Android chặn thông báo FCM!",
+        "cost": "Băng thông upload đi qua Nginx/FastAPI trên VPS.",
+        "whenSwitch": "Khi mở rộng cho phép tải video bài giảng nặng `>200MB` hoặc chuyển kho lưu trữ lên **Cloudflare R2 / AWS S3** đám mây thì nâng cấp chiều tải lên sang `Presigned PUT URL`."
       },
       {
         "pick": "Cấp `Presigned URL` (hạn 60p) cho App tải & tua loa trực tiếp từ `MinIO` (`HTTP Range`)",
@@ -946,7 +967,10 @@ window.MASTER_12TABS = [
     "tldrFlow": {
       "chain": "[Pha <1s] App POST .m4a (1) → Check chủ môn + PUT MinIO + INSERT DB (2) → Redis LPUSH (3) → DB='queued' (4) → Trả HTTP 202 (5) ═══ [Pha AI Nền] GPU BRPOP (6) → DB='processing' & Chạy 4 Trạm (7) → ALT Thành công: ACID 4 bảng + FCM (8a–9a) / Lỗi: ROLLBACK + failed + FCM (8b–9b) ═══ [Pha Xem] GET 4 Tab + Presigned URL 60p tua HTTP Range (10–12)",
       "takeaway": "Tóm lại Tab 06 ghép 5 nhân vật chạy theo trục thời gian từ trên xuống dưới (1 → 12), giải quyết 3 bài toán sống còn: Upload <1s không đơ App, Xử lý lỗi AI an toàn không hỏng DB, và Chạm chữ tua loa tức thì!"
-    }
+    },
+    "diagramQuestion": "Các thành phần gọi nhau theo thứ tự nào?",
+    "diagramPurpose": "Khóa thứ tự trước–sau theo trục thời gian giữa App – Backend – DB/MinIO – Queue – Worker – Đối tác ngoài (chống lỗi đẩy Queue trước khi cất xong file!) và chốt hợp đồng API.",
+    "layoutStandard": "**Bố cục:** Các thành phần xếp ngang trên đỉnh theo thứ tự gọi, mỗi khối thả đường đời nét đứt dọc xuống; thời gian chảy tuyệt đối từ Trên xuống Dưới. — **Cách vẽ:** Gọi đồng bộ: nét liền đầu đặc (──▶). Bất đồng bộ: nét liền đầu hở (──>). Trả về: nét đứt (- ->). Dùng khung alt (rẽ nhánh lỗi) và opt/loop (tùy chọn/hỏi lặp)."
   },
   {
     "step": 7,
@@ -958,9 +982,9 @@ window.MASTER_12TABS = [
     },
     "stageId": "st3",
     "tabCode": "Tab 07",
-    "title": "System Architecture — 9 Khối (3 Vùng) & Hạ Tầng VPS Docker / WireGuard VPN",
-    "oneLineGoal": "Nắm trọn 9 khối kiến trúc (3 Vùng C4), 4 Trục kỹ thuật và dải Hạ tầng triển khai 2 máy thật (Docker Bridge kín · 3 Named Volume · WireGuard VPN) cho Task 01, 08 & 12.",
-    "diagramType": "C4 Container / System Architecture Diagram (3 Vùng dọc từ trái sang phải: Client/Biên → Xử lý/AI → Kho lưu trữ)",
+    "title": "System Architecture (7A) + AI Pipeline (7B) — 3 Vùng Mạng & 4 Trạm AI 8GB",
+    "oneLineGoal": "Nắm trọn bản đồ hạ tầng 7A (3 vùng mạng, cổng :443 duy nhất, hình trụ Postgres/MinIO, WireGuard VPN) và dây chuyền 7B (4 Trạm AI trên 8GB VRAM kèm giới hạn & Checkpoint Redis 24h).",
+    "diagramType": "7A. System Architecture (Khung nét đứt môi trường · Service chữ nhật · DB/Storage hình trụ · Queue ống) + 7B. AI Pipeline (Input → Model [Giới hạn] → Output → Checkpoint)",
     "howToRead": "Đọc từ **TRÁI sang PHẢI qua 3 VÙNG** (`Vùng 1 Client & Nginx → Vùng 2 FastAPI/Redis/GPU → Vùng 3 MinIO/Postgres/Ngoài`), rồi nhìn xuống **Dải Hạ Tầng 2 Máy ở đáy hình** để thấy cách khóa port Docker, gắn 3 ổ đĩa Volume và nối hầm WireGuard VPN từ PC GPU nhà lên VPS.",
     "sqlTables": [
       "users",
@@ -1143,6 +1167,9 @@ window.MASTER_12TABS = [
     "tldrFlow": {
       "chain": "1. App Điện Thoại / Web Share (HTTPS :443) → 2. Cổng Bảo Vệ Nginx (lọc SSL & chặn spam) → 3. Bộ Não FastAPI + Cron VPS (trả HTTP 202 dưới 1 giây) → 4. Kệ Xếp Phiếu Redis (LPUSH / BRPOP) → 5. Máy GPU Tại Nhà (4 Trạm AI qua WireGuard VPN) → 6. Lưu vào 2 kho MinIO (file nặng) & PostgreSQL (19 bảng) → 7. Bắn chuông Firebase FCM về điện thoại!",
       "takeaway": "Tóm lại Tab 07 chia cả hệ thống thành 9 khối rõ việc: App nhẹ thu âm, Nginx đứng gác, FastAPI trả lời siêu nhanh dưới 1 giây, Redis đứng đệm xếp hàng, còn máy GPU ở nhà âm thầm làm phần AI nặng 6–8 phút."
-    }
+    },
+    "diagramQuestion": "Hệ thống gồm những khối nào & dữ liệu AI biến đổi ra sao?",
+    "diagramPurpose": "Cho thấy toàn cảnh hệ thống chạy trên mấy máy, vùng mạng nào mở/khóa, nối bằng giao thức gì để triển khai VPS/Docker/VPN; đồng thời tách rõ 4 trạm AI kèm giới hạn & Checkpoint.",
+    "layoutStandard": "**Bố cục:** 7A (trên): Trái → Phải (Client → Proxy/API → Queue → Worker → Lưu trữ & Đối tác ngoài). 7B (dưới): Dây chuyền Input → Trạm 1..4 → Output. — **Cách vẽ:** 7A dùng Khung nét đứt phân vùng mạng, Chữ nhật (Service), Hình trụ (DB/Storage), Ống (Queue), ghi giao thức trên mũi tên, cấm vẽ biến/if-else. 7B ghi rõ Input, Model [Giới hạn], Output & Checkpoint."
   }
 ];

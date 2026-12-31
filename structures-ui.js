@@ -151,7 +151,7 @@
           <p><strong>Cách học thông minh (không cần cày hết ${prog.total} bài trước!):</strong> Bạn cứ học cuốn chiếu từ <strong>Tab 01 → Tab 07</strong> theo đúng 3 Nhóm. Tới Tab nào, mở đúng <strong>1–5 Cấu Trúc Gốc</strong> của Tab đó ngay tại Bước 0 để nắm <strong>Bản chất → Luồng chạy thật → Chọn công nghệ</strong> rồi ghép vào App Ghi Âm AI!</p>
           <div class="sd-mode-switch" role="tablist" aria-label="Chế độ xem ${prog.total} cấu trúc">
             <button type="button" class="sd-mode-btn ${overviewMode === "rolling" ? "active" : ""}" data-mode="rolling">🔄 Theo Lộ Trình Cuốn Chiếu (Tab 01 → 07 · Khuyên dùng)</button>
-            <button type="button" class="sd-mode-btn ${overviewMode === "type" ? "active" : ""}" data-mode="type">📚 Nhóm Theo Loại (6 Sơ Đồ · 10 Kỹ Thuật)</button>
+            <button type="button" class="sd-mode-btn ${overviewMode === "type" ? "active" : ""}" data-mode="type">📚 Nhóm Theo Loại (7 Sơ Đồ · 10 Kỹ Thuật)</button>
           </div>
         </header>
         ${sectionsHtml}
@@ -201,15 +201,17 @@
 
     const sidebarHtml = ROLLING.map(ph => {
       const list = ph.ids.map(id => ITEM_BY_ID[id]).filter(Boolean);
+      const shortGrp = ph.tabTitle.split("(")[0].trim();
       return `
         <div class="sb-group">
-          <div class="sb-group-title">${esc(ph.tabCode)} · ${esc(ph.tabTitle.slice(0, 28))}</div>
+          <div class="sb-group-title">${esc(ph.tabCode)} · ${esc(shortGrp)}</div>
           ${list.map(it => {
             const done = getStructStatus(it.id) === "done";
+            const shortTitle = it.title.replace(/^Cấu Trúc\s+/i, "").split("—")[0].split("(")[0].trim();
             return `
               <button type="button" class="sb-item ${it.id === item.id ? "active" : ""}" data-struct-id="${esc(it.id)}">
                 <span class="sb-dot">${done ? "✅" : "⬜"}</span>
-                <span><strong>${esc(it.code)}</strong> · ${esc(it.title.replace(/^Cấu Trúc\s+/i, "").slice(0, 32))}</span>
+                <span><strong>${esc(it.code)}</strong> · ${esc(shortTitle)}</span>
               </button>
             `;
           }).join("")}
@@ -325,8 +327,9 @@
           <header class="lesson-hero">
             <div class="l-breadcrumb">🔄 CUỐN CHIẾU CHO ${esc((item.primaryTab || "DỰ ÁN").toUpperCase())} · ${esc(item.code)} (${idx + 1}/${orderedItems.length})</div>
             <h2>${esc(item.title)}</h2>
-            <div class="l-focus-box sd-essence-box"><strong>🧠 Bản chất thật nó là gì?</strong><div style="margin-top:4px;">${fmt(item.essenceReal || item.tagline)}</div></div>
-            ${item.whyExists ? `<div class="sd-why-box"><strong>❓ Nếu KHÔNG có nó thì hệ thống chết ở đâu?</strong><div style="margin-top:4px;">${fmt(item.whyExists)}</div></div>` : ""}
+            ${item.diagramQuestion ? `<div class="t12-purpose-box"><strong>❓ Câu hỏi duy nhất sơ đồ trả lời:</strong> ${esc(item.diagramQuestion)}<div style="margin-top:6px;">${fmt(item.purposeReal || item.essenceReal || item.tagline)}</div></div>` : `<div class="l-focus-box sd-essence-box"><strong>🧠 Bản chất thật nó là gì?</strong><div style="margin-top:4px;">${fmt(item.essenceReal || item.tagline)}</div></div>`}
+            ${item.layoutRule ? `<div class="sd-layout-box"><strong>📐 Chuẩn Bố Cục &amp; Cách Vẽ Thực Chiến:</strong><div style="margin-top:4px;">${fmt(item.layoutRule)}</div></div>` : ""}
+            ${item.whyExists ? `<div class="sd-why-box"><strong>💥 ${item.group === "grp_diagrams" ? "Nếu bỏ qua KHÔNG vẽ sơ đồ này thì lúc code chết ở đâu?" : "Nếu KHÔNG có nó thì hệ thống chết ở đâu?"}</strong><div style="margin-top:4px;">${fmt(item.whyExists)}</div></div>` : ""}
           </header>
 
           <section class="l-card">

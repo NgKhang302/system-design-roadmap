@@ -1358,7 +1358,7 @@ window.IT_DICTIONARY = [
     ],
     "cat": "Tự động hóa định kỳ",
     "plain": "Tiến trình đồng hồ hẹn giờ tự chạy định kỳ theo lịch trên Server (`ghiam_scheduler` dùng `APScheduler`), không cần người dùng bấm nút.",
-    "inApp": "• Chạy riêng trong hộp `ghiam_scheduler` trên VPS:\n• **Mỗi 5 phút:** Cứu bài AI kẹt quá 15p (khi PC GPU nhà cúp điện) về `'failed'`.\n• **Hàng đêm:** Dọn audio Free `>30 ngày` (MinIO) · **2h sáng:** Sao lưu 19 bảng DB (`pg_dump`) · **8:00 AM:** Nhắc ôn tập (GĐ 3).",
+    "inApp": "• Chạy riêng trong hộp `ghiam_scheduler` trên VPS:\n• **Mỗi 5 phút:** Cứu bài AI kẹt quá 15p (khi PC GPU nhà cúp điện) về `'failed'`.\n• **Hàng đêm:** Dọn audio Free `>30 ngày` (MinIO) · **2h sáng:** Sao lưu 19 bảng DB (`pg_dump`) · **mỗi sáng:** Nhắc ôn tập (GĐ 3).",
     "learnAt": {
       "id": "c3_3",
       "label": "Bài 3.3: Tự Cứu Hộ Bằng Cron Rescue Trên VPS"
@@ -1367,7 +1367,7 @@ window.IT_DICTIONARY = [
       "pageId": "p04_state",
       "label": "Tab 04 · State Machine & Cron 5p"
     },
-    "flow": "Mỗi `5 phút` thức dậy chạy SQL tìm bài `status='processing'` quá `15p` (`updated_at`) → kéo về `failed` cứu kẹt | 2h sáng chạy `pg_dump` | 8:00 AM (GĐ 3) bắn nhắc ôn."
+    "flow": "Mỗi `5 phút` thức dậy chạy SQL tìm bài `status='processing'` quá `15p` (`updated_at`) → kéo về `failed` cứu kẹt | 2h sáng chạy `pg_dump` | mỗi sáng (GĐ 3) bắn nhắc ôn."
   },
   {
     "key": "state_machine",
@@ -2278,7 +2278,7 @@ window.IT_DICTIONARY = [
     ],
     "cat": "Thuật toán học tập (GĐ 3)",
     "plain": "Thuật toán khoa học tự tính thời điểm tối ưu để nhắc ôn lại đúng câu bạn hay làm sai (VD: sau 1 ngày → 3 ngày → 7 ngày) ngay trước lúc não sắp quên.",
-    "inApp": "Dùng ở **GĐ 3** (**Tab 01**, **Tab 05**): lưu ngày hẹn ôn ở cột `question_responses.next_review_at` để Cron **8:00 AM** tự bắn thông báo nhắc học.",
+    "inApp": "Dùng ở **GĐ 3** (**Tab 01**, **Tab 05**): lưu ngày hẹn ôn ở cột `question_responses.next_review_at` để Cron **mỗi sáng** tự bắn thông báo nhắc học.",
     "learnAt": {
       "id": "c2_4",
       "label": "Tab 04"
@@ -2287,7 +2287,7 @@ window.IT_DICTIONARY = [
       "pageId": "p02_db_5c",
       "label": "Tab 05 · ERD Schema (19 Bảng · 8 ENUM)"
     },
-    "flow": "Phương pháp nhắc ôn tập giãn dần khoảng cách ngày (GĐ 3) → sai câu nào hệ thống hẹn `next_review_at` ngắn, đúng thì giãn dài ra; Cron 8:00 AM bắn chuông nhắc ôn."
+    "flow": "Phương pháp nhắc ôn tập giãn dần khoảng cách ngày (GĐ 3) → sai câu nào hệ thống hẹn `next_review_at` ngắn, đúng thì giãn dài ra; Cron mỗi sáng bắn chuông nhắc ôn."
   },
   {
     "key": "mindmap",
@@ -2990,7 +2990,7 @@ window.IT_DICTIONARY = [
       "audio_url"
     ],
     "cat": "Cột trọng yếu trong 19 Bảng",
-    "plain": "`client_uuid` chống nộp đúp Offline · `updated_at` cho Cron đo mốc kẹt `>15p` · `recorded_at` lưu giờ thu gốc · `deactivated_at` khóa mềm user · `share_token` link chia sẻ Web · `push_token` mã nhận FCM · `error_message` ghi lý do lỗi · `next_review_at` hẹn ôn 8:00 AM.",
+    "plain": "`client_uuid` chống nộp đúp Offline · `updated_at` cho Cron đo mốc kẹt `>15p` · `recorded_at` lưu giờ thu gốc · `deactivated_at` khóa mềm user · `share_token` link chia sẻ Web · `push_token` mã nhận FCM · `error_message` ghi lý do lỗi · `next_review_at` hẹn ôn mỗi sáng.",
     "inApp": "Được giải thích chi tiết từng cột ngay trên **Tab 05** (10 bảng MVP) & **Tab 05** (9 bảng Mở rộng).",
     "learnAt": {
       "id": "c2_2",
@@ -3240,19 +3240,19 @@ window.IT_DICTIONARY = [
   },
   {
     "key": "tbl_question_responses",
-    "term": "Bảng question_responses (Cụm 6 · Nhắc ôn 8:00 AM · GĐ 3)",
+    "term": "Bảng question_responses (Cụm 6 · Nhắc ôn mỗi sáng · GĐ 3)",
     "aliases": [
       "question_responses",
       "question_responses"
     ],
     "cat": "Bảng DB (19/19 · Cụm 6)",
     "plain": "Bảng nhật ký từng câu sinh viên trả lời đúng/sai (từ cả câu ôn 1 buổi lẫn đề thi thử) kèm mốc hẹn ôn `next_review_at` và Index kép `(user_id, next_review_at)`.",
-    "inApp": "Nuôi thuật toán **Spaced Repetition** & Cron **8:00 AM** nhắc ôn mỗi sáng ở **GĐ 3** (**Tab 05**).",
+    "inApp": "Nuôi thuật toán **Spaced Repetition** & Cron **mỗi sáng** nhắc ôn mỗi sáng ở **GĐ 3** (**Tab 05**).",
     "learnAt": {
       "id": "c2_4",
       "label": "Tab 04"
     },
-    "flow": "Mỗi câu sinh viên trả lời lưu đúng/sai & hẹn ngày `next_review_at` → Cron 8:00 AM tra Index `(user_id, next_review_at)` bắn thông báo nhắc ôn lại câu hay sai."
+    "flow": "Mỗi câu sinh viên trả lời lưu đúng/sai & hẹn ngày `next_review_at` → Cron mỗi sáng tra Index `(user_id, next_review_at)` bắn thông báo nhắc ôn lại câu hay sai."
   },
   {
     "key": "tbl_orders",
@@ -3727,7 +3727,7 @@ window.IT_DICTIONARY = [
       "pageId": "p04_state",
       "label": "Tab 04 · State Machine & Cron 5p"
     },
-    "flow": "Thư viện hẹn giờ chạy ngay trong tiến trình Python (`ghiam_scheduler` trên VPS) để chạy định kỳ các tác vụ nền: cứu bài kẹt mỗi 5p, dọn file Free >30 ngày, nhắc ôn 8:00 AM."
+    "flow": "Thư viện hẹn giờ chạy ngay trong tiến trình Python (`ghiam_scheduler` trên VPS) để chạy định kỳ các tác vụ nền: cứu bài kẹt mỗi 5p, dọn file Free >30 ngày, nhắc ôn mỗi sáng."
   },
   {
     "key": "pg_dump",
@@ -4127,7 +4127,7 @@ window.IT_DICTIONARY = [
     ],
     "cat": "Ruột Database",
     "plain": "Quy tắc tra cứu từ Trái-Qua-Phải của Index kép `(A, B)`: cây B-Tree sắp theo cột `A` trước rồi mới tới cột `B`, nên truy vấn phải lọc cột `A` thì mới dùng được Index.",
-    "inApp": "Áp dụng cho 2 Index kép sống còn: `(status, updated_at)` cứu bài kẹt 5p và `(user_id, next_review_at)` nhắc ôn 8:00 AM (**Tab 05**).",
+    "inApp": "Áp dụng cho 2 Index kép sống còn: `(status, updated_at)` cứu bài kẹt 5p và `(user_id, next_review_at)` nhắc ôn mỗi sáng (**Tab 05**).",
     "tabTarget": {
       "pageId": "p02_db_5c",
       "label": "Tab 05 · ERD Schema (19 Bảng · 8 ENUM)"

@@ -1,7 +1,107 @@
 // ============================================================================
-// THƯ VIỆN 16 CẤU TRÚC GỐC (6 SƠ ĐỒ PHỦ 7 TAB + 10 KỸ THUẬT THỰC CHIẾN · v38)
-// Khớp 1-đối-1 với 7 loại sơ đồ chuẩn quy trình 3 Nhóm (01 → 07)
+// THƯ VIỆN 17 CẤU TRÚC GỐC (7 SƠ ĐỒ KHỚP 1-1 ĐỦ 7 TAB + 10 KỸ THUẬT THỰC CHIẾN · v39)
+// Tích hợp đầy đủ Công dụng (Vẽ ra để làm chi?) · Bố cục · Cách vẽ chuẩn cho cả 7 sơ đồ
 // ============================================================================
+
+window.SD_7_DIAGRAMS_GUIDE = {
+  "universalRules": [
+    "1 sơ đồ chỉ trả lời đúng 1 câu hỏi duy nhất",
+    "Luôn có tiêu đề rõ ràng & cùng 1 bộ font cỡ 12–14",
+    "Hạn chế tối đa các đường dây cắt chéo nhau",
+    "1 thành phần chỉ dùng đúng 1 tên duy nhất xuyên suốt cả 7 sơ đồ"
+  ],
+  "finalCrossCheck": [
+    "Tên trạng thái trên State Diagram (Tab 04) khớp 100% từng chữ với cột status trong ERD (Tab 05)",
+    "Mọi thành phần xuất hiện trong Sequence (Tab 06) đều có mặt đúng tên trong Architecture (Tab 07)",
+    "Mọi luồng lỗi/ngoại lệ khớp xuyên suốt giữa Use Case ↔ User Flow ↔ Flowchart ↔ State ↔ Sequence"
+  ],
+  "items": [
+    {
+      "num": "01",
+      "structId": "sd_story",
+      "pageId": "p06_story",
+      "tabCode": "Tab 01",
+      "name": "Use Case Diagram (+ Khóa MVP)",
+      "question": "Ai làm được gì trong hệ thống?",
+      "purpose": "Chốt rõ các nhóm người dùng/hệ thống phụ (Actors), mục tiêu họ làm được (Động từ + Danh từ) và kéo vạch đỏ RELEASE CUT khóa phạm vi 12 Task MVP để không bị ôm đồm phình dự án.",
+      "layout": "Khung hệ thống ở giữa (tên App trên đỉnh, vạch đỏ cắt MVP vs GĐ 2–4); Actor người dùng bên trái, Hệ thống phụ bên phải; các hình bầu dục Use Case nằm trong khung.",
+      "howToDraw": "Tên dạng 'Động từ + Danh từ'; Actor nối Use Case bằng nét liền; «include» (nét đứt: chính → phần bắt buộc); «extend» (nét đứt: phần mở rộng → chính).",
+      "pitfall": "Vẽ nhầm từng nút bấm UI thành Use Case, nối 2 Actor với nhau, hoặc không kẻ đường khóa MVP."
+    },
+    {
+      "num": "02",
+      "structId": "sd_userflow",
+      "pageId": "p01_userflow",
+      "tabCode": "Tab 02",
+      "name": "Wireframe / User Flow",
+      "question": "Người dùng đi qua những màn hình nào?",
+      "purpose": "Chốt trình tự chuyển màn hình khi bấm nút, đường ← Quay lại và toàn bộ màn phụ/nhánh lỗi trước khi code giao diện để không bị màn hình cụt đường hay sót trạng thái mất mạng/mất quyền.",
+      "layout": "Các khung màn hình đánh số 01 → 05 xếp từ Trái sang Phải theo thao tác; toàn bộ nhánh lỗi và trạng thái phụ đặt gọn ở hàng bên dưới.",
+      "howToDraw": "Chỉ dùng đơn sắc Trắng – Đen – Xám; mũi tên bắt buộc xuất phát từ đúng nút bấm; có đủ Đang tải, Trống, Lỗi, Từ chối quyền, Bị gián đoạn & ← Quay lại.",
+      "pitfall": "Sa đà phối màu làm đẹp từ sớm, chỉ vẽ luồng thành công hoặc màn hình không có lối quay lại."
+    },
+    {
+      "num": "03",
+      "structId": "sd_flow",
+      "pageId": "p07_flow",
+      "tabCode": "Tab 03",
+      "name": "Flowchart (3A) / Activity (3B)",
+      "question": "Thuật toán rẽ nhánh chạy sao?",
+      "purpose": "Chỉ lôi ra vẽ cho tính năng phức tạp (>3 câu 'Nếu... thì...') để khóa kín mọi nhánh Có/Không, triệt tiêu ngõ cụt và vòng lặp vô tận trước khi viết if/else trong code.",
+      "layout": "Chảy nhất quán từ Trên xuống Dưới (nhánh chính bên trái, nhánh lỗi tách bên phải); dùng Swimlane (3B Activity) khi có nhiều bên cùng xử lý.",
+      "howToDraw": "Viên thuốc ⬭ (Đầu/Cuối), Chữ nhật ▭ (Xử lý), Bình hành ▱ (Vào/Ra I/O), Hình thoi ◇ (Điều kiện đủ nhánh Có / Không); vòng lặp thử lại phải có chốt thoát.",
+      "pitfall": "Bỏ lửng nhánh Không, lặp vô tận không giới hạn số lần, hoặc dùng nhầm thanh Join (chờ song song) để gộp 2 nhánh If/Else."
+    },
+    {
+      "num": "04",
+      "structId": "sd_state",
+      "pageId": "p04_state",
+      "tabCode": "Tab 04",
+      "name": "State Diagram (FSM)",
+      "question": "Một đối tượng đổi trạng thái ra sao?",
+      "purpose": "Khóa chặt vòng đời của đúng 1 đối tượng sống còn (recordings.status) để cấm nhảy cóc trạng thái, chống bấm đúp chạy trùng job AI và gắn cửa thoát hiểm khi máy GPU sập nguồn.",
+      "layout": "Chỉ chọn 1 đối tượng; vòng đời chính xếp Trái → Phải (● → các trạng thái → ◉); trạng thái lỗi (failed) đặt phía dưới kèm vòng quay lại Thử lại.",
+      "howToDraw": "Chấm đen ● (chỉ có mũi tên ra) → Khối bo góc tên ENUM → Chấm có viền ◉ (chỉ có mũi tên vào); trên mũi tên ghi chuẩn: sự kiện [điều kiện] / hành động.",
+      "pitfall": "Đặt tên hành động ('Bấm lưu') làm trạng thái, trạng thái kẹt không có lối thoát, hoặc tên lệch với ENUM trong SQL."
+    },
+    {
+      "num": "05",
+      "structId": "sd_erd",
+      "pageId": "p02_db_5c",
+      "tabCode": "Tab 05",
+      "name": "ERD / Database Schema",
+      "question": "Lưu dữ liệu gì, liên hệ với nhau ra sao?",
+      "purpose": "Chốt bảng, cột, kiểu dữ liệu, PK/FK và 3 luật xóa (CASCADE / SET NULL / RESTRICT) trước khi gõ SQL để dữ liệu không trùng rác, không bay mất hóa đơn tiền khi xóa user.",
+      "layout": "Các bảng trung tâm (users, subjects, recordings) ở trục giữa, các bảng chi tiết tỏa ra 6 Cụm xung quanh sao cho hạn chế tối đa dây cắt chéo nhau.",
+      "howToDraw": "Tên bảng tiếng Anh, số nhiều, snake_case; ghi rõ PK, FK, kiểu & ràng buộc; nối bằng chân chim (||, o|, |<, o<); FK luôn đặt ở phía 'nhiều'; N–N tách bảng trung gian.",
+      "pitfall": "Nhồi danh sách ID ngăn cách dấu phẩy vào 1 ô, thiếu Index cho cột FK, hoặc gắn CASCADE vào bảng hóa đơn tiền."
+    },
+    {
+      "num": "06",
+      "structId": "sd_seq",
+      "pageId": "p03a_seq_up",
+      "tabCode": "Tab 06",
+      "name": "Sequence Diagram",
+      "question": "Các thành phần gọi nhau theo thứ tự nào?",
+      "purpose": "Khóa thứ tự trước–sau theo trục thời gian giữa App – Backend – DB/MinIO – Queue – Worker – Đối tác ngoài (chống lỗi đẩy Queue trước khi cất xong file!) và chốt hợp đồng API.",
+      "layout": "Các thành phần xếp ngang trên đỉnh theo thứ tự gọi, mỗi khối thả đường đời nét đứt dọc xuống; thời gian chảy tuyệt đối từ Trên xuống Dưới.",
+      "howToDraw": "Gọi đồng bộ: nét liền đầu đặc (──▶). Bất đồng bộ: nét liền đầu hở (──>). Trả về: nét đứt (- ->). Dùng khung alt (rẽ nhánh lỗi) và opt/loop (tùy chọn/hỏi lặp).",
+      "pitfall": "Vẽ Frontend gọi thẳng DB bỏ qua Backend, vẽ Queue tự đẩy/xử lý job thay vì Worker kéo BRPOP, hoặc bắt HTTP chờ AI 8 phút."
+    },
+    {
+      "num": "07",
+      "structId": "sd_c4",
+      "pageId": "p01_arch",
+      "tabCode": "Tab 07",
+      "name": "System Architecture (7A) + AI Pipeline (7B)",
+      "question": "Hệ thống gồm những khối nào & dữ liệu AI biến đổi ra sao?",
+      "purpose": "Cho thấy toàn cảnh hệ thống chạy trên mấy máy, vùng mạng nào mở/khóa, nối bằng giao thức gì để triển khai VPS/Docker/VPN; đồng thời tách rõ 4 trạm AI kèm giới hạn & Checkpoint.",
+      "layout": "7A (trên): Trái → Phải (Client → Proxy/API → Queue → Worker → Lưu trữ & Đối tác ngoài). 7B (dưới): Dây chuyền Input → Trạm 1..4 → Output.",
+      "howToDraw": "7A dùng Khung nét đứt phân vùng mạng, Chữ nhật (Service), Hình trụ (DB/Storage), Ống (Queue), ghi giao thức trên mũi tên, cấm vẽ biến/if-else. 7B ghi rõ Input, Model [Giới hạn], Output & Checkpoint.",
+      "pitfall": "Nhồi if/else hoặc tên hàm vào sơ đồ kiến trúc, mũi tên không ghi giao thức, quên giới hạn file/token hoặc không lưu kết quả trung gian AI."
+    }
+  ]
+};
 
 window.SD_LEARNING_ROADMAP = [
   {
@@ -15,12 +115,18 @@ window.SD_LEARNING_ROADMAP = [
         "type": "struct",
         "id": "sd_story",
         "fromTab": "p06_story",
-        "label": "Sơ đồ Story Map & User Flow"
+        "label": "Sơ đồ 01 · Use Case & Khóa MVP"
       },
       {
         "type": "tab",
         "id": "p06_story",
-        "label": "Tab 01 · Story Map (Use Case)"
+        "label": "Tab 01 · Use Case (Ai Làm Gì)"
+      },
+      {
+        "type": "struct",
+        "id": "sd_userflow",
+        "fromTab": "p01_userflow",
+        "label": "Sơ đồ 02 · Wireframe & User Flow"
       },
       {
         "type": "struct",
@@ -31,7 +137,7 @@ window.SD_LEARNING_ROADMAP = [
       {
         "type": "tab",
         "id": "p01_userflow",
-        "label": "Tab 02 · User Flow (5 Màn MVP)"
+        "label": "Tab 02 · Wireframe (5 Màn Đơn Sắc)"
       }
     ]
   },
@@ -178,7 +284,7 @@ window.TAB_STRUCTURES_MAP = {
     "sd_story"
   ],
   "p01_userflow": [
-    "sd_story",
+    "sd_userflow",
     "tech_mobile_off"
   ],
   "p07_flow": [
@@ -214,7 +320,7 @@ window.SD_ROLLING_PHASES = [
   {
     "tabPageId": "p06_story",
     "tabCode": "Tab 01",
-    "tabTitle": "Story Map (Use Case & 3 Actors)",
+    "tabTitle": "Use Case Diagram (Ai Làm Gì & Khóa MVP)",
     "ids": [
       "sd_story"
     ]
@@ -222,15 +328,16 @@ window.SD_ROLLING_PHASES = [
   {
     "tabPageId": "p01_userflow",
     "tabCode": "Tab 02",
-    "tabTitle": "User Flow (5 Màn MVP + Empty/Loading/Error)",
+    "tabTitle": "Wireframe / User Flow (5 Màn Đơn Sắc & Nhánh Lỗi)",
     "ids": [
+      "sd_userflow",
       "tech_mobile_off"
     ]
   },
   {
     "tabPageId": "p07_flow",
     "tabCode": "Tab 03",
-    "tabTitle": "Flowchart (Đủ 4 Luồng >3 IF/ELSE)",
+    "tabTitle": "Flowchart ISO 5807 (4 Luồng >3 IF/ELSE)",
     "ids": [
       "sd_flow",
       "tech_ai_rag"
@@ -239,7 +346,7 @@ window.SD_ROLLING_PHASES = [
   {
     "tabPageId": "p04_state",
     "tabCode": "Tab 04",
-    "tabTitle": "State Machine (5 Trạng Thái + ◉ Final)",
+    "tabTitle": "State Diagram (● → recordings.status → ◉)",
     "ids": [
       "sd_state"
     ]
@@ -247,7 +354,7 @@ window.SD_ROLLING_PHASES = [
   {
     "tabPageId": "p02_db_5c",
     "tabCode": "Tab 05",
-    "tabTitle": "ERD Schema (19 Bảng · 24 Crow's Foot)",
+    "tabTitle": "ERD Schema (19 Bảng · 27 FK · Crow's Foot)",
     "ids": [
       "sd_erd",
       "tech_db_btree"
@@ -256,7 +363,7 @@ window.SD_ROLLING_PHASES = [
   {
     "tabPageId": "p03a_seq_up",
     "tabCode": "Tab 06",
-    "tabTitle": "Sequence (Upload 202/AI & Auth/Webhook)",
+    "tabTitle": "Sequence Diagram (Upload 202/AI & Auth/Webhook)",
     "ids": [
       "sd_seq",
       "tech_queue",
@@ -267,7 +374,7 @@ window.SD_ROLLING_PHASES = [
   {
     "tabPageId": "p01_arch",
     "tabCode": "Tab 07",
-    "tabTitle": "System Architecture (9 Khối & VPS/VPN)",
+    "tabTitle": "System Architecture (7A) + AI Pipeline (7B)",
     "ids": [
       "sd_c4",
       "tech_proxy_rt",
@@ -281,9 +388,9 @@ window.SD_ROLLING_PHASES = [
 window.SD_STRUCTURES_GROUPS = [
   {
     "id": "grp_diagrams",
-    "code": "PHẦN A · 6 KIẾN TRÚC SƠ ĐỒ GỐC (PHỦ TRỌN 7 TAB)",
-    "title": "6 Kiến Trúc Sơ Đồ Chuẩn Quy Trình (Nhóm 1 → Nhóm 3)",
-    "desc": "Gồm trọn quy tắc vẽ & lỗi cần tránh của đúng 7 loại sơ đồ thực chiến: Story Map & User Flow → Flowchart (mẹo >3 câu Nếu... thì...) → State Machine → ERD Crow's Foot → Sequence → System Architecture."
+    "code": "PHẦN A · 7 KIẾN TRÚC SƠ ĐỒ GỐC (KHỚP 1-ĐỐI-1 ĐỦ 7 TAB)",
+    "title": "7 Loại Sơ Đồ Chuẩn Quy Trình (Đủ Công Dụng · Bố Cục · Cách Vẽ)",
+    "desc": "Trả lời trọn vẹn câu hỏi 'Vẽ sơ đồ này ra để làm chi?', 'Bố cục xếp sao?' và 'Cách vẽ đúng chuẩn quốc tế' cho cả 7 sơ đồ: Use Case → Wireframe/User Flow → Flowchart/Activity → State → ERD → Sequence → System Architecture + AI Pipeline."
   },
   {
     "id": "grp_tech",
@@ -297,97 +404,173 @@ window.SD_STRUCTURES = [
   {
     "id": "sd_story",
     "group": "grp_diagrams",
-    "primaryTab": "Tab 01–02",
+    "primaryTab": "Tab 01",
     "primaryPageId": "p06_story",
     "code": "SƠ ĐỒ 01",
-    "title": "Sơ Đồ Story Map (Khóa MVP) & User Flow (Luồng Màn Hình)",
-    "tagline": "Bộ đôi bản vẽ mở đầu (Nhóm 1): Story Map cắt phạm vi MVP vs GĐ sau bằng đường đỏ Release Cut; User Flow nối từng màn hình bấm nút và nhánh rớt mạng.",
-    "whyExists": "Nếu chỉ liệt kê 50 tính năng theo hàng dọc, người mới rất dễ sa đà code trước các tính năng phụ (làm đẹp, thu tiền, thống kê...) mà quên mất dòng chảy chính — kết quả làm 2 tháng vẫn chưa có 1 sản phẩm chạy trọn vẹn! **User Story Map** ép bạn nhìn thấy hành trình trọn vòng và kéo **1 đường cắt đỏ** khóa phạm vi MVP.",
-    "essenceReal": "Gồm 2 bản vẽ khởi đầu bắt buộc trước khi đụng code: **(1) `Story Map`** (bảng 2 chiều *Hành trình × Độ ưu tiên*, cắt ngang bằng đường đỏ `Release Cut` khóa MVP) và **(2) `User Flow`** (sơ đồ các màn hình App + mũi tên bấm nút chuyển trang & rẽ nhánh mất mạng).",
+    "title": "Use Case Diagram — Ai Làm Được Gì & Đường Cắt Khóa MVP",
+    "diagramQuestion": "Ai dùng hệ thống và mỗi người làm được mục tiêu gì?",
+    "purposeReal": "**Vẽ ra để làm chi?** Để trước khi đụng vào 1 dòng code hay vẽ màn hình, bạn chốt cứng được **phạm vi chức năng của cả phần mềm trên 1 mặt giấy**: có mấy nhóm người dùng/hệ thống phụ (`Actors`), họ thực hiện được những mục tiêu nào (`Động từ + Danh từ`), và dùng **đường cắt đỏ `RELEASE CUT`** khóa chặt những gì làm ngay ở **12 Task MVP** vs những gì đẩy sang **GĐ 2–4** (chống bệnh ôm đồm `Scope Creep`).",
+    "layoutRule": "• **Bố cục:** Khung ranh giới hệ thống đặt ở **chính giữa** (tên App trên đỉnh); **Actor người dùng đặt bên trái**, **Hệ thống phụ / Đối tác ngoài đặt bên phải**; các **Use Case (hình bầu dục)** nằm gói gọn bên trong khung.\n• **Cách vẽ:** Đặt tên `Động từ + Danh từ` ('Nộp file âm thanh', 'Xem 4 Tab học tập'); Actor nối Use Case bằng **nét liền**; **`«include»`** (nét đứt trỏ từ Use Case chính → phần bắt buộc phải chạy kèm); **`«extend»`** (nét đứt trỏ từ phần mở rộng có điều kiện → Use Case chính).",
+    "tagline": "Chốt phạm vi toàn dự án trên 1 trang: Actor trái/phải, khung hệ thống giữa, hình bầu dục Động từ + Danh từ, nét đứt «include» / «extend» và vạch đỏ khóa MVP.",
+    "whyExists": "Nếu không vẽ Use Case kèm vạch cắt MVP ngay ngày đầu, bạn rất dễ lao vào code những thứ râu ria (thanh toán MoMo, xuất Word, iOS...) trước khi luồng ghi âm cốt lõi chạy được — làm 3 tháng vẫn không ra nổi bản 1.0, lại hay quên mất các tác nhân ngầm như **Cron cứu bài treo** hay **FCM bắn thông báo**!",
+    "essenceReal": "Là bản đồ ranh giới chức năng chuẩn UML trả lời câu hỏi **'Ai làm được gì?'**: tách rõ **bên ngoài hệ thống** (`Actors`) với **bên trong hệ thống** (`Use Cases` hình bầu dục), phân biệt bước bắt buộc (`«include»`) với bước tùy chọn (`«extend»`).",
     "realFlow": [
-      "**Bước 1 (Vẽ xương sống ngang):** Xếp 4 chặng thật của sinh viên: `Tạo môn → Thu âm 90p → Xem 4 Tab & Tua loa → Chia sẻ / Thi thử / Mua VIP`.",
-      "**Bước 2 (Xếp tính năng xuống dưới từng chặng):** Đặt việc sống còn ở hàng trên cùng (`Thu âm nền 90p + Offline SQLite`), việc mở rộng ở hàng dưới (`Slide PDF`, `Thi thử RAG`, `MoMo`).",
-      "**Bước 3 (Gạch đường đỏ `RELEASE CUT`):** Khóa cứng **12 Task MVP** ở trên đường đỏ để code xong trước; mọi yêu cầu phát sinh ngoài đường đỏ bị đẩy xuống GĐ 2–5 (chặn bệnh `Scope Creep`).",
-      "**Bước 4 (Bàn giao sang Tab 07 & Tab 05):** Chỉ cần dựng kiến trúc & bảng lõi cho phần trên đường đỏ trước, phần dưới chỉ khóa sẵn khung DB."
+      "**Bước 1 (Liệt kê Actors ngoài khung):** Đặt `Sinh viên Minh` + `Bạn xem link (GĐ 2)` bên trái; đặt `Firebase FCM`, `Cron Scheduler VPS`, `Cổng MoMo/VNPay (GĐ 4)` bên phải.",
+      "**Bước 2 (Vẽ hình bầu dục `Động từ + Danh từ` trong khung):** Gom mục tiêu thật ('Đăng nhập', 'Quản lý môn & từ điển', 'Thu âm 90p', 'Nộp file & xếp hàng', 'Xem 4 Tab & tua loa').",
+      "**Bước 3 (Nối `«include»` & `«extend»`):** Các thao tác dữ liệu đều `«include»` 'Xác thực thẻ JWT'; 'Nộp file' `«include»` 'Bóc chữ & Sinh 4 Tab AI'; 'Báo chữ sai' và 'Chia sẻ link Web' `«extend»` về 'Xem 4 Tab'.",
+      "**Bước 4 (Kẻ vạch đỏ `RELEASE CUT`):** Khóa cứng các hình bầu dục viền liền phía trên cho **12 Task MVP**; toàn bộ bầu dục nét đứt bên dưới để dành GĐ 2–4."
     ],
     "techChoice": {
-      "pick": "User Story Map 2 chiều + đường cắt `RELEASE CUT` (12 Task MVP trước, GĐ 2–5 sau)",
-      "skip": "Liệt kê 1 danh sách dài 40 tính năng rồi lao vào code cùng lúc cả Android + iOS + Slide + Thi thử + MoMo",
-      "why": "1 người làm mà ôm hết 40 tính năng sẽ bỏ dở giữa chừng; cắt rõ MVP giúp ra bản chạy thật trên Android kiểm chứng ngay rủi ro lớn nhất (thu âm nền 90p).",
-      "cost": "GĐ 1 chưa có iOS, chưa có Slide PDF hay thu tiền VIP — chấp nhận để chạy mượt luồng lõi trước."
+      "pick": "Use Case Diagram chuẩn UML kết hợp đường cắt đỏ `RELEASE CUT` khóa cứng 12 Task MVP",
+      "skip": "Viết danh sách 40 gạch đầu dòng rời rạc hoặc nhét bảng đặc tả Word dài 50 trang lên mặt bản vẽ Draw.io",
+      "why": "Hình bầu dục + vạch cắt đỏ giúp liếc 5 giây thấy ngay ranh giới hệ thống, ai gọi gì và đâu là phạm vi MVP; còn chi tiết rẽ nhánh nhường cho Tab 02–03 thể hiện trực quan không bị ngập chữ.",
+      "cost": "Phải kỷ luật đẩy các ý tưởng hấp dẫn (Thi thử RAG, MoMo, Slide PDF) xuống dưới vạch đỏ chờ xong MVP mới mở."
     },
-    "svg": "<svg viewBox=\"0 0 780 250\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Cấu trúc chuẩn User Story Map\">\n      <defs>\n        <marker id=\"m1_cyan\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0 1 L10 5 L0 9 z\" fill=\"#38bdf8\"/></marker>\n      </defs>\n      <rect x=\"8\" y=\"8\" width=\"764\" height=\"234\" rx=\"12\" fill=\"#0b1220\" stroke=\"#334155\"/>\n      <text x=\"24\" y=\"32\" fill=\"#7dd3fc\" font-size=\"11.5\" font-weight=\"700\">TRỤC NGANG (BACKBONE): HÀNH TRÌNH NGƯỜI DÙNG THEO THỜI GIAN (TRÁI → PHẢI)</text>\n      <rect x=\"24\" y=\"44\" width=\"166\" height=\"38\" rx=\"8\" fill=\"#1e3a5f\" stroke=\"#38bdf8\"/><text x=\"107\" y=\"67\" fill=\"#f8fafc\" font-size=\"11\" font-weight=\"700\" text-anchor=\"middle\">1. Vào hệ thống</text>\n      <path d=\"M192 63 L212 63\" stroke=\"#38bdf8\" stroke-width=\"2\" marker-end=\"url(#m1_cyan)\"/>\n      <rect x=\"216\" y=\"44\" width=\"166\" height=\"38\" rx=\"8\" fill=\"#1e3a5f\" stroke=\"#38bdf8\"/><text x=\"299\" y=\"67\" fill=\"#f8fafc\" font-size=\"11\" font-weight=\"700\" text-anchor=\"middle\">2. Hành động cốt lõi</text>\n      <path d=\"M384 63 L404 63\" stroke=\"#38bdf8\" stroke-width=\"2\" marker-end=\"url(#m1_cyan)\"/>\n      <rect x=\"408\" y=\"44\" width=\"166\" height=\"38\" rx=\"8\" fill=\"#1e3a5f\" stroke=\"#38bdf8\"/><text x=\"491\" y=\"67\" fill=\"#f8fafc\" font-size=\"11\" font-weight=\"700\" text-anchor=\"middle\">3. Nhận giá trị chính</text>\n      <path d=\"M576 63 L596 63\" stroke=\"#38bdf8\" stroke-width=\"2\" marker-end=\"url(#m1_cyan)\"/>\n      <rect x=\"600\" y=\"44\" width=\"156\" height=\"38\" rx=\"8\" fill=\"#1e293b\" stroke=\"#64748b\"/><text x=\"678\" y=\"67\" fill=\"#cbd5e1\" font-size=\"11\" font-weight=\"700\" text-anchor=\"middle\">4. Mở rộng / Thu tiền</text>\n\n      <rect x=\"24\" y=\"96\" width=\"550\" height=\"44\" rx=\"8\" fill=\"#113326\" stroke=\"#34d399\"/><text x=\"299\" y=\"122\" fill=\"#d1fae5\" font-size=\"11.2\" font-weight=\"700\" text-anchor=\"middle\">LÁT 1 (SLICE 1 · MVP): Phải đi trọn 1 vòng khép kín Bước 1 → 2 → 3!</text>\n      <line x1=\"20\" y1=\"154\" x2=\"760\" y2=\"154\" stroke=\"#fb7185\" stroke-width=\"2.5\" stroke-dasharray=\"8 5\"/>\n      <rect x=\"220\" y=\"142\" width=\"340\" height=\"24\" rx=\"6\" fill=\"#4c0519\" stroke=\"#fb7185\"/><text x=\"390\" y=\"158\" fill=\"#fecdd3\" font-size=\"10.8\" font-weight=\"700\" text-anchor=\"middle\">✂️ ĐƯỜNG CẮT RELEASE CUT (KHÓA PHẠM VI MVP)</text>\n      <rect x=\"24\" y=\"178\" width=\"732\" height=\"48\" rx=\"8\" fill=\"#1e1b38\" stroke=\"#818cf8\" stroke-dasharray=\"5 3\"/>\n      <text x=\"390\" y=\"198\" fill=\"#e0e7ff\" font-size=\"11.2\" font-weight=\"700\" text-anchor=\"middle\">LÁT 2 &amp; LÁT 3 (RELEASE SAU): Tính năng nâng cao, giữ chân &amp; thu phí</text>\n      <text x=\"390\" y=\"216\" fill=\"#a5b4fc\" font-size=\"10\" text-anchor=\"middle\">Đẩy xuống dưới đường cắt → Cấm code trước khi Lát 1 chạy mượt trên tay người dùng thật!</text>\n    </svg>",
+    "svg": "<svg viewBox=\"0 0 800 260\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Bố cục chuẩn UML Use Case Diagram và Release Cut\">\n  <defs>\n    <marker id=\"uc_open\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\">\n      <path d=\"M1 1 L9 5 L1 9\" fill=\"none\" stroke=\"#22c55e\" stroke-width=\"1.8\"/>\n    </marker>\n    <marker id=\"uc_ext\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\">\n      <path d=\"M1 1 L9 5 L1 9\" fill=\"none\" stroke=\"#f59e0b\" stroke-width=\"1.8\"/>\n    </marker>\n  </defs>\n  <rect x=\"6\" y=\"6\" width=\"788\" height=\"248\" rx=\"12\" fill=\"#0b1220\" stroke=\"#334155\"/>\n  <!-- Left Actor -->\n  <circle cx=\"66\" cy=\"76\" r=\"13\" fill=\"#0f2942\" stroke=\"#38bdf8\" stroke-width=\"2\"/>\n  <line x1=\"66\" y1=\"89\" x2=\"66\" y2=\"126\" stroke=\"#38bdf8\" stroke-width=\"2\"/>\n  <line x1=\"44\" y1=\"102\" x2=\"88\" y2=\"102\" stroke=\"#38bdf8\" stroke-width=\"2\"/>\n  <line x1=\"66\" y1=\"126\" x2=\"48\" y2=\"152\" stroke=\"#38bdf8\" stroke-width=\"2\"/>\n  <line x1=\"66\" y1=\"126\" x2=\"84\" y2=\"152\" stroke=\"#38bdf8\" stroke-width=\"2\"/>\n  <text x=\"66\" y=\"170\" fill=\"#f8fafc\" font-size=\"11\" font-weight=\"700\" text-anchor=\"middle\">Sinh viên</text>\n  <text x=\"66\" y=\"185\" fill=\"#94a3b8\" font-size=\"9.5\" text-anchor=\"middle\">(Actor trái)</text>\n\n  <!-- Center System Boundary -->\n  <rect x=\"144\" y=\"20\" width=\"504\" height=\"220\" rx=\"8\" fill=\"#131c2e\" stroke=\"#64748b\" stroke-width=\"2\"/>\n  <text x=\"396\" y=\"40\" fill=\"#7dd3fc\" font-size=\"11.5\" font-weight=\"700\" text-anchor=\"middle\">KHUNG HỆ THỐNG: APP GHI ÂM BÀI GIẢNG AI</text>\n\n  <!-- Ovals MVP -->\n  <ellipse cx=\"268\" cy=\"78\" rx=\"98\" ry=\"22\" fill=\"#0f2942\" stroke=\"#38bdf8\" stroke-width=\"1.8\"/>\n  <text x=\"268\" y=\"82\" fill=\"#f8fafc\" font-size=\"10.8\" font-weight=\"700\" text-anchor=\"middle\">Nộp ghi âm bài giảng</text>\n\n  <ellipse cx=\"526\" cy=\"78\" rx=\"96\" ry=\"22\" fill=\"#133326\" stroke=\"#22c55e\" stroke-width=\"1.8\"/>\n  <text x=\"526\" y=\"82\" fill=\"#dcfce7\" font-size=\"10.5\" font-weight=\"700\" text-anchor=\"middle\">Xác thực thẻ JWT</text>\n\n  <ellipse cx=\"268\" cy=\"134\" rx=\"98\" ry=\"22\" fill=\"#0f2942\" stroke=\"#38bdf8\" stroke-width=\"1.8\"/>\n  <text x=\"268\" y=\"138\" fill=\"#f8fafc\" font-size=\"10.8\" font-weight=\"700\" text-anchor=\"middle\">Xem 4 Tab &amp; tua loa</text>\n\n  <ellipse cx=\"526\" cy=\"134\" rx=\"96\" ry=\"22\" fill=\"#3b2314\" stroke=\"#f59e0b\" stroke-width=\"1.8\"/>\n  <text x=\"526\" y=\"138\" fill=\"#fef3c7\" font-size=\"10.5\" font-weight=\"700\" text-anchor=\"middle\">Báo chữ sai / Thử lại</text>\n\n  <!-- Release Cut -->\n  <line x1=\"154\" y1=\"172\" x2=\"638\" y2=\"172\" stroke=\"#ef4444\" stroke-width=\"2\" stroke-dasharray=\"7 5\"/>\n  <rect x=\"284\" y=\"161\" width=\"224\" height=\"20\" rx=\"5\" fill=\"#450a0a\" stroke=\"#ef4444\"/>\n  <text x=\"396\" y=\"175\" fill=\"#fecaca\" font-size=\"9.8\" font-weight=\"700\" text-anchor=\"middle\">✂️ RELEASE CUT (KHÓA MVP)</text>\n\n  <!-- Post-MVP Oval -->\n  <ellipse cx=\"396\" cy=\"210\" rx=\"134\" ry=\"20\" fill=\"#241b38\" stroke=\"#a855f7\" stroke-width=\"1.6\" stroke-dasharray=\"5 3\"/>\n  <text x=\"396\" y=\"214\" fill=\"#e9d5ff\" font-size=\"10.5\" font-weight=\"700\" text-anchor=\"middle\">Mua gói VIP / Thi thử RAG [GĐ 3–4]</text>\n\n  <!-- Right Supporting System -->\n  <rect x=\"676\" y=\"110\" width=\"104\" height=\"54\" rx=\"8\" fill=\"#172554\" stroke=\"#38bdf8\" stroke-width=\"1.6\"/>\n  <text x=\"728\" y=\"133\" fill=\"#f8fafc\" font-size=\"10.5\" font-weight=\"700\" text-anchor=\"middle\">Firebase FCM</text>\n  <text x=\"728\" y=\"149\" fill=\"#93c5fd\" font-size=\"9.2\" text-anchor=\"middle\">(Hệ thống phụ)</text>\n\n  <!-- Lines -->\n  <line x1=\"92\" y1=\"98\" x2=\"170\" y2=\"78\" stroke=\"#38bdf8\" stroke-width=\"1.8\"/>\n  <line x1=\"92\" y1=\"112\" x2=\"170\" y2=\"134\" stroke=\"#38bdf8\" stroke-width=\"1.8\"/>\n  <line x1=\"366\" y1=\"78\" x2=\"426\" y2=\"78\" stroke=\"#22c55e\" stroke-width=\"1.8\" stroke-dasharray=\"5 3\" marker-end=\"url(#uc_open)\"/>\n  <text x=\"396\" y=\"71\" fill=\"#86efac\" font-size=\"9.5\" font-weight=\"700\" text-anchor=\"middle\">«include»</text>\n  <line x1=\"430\" y1=\"134\" x2=\"370\" y2=\"134\" stroke=\"#f59e0b\" stroke-width=\"1.8\" stroke-dasharray=\"5 3\" marker-end=\"url(#uc_ext)\"/>\n  <text x=\"400\" y=\"127\" fill=\"#fde68a\" font-size=\"9.5\" font-weight=\"700\" text-anchor=\"middle\">«extend»</text>\n  <line x1=\"622\" y1=\"134\" x2=\"676\" y2=\"134\" stroke=\"#38bdf8\" stroke-width=\"1.6\"/>\n</svg>",
     "walkthrough": [
-      "**Đọc hàng trên cùng từ Trái → Phải:** Đây là hành trình tự nhiên của người dùng theo thời gian (`Bước 1 → Bước 2 → Bước 3 → Bước 4`).",
-      "**Nhìn lát màu xanh lá (`Slice 1 · MVP`):** Chỉ giữ những tính năng tối thiểu nhất nhưng PHẢI đi hết 1 vòng khép kín từ đầu tới cuối.",
-      "**Nhìn đường cắt đỏ (`Release Cut`):** Mọi ý tưởng hay nhưng chưa sống còn đều đẩy xuống dưới vạch đỏ để ra mắt bản 1.0 thật nhanh!"
+      "**Nhìn 2 bên ngoài khung:** Bên trái là người bấm (`Sinh viên`), bên phải là hệ thống phụ hỗ trợ (`Firebase FCM`) — Actor tuyệt đối không nằm trong khung và không nối trực tiếp với nhau.",
+      "**Nhìn mũi tên xanh lá nét đứt `«include»`:** Hễ chạy 'Nộp ghi âm' là **bắt buộc** phải chạy 'Xác thực thẻ JWT' (mũi tên trỏ vào phần bắt buộc).",
+      "**Nhìn mũi tên vàng nét đứt `«extend»`:** Chỉ khi thấy chữ sai mới bấm 'Báo chữ sai' — đây là phần mở rộng tùy chọn nên mũi tên **trỏ ngược về** 'Xem 4 Tab'!"
     ],
-    "whenToUse": "Dùng ở **ngày đầu tiên của mọi dự án** ngay sau khi chốt đề bài (PRD), trước khi vẽ bất kỳ sơ đồ kỹ thuật hay bảng Database nào.",
+    "whenToUse": "Vẽ đầu tiên ngay khi có ý tưởng sản phẩm để chốt phạm vi chức năng với team/khách hàng trước khi vẽ màn hình hay thiết kế Database.",
     "anatomy": [
       {
-        "name": "Hàng xương sống trên cùng (Backbone)",
-        "desc": "Xếp các hoạt động lớn của người dùng theo đúng **trình tự thời gian từ trái sang phải** (Bước 1 → Bước 2 → Bước 3 → Bước 4)."
+        "name": "Actor (Tác nhân ngoài khung) & Khung Hệ Thống (System Boundary)",
+        "desc": "**Actor chính** (người khởi xướng, đặt bên trái) và **Hệ thống phụ** (FCM, Cron, Cổng thanh toán, đặt bên phải) luôn đứng ngoài khung chữ nhật hệ thống."
       },
       {
-        "name": "Trục dọc theo độ ưu tiên (Horizontal Slices)",
-        "desc": "Đẩy những việc **thiếu là sản phẩm không chạy được** lên hàng trên cùng (`Slice 1 = MVP`), đẩy các tính năng 'có thì tốt' xuống các hàng dưới (`Slice 2, Slice 3`)."
+        "name": "Hình bầu dục Use Case (`Động từ + Danh từ`)",
+        "desc": "Mỗi hình bầu dục diễn tả **1 mục tiêu mang lại giá trị trọn vẹn** ('Thu âm bài giảng', 'Xem 4 Tab học tập'), KHÔNG vẽ vụn từng nút bấm nhỏ lẻ ('Bấm nút OK', 'Nhập ô mật khẩu')."
       },
       {
-        "name": "Đường cắt đỏ (`Release Cut`) & Thẻ Rủi ro",
-        "desc": "Vạch đỏ khóa cứng phạm vi bản 1.0 chống phình phạm vi (`Scope Creep`). Ô nào có rủi ro kỹ thuật lớn nhất phải tô cảnh báo để test trên máy thật sớm nhất."
+        "name": "Phân biệt chuẩn chiều mũi tên `«include»` vs `«extend»`",
+        "desc": "• **`«include»` (Luôn chạy kèm):** Nét đứt trỏ từ **Chính → Phần bắt buộc được gọi**.\n• **`«extend»` (Chạy khi thỏa điều kiện):** Nét đứt trỏ từ **Phần mở rộng → Chính**."
       },
       {
-        "name": "Quy tắc vẽ chuẩn thực chiến (Use Case/Story Map & User Flow)",
-        "desc": "• **Story Map (Tab 01):** Ghi rõ **Actors** (ai dùng) + tên tính năng dạng **Động từ + Danh từ** (*Thu âm bài giảng, Báo chữ sai*); không nối Actor với Actor và không bỏ qua đường cắt `Release Cut`.\n• **User Flow (Tab 02):** Mũi tên đi ra từ đúng nút bấm, và **BẮT BUỘC chốt đủ 3 trạng thái phụ `Empty / Loading / Error`** (VD: chưa có môn học, từ chối quyền Micro) — đừng sa đà tô vẽ font đẹp trước khi thông luồng!"
+        "name": "Mẫu Đặc Tả Use Case 5 Dòng Gọn (Viết ở tài liệu kèm theo, không nhồi rác lên bản vẽ)",
+        "desc": "Ví dụ cho Use Case **Nộp file âm thanh**: ① 'Actor:' Sinh viên · ② 'Tiền điều kiện:' Đã đăng nhập JWT & chọn môn · ③ 'Luồng chính:' Gửi `.m4a ≤100MB` → Server cất MinIO, đẩy Redis, trả `HTTP 202` · ④ 'Ngoại lệ:' Rớt 4G → đệm SQLite tự đẩy bù · ⑤ 'Hậu điều kiện:' Bản ghi ở trạng thái `queued`."
       }
     ],
     "pitfalls": [
       {
-        "trap": "Cắt MVP bị cụt giữa đường",
-        "fix": "MVP bắt buộc đi trọn 1 đường ngang khép kín (Đầu vào → Xử lý → Đầu ra giá trị), không làm thật đẹp mỗi màn hình Đăng nhập rồi dừng."
+        "trap": "Vẽ từng nút bấm giao diện thành Use Case hoặc nối mũi tên thứ tự `Use Case 1 → Use Case 2`",
+        "fix": "Use Case KHÔNG biểu diễn thứ tự thời gian hay màn hình! Thứ tự màn hình là việc của **Sơ đồ 02 (User Flow)**, thứ tự gọi API là việc của **Sơ đồ 06 (Sequence)**."
       },
       {
-        "trap": "Nhồi tính năng thu tiền / AI nâng cao ngay vào Slice 1",
-        "fix": "Mọi tính năng chưa chứng minh được người dùng thích lõi sản phẩm đều phải đẩy xuống dưới đường cắt đỏ."
+        "trap": "Ngược chiều mũi tên `«extend»`",
+        "fix": "Nhớ mẹo: cái nào là tính năng 'gắn thêm' ('Báo chữ sai', 'Chia sẻ Web') thì mũi tên `«extend»` xuất phát từ nó **trỏ về** tính năng gốc ('Xem 4 Tab')."
       }
     ],
     "application": {
-      "summary": "Khi áp dụng User Story Map chuẩn vào **App Ghi Âm Bài Giảng AI (Tab 01)**, chúng ta sắp hành trình sinh viên thành **4 chặng thời gian** và kéo **1 đường cắt đỏ** chốt gọn đúng **12 Task MVP**:",
+      "summary": "Áp dụng thẳng vào **Tab 01 (`p06_story`)** của App Ghi Âm Bài Giảng AI:",
       "mapping": [
         {
-          "orig": "Backbone (4 bước thời gian)",
-          "ours": "4 Cột của sinh viên: **① Đầu kỳ** (Tạo môn & từ điển) → **② Trong lớp** (Thu âm nền 90p + Bookmark) → **③ Sau lớp** (AI bóc băng 4 Tab + Tua loa) → **④ Cuối kỳ / Mở rộng** (Thi thử RAG + Mua gói VIP)."
+          "orig": "Actors Trái & Hệ thống phụ Phải",
+          "ours": "**Bên trái:** `Sinh viên Minh (MVP)` & `Bạn cùng lớp (GĐ 2)`. **Bên phải:** `Firebase FCM`, `Cron Scheduler VPS (5p cứu kẹt & nhắc ôn mỗi sáng)`, `Cổng MoMo / VNPay (GĐ 4)`."
         },
         {
-          "orig": "Slice 1 (MVP Khép kín)",
-          "ours": "Giữ trọn 3 cột đầu ở mức tối giản: **Auth JWT + Môn học + Ghi âm Offline SQLite + AI 4 Trạm + Xem 4 Tab & Tua loa** — khớp đúng 12 Task MVP."
+          "orig": "9 Use Case MVP (Trên vạch đỏ `RELEASE CUT`)",
+          "ours": "'Đăng ký & Đăng nhập', 'Quản lý môn & Từ điển', 'Thu âm 90p', 'Nộp file & Xếp hàng', 'Xem 4 Tab & Tua loa', kèm `«include»` 'Xác thực JWT', `«include»` 'Bóc chữ & Sinh 4 Tab AI', `«extend»` 'Báo chữ sai / Thử lại', và *Tự cứu bài kẹt >15p*."
         },
         {
-          "orig": "Thẻ Rủi ro kỹ thuật số 1",
-          "ours": "Tô đỏ ô **Ghi âm nền 90 phút trên Android + Mất 4G giữa giảng đường** để ưu tiên xử lý bằng Foreground Service + SQLite ở Task 10."
-        },
-        {
-          "orig": "Slice 2 & 3 (Dưới đường cắt đỏ)",
-          "ours": "Đẩy thẳng **Slide PDF & Web Share & iOS (GĐ 2–3), Thi thử RAG Qdrant (GĐ 3), MoMo/VNPay VIP (GĐ 4)** xuống dưới vạch đỏ — cấm code trước khi xong 12 Task!"
+          "orig": "5 Use Case Mở rộng (Dưới vạch đỏ — GĐ 2–4)",
+          "ours": "'Chia sẻ link Web (Zero Raw Audio)', 'Đính kèm Slide PDF', 'Tạo đề thi thử RAG & Nhắc ôn mỗi sáng', 'Mua gói VIP (49k/149k/279k/399k)', 'Xuất PDF/Word'."
         }
       ],
       "adaptations": [
-        "**Cắt bớt gì cho 1 người làm MVP?** Bỏ hoàn toàn Web App & iOS trong bản 1.0, chỉ tập trung 1 app Android Expo để ra mắt nhanh trong 6–8 tuần.",
-        "**Giữ khe mở rộng gì?** Tuy cắt tính năng GĐ 2–4 khỏi code MVP, ta vẫn thiết kế sẵn 9 bảng phụ trong Database (Tab 05) để sau này bật lên không phải đập đi xây lại."
+        "**Kết hợp Use Case UML + Vạch đỏ `RELEASE CUT`:** Vừa giữ chuẩn ký hiệu UML 100%, vừa khóa cứng phạm vi 12 Task MVP ngay trong khung hệ thống mà không tốn thêm 1 trang Story Map trùng lặp!"
       ]
     },
     "quickCheck": {
-      "q": "Nếu khách hàng đòi làm thêm tính năng 'Thống kê biểu đồ đẹp' và 'Thanh toán MoMo' ngay tuần đầu tiên của bản MVP, bạn xử lý thế nào trên User Story Map?",
-      "a": "Đặt 2 thẻ đó xuống **dưới Đường Cắt Đỏ (`Release Cut`)** ở Slice 2/3 — giải thích rằng Slice 1 (MVP) chỉ giữ 1 vòng khép kín cốt lõi chạy thật trước để chống bệnh phình phạm vi (`Scope Creep`)!"
+      "q": "Giữa 'Nộp file ghi âm' và 'Xác thực thẻ JWT' dùng mũi tên gì, chiều nào? Còn giữa 'Báo chữ sai' và 'Xem 4 Tab học tập' dùng mũi tên gì, chiều nào?",
+      "a": "`Nộp file ghi âm` **··«include»··>** `Xác thực thẻ JWT` (vì luôn bắt buộc chạy kèm); còn `Báo chữ sai` **··«extend»··>** `Xem 4 Tab học tập` (tùy chọn khi thấy lỗi mới bấm, trỏ từ phần mở rộng về phần chính)!"
     },
     "targetTabs": [
       {
         "pageId": "p06_story",
-        "label": "Áp dụng Story Map ở Tab 01 →"
+        "label": "Xem bản vẽ thật tại Tab 01 · Use Case →"
+      }
+    ]
+  },
+  {
+    "id": "sd_userflow",
+    "group": "grp_diagrams",
+    "primaryTab": "Tab 02",
+    "primaryPageId": "p01_userflow",
+    "code": "SƠ ĐỒ 02",
+    "title": "Wireframe / User Flow — Luồng Màn Hình Đơn Sắc & Nhánh Lỗi",
+    "diagramQuestion": "Người dùng đi qua những màn hình nào và bấm nút nào để chuyển trang?",
+    "purposeReal": "**Vẽ ra để làm chi?** Để sau khi biết ''Ai làm được gì'' ở Tab 01, bạn bày toàn bộ các màn hình của ứng dụng ra theo chiều ngang **Trái → Phải**, nối mũi tên **xuất phát từ đúng nút bấm**, kiểm tra mọi màn hình đều có đường **`← Quay lại`**, và ép mình thiết kế đủ các trạng thái **Đang tải · Trống · Lỗi · Từ chối quyền · Bị gián đoạn** trước khi viết code Frontend (Task 09–11).",
+    "layoutRule": "• **Bố cục:** Đánh số và xếp các khung màn hình chính (`01 → 05`) từ **Trái sang Phải** theo trình tự thao tác; toàn bộ **nhánh lỗi & màn hình phụ đặt ở hàng bên dưới**.\n• **Cách vẽ:** Chỉ dùng đơn sắc **Trắng – Đen – Xám** (tuyệt đối không phối màu/chọn font đẹp lúc này); mỗi mũi tên chuyển trang phải **bắt nguồn từ đúng nút bấm**; bắt buộc có nút **`← Quay lại`** và đủ 5 trạng thái phụ ('Đang tải, Trống, Lỗi, Từ chối quyền, Bị gián đoạn').",
+    "tagline": "Phác khung đơn sắc Trắng–Đen–Xám từ Trái sang Phải: mũi tên đi ra từ đúng nút bấm, có lối ← Quay lại và đủ hàng lỗi/gián đoạn bên dưới.",
+    "whyExists": "Nếu nhảy vào code React Native ngay mà không vẽ Wireframe User Flow, 90% người mới chỉ code mỗi 'luồng màu hồng' (khi mạng mạnh, đã có dữ liệu) — tới lúc mở app lần đầu danh sách trống trơn không có nút tạo, sinh viên từ chối quyền Micro hoặc có cuộc gọi đến giữa buổi thu 90 phút là app đơ cứng!",
+    "essenceReal": "Là bản phác khung xương giao diện đơn sắc nối với nhau bằng thao tác bấm nút thật: giúp chốt sạch **luồng đi, đường lùi (`← Quay lại`) và mọi tình huống bất trắc trên điện thoại** chỉ trong 15 phút.",
+    "realFlow": [
+      "**Bước 1 (Xếp 5 màn chính Trái → Phải):** `01. Đăng nhập` → `02. Danh sách Môn & Từ điển` → `03. Đang ghi âm 90p` → `04. Danh sách Buổi (5 trạng thái)` → `05. Chi tiết 4 Tab & Tua loa`.",
+      "**Bước 2 (Nối mũi tên từ đúng Nút bấm + đường lùi):** Từ `[Đăng nhập]` sang `02`; từ `[● Ghi âm môn này]` sang `03`; từ `[■ Dừng & Nộp]` qua kiểm sóng sang `04`; từ `[✅ Mở bài done]` sang `05`; gắn `[← Quay lại]` ở `03, 04, 05`.",
+      "**Bước 3 (Rải hàng trạng thái phụ & lỗi ngay bên dưới):** Dưới `01–02` đặt 'Đang tải / Lỗi 401 / Màn trống'; dưới `03` đặt 'Từ chối Micro / Gián đoạn cuộc gọi / Rớt 4G SQLite'; dưới `04–05` đặt 'Chuông FCM / Nút `[↻ Thử lại]` / Hết hạn link nghe 60p'."
+    ],
+    "techChoice": {
+      "pick": "Wireframe đơn sắc Trắng–Đen–Xám + Khóa đủ 5 trạng thái phụ & nhánh Offline ngay trên bản vẽ",
+      "skip": "Ngồi chỉnh màu Gradient, bo góc Figma bóng bẩy hàng tuần lễ trước khi chốt luồng nút bấm và nhánh lỗi",
+      "why": "Đơn sắc giúp não tập trung 100% vào luồng bấm nút có bị cụt đường không, đã có chỗ bấm `[↻ Thử lại]` khi AI `failed` chưa — chốt xong code Task 09–11 nhanh gấp đôi.",
+      "cost": "Bản vẽ nhìn thô mộc màu xám, chưa lung linh như giao diện hoàn thiện cuối cùng."
+    },
+    "svg": "<svg viewBox=\"0 0 800 256\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Bố cục chuẩn Wireframe User Flow đơn sắc\">\n  <defs>\n    <marker id=\"wf_arr\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\">\n      <path d=\"M0 1 L10 5 L0 9 z\" fill=\"#e5e5e5\"/>\n    </marker>\n    <marker id=\"wf_back\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\">\n      <path d=\"M1 1 L9 5 L1 9\" fill=\"none\" stroke=\"#a3a3a3\" stroke-width=\"1.8\"/>\n    </marker>\n  </defs>\n  <rect x=\"6\" y=\"6\" width=\"788\" height=\"244\" rx=\"12\" fill=\"#141414\" stroke=\"#404040\"/>\n  <!-- Screen 01 -->\n  <rect x=\"24\" y=\"24\" width=\"206\" height=\"132\" rx=\"6\" fill=\"#222222\" stroke=\"#d4d4d4\" stroke-width=\"1.8\"/>\n  <text x=\"36\" y=\"44\" fill=\"#f5f5f5\" font-size=\"11\" font-weight=\"700\">01. Danh sách Môn</text>\n  <rect x=\"36\" y=\"54\" width=\"182\" height=\"24\" rx=\"4\" fill=\"#2e2e2e\" stroke=\"#737373\"/>\n  <text x=\"44\" y=\"70\" fill=\"#d4d4d4\" font-size=\"9.8\">▣ Giải tích 2 (12 buổi)</text>\n  <rect x=\"36\" y=\"86\" width=\"182\" height=\"26\" rx=\"5\" fill=\"#e5e5e5\" stroke=\"#ffffff\"/>\n  <text x=\"127\" y=\"103\" fill=\"#111111\" font-size=\"10.5\" font-weight=\"700\" text-anchor=\"middle\">[ ● Ghi âm môn này ]</text>\n  <text x=\"36\" y=\"136\" fill=\"#a3a3a3\" font-size=\"9.2\">Đơn sắc Trắng – Đen – Xám</text>\n\n  <!-- Screen 02 -->\n  <rect x=\"296\" y=\"24\" width=\"206\" height=\"132\" rx=\"6\" fill=\"#222222\" stroke=\"#d4d4d4\" stroke-width=\"1.8\"/>\n  <text x=\"308\" y=\"44\" fill=\"#f5f5f5\" font-size=\"11\" font-weight=\"700\">02. Đang ghi âm 90p</text>\n  <rect x=\"308\" y=\"52\" width=\"84\" height=\"20\" rx=\"4\" fill=\"#333333\" stroke=\"#a3a3a3\"/>\n  <text x=\"350\" y=\"66\" fill=\"#e5e5e5\" font-size=\"9.2\" text-anchor=\"middle\">← Quay lại</text>\n  <rect x=\"308\" y=\"78\" width=\"182\" height=\"24\" rx=\"4\" fill=\"#2e2e2e\" stroke=\"#737373\"/>\n  <text x=\"399\" y=\"94\" fill=\"#d4d4d4\" font-size=\"9.8\" text-anchor=\"middle\">⏱ 00:45:12 · .m4a ~15MB</text>\n  <rect x=\"308\" y=\"110\" width=\"182\" height=\"26\" rx=\"5\" fill=\"#e5e5e5\" stroke=\"#ffffff\"/>\n  <text x=\"399\" y=\"127\" fill=\"#111111\" font-size=\"10.5\" font-weight=\"700\" text-anchor=\"middle\">[ ■ Dừng &amp; Nộp bài ]</text>\n\n  <!-- Screen 03 -->\n  <rect x=\"568\" y=\"24\" width=\"206\" height=\"132\" rx=\"6\" fill=\"#222222\" stroke=\"#d4d4d4\" stroke-width=\"1.8\"/>\n  <text x=\"580\" y=\"44\" fill=\"#f5f5f5\" font-size=\"11\" font-weight=\"700\">03. Danh sách &amp; 4 Tab</text>\n  <rect x=\"580\" y=\"52\" width=\"84\" height=\"20\" rx=\"4\" fill=\"#333333\" stroke=\"#a3a3a3\"/>\n  <text x=\"622\" y=\"66\" fill=\"#e5e5e5\" font-size=\"9.2\" text-anchor=\"middle\">← Quay lại</text>\n  <rect x=\"580\" y=\"78\" width=\"182\" height=\"26\" rx=\"4\" fill=\"#2e2e2e\" stroke=\"#737373\"/>\n  <text x=\"671\" y=\"95\" fill=\"#d4d4d4\" font-size=\"9.8\" text-anchor=\"middle\">✅ Buổi 7: done (Mở 4 Tab)</text>\n  <rect x=\"580\" y=\"110\" width=\"182\" height=\"26\" rx=\"5\" fill=\"#333333\" stroke=\"#a3a3a3\"/>\n  <text x=\"671\" y=\"127\" fill=\"#f5f5f5\" font-size=\"10\" font-weight=\"700\" text-anchor=\"middle\">[ ↻ Thử lại ] (khi failed)</text>\n\n  <!-- Arrows from EXACT buttons -->\n  <line x1=\"218\" y1=\"99\" x2=\"292\" y2=\"99\" stroke=\"#e5e5e5\" stroke-width=\"2\" marker-end=\"url(#wf_arr)\"/>\n  <line x1=\"308\" y1=\"62\" x2=\"234\" y2=\"62\" stroke=\"#a3a3a3\" stroke-width=\"1.5\" stroke-dasharray=\"4 3\" marker-end=\"url(#wf_back)\"/>\n  <line x1=\"490\" y1=\"123\" x2=\"564\" y2=\"123\" stroke=\"#e5e5e5\" stroke-width=\"2\" marker-end=\"url(#wf_arr)\"/>\n\n  <!-- Bottom Error & Interrupted Row -->\n  <rect x=\"24\" y=\"178\" width=\"236\" height=\"56\" rx=\"6\" fill=\"#1b1b1b\" stroke=\"#737373\" stroke-dasharray=\"5 3\"/>\n  <text x=\"36\" y=\"198\" fill=\"#e5e5e5\" font-size=\"10.2\" font-weight=\"700\">Màn phụ: Trống &amp; Đang tải</text>\n  <text x=\"36\" y=\"216\" fill=\"#a3a3a3\" font-size=\"9.5\">Chưa có môn → [+ Tạo môn đầu tiên]</text>\n\n  <rect x=\"282\" y=\"178\" width=\"244\" height=\"56\" rx=\"6\" fill=\"#1b1b1b\" stroke=\"#737373\" stroke-dasharray=\"5 3\"/>\n  <text x=\"294\" y=\"198\" fill=\"#e5e5e5\" font-size=\"10.2\" font-weight=\"700\">Từ chối Micro &amp; Bị gián đoạn</text>\n  <text x=\"294\" y=\"216\" fill=\"#a3a3a3\" font-size=\"9.5\">Cuộc gọi / Tắt màn → giữ mic + flush 30s</text>\n\n  <rect x=\"548\" y=\"178\" width=\"226\" height=\"56\" rx=\"6\" fill=\"#1b1b1b\" stroke=\"#737373\" stroke-dasharray=\"5 3\"/>\n  <text x=\"560\" y=\"198\" fill=\"#e5e5e5\" font-size=\"10.2\" font-weight=\"700\">Rớt 4G &amp; Lỗi AI (failed)</text>\n  <text x=\"560\" y=\"216\" fill=\"#a3a3a3\" font-size=\"9.5\">SQLite đẩy bù · Bấm [↻ Thử lại]</text>\n\n  <line x1=\"127\" y1=\"156\" x2=\"127\" y2=\"176\" stroke=\"#a3a3a3\" stroke-width=\"1.4\" stroke-dasharray=\"3 3\"/>\n  <line x1=\"399\" y1=\"156\" x2=\"399\" y2=\"176\" stroke=\"#a3a3a3\" stroke-width=\"1.4\" stroke-dasharray=\"3 3\"/>\n  <line x1=\"660\" y1=\"156\" x2=\"660\" y2=\"176\" stroke=\"#a3a3a3\" stroke-width=\"1.4\" stroke-dasharray=\"3 3\"/>\n</svg>",
+    "walkthrough": [
+      "**Nhìn 3 khung màn hình hàng trên (`01 → 02 → 03`):** Toàn bộ dùng tông xám đơn sắc; mũi tên trắng đi ra **trực tiếp từ mép nút bấm `[● Ghi âm môn này]` và `[■ Dừng & Nộp bài]`**.",
+      "**Nhìn nút `← Quay lại` kèm mũi tên nét đứt quay ngược:** Đảm bảo không có màn hình nào bị 'nhốt cụt đường'.",
+      "**Nhìn 3 hộp nét đứt ở hàng dưới:** Chốt đủ 'Màn trống (Empty)', 'Từ chối quyền Micro & Gián đoạn cuộc gọi', 'Rớt 4G SQLite & Lỗi AI `[↻ Thử lại]`'."
+    ],
+    "whenToUse": "Dùng ngay sau Use Case (Tab 01) để khóa luồng màn hình Frontend và danh sách API mà từng nút bấm cần gọi.",
+    "anatomy": [
+      {
+        "name": "Quy luật Đơn sắc (Trắng – Đen – Xám) & Đánh số màn hình",
+        "desc": "Mỗi màn hình đặt tên dạng `01. Tên màn hình`, nút bấm bắt đầu bằng động từ mạnh (`Đăng nhập`, `Ghi âm`, `Dừng & Nộp`). Tuyệt đối không tô màu trang trí."
       },
       {
+        "name": "Mũi tên xuất phát từ Nút bấm & Đường `← Quay lại`",
+        "desc": "Không nối mũi tên chung chung giữa 2 khung lớn khi có thể trỏ thẳng từ nút bấm kích hoạt nó; mọi màn hình con phải có nút `← Quay lại` màn trước."
+      },
+      {
+        "name": "5 Trạng thái phụ sống còn trên Mobile (Đặt ở hàng dưới)",
+        "desc": "① **Đang tải (Loading):** khóa nút chống bấm đúp / hiện Skeleton · ② **Trống (Empty):** hiện nút kêu gọi tạo mục đầu tiên · ③ **Lỗi (Error):** báo rõ + nút `[Thử lại]` · ④ **Từ chối quyền:** dẫn mở Cài đặt cấp quyền Micro · ⑤ **Bị gián đoạn:** cuộc gọi đến, tắt màn hình, rớt 4G."
+      }
+    ],
+    "pitfalls": [
+      {
+        "trap": "Chỉ vẽ luồng thành công (Happy Path), quên màn hình Trống và Từ chối quyền",
+        "fix": "Luôn tự hỏi dưới mỗi màn hình: *'Mở lần đầu chưa có dữ liệu thì hiện gì? Mất mạng hay từ chối Micro lúc bấm nút này thì hiện gì?'*"
+      },
+      {
+        "trap": "Màn hình chờ xử lý ngầm (6–8 phút) không có cơ chế tự cập nhật",
+        "fix": "Trên Màn 04 vừa nhận **Push FCM** khi tắt màn hình, vừa tự gọi nhẹ `GET` làm mới mỗi `10–15s` khi sinh viên đang mở màn hình chờ trực tiếp!"
+      }
+    ],
+    "application": {
+      "summary": "Áp dụng chuẩn 100% lên **Tab 02 (`p01_userflow`)** cho 4 thư mục `mobile/src/features/` (Task 09–11):",
+      "mapping": [
+        {
+          "orig": "5 Màn hình chính xếp ngang `01 → 05`",
+          "ours": "`01. Đăng nhập/Đăng ký` (`auth/`) → `02. Danh sách Môn & Từ điển` (`subjects/`) → `03. Đang ghi âm nền 90p` (`recording/`) → `04. Danh sách Buổi 5 trạng thái` (`recording/`) → `05. Chi tiết 4 Tab & Tua loa` (`lecture-detail/`)."
+        },
+        {
+          "orig": "Hàng xử lý Gián đoạn & Lỗi bên dưới",
+          "ours": "Từ chối Micro dẫn mở Cài đặt; cuộc gọi đến / tắt màn hình có `Foreground Service` + flush buffer 30s; mất 4G rẽ xuống `SQLite Offline`; bài `failed` có nút `[↻ Thử lại]`; link nghe quá 60p tự xin `Presigned URL` mới."
+        }
+      ],
+      "adaptations": [
+        "**Khóa 3 màn GĐ 2–4 bằng dải nét đứt riêng ở đáy:** Ghi rõ điểm xuất phát ('Từ Màn 05 `[Chia sẻ]`', 'Từ Màn 02 `[Thi thử]`', 'Chạm giới hạn Free') mà không kéo dây cắt chéo làm rối luồng MVP."
+      ]
+    },
+    "quickCheck": {
+      "q": "Tại sao khi vẽ Wireframe / User Flow ở Tab 02 ta bắt buộc chỉ dùng Trắng–Đen–Xám và phải đặt thêm hàng trạng thái phụ bên dưới mỗi màn hình?",
+      "a": "Đơn sắc giúp **không sa đà trang trí giao diện làm chậm chốt luồng**; còn hàng dưới ép ta thiết kế đủ **Đang tải, Trống, Lỗi, Từ chối Micro, Gián đoạn cuộc gọi & Rớt 4G** để khi code Frontend không bị đơ app ở các tình huống thật!"
+    },
+    "targetTabs": [
+      {
         "pageId": "p01_userflow",
-        "label": "Áp dụng User Flow ở Tab 02 →"
+        "label": "Xem bản vẽ thật tại Tab 02 · Wireframe / User Flow →"
       }
     ]
   },
@@ -396,8 +579,8 @@ window.SD_STRUCTURES = [
     "group": "grp_diagrams",
     "primaryTab": "Tab 03",
     "primaryPageId": "p07_flow",
-    "code": "SƠ ĐỒ 02",
-    "title": "Sơ Đồ Flowchart (ISO 5807 · Mẹo Lọc >3 IF/ELSE & Pipeline)",
+    "code": "SƠ ĐỒ 03",
+    "title": "Flowchart (3A) & Activity (3B) — Lưu Đồ Thuật Toán (>3 IF/ELSE)",
     "tagline": "Chuẩn quốc tế biến mọi quy tắc logic phức tạp thành chuỗi 3 hình khối: Oval (Đầu/Cuối) → Hình chữ nhật (Hành động) → Hình thoi (Rẽ nhánh Đúng/Sai).",
     "whyExists": "Lúc code hàm có 3–4 tầng `if / else` (kiểm tra mạng, kiểm tra quyền, thử lại nhiều lần), viết chay trong đầu rất dễ sót 1 nhánh `else` gây mất file hoặc lọt lỗ hổng bảo mật! **Flowchart** ép mọi hình thoi bắt buộc phải vẽ đủ cả 2 lối ra Đúng và Sai.",
     "essenceReal": "Là **lưu đồ thuật toán chuẩn ISO 5807** dùng 3 hình khối (`Oval` Đầu/Cuối · `Chữ nhật` Hành động · `Hình thoi` Câu hỏi `IF / ELSE`) — bắt buộc mọi hình thoi phải vẽ rõ **2 lối ra ĐÚNG và SAI** để không bao giờ bỏ sót nhánh lỗi khi viết code.",
@@ -463,15 +646,18 @@ window.SD_STRUCTURES = [
         "pageId": "p07_flow",
         "label": "Áp dụng 4 Luồng tại Tab 03 · Flowchart →"
       }
-    ]
+    ],
+    "diagramQuestion": "Thuật toán bên trong (3A) hoặc quy trình phối hợp nhiều bên (3B) rẽ nhánh chạy ra sao?",
+    "purposeReal": "**Vẽ ra để làm chi?** Để trước khi viết các hàm phức tạp có **hơn 3 câu `'Nếu... thì... ngược lại...'`** (đẩy bù Offline, chặn xem trộm IDOR, dây chuyền AI 8GB VRAM), bạn nhìn thấy rõ mọi nhánh rẽ `Có / Không`, khóa sạch **ngõ cụt** và gắn **điều kiện thoát cho mọi vòng lặp thử lại**.",
+    "layoutRule": "• **Bố cục:** Chảy nhất quán **từ Trên xuống Dưới** (nhánh chính đi thẳng, nhánh lỗi/phụ tách sang bên cạnh); nếu nhiều bên cùng xử lý quy trình nghiệp vụ thì chia làn **Swimlane (3B Activity)**.\n• **Cách vẽ:** **3A Flowchart** dùng Viên thuốc `⬭` (Đầu/Cuối), Chữ nhật `▭` (Xử lý), **Hình bình hành `▱` (Vào/Ra dữ liệu I/O)**, Hình thoi `◇` (Điều kiện đủ nhãn `Có`/`Không`). **3B Activity** dùng `● → Bo góc → ◇ / Thanh đậm Fork-Join (song song) → ◉` (cấm dùng nhầm `Join` để gộp 2 nhánh `If/Else`!)."
   },
   {
     "id": "sd_state",
     "group": "grp_diagrams",
     "primaryTab": "Tab 04",
     "primaryPageId": "p04_state",
-    "code": "SƠ ĐỒ 03",
-    "title": "Cấu Trúc State Machine (Máy Trạng Thái Hữu Hạn & Tự Cứu)",
+    "code": "SƠ ĐỒ 04",
+    "title": "State Diagram (FSM) — Vòng Đời 1 Đối Tượng (● → ENUM → ◉)",
     "tagline": "Khóa chặt vòng đời của 1 đối tượng qua tập trạng thái hữu hạn — chỉ chuyển theo mũi tên hợp lệ, có điều kiện khóa (Guard) và đồng hồ cứu kẹt (Timeout).",
     "whyExists": "Nếu không khóa trạng thái, người dùng bấm nút 'Thử lại' 5 lần liên tục sẽ tạo 5 job AI chạy đúp làm nổ GPU; hoặc máy xử lý cúp điện giữa chừng thì bài cứ xoay vòng `'Đang xử lý'` mãi mãi đến sang năm! **State Machine** khóa chết mọi đường đi sai và gắn đồng hồ tự cứu hộ.",
     "essenceReal": "Là **máy trạng thái hữu hạn (FSM)** khóa cứng cột `recordings.status` vào đúng **5 giá trị `ENUM`** (`uploading → queued → processing → done / failed`) kèm 3 luật sắt: **Single Writer** (mỗi bước chỉ 1 bên được ghi), **Guard** (khóa `WHERE status='failed'`), và **Cron 5p** cứu hộ khi PC GPU cúp điện.",
@@ -551,15 +737,18 @@ window.SD_STRUCTURES = [
         "pageId": "p04_state",
         "label": "Áp dụng tại Tab 04 · State Machine →"
       }
-    ]
+    ],
+    "diagramQuestion": "Một đối tượng dữ liệu đổi trạng thái hợp lệ ra sao từ lúc sinh ra đến lúc kết thúc?",
+    "purposeReal": "**Vẽ ra để làm chi?** Để khóa chặt vòng đời của **đúng 1 đối tượng quan trọng nhất (`recordings.status`)**: cấm nhảy cóc trạng thái bậy, chống bấm đúp sinh trùng 5 job AI, và đảm bảo không có trạng thái nào bị treo kẹt vĩnh viễn khi máy GPU mất điện.",
+    "layoutRule": "• **Bố cục:** Chọn **đúng 1 đối tượng duy nhất**; xếp luồng chính từ **Trái sang Phải** (`● → các trạng thái → ◉`); đặt **trạng thái lỗi (`failed`) ở phía dưới** kèm đường vòng **Thử lại**.\n• **Cách vẽ:** Điểm đầu là **chấm đen `●`** (chỉ có mũi tên đi ra); khối bo góc ghi **tên trạng thái khớp 100% ENUM DB** (không ghi tên hành động!); điểm cuối là **chấm có viền `◉`** (chỉ có mũi tên đi vào); trên mũi tên ghi chuẩn **`sự kiện [điều kiện] / hành động`**."
   },
   {
     "id": "sd_erd",
     "group": "grp_diagrams",
     "primaryTab": "Tab 05",
     "primaryPageId": "p02_db_5c",
-    "code": "SƠ ĐỒ 04",
-    "title": "Cấu Trúc Sơ Đồ Cơ Sở Dữ Liệu (ERD · Chuẩn 3NF · DBML)",
+    "code": "SƠ ĐỒ 05",
+    "title": "ERD / Database Schema — 6 Cụm · 19 Bảng · Chân Chim Crow's Foot",
     "tagline": "Chuẩn quốc tế biến yêu cầu nghiệp vụ thành Bảng (Thực thể), Cột (Thuộc tính), 3 kiểu Quan hệ (1-1 · 1-N · N-N) và 3 Luật Xóa bảo vệ dữ liệu.",
     "whyExists": "Nếu cứ nghĩ tới đâu tạo cột tới đó (nhồi nhiều giá trị vào 1 ô, không có Khóa ngoại, xóa tài khoản xóa luôn cả hóa đơn tiền), cơ sở dữ liệu sẽ nhanh chóng bị trùng lặp, rác và mất chứng từ! **Sơ đồ ERD chuẩn 3NF** giúp khóa sạch toàn vẹn dữ liệu ngay từ bản vẽ trước khi gõ dòng SQL đầu tiên.",
     "essenceReal": "Là **bản vẽ thiết kế cấu trúc dữ liệu (Database)** chuẩn **3NF** trước khi gõ SQL: chia 19 bảng vào **6 Cụm nghiệp vụ** để mỗi bảng chỉ có 1 chủ sở hữu, chốt rõ quan hệ `1-1 / 1-N / N-N`, 8 kiểu **`ENUM`** cố định và 3 luật xóa (`CASCADE / SET NULL / RESTRICT`).",
@@ -643,17 +832,20 @@ window.SD_STRUCTURES = [
         "pageId": "p02_db_5c",
         "label": "Áp dụng tại Tab 05 · ERD 19 Bảng →"
       }
-    ]
+    ],
+    "diagramQuestion": "Hệ thống lưu những dữ liệu gì và các bảng liên kết khóa với nhau ra sao?",
+    "purposeReal": "**Vẽ ra để làm chi?** Để chốt cứng toàn bộ **bảng, cột, kiểu dữ liệu, khóa chính (`PK`), khóa ngoại (`FK`) và 3 luật xóa (`CASCADE / SET NULL / RESTRICT`)** trước khi tạo bảng SQL — chống nhồi danh sách phẩy vào 1 ô, chống lệch dữ liệu và bảo vệ tuyệt đối chứng từ tiền bạc.",
+    "layoutRule": "• **Bố cục:** Đặt các **bảng trung tâm (`users`, `subjects`, `recordings`) ở giữa**, các bảng chi tiết tỏa ra xung quanh theo từng Cụm sao cho **hạn chế tối đa dây cắt chéo nhau**.\n• **Cách vẽ:** Tên bảng tiếng Anh, số nhiều, `snake_case`; ghi đủ `PK`, `FK`, kiểu dữ liệu & ràng buộc; dùng ký hiệu **chân chim (`||` đúng 1 · `o|` 0 hoặc 1 · `|<` 1..nhiều · `o<` 0..nhiều)**; **cột `FK` luôn nằm ở bảng phía 'Nhiều'**; quan hệ `N–N` bắt buộc tách bảng trung gian."
   },
   {
     "id": "sd_seq",
     "group": "grp_diagrams",
     "primaryTab": "Tab 06",
     "primaryPageId": "p03a_seq_up",
-    "code": "SƠ ĐỒ 05",
-    "title": "Cấu Trúc Sequence Diagram (Sơ Đồ Tuần Tự Sync vs Async)",
+    "code": "SƠ ĐỒ 06",
+    "title": "Sequence Diagram — Thứ Tự Gọi API Theo Thời Gian (Sync · Async · alt/opt)",
     "tagline": "Diễn tả cuộc đối thoại từng bước theo trục thời gian từ trên xuống dưới: nét liền là gọi đi, nét đứt là trả về, khung ALT là rẽ nhánh Thành công / Lỗi.",
-    "whyExists": "Sơ đồ C4 chỉ cho biết *'ai nối với ai'*, KHÔNG cho biết *'bước nào chạy trước, bước nào chạy sau, và nếu bước 5 bị lỗi thì xử lý sao?'*. **Sequence Diagram** giải quyết triệt để chuyện đó bằng trục thời gian chảy từ trên xuống dưới!",
+    "whyExists": "Sơ đồ C4 chỉ cho biết ''ai nối với ai'', KHÔNG cho biết *'bước nào chạy trước, bước nào chạy sau, và nếu bước 5 bị lỗi thì xử lý sao?'*. **Sequence Diagram** giải quyết triệt để chuyện đó bằng trục thời gian chảy từ trên xuống dưới!",
     "essenceReal": "Là **sơ đồ trục thời gian chạy từ TRÊN xuống DƯỚI** qua các cột nhân vật (App, FastAPI, Postgres, Redis, GPU Worker): cho thấy chính xác **ai gọi ai trước**, **ai phải đứng chờ (Sync)**, **ai thoát ngay (Async `202`)**, và khi lỗi thì **khung `ALT`** rẽ nhánh xử lý thế nào.",
     "realFlow": [
       "**Bước 1 (Chiều Sync — Nộp bài `<1s`):** App gửi `POST /upload` → FastAPI đẩy `.m4a` vào MinIO, ghi Postgres `uploading`, đẩy phiếu Redis `LPUSH`, đổi `queued` → trả ngay **`HTTP 202`** giải phóng App.",
@@ -727,15 +919,18 @@ window.SD_STRUCTURES = [
         "pageId": "p03a_seq_up",
         "label": "Áp dụng 2 Phần tại Tab 06 · Sequence →"
       }
-    ]
+    ],
+    "diagramQuestion": "Trong một kịch bản, các thành phần gọi nhau theo đúng thứ tự trước–sau nào?",
+    "purposeReal": "**Vẽ ra để làm chi?** Các sơ đồ kiến trúc chỉ cho biết ''ai nối với ai'', không cho biết ''ai gọi trước, ai gọi sau''. **Sequence Diagram** ép hiện rõ trình tự thời gian từ trên xuống dưới để diệt sạch lỗi **Race Condition** (như đẩy việc vào Redis trước khi cất file xong lên MinIO!) và khóa hợp đồng Request/Response + nhánh lỗi giữa Frontend với Backend.",
+    "layoutRule": "• **Bố cục:** Xếp các thành phần tham gia theo **hàng ngang trên đỉnh** theo đúng thứ tự gọi, mỗi thành phần thả **đường đời nét đứt dọc** xuống dưới; thời gian chảy tuyệt đối **từ Trên xuống Dưới**.\n• **Cách vẽ:** **Gọi đồng bộ** = nét liền đầu đặc (`──▶`) · **Đẩy bất đồng bộ** = nét liền đầu hở (`──>`) · **Trả kết quả về** = nét đứt (`- ->`). Dùng khung **`alt`** chia ngăn `[thành công]` / `[else: lỗi]`, và khung **`opt` / `loop`** cho bước tùy chọn (như hỏi trạng thái 10–15s khi đang mở màn chờ)."
   },
   {
     "id": "sd_c4",
     "group": "grp_diagrams",
     "primaryTab": "Tab 07",
     "primaryPageId": "p01_arch",
-    "code": "SƠ ĐỒ 06",
-    "title": "Cấu Trúc Kiến Trúc Tổng Thể (C4 Container & 3 Vùng Không Gian)",
+    "code": "SƠ ĐỒ 07",
+    "title": "System Architecture (7A) + AI Pipeline (7B) — Hạ Tầng & Biến Đổi AI",
     "tagline": "Chuẩn quốc tế vẽ bản đồ toàn cảnh hệ thống: chia 3 vùng từ ngoài vào trong, mỗi hộp đủ 3 phần (Tên · Việc · Công nghệ) và mũi tên có hướng + giao thức.",
     "whyExists": "Khi mới học System Design, nhiều bạn vẽ hộp lộn xộn: chỗ thì vẽ bảng DB, chỗ thì vẽ tên hàm code, mũi tên trơn không ghi gửi cái gì — nhìn vào rối mù! **Sơ đồ C4 Container chia 3 vùng** giúp bất kỳ ai nhìn 30 giây cũng nắm được toàn bộ phần mềm có bao nhiêu khối chạy độc lập và chúng nói chuyện với nhau ra sao.",
     "essenceReal": "Là **bản đồ cấp độ Container** (mức 2 trong chuẩn C4 Model): mỗi hộp tương ứng đúng **1 chương trình / dịch vụ / kho dữ liệu chạy độc lập** (App Mobile, Nginx, FastAPI, Redis, GPU Worker, MinIO, PostgreSQL) chia thành 3 vùng từ Trái → Phải, mọi mũi tên bắt buộc ghi rõ **giao thức, cổng & dữ liệu đi qua**.",
@@ -815,7 +1010,10 @@ window.SD_STRUCTURES = [
         "pageId": "p01_arch",
         "label": "Áp dụng tại Tab 07 · System Architecture →"
       }
-    ]
+    ],
+    "diagramQuestion": "(7A) Hệ thống gồm những khối nào, nối giao thức gì? · (7B) Dữ liệu AI biến đổi qua các bước nào?",
+    "purposeReal": "**Vẽ ra để làm chi?** Để nắm toàn cảnh **phần mềm chạy trên mấy máy, vùng mạng nào mở ra Internet (`:443`) vs vùng nào khóa kín nội bộ Docker/VPN** khi triển khai thật (Task 01, 08, 12); đồng thời **tách riêng dải AI Pipeline (7B)** chỉ rõ `Đầu vào → Model [Giới hạn] → Đầu ra → Checkpoint` để không tràn 8GB VRAM và lỗi bước cuối không phải chạy lại GPU từ đầu.",
+    "layoutRule": "• **Bố cục 7A (Kiến trúc):** Trái → Phải (`Client → Proxy/API → Queue → Worker → Lưu trữ`); dịch vụ ngoài tách riêng. Dùng **Khung nét đứt** phân vùng mạng, **Chữ nhật** (Service), **Hình trụ Cylinder** (DB/Storage), **Ống** (Queue); mũi tên ghi rõ giao thức, **cấm vẽ biến hay `if/else`**.\n• **Bố cục 7B (AI Pipeline vẽ riêng bên dưới):** Chảy tuần tự qua 4 trạm, mỗi trạm ghi rõ **Input · Model/Công cụ [Giới hạn file/VRAM/token] · Output · Lưu Checkpoint trung gian & xử lý lỗi**."
   },
   {
     "id": "tech_mobile_off",
@@ -825,12 +1023,12 @@ window.SD_STRUCTURES = [
     "code": "CẤU TRÚC 01",
     "title": "Cấu Trúc Mobile Offline-First, Foreground Service & Retry Backoff",
     "tagline": "Kiến trúc chuẩn giúp ứng dụng di động bất tử trước 2 kẻ thù kinh điển: Hệ điều hành giết app chạy ngầm & Rớt mạng bất chợt.",
-    "whyExists": "Trên điện thoại thật, khóa màn hình 5 phút là Android tự tắt app chạy nền (`Doze Mode`), và bước vào giảng đường bê tông là mất sóng 4G! Nếu code kiểu *'thu xong gọi API gửi luôn'*, sinh viên sẽ mất trắng cả buổi học 90 phút. **Kiến trúc Offline-First** bảo đảm không bao giờ mất dữ liệu người dùng.",
+    "whyExists": "Trên điện thoại thật, khóa màn hình 5 phút là Android tự tắt app chạy nền (`Doze Mode`), và bước vào giảng đường bê tông là mất sóng 4G! Nếu code kiểu ''thu xong gọi API gửi luôn'', sinh viên sẽ mất trắng cả buổi học 90 phút. **Kiến trúc Offline-First** bảo đảm không bao giờ mất dữ liệu người dùng.",
     "essenceReal": "Là **kiến trúc chống mất dữ liệu trên điện thoại Android** gồm 3 lớp nối tiếp: **`Foreground Service`** chống Android giết mic khi khóa màn hình 90p, **luật `Write-Before-Send`** cất chắc file `.m4a` + bản ghi `pending_uploads` vào **SQLite máy** trước khi đụng mạng, và **bộ tự đồng bộ `Exponential Backoff` + `client_uuid`**.",
     "realFlow": [
       "**Bước 1 (Thu âm bền 90p):** Bấm Ghi âm → bật `FOREGROUND_SERVICE_MICROPHONE` ghim thông báo `'Đang ghi âm...'` → khóa màn hình bỏ túi Android vẫn thu liên tục.",
       "**Bước 2 (Lưu máy trước — `Write-Before-Send`):** Bấm Dừng → nén `.m4a` (~15MB), sinh mã chống trùng **`client_uuid`**, ghi bản ghi + mốc Bookmark vào `pending_uploads` (SQLite).",
-      "**Bước 3 (Rẽ nhánh mạng):** Mất 4G giảng đường → giữ nguyên trên máy báo *'Đã lưu an toàn'*. Ra ngoài có mạng → tự gửi `POST /upload` kèm `client_uuid`; nếu lỗi mạng đợi giãn **`10s → 30s → 2p`** thử lại.",
+      "**Bước 3 (Rẽ nhánh mạng):** Mất 4G giảng đường → giữ nguyên trên máy báo ''Đã lưu an toàn''. Ra ngoài có mạng → tự gửi `POST /upload` kèm `client_uuid`; nếu lỗi mạng đợi giãn **`10s → 30s → 2p`** thử lại.",
       "**Bước 4 (Chốt xóa nháp):** Chỉ khi Server trả chắc chắn **`HTTP 202`** (nhờ `client_uuid` nên gửi lại cũng không trùng bài!) → App mới xóa file tạm / bản nháp trên máy!"
     ],
     "techChoice": {
@@ -879,7 +1077,7 @@ window.SD_STRUCTURES = [
         },
         {
           "orig": "Sync Engine (`Exponential Backoff`)",
-          "ours": "Mất sóng giảng đường → App báo *'Đã lưu an toàn trên máy'*. Khi ra ngoài có 4G/Wi-Fi, tự thử gửi lại theo bậc **`10s → 30s → 2p`** (`Exponential Backoff`) kèm `client_uuid` cho đến khi nhận **`HTTP 202`** mới xóa file tạm / bản nháp SQLite!"
+          "ours": "Mất sóng giảng đường → App báo ''Đã lưu an toàn trên máy''. Khi ra ngoài có 4G/Wi-Fi, tự thử gửi lại theo bậc **`10s → 30s → 2p`** (`Exponential Backoff`) kèm `client_uuid` cho đến khi nhận **`HTTP 202`** mới xóa file tạm / bản nháp SQLite!"
         }
       ],
       "adaptations": [
@@ -971,11 +1169,11 @@ window.SD_STRUCTURES = [
         },
         {
           "orig": "Bước 4 · Kiểm khuôn (`Schema Validator`)",
-          "ours": "**Trạm 4 · LLM API (`Prompt V5`) + `Pydantic`:** Cắt bài theo từng khúc ≤15p để không mờ chi tiết, sinh đủ 4 Tab (*Tóm tắt · Chi tiết · Mindmap JSON · Câu hỏi*), qua KCS `Pydantic` rồi `COMMIT` 1 lượt."
+          "ours": "**Trạm 4 · LLM API (`Prompt V5`) + `Pydantic`:** Cắt bài theo từng khúc ≤15p để không mờ chi tiết, sinh đủ 4 Tab ('Tóm tắt · Chi tiết · Mindmap JSON · Câu hỏi'), qua KCS `Pydantic` rồi `COMMIT` 1 lượt."
         },
         {
           "orig": "Kiến trúc `RAG` (GĐ 3 — Thi thử)",
-          "ours": "Nhúng 10–15 buổi học của cả môn vào **Qdrant Vector DB** → khi sinh viên bấm *'Tạo đề thi thử'*, RAG rút Top 20–30 đoạn trọng tâm sinh đề kèm chỉ điểm chương yếu (`weak_chapters_json`)."
+          "ours": "Nhúng 10–15 buổi học của cả môn vào **Qdrant Vector DB** → khi sinh viên bấm ''Tạo đề thi thử'', RAG rút Top 20–30 đoạn trọng tâm sinh đề kèm chỉ điểm chương yếu (`weak_chapters_json`)."
         }
       ],
       "adaptations": [
@@ -1058,7 +1256,7 @@ window.SD_STRUCTURES = [
         },
         {
           "orig": "Index Kép chuẩn `Leftmost Prefix`",
-          "ours": "① `INDEX(status, updated_at)` trên `recordings` cho Cron 5p quét bài `processing > 15p` trong ~1ms · ② `INDEX(user_id, next_review_at)` trên `question_responses` cho Cron 8:00 AM nhắc ôn tập!"
+          "ours": "① `INDEX(status, updated_at)` trên `recordings` cho Cron 5p quét bài `processing > 15p` trong ~1ms · ② `INDEX(user_id, next_review_at)` trên `question_responses` cho Cron mỗi sáng nhắc ôn tập!"
         },
         {
           "orig": "ACID Transaction (`Atomicity`)",
@@ -1097,7 +1295,7 @@ window.SD_STRUCTURES = [
     "realFlow": [
       "**Bước 1 (Đẩy phiếu — FastAPI):** Lưu `.m4a` vào MinIO + ghi DB `uploading` → chạy `LPUSH queue:ai {recording_id}` thả tờ phiếu vài trăm byte vào Redis + đổi DB `queued` → trả ngay **`HTTP 202`** (<1s) cho điện thoại.",
       "**Bước 2 (Tự kéo — PC GPU Worker):** Máy GPU rảnh gọi `BRPOP queue:ai 0` rút đúng **1 phiếu** (không bao giờ kéo 2 bài cùng lúc gây tràn 8GB VRAM) → đổi DB `processing` → chạy 4 Trạm AI.",
-      "**Bước 3 (Nhánh Xong vs Nhánh Kẹt):** Làm xong lưu ACID 4 bảng DB (`done`) → Worker gọi **Google Firebase FCM** rung chuông báo thẳng về điện thoại *(kể cả khi tắt màn hình bỏ túi!)* | Nếu máy GPU cúp điện giữa chừng → **Cron VPS 5p** kéo bài kẹt `>15p` về `failed`."
+      "**Bước 3 (Nhánh Xong vs Nhánh Kẹt):** Làm xong lưu ACID 4 bảng DB (`done`) → Worker gọi **Google Firebase FCM** rung chuông báo thẳng về điện thoại '(kể cả khi tắt màn hình bỏ túi!)' | Nếu máy GPU cúp điện giữa chừng → **Cron VPS 5p** kéo bài kẹt `>15p` về `failed`."
     ],
     "techChoice": {
       "pick": "Redis List (`LPUSH/BRPOP` + `AOF`) làm Queue + **Firebase Push FCM** báo kết quả về Mobile",
@@ -1371,9 +1569,9 @@ window.SD_STRUCTURES = [
     "whyExists": "Một hệ thống thường có nhiều loại Client ngoài Internet (App di động, Web trình duyệt, Webhook đối tác). Nếu để chúng gọi thẳng vào cổng Backend (`:8000`), mọi mật khẩu qua Wi-Fi công cộng sẽ bị đọc trộm (thiếu HTTPS), 1 tool spam 10.000 request/giây sẽ đánh sập server ngay lập tức (thiếu Rate Limiter), và gửi file 500MB sẽ làm tràn RAM! **Đặt 1 Reverse Proxy chắn ngay ranh giới Internet ↔ VPS** giải quyết gọn cả 3 nỗi đau đó.",
     "essenceReal": "Là **phần mềm chạy độc lập (`Nginx` viết bằng C, ~10MB RAM)** chạy trong 1 container riêng trên VPS, ngồi nghe cổng `:443` đứng đại diện cho phía Server để ẩn kín Backend bên trong. Ruột file `nginx.conf` gồm đúng 3 mảnh: cửa nghe SSL, luật lọc (`429/413`), và bảng chuyển tiếp `proxy_pass`.",
     "realFlow": [
-      "**Bước 1 (Ngoài Internet):** Điện thoại (Ô 1) đóng gói `JWT + file .m4a (15MB)` mã hóa **HTTPS** bắn vào IP VPS cổng `:443` *(tương tự với Web SPA Ô 2 hoặc MoMo Webhook)*. ",
-      "**Bước 2 (Nginx mở khóa TLS):** Nginx trực sẵn ở `:443` dùng chứng chỉ SSL giải mã gói HTTPS thành **HTTP chữ rõ** *(vì từ đây vào FastAPI là mạng Docker kín)*.",
-      "**Bước 3 (Nginx tự lọc — Rẽ nhánh chặn ngay tại cửa):** IP spam vượt ngưỡng `limit_req_zone` → **Nginx tự đuổi thẳng `HTTP 429`**; file `>100MB` → **Nginx tự đuổi thẳng `HTTP 413`** *(FastAPI hoàn toàn không bị đụng tới!)*. ",
+      "**Bước 1 (Ngoài Internet):** Điện thoại (Ô 1) đóng gói `JWT + file .m4a (15MB)` mã hóa **HTTPS** bắn vào IP VPS cổng `:443` '(tương tự với Web SPA Ô 2 hoặc MoMo Webhook)'. ",
+      "**Bước 2 (Nginx mở khóa TLS):** Nginx trực sẵn ở `:443` dùng chứng chỉ SSL giải mã gói HTTPS thành **HTTP chữ rõ** '(vì từ đây vào FastAPI là mạng Docker kín)'.",
+      "**Bước 3 (Nginx tự lọc — Rẽ nhánh chặn ngay tại cửa):** IP spam vượt ngưỡng `limit_req_zone` → **Nginx tự đuổi thẳng `HTTP 429`**; file `>100MB` → **Nginx tự đuổi thẳng `HTTP 413`** '(FastAPI hoàn toàn không bị đụng tới!)'. ",
       "**Bước 4 (Chuyển tiếp `proxy_pass`):** Gói sạch khớp `/api/` → Nginx mở kết nối HTTP nội bộ tới **`http://ghiam_backend:8000`** (kẹp `X-Real-IP`) bơm vào FastAPI.",
       "**Bước 5 (Chiều trả ngược ra):** FastAPI xử lý trả `HTTP 202` về Nginx → Nginx mã hóa lại thành **HTTPS** gửi ngược về đúng điện thoại!"
     ],
@@ -1463,7 +1661,7 @@ window.SD_STRUCTURES = [
     "essenceReal": "**Tầm Vùng 2 (C4 Core):** Vùng 2 gồm **3 container** (`Ô 4 FastAPI` · `Ô 5 Redis` · `Ô 6 GPU Worker`) — tách `Ô 6 GPU` ra máy riêng ở nhà vì AI chạy nặng, còn mọi API nhanh (`<1s`) gom chung vào **1 container `Ô 4 FastAPI`**. **Bên trong bụng Ô 4 (`Modular Monolith + 3 Tầng`):** chia code thành **4 ngăn nghiệp vụ khóa cửa riêng** (`auth/`, `subjects/`, `recordings/`, `system/`) đặt trên đế dùng chung `platform/`; trong mỗi ngăn luôn chạy đúng 1 chiều **`router.py → service.py → repository.py`**.",
     "realFlow": [
       "**Bước ① (`Ô 3 Nginx → recordings/router.py`):** Nginx bơm `POST /api/v1/recordings/upload` (`HTTP :8000` + `JWT + .m4a`) vào đúng cửa **`recordings/router.py`**. Router dùng `Pydantic` kiểm khuôn dữ liệu — **rẽ nhánh lỗi: sai khuôn đuổi thẳng `HTTP 422`**, chưa đụng xuống dưới.",
-      "**Bước ② & ②b (`recordings/service.py` ⇄ `subjects/service.py`):** `recordings/service.py` cần kiểm sinh viên có đúng chủ môn học không (chống xem trộm IDOR) → **gọi chéo hợp lệ (`✅`) sang `subjects/service.py`** *(tuyệt đối cấm chọc thẳng `subjects/repository.py` `❌`)*. **Rẽ nhánh lỗi: không phải chủ trả thẳng `HTTP 403`**.",
+      "**Bước ② & ②b (`recordings/service.py` ⇄ `subjects/service.py`):** `recordings/service.py` cần kiểm sinh viên có đúng chủ môn học không (chống xem trộm IDOR) → **gọi chéo hợp lệ (`✅`) sang `subjects/service.py`** '(tuyệt đối cấm chọc thẳng `subjects/repository.py` `❌`)'. **Rẽ nhánh lỗi: không phải chủ trả thẳng `HTTP 403`**.",
       "**Bước ③ (`recordings/repository.py → platform/`):** Đạt mọi luật nghiệp vụ, `recordings/repository.py` chỉ ghi bảng thuộc quyền ngăn mình và gọi xuống tầng đáy **`platform/`** (`storage.py`, `database.py`, `redis.py`) để nói chuyện với các container ngoài.",
       "**Bước ④ (`Ô 4 → Ô 7 MinIO · Ô 8 Postgres · Ô 5 Redis`):** `platform/` nối mạng Docker kín ra 3 container bên ngoài: `PUT .m4a` vào **Ô 7 MinIO (`:9000`)**, `INSERT recordings` vào **Ô 8 Postgres (`:5432`)**, và `LPUSH` phiếu vào **Ô 5 Redis (`:6379`)** *(để **Ô 6 GPU** tự kéo `BRPOP` xử lý nền — xem Cấu Trúc 04 & 02)*.",
       "**Bước ⑤ (Trả ngược ra `Ô 3 Nginx`):** `repository → service → router` trả gọn **`HTTP 202 Accepted` (`<1s`)** ra `Ô 3 Nginx` → điện thoại sinh viên báo 'Đã nhận' ngay lập tức!"
