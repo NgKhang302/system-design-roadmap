@@ -13,12 +13,12 @@ window.SD_LEARNING_ROADMAP = [
     code: "CHẶNG 1",
     time: "~1.5 giờ",
     title: "Khung Hệ Thống, Cửa Biên & Cache Nền",
-    gate: "Tự vẽ nháp được 3 vùng / 9 khối và giải thích vì sao chọn Modular Monolith + Push FCM + Redis thay vì Microservices/WebSocket.",
+    gate: "Tự vẽ nháp được 3 vùng / 9 khối và giải thích vì sao 2 Client (App/Web) đều phải đi qua 1 cửa Nginx (TLS + Rate Limit), cùng lý do chọn Modular Monolith + Redis thay vì Microservices.",
     steps: [
       { type: "struct", id: "sd_story",        fromTab: "p06_story", label: "Sơ đồ Story Map" },
       { type: "tab",    id: "p06_story",                              label: "Tab 01 · Story Map" },
       { type: "struct", id: "sd_c4",           fromTab: "p01_arch",  label: "Sơ đồ C4 (3 Vùng)" },
-      { type: "struct", id: "tech_proxy_rt",   fromTab: "p01_arch",  label: "Proxy · TLS · Rate Limit · Real-time" },
+      { type: "struct", id: "tech_proxy_rt",   fromTab: "p01_arch",  label: "Client (App/Web) & Reverse Proxy" },
       { type: "struct", id: "tech_backend_mod",fromTab: "p01_arch",  label: "Modular Monolith · 3 Tầng" },
       { type: "struct", id: "tech_cache",      fromTab: "p01_arch",  label: "Cache 4 Tầng · 3 Căn bệnh" },
       { type: "tab",    id: "p01_arch",                               label: "Tab 02 · Kiến Trúc 9 Khối" }
@@ -43,10 +43,10 @@ window.SD_LEARNING_ROADMAP = [
     code: "CHẶNG 3",
     time: "~1 giờ",
     title: "Luồng Bất Đồng Bộ, Hàng Đợi & Tự Cứu Hộ",
-    gate: "Trả lời gọn: (1) Sao không nhét file 15MB vào Redis? (2) Sao tua phút 70 phát ngay bằng HTTP 206? (3) PC GPU sập nguồn ai cứu bài kẹt?",
+    gate: "Trả lời gọn: (1) Sao không nhét file 15MB vào Redis? (2) AI xong sau 6–8 phút sao chọn Push FCM thay WebSocket? (3) Tua phút 70 bằng HTTP 206 & ai cứu bài kẹt?",
     steps: [
       { type: "struct", id: "sd_seq",          fromTab: "p03a_seq_up", label: "Sơ đồ Sequence (Sync/Async)" },
-      { type: "struct", id: "tech_queue",      fromTab: "p03a_seq_up", label: "Message Queue · Worker · DLQ" },
+      { type: "struct", id: "tech_queue",      fromTab: "p03a_seq_up", label: "Queue · Worker · DLQ & 4 Kiểu Real-time" },
       { type: "struct", id: "tech_obj_range",  fromTab: "p03a_seq_up", label: "Object Storage · Presigned · HTTP 206" },
       { type: "tab",    id: "p03a_seq_up",                              label: "Tab 06 · Luồng Upload 202 & Tua Loa" },
       { type: "struct", id: "sd_state",        fromTab: "p04_state",   label: "Sơ đồ State Machine & Cứu Kẹt" },
@@ -576,9 +576,9 @@ window.SD_STRUCTURES = [
       <rect x="566" y="136" width="188" height="66" rx="8" fill="#1e1b38" stroke="#818cf8"/><text x="660" y="160" fill="#e0e7ff" font-size="10.8" font-weight="700" text-anchor="middle">Vùng 3 · Máy xử lý riêng</text><text x="660" y="180" fill="#c7d2fe" font-size="9.2" text-anchor="middle">Chủ động nối hầm VPN lên</text>
     </svg>`,
     walkthrough: [
-      "**Nửa trên (Pipeline):** Dữ liệu thô chảy qua từng Trạm biến hình → bắt buộc qua **Cổng kiểm khuôn (`KCS`)** trước khi lưu vào Kho đích → dù lỗi hay xong đều chạy `finally` dọn rác tạm!",
-      "**Nửa dưới (Deployment):** Chia rõ 3 hàng rào bảo mật (`Trust Zones`): Internet chỉ chạm được duy nhất cổng `:443`, toàn bộ DB/Queue đóng kín bên trong.",
-      "**Chú ý mũi tên tím `VPN 1 chiều`:** Máy xử lý riêng (Vùng 3) chủ động gọi lên Cloud (Vùng 2) nên không cần mở cổng mạng nhà!"
+      "**Lưu ý cấu trúc 2 khung:** Bài này tóm gọn 2 sơ đồ kỹ thuật cuối — **Khung 1 (Nửa trên · Pipeline)** dùng cho **Tab 10**, còn **Khung 2 (Nửa dưới · Deployment)** dùng cho **Tab 11**.",
+      "**Nửa trên (Pipeline · Tab 10):** Dữ liệu thô chảy qua từng Trạm biến hình → bắt buộc qua **Cổng kiểm khuôn (`KCS`)** trước khi lưu vào Kho đích → dù lỗi hay xong đều chạy `finally` dọn rác tạm!",
+      "**Nửa dưới (Deployment · Tab 11):** Chia rõ 3 hàng rào bảo mật (`Trust Zones`): Internet chỉ chạm được duy nhất cổng `:443`, toàn bộ DB/Queue đóng kín bên trong; mũi tên tím **`VPN 1 chiều`** từ Vùng 3 gọi lên Vùng 2 nên không cần mở cổng mạng nhà!"
     ],
     whenToUse: "Dùng **Pipeline** cho dây chuyền biến đổi dữ liệu/AI nhiều trạm, và **Deployment Topology** để chốt máy chủ vật lý, cổng mạng, ổ đĩa bền (`Volume`) & vùng bảo mật trước khi triển khai thật.",
     anatomy: [
@@ -617,70 +617,85 @@ window.SD_STRUCTURES = [
     primaryTab: "Tab 02",
     primaryPageId: "p01_arch",
     code: "CẤU TRÚC 01",
-    title: "Cấu Trúc Reverse Proxy, HTTPS/TLS, Rate Limiter & 4 Kiểu Real-time",
-    tagline: "Kiến trúc chuẩn của lớp cửa biên bảo vệ máy chủ: bắt tay tạo ổ khóa TLS, thuật toán chặn spam Token Bucket và 4 cơ chế server đẩy kết quả về client.",
-    whyExists: "Nếu để người dùng gọi thẳng vào cổng Backend (`:8000`), mọi mật khẩu đi qua Wi-Fi quán cà phê sẽ bị đọc trộm (không có HTTPS), 1 kẻ phá hoại dùng tool spam 10.000 request/giây sẽ đánh sập server ngay lập tức (không có Rate Limiter), và gửi file 500MB sẽ làm tràn RAM! **Reverse Proxy** đứng chắn ở cửa biên giải quyết gọn cả 3 nỗi đau đó.",
-    analogy: "Giống cổng an ninh sân bay: soi hộ chiếu có tem chống giả (TLS), khống chế lượng khách qua mỗi phút (Rate Limiter), rồi điều hướng đúng cửa lên máy bay (Reverse Proxy).",
-    svg: `<svg viewBox="0 0 780 254" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cấu trúc chuẩn Reverse Proxy TLS Rate Limiter và 4 kiểu Real-time">
+    title: "Cấu Trúc Client (App / Web) & Cổng Biên Reverse Proxy (HTTPS/TLS · Rate Limiter)",
+    tagline: "Kiến trúc chuẩn của Vùng 1 (Client & Cửa Biên): nhiều loại máy khách ngoài Internet cùng đi qua 1 Cổng gác duy nhất (mở khóa TLS, chặn spam Rate Limit, kiểm cỡ file) trước khi chạm vào Backend nội bộ.",
+    whyExists: "Một hệ thống thường có nhiều loại Client ngoài Internet (App di động, Web trình duyệt, Webhook đối tác). Nếu để chúng gọi thẳng vào cổng Backend (`:8000`), mọi mật khẩu qua Wi-Fi công cộng sẽ bị đọc trộm (thiếu HTTPS), 1 tool spam 10.000 request/giây sẽ đánh sập server ngay lập tức (thiếu Rate Limiter), và gửi file 500MB sẽ làm tràn RAM! **Đặt 1 Reverse Proxy chắn ngay ranh giới Internet ↔ VPS** giải quyết gọn cả 3 nỗi đau đó.",
+    analogy: "Giống sân bay quốc tế: hành khách đi xe máy hay taxi tới (App Mobile / Web SPA ngoài đường) ĐỀU phải đi qua đúng **1 cổng an ninh duy nhất (Reverse Proxy)** — soi hộ chiếu có tem chống giả (`TLS`), giới hạn lượt khách mỗi phút (`Rate Limit`), cân hành lý quá khổ (`Max Body Size`) rồi mới cho vào phòng chờ máy bay (`Backend`).",
+    svg: `<svg viewBox="0 0 780 264" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cấu trúc chuẩn Client App Web và Cổng biên Reverse Proxy TLS Rate Limiter">
       <defs>
+        <marker id="m8_cyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="#38bdf8"/></marker>
+        <marker id="m8_ind" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="#818cf8"/></marker>
         <marker id="m8_gold" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="#fbbf24"/></marker>
         <marker id="m8_green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="#34d399"/></marker>
       </defs>
-      <rect x="8" y="8" width="764" height="238" rx="12" fill="#0b1220" stroke="#334155"/>
-      <rect x="20" y="34" width="118" height="74" rx="9" fill="#0c2d48" stroke="#38bdf8"/><text x="79" y="64" fill="#f8fafc" font-size="11" font-weight="700" text-anchor="middle">Người dùng</text><text x="79" y="84" fill="#93c5fd" font-size="9.8" text-anchor="middle">HTTPS :443</text>
-      <line x1="138" y1="71" x2="170" y2="71" stroke="#fbbf24" stroke-width="2.2" marker-end="url(#m8_gold)"/>
+      <rect x="8" y="8" width="764" height="248" rx="12" fill="#0b1220" stroke="#334155"/>
 
-      <rect x="174" y="22" width="416" height="108" rx="10" fill="#1e222a" stroke="#fbbf24" stroke-dasharray="5 3"/>
-      <text x="382" y="40" fill="#fde68a" font-size="10.8" font-weight="700" text-anchor="middle">BÊN TRONG CỔNG GÁC (REVERSE PROXY / EDGE GATEWAY)</text>
-      <rect x="186" y="50" width="122" height="66" rx="7" fill="#3b2610" stroke="#f59e0b"/><text x="247" y="72" fill="#fef3c7" font-size="10" font-weight="700" text-anchor="middle">1. Khóa HTTPS (TLS)</text><text x="247" y="90" fill="#fde68a" font-size="9" text-anchor="middle">Bắt tay &amp; giải mã</text><text x="247" y="105" fill="#fde68a" font-size="9" text-anchor="middle">Chứng chỉ SSL</text>
-      <line x1="308" y1="83" x2="322" y2="83" stroke="#fbbf24" stroke-width="2" marker-end="url(#m8_gold)"/>
-      <rect x="326" y="50" width="122" height="66" rx="7" fill="#4c0519" stroke="#fb7185"/><text x="387" y="72" fill="#fecdd3" font-size="10" font-weight="700" text-anchor="middle">2. Chặn Spam</text><text x="387" y="90" fill="#fda4af" font-size="9" text-anchor="middle">Token Bucket / IP</text><text x="387" y="105" fill="#fda4af" font-size="9" text-anchor="middle">Quá tải → HTTP 429</text>
-      <line x1="448" y1="83" x2="462" y2="83" stroke="#34d399" stroke-width="2" marker-end="url(#m8_green)"/>
-      <rect x="466" y="50" width="112" height="66" rx="7" fill="#113326" stroke="#34d399"/><text x="522" y="72" fill="#d1fae5" font-size="10" font-weight="700" text-anchor="middle">3. Điều hướng</text><text x="522" y="90" fill="#6ee7b7" font-size="9" text-anchor="middle">Kiểm cỡ file</text><text x="522" y="105" fill="#6ee7b7" font-size="9" text-anchor="middle">Đẩy vào nội bộ</text>
+      <rect x="18" y="20" width="144" height="174" rx="9" fill="#111827" stroke="#475569" stroke-dasharray="4 3"/>
+      <text x="90" y="36" fill="#94a3b8" font-size="9.2" font-weight="700" text-anchor="middle">CLIENT NGOÀI INTERNET</text>
+      <rect x="26" y="45" width="128" height="52" rx="7" fill="#0c2d48" stroke="#38bdf8"/><text x="90" y="67" fill="#f8fafc" font-size="10.2" font-weight="700" text-anchor="middle">1. App Mobile</text><text x="90" y="84" fill="#93c5fd" font-size="8.8" text-anchor="middle">Có Login (JWT + File)</text>
+      <rect x="26" y="106" width="128" height="52" rx="7" fill="#1e1b38" stroke="#818cf8" stroke-dasharray="4 3"/><text x="90" y="128" fill="#e0e7ff" font-size="10.2" font-weight="700" text-anchor="middle">2. Web SPA</text><text x="90" y="145" fill="#c7d2fe" font-size="8.8" text-anchor="middle">Xem link (Không login)</text>
+      <text x="90" y="182" fill="#fcd34d" font-size="8.6" font-weight="700" text-anchor="middle">+ Webhook đối tác (GĐ 4)</text>
 
-      <line x1="590" y1="71" x2="620" y2="71" stroke="#34d399" stroke-width="2.2" marker-end="url(#m8_green)"/>
-      <rect x="624" y="34" width="136" height="74" rx="9" fill="#113326" stroke="#22c55e"/><text x="692" y="64" fill="#f8fafc" font-size="11" font-weight="700" text-anchor="middle">Máy chủ App</text><text x="692" y="84" fill="#86efac" font-size="9.5" text-anchor="middle">Mạng kín (Upstream)</text>
+      <line x1="176" y1="20" x2="176" y2="196" stroke="#f87171" stroke-width="1.6" stroke-dasharray="5 3"/>
+      <text x="176" y="210" fill="#fca5a5" font-size="8.5" font-weight="700" text-anchor="middle">Tường lửa :443</text>
 
-      <rect x="20" y="148" width="740" height="84" rx="9" fill="#131c2e" stroke="#38bdf8"/>
-      <text x="390" y="168" fill="#7dd3fc" font-size="10.8" font-weight="700" text-anchor="middle">4 CƠ CHẾ SERVER BÁO KẾT QUẢ VỀ NGƯỜI DÙNG (CHỌN ĐÚNG THEO BÀI TOÁN)</text>
-      <text x="36" y="191" fill="#cbd5e1" font-size="10">• <tspan fill="#fca5a5" font-weight="700">Polling (Hỏi lặp):</tspan> App tự hỏi mỗi vài giây (tốn tải)</text>
-      <text x="410" y="191" fill="#cbd5e1" font-size="10">• <tspan fill="#fde68a" font-weight="700">SSE (1 chiều):</tspan> Server đẩy chữ liên tục (giống AI chat)</text>
-      <text x="36" y="215" fill="#cbd5e1" font-size="10">• <tspan fill="#c4b5fd" font-weight="700">WebSocket (2 chiều):</tspan> Ống mở liên tục (Chat / Game)</text>
-      <text x="410" y="215" fill="#cbd5e1" font-size="10">• <tspan fill="#6ee7b7" font-weight="700">Push Notification (FCM):</tspan> Tắt app vẫn rung chuông!</text>
+      <path d="M 154 71 L 194 71 L 194 96 L 210 96" fill="none" stroke="#38bdf8" stroke-width="2" marker-end="url(#m8_cyan)"/>
+      <path d="M 154 132 L 194 132 L 194 114 L 210 114" fill="none" stroke="#818cf8" stroke-width="2" stroke-dasharray="4 2" marker-end="url(#m8_ind)"/>
+
+      <rect x="214" y="24" width="388" height="148" rx="10" fill="#1e222a" stroke="#fbbf24" stroke-dasharray="5 3"/>
+      <text x="408" y="42" fill="#fde68a" font-size="10.4" font-weight="700" text-anchor="middle">3. CỔNG GÁC TRÊN VPS (REVERSE PROXY / NGINX)</text>
+      <rect x="224" y="54" width="114" height="74" rx="7" fill="#3b2610" stroke="#f59e0b"/><text x="281" y="76" fill="#fef3c7" font-size="9.8" font-weight="700" text-anchor="middle">Chốt 1: TLS</text><text x="281" y="94" fill="#fde68a" font-size="8.8" text-anchor="middle">Mở khóa HTTPS</text><text x="281" y="110" fill="#fde68a" font-size="8.8" text-anchor="middle">Chứng chỉ SSL</text>
+      <line x1="338" y1="91" x2="352" y2="91" stroke="#fbbf24" stroke-width="2" marker-end="url(#m8_gold)"/>
+      <rect x="356" y="54" width="114" height="74" rx="7" fill="#4c0519" stroke="#fb7185"/><text x="413" y="76" fill="#fecdd3" font-size="9.8" font-weight="700" text-anchor="middle">Chốt 2: Spam</text><text x="413" y="94" fill="#fda4af" font-size="8.8" text-anchor="middle">Rate Limiter / IP</text><text x="413" y="110" fill="#fda4af" font-size="8.8" text-anchor="middle">Quá tải → 429</text>
+      <line x1="470" y1="91" x2="484" y2="91" stroke="#34d399" stroke-width="2" marker-end="url(#m8_green)"/>
+      <rect x="488" y="54" width="104" height="74" rx="7" fill="#113326" stroke="#34d399"/><text x="540" y="76" fill="#d1fae5" font-size="9.8" font-weight="700" text-anchor="middle">Chốt 3: Proxy</text><text x="540" y="94" fill="#6ee7b7" font-size="8.8" text-anchor="middle">Cỡ file ≤ 100MB</text><text x="540" y="110" fill="#6ee7b7" font-size="8.8" text-anchor="middle">Chặn lớn → 413</text>
+      <text x="408" y="152" fill="#cbd5e1" font-size="9.2" text-anchor="middle">Mọi luồng Internet đều phải qua đủ 3 chốt này mới được chạm vào mạng kín!</text>
+
+      <line x1="602" y1="88" x2="634" y2="88" stroke="#34d399" stroke-width="2.2" marker-end="url(#m8_green)"/>
+      <line x1="634" y1="118" x2="606" y2="118" stroke="#38bdf8" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#m8_cyan)"/>
+      <text x="618" y="136" fill="#7dd3fc" font-size="8.6" font-weight="700" text-anchor="middle">Trả &lt;1s</text>
+
+      <rect x="638" y="46" width="124" height="106" rx="9" fill="#113326" stroke="#22c55e"/><text x="700" y="80" fill="#f8fafc" font-size="10.8" font-weight="700" text-anchor="middle">Máy chủ App</text><text x="700" y="100" fill="#86efac" font-size="9.2" text-anchor="middle">Mạng kín nội bộ</text><text x="700" y="118" fill="#cbd5e1" font-size="8.8" text-anchor="middle">(Upstream :8000)</text>
+
+      <rect x="214" y="186" width="548" height="60" rx="8" fill="#131c2e" stroke="#38bdf8"/>
+      <text x="488" y="204" fill="#7dd3fc" font-size="9.5" font-weight="700" text-anchor="middle">💡 PHÂN BIỆT 2 CHIỀU TRẢ KẾT QUẢ</text>
+      <text x="488" y="221" fill="#cbd5e1" font-size="9.2" text-anchor="middle">• Việc nhanh (&lt;1s: Login, Xem bài): trả thẳng trên đường HTTP này</text>
+      <text x="488" y="237" fill="#cbd5e1" font-size="9.2" text-anchor="middle">• Việc AI lâu (6–8p): trả HTTP 202 → báo qua Push FCM (Cấu Trúc 04 · Tab 06)</text>
     </svg>`,
     walkthrough: [
-      "**Bước 1 (`Khóa HTTPS / TLS`):** Người dùng nối vào cổng `:443`, Cổng gác mở ổ khóa mã hóa trước khi cho đi tiếp.",
-      "**Bước 2 (`Chặn Spam · Rate Limiter`):** Kiểm tra IP đó còn thẻ trong xô `Token Bucket` không — hết thẻ đuổi thẳng bằng `HTTP 429` trước khi chạm tới Backend!",
-      "**Bước 3 (`Điều hướng`):** Kiểm tra giới hạn cỡ file (quá lớn trả `HTTP 413`) rồi chuyển gọn vào **Máy chủ App** nằm kín bên trong.",
-      "**Hộp xanh phía dưới:** Khi cần báo kết quả ngược lại cho người dùng, chọn đúng 1 trong 4 kiểu (`Polling`, `SSE`, `WebSocket`, `Push FCM`) tùy bài toán!"
+      "**Cột Trái (`Client ngoài Internet` — khớp Ô 1 & Ô 2 Tab 02):** Dù là **App Mobile** (đã đăng nhập JWT, gửi audio) hay **Web SPA** (mở link công khai không login) — cả hai đều chạy trên thiết bị người dùng ngoài mạng không tin cậy.",
+      "**Vạch Đỏ (`Tường lửa VPS :443`):** Ngăn cách tuyệt đối thế giới Internet với máy chủ VPS; mọi kết nối vào server đều bị ép gom qua duy nhất 1 cổng **`HTTPS :443`**.",
+      "**Khối Giữa (`Cổng gác Reverse Proxy` — khớp Ô 3 Tab 02):** Chạy liên tiếp 3 chốt: **Chốt 1** giải mã ổ khóa `TLS` → **Chốt 2** kiểm tra `Token Bucket` chặn spam (`HTTP 429`) → **Chốt 3** kiểm cỡ file (`≤100MB`, vượt trả `HTTP 413`) rồi mới chuyển vào **Máy chủ App (`:8000`)** nằm kín bên trong!",
+      "**Mũi tên trả về (`Trả <1s`):** Mọi tác vụ nhanh trả thẳng kết quả qua cùng đường HTTP này. Còn tác vụ AI nặng 6–8 phút thì chỉ trả ngay `HTTP 202` rồi báo kết quả sau bằng **4 kiểu Real-time / Push FCM** (học chuyên sâu ngay ở **Cấu Trúc 04 · Tab 06**!)."
     ],
     anatomy: [
-      { name: "1. Bắt tay tạo ổ khóa (`TLS Handshake` & `TLS Termination`)", desc: "Bước 1: Client chào Server → Bước 2: Server gửi **Chứng chỉ SSL** chứa Khóa công khai → Bước 3: Hai bên thỏa thuận ra **1 Khóa bí mật chung** mã hóa toàn bộ đường truyền. Giải mã ở Cổng gác gọi là **`TLS Termination`** để Backend bên trong đỡ nặng CPU." },
-      { name: "2. 4 Thuật toán Rate Limiter chuẩn System Design", desc: "• **`Fixed Window`:** Đếm theo từng phút cố định (dễ bị dồn ở giây 59–01).\n• **`Sliding Window`:** Đếm cửa sổ trượt mượt mà.\n• **`Token Bucket` (phổ biến nhất):** Xô chứa thẻ nạp đều mỗi giây; mỗi request tốn 1 thẻ — hết thẻ lập tức chặn bằng **`HTTP 429`**.\n• **`Leaky Bucket`:** Xả đều đặn từng giọt ở tốc độ cố định." },
-      { name: "3. Chọn đúng 1 trong 4 kiểu Real-time", desc: "Không phải cứ thấy 'cập nhật' là dùng `WebSocket`! Phải xét **thời gian chờ** (vài giây hay nhiều phút) và **trạng thái máy khách** (đang mở màn hình hay khóa máy bỏ túi)." }
+      { name: "1. Hai loại Client ngoài Internet (`App Mobile` vs `Web SPA`) & Ranh giới Cửa Biên", desc: "• **App Mobile (Ô 1):** Chạy trực tiếp trên điện thoại, lưu được file tạm SQLite & giữ thẻ `JWT` trong vùng bảo mật phần cứng, gửi cả JSON lẫn file âm thanh nặng.\n• **Web SPA (Ô 2):** Chạy trên trình duyệt bạn cùng lớp, không cần đăng nhập — chỉ gọi 1 API đọc công khai qua `share_token`.\n• **Quy tắc kiến trúc:** Client chạy ngoài Internet luôn bị coi là **không tin cậy** (ai cũng có thể giả mạo request) → Bắt buộc gom toàn bộ về 1 cửa kiểm duyệt duy nhất là **Reverse Proxy** trên VPS!" },
+      { name: "2. Bắt tay tạo ổ khóa (`TLS Handshake` & `TLS Termination`)", desc: "Bước 1: Client chào Server → Bước 2: Server gửi **Chứng chỉ SSL** chứa Khóa công khai → Bước 3: Hai bên thỏa thuận ra **1 Khóa bí mật chung** mã hóa toàn bộ đường truyền. Giải mã ở Cổng gác gọi là **`TLS Termination`** để Backend bên trong chỉ xử lý `HTTP` nội bộ nhẹ CPU." },
+      { name: "3. 4 Thuật toán Rate Limiter chuẩn System Design & Kiểm cỡ file (`HTTP 413`)", desc: "• **`Fixed Window`:** Đếm theo từng phút cố định (dễ bị dồn ở giây 59–01).\n• **`Sliding Window`:** Đếm cửa sổ trượt mượt mà.\n• **`Token Bucket` (phổ biến nhất):** Xô chứa thẻ nạp đều mỗi giây; mỗi request tốn 1 thẻ — hết thẻ lập tức chặn bằng **`HTTP 429`**.\n• **`Leaky Bucket`:** Xả đều đặn từng giọt ở tốc độ cố định.\n• **Body Size Limit:** Chặn sớm request nặng quá ngưỡng ngay tại Proxy (`HTTP 413`) để tránh tràn RAM Backend." }
     ],
     pitfalls: [
       { trap: "Mở thẳng cổng ứng dụng (`:8000`) ra Internet bỏ qua Reverse Proxy", fix: "Mất ổ khóa HTTPS, mất Rate Limit và phơi trực tiếp server ứng dụng trước tấn công **`Slowloris`** / DDoS." },
-      { trap: "Quên nâng giới hạn dung lượng file (`client_max_body_size`)", fix: "Mặc định Reverse Proxy như Nginx chỉ nhận **1MB** — gửi file lớn hơn sẽ ăn ngay lỗi **`HTTP 413`** (`Payload Too Large`)!" }
+      { trap: "Quên nâng giới hạn dung lượng file (`client_max_body_size`)", fix: "Mặc định Reverse Proxy như Nginx chỉ nhận **1MB** — gửi file ghi âm 15MB sẽ ăn ngay lỗi **`HTTP 413`** (`Payload Too Large`)!" }
     ],
     application: {
-      summary: "Khi lắp kiến trúc cửa biên & Real-time chuẩn vào **App Ghi Âm AI (Tab 02, Tab 06 & Tab 11)**:",
+      summary: "Ánh xạ khớp **1-đối-1 với toàn bộ 3 Ô ở Vùng 1 (Tab 02 · Architecture)** và cấu hình thực tế tại **Tab 11**:",
       mapping: [
-        { orig: "Reverse Proxy + TLS Termination", ours: "**Nginx** trong Docker trên VPS mở duy nhất cổng `HTTPS :443` với chứng chỉ miễn phí **Let's Encrypt** (tự gia hạn mỗi 90 ngày)." },
-        { orig: "Rate Limiter & Kiểm cỡ file", ours: "Bật `limit_req_zone` chặn spam API login/upload (`HTTP 429`) và chỉnh `client_max_body_size 100M;` để nhận file ghi âm 90–180 phút không dính `HTTP 413`." },
-        { orig: "Máy chủ App nội bộ (`Upstream`)", ours: "Chuyển tiếp nội bộ về **`FastAPI (:8000)`** nằm trong mạng kín Docker (không mở cổng 8000 ra ngoài)." },
-        { orig: "Chọn cơ chế báo kết quả", ours: "Chọn **Firebase Push FCM** thay vì WebSocket/Polling vì AI chạy 6–8 phút và sinh viên khóa màn hình bỏ túi đi ăn cơm — tắt app vẫn rung chuông!" }
+        { orig: "Client 1 · App Di động (Ô 1 Tab 02)", ours: "**App Android (React Native / Expo TS)** gọi qua `[A1] HTTPS :443` kèm thẻ `JWT` & file `.m4a` (~15MB); khi mất mạng lưu tạm vào SQLite." },
+        { orig: "Client 2 · Web SPA Trình duyệt (Ô 2 Tab 02 · GĐ 2)", ours: "**Trang Web xem link chia sẻ** gọi qua `[A2] GET /api/v1/share/{share_token}` (không login), chỉ hiện Tóm tắt/Mindmap/Câu hỏi — bị khóa 100% giọng gốc (`Zero Raw Audio`)." },
+        { orig: "Cổng Biên Reverse Proxy (Ô 3 Tab 02 · Nginx)", ours: "**Nginx 1.27** trong Docker trên VPS mở duy nhất cổng `HTTPS :443` (SSL miễn phí **Let's Encrypt**), bật `limit_req_zone` chặn spam (`HTTP 429`) và chỉnh `client_max_body_size 100M;` chống dính `HTTP 413`." },
+        { orig: "Máy chủ App nội bộ (`Upstream` · Ô 4 Tab 02)", ours: "Chuyển tiếp yêu cầu sạch qua `[A3] HTTP nội bộ` về **`FastAPI (:8000)`** nằm trong mạng kín Docker (tuyệt đối không mở cổng `8000` ra Internet)." }
       ],
       adaptations: [
-        "**Khi nào mới bật Nginx?** Trong Dev (Task 01–11) ta chạy thẳng FastAPI cục bộ cho lẹ; tới **Task 12 (Infra Prod)** mới dựng đầy đủ `infra/nginx/` + SSL + Rate Limit lên VPS."
+        "**Khi nào mới bật Nginx?** Trong Dev (Task 01–11) ta chạy thẳng FastAPI cục bộ cho lẹ; tới **Task 12 (Infra Prod)** mới dựng đầy đủ `infra/nginx/` + SSL + Rate Limit lên VPS.",
+        "**Tách bạch đường báo kết quả AI (6–8 phút):** Đường HTTPS qua Nginx chỉ lo nhận file trả `HTTP 202` (<1s) và phục vụ API đọc; còn lúc AI làm xong báo rung chuông thì đi theo đường **Push FCM** — xem trọn vẹn tại **Cấu Trúc 04 (Tab 06)**!"
       ]
     },
     quickCheck: {
-      q: "Tại sao App Ghi Âm AI chọn **Push FCM** thay vì **WebSocket** để báo kết quả khi AI làm xong?",
-      a: "Vì AI chạy mất 6–8 phút và sinh viên sẽ **tắt màn hình bỏ túi** — lúc đó `WebSocket` bị đứt kết nối ngay, còn **`Push FCM`** vẫn đánh thức điện thoại rung chuông được!"
+      q: "Tại sao trong Vùng 1 (Tab 02), cả App Mobile lẫn Web SPA đều không được gọi thẳng vào FastAPI `:8000` mà bắt buộc đi qua Nginx `:443` với `client_max_body_size 100M`?",
+      a: "Để **Nginx** đứng làm 1 chốt chặn duy nhất ở ranh giới VPS: mở khóa **`HTTPS/TLS`** chống nghe lén Wi-Fi, chặn spam bằng **`Rate Limiter` (`HTTP 429`)**, và nâng giới hạn từ 1MB mặc định lên **`100M`** để sinh viên nộp file ghi âm 90–180 phút không bị chặn **`HTTP 413`**!"
     },
     targetTabs: [
-      { pageId: "p01_arch", label: "Áp dụng tại Tab 02 · Architecture →" },
+      { pageId: "p01_arch", label: "Áp dụng tại Tab 02 · Vùng 1 Architecture →" },
       { pageId: "p08_deploy", label: "Cấu hình thật tại Tab 11 · Deployment →" }
     ]
   },
@@ -834,69 +849,84 @@ window.SD_STRUCTURES = [
     primaryTab: "Tab 06",
     primaryPageId: "p03a_seq_up",
     code: "CẤU TRÚC 04",
-    title: "Cấu Trúc Message Queue, Async Worker & Dead-Letter Queue (DLQ)",
-    tagline: "Kiến trúc tách việc nhẹ (<1s) khỏi việc nặng (nhiều phút) bằng hộp hàng đợi trung gian để hấp thụ sóng tải đột biến mà không bao giờ sập hệ thống.",
-    whyExists: "Nếu người dùng nộp file mà bắt Backend chạy luôn tác vụ nặng 8 phút mới trả lời, trình duyệt/App sẽ báo lỗi treo mạng (`504 Timeout`) sau 60 giây, và 20 người nộp cùng lúc sẽ làm sập luôn cả server! **Message Queue** tách đôi việc nhẹ (nhận đơn `<1s`) khỏi việc nặng (làm ngầm lần lượt).",
-    analogy: "Giống quán trà sữa giờ cao điểm: Thu ngân nhận đơn + in tem dán lên bảng (`Producer → Queue`) mất 10 giây rồi mời khách ngồi, còn quầy pha chế (`Consumer`) cứ theo thứ tự tem mà làm đều tay.",
-    svg: `<svg viewBox="0 0 780 238" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cấu trúc chuẩn Message Queue Producer Consumer và DLQ">
+    title: "Cấu Trúc Message Queue, Async Worker, DLQ & 4 Kiểu Báo Kết Quả Real-time",
+    tagline: "Kiến trúc tách việc nhẹ (<1s) khỏi việc nặng (nhiều phút) bằng hàng đợi trung gian — và khi Worker làm xong thì chọn đúng 1 trong 4 cơ chế Real-time để báo ngược về người dùng.",
+    whyExists: "Nếu người dùng nộp file mà bắt Backend chạy luôn tác vụ nặng 8 phút mới trả lời, App sẽ văng lỗi treo mạng (`504 Timeout`) sau 60 giây, và 20 người nộp cùng lúc sẽ đánh sập server! **Message Queue** tách đôi việc nhẹ (nhận đơn trả `HTTP 202 <1s`) khỏi việc nặng (Worker làm ngầm) — và kéo theo câu hỏi tất yếu: **'Worker làm xong rồi thì báo ngược về điện thoại bằng cách nào?'** → Đó là lý do bài này đi trọn cặp với **4 kiểu Real-time**!",
+    analogy: "Giống quán trà sữa giờ cao điểm: Thu ngân nhận đơn + in tem dán lên bảng (`Producer → Queue`) mất 10 giây rồi mời khách đi chỗ khác (`HTTP 202`), quầy pha chế (`Consumer`) làm lần lượt, pha xong bấm nút gọi chiếc **thẻ rung** trên tay khách (`Push FCM`)!",
+    svg: `<svg viewBox="0 0 780 318" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cấu trúc chuẩn Message Queue Producer Consumer DLQ và 4 cơ chế báo kết quả Real-time">
       <defs>
         <marker id="m11_green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="#34d399"/></marker>
         <marker id="m11_purp" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="#a855f7"/></marker>
         <marker id="m11_rose" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="#fb7185"/></marker>
+        <marker id="m11_cyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="#38bdf8"/></marker>
       </defs>
-      <rect x="8" y="8" width="764" height="222" rx="12" fill="#0b1220" stroke="#334155"/>
-      <rect x="22" y="54" width="144" height="74" rx="9" fill="#113326" stroke="#34d399"/><text x="94" y="82" fill="#f8fafc" font-size="10.8" font-weight="700" text-anchor="middle">Bên gửi (Producer)</text><text x="94" y="102" fill="#6ee7b7" font-size="9.5" text-anchor="middle">Thả phiếu → Trả 202</text>
-      <line x1="166" y1="91" x2="212" y2="91" stroke="#34d399" stroke-width="2.2" marker-end="url(#m11_green)"/><text x="189" y="82" fill="#a7f3d0" font-size="9.3" font-weight="700" text-anchor="middle">Đẩy vào</text>
+      <rect x="8" y="8" width="764" height="302" rx="12" fill="#0b1220" stroke="#334155"/>
+      <rect x="22" y="42" width="144" height="74" rx="9" fill="#113326" stroke="#34d399"/><text x="94" y="70" fill="#f8fafc" font-size="10.8" font-weight="700" text-anchor="middle">Bên gửi (Producer)</text><text x="94" y="90" fill="#6ee7b7" font-size="9.5" text-anchor="middle">Thả phiếu → Trả 202</text>
+      <line x1="166" y1="79" x2="212" y2="79" stroke="#34d399" stroke-width="2.2" marker-end="url(#m11_green)"/><text x="189" y="70" fill="#a7f3d0" font-size="9.3" font-weight="700" text-anchor="middle">Đẩy vào</text>
 
-      <rect x="216" y="34" width="234" height="114" rx="10" fill="#3b2610" stroke="#f59e0b"/>
-      <text x="333" y="54" fill="#fde68a" font-size="10.8" font-weight="700" text-anchor="middle">HÀNG ĐỢI (MESSAGE QUEUE)</text>
-      <rect x="226" y="66" width="48" height="36" rx="5" fill="#1e293b" stroke="#fbbf24"/><text x="250" y="88" fill="#fef3c7" font-size="9.2" font-weight="700" text-anchor="middle">Phiếu 4</text>
-      <rect x="281" y="66" width="48" height="36" rx="5" fill="#1e293b" stroke="#fbbf24"/><text x="305" y="88" fill="#fef3c7" font-size="9.2" font-weight="700" text-anchor="middle">Phiếu 3</text>
-      <rect x="336" y="66" width="48" height="36" rx="5" fill="#1e293b" stroke="#fbbf24"/><text x="360" y="88" fill="#fef3c7" font-size="9.2" font-weight="700" text-anchor="middle">Phiếu 2</text>
-      <rect x="391" y="66" width="48" height="36" rx="5" fill="#14532d" stroke="#22c55e"/><text x="415" y="88" fill="#d1fae5" font-size="9.2" font-weight="700" text-anchor="middle">Phiếu 1</text>
-      <text x="333" y="122" fill="#fcd34d" font-size="9.3" text-anchor="middle">Xếp hàng FIFO / Ưu tiên · Ghi đĩa bền</text>
-      <text x="333" y="138" fill="#cbd5e1" font-size="9.3" text-anchor="middle">Đứng đệm chống sóng tải (Peak Shaving)</text>
+      <rect x="216" y="24" width="234" height="112" rx="10" fill="#3b2610" stroke="#f59e0b"/>
+      <text x="333" y="44" fill="#fde68a" font-size="10.8" font-weight="700" text-anchor="middle">HÀNG ĐỢI (MESSAGE QUEUE)</text>
+      <rect x="226" y="56" width="48" height="34" rx="5" fill="#1e293b" stroke="#fbbf24"/><text x="250" y="77" fill="#fef3c7" font-size="9.2" font-weight="700" text-anchor="middle">Phiếu 4</text>
+      <rect x="281" y="56" width="48" height="34" rx="5" fill="#1e293b" stroke="#fbbf24"/><text x="305" y="77" fill="#fef3c7" font-size="9.2" font-weight="700" text-anchor="middle">Phiếu 3</text>
+      <rect x="336" y="56" width="48" height="34" rx="5" fill="#1e293b" stroke="#fbbf24"/><text x="360" y="77" fill="#fef3c7" font-size="9.2" font-weight="700" text-anchor="middle">Phiếu 2</text>
+      <rect x="391" y="56" width="48" height="34" rx="5" fill="#14532d" stroke="#22c55e"/><text x="415" y="77" fill="#d1fae5" font-size="9.2" font-weight="700" text-anchor="middle">Phiếu 1</text>
+      <text x="333" y="110" fill="#fcd34d" font-size="9.3" text-anchor="middle">Xếp hàng FIFO / Ưu tiên · Ghi đĩa bền</text>
+      <text x="333" y="126" fill="#cbd5e1" font-size="9.3" text-anchor="middle">Đứng đệm chống sóng tải (Peak Shaving)</text>
 
-      <line x1="450" y1="91" x2="500" y2="91" stroke="#a855f7" stroke-width="2.2" marker-end="url(#m11_purp)"/><text x="475" y="82" fill="#d8b4fe" font-size="9.3" font-weight="700" text-anchor="middle">Tự kéo</text>
-      <rect x="504" y="54" width="146" height="74" rx="9" fill="#27183d" stroke="#a855f7"/><text x="577" y="82" fill="#f8fafc" font-size="10.8" font-weight="700" text-anchor="middle">Máy làm (Consumer)</text><text x="577" y="102" fill="#d8b4fe" font-size="9.5" text-anchor="middle">Rảnh mới kéo 1 việc</text>
-      <line x1="650" y1="74" x2="680" y2="74" stroke="#34d399" stroke-width="2" marker-end="url(#m11_green)"/>
-      <rect x="684" y="54" width="74" height="38" rx="7" fill="#14532d" stroke="#22c55e"/><text x="721" y="77" fill="#ecfdf5" font-size="10.2" font-weight="700" text-anchor="middle">Xong ✅</text>
-      <line x1="650" y1="108" x2="680" y2="108" stroke="#fb7185" stroke-width="2" marker-end="url(#m11_rose)"/>
-      <rect x="684" y="98" width="74" height="38" rx="7" fill="#4c0519" stroke="#fb7185"/><text x="721" y="121" fill="#fecdd3" font-size="10" font-weight="700" text-anchor="middle">DLQ / Lỗi</text>
+      <line x1="450" y1="79" x2="500" y2="79" stroke="#a855f7" stroke-width="2.2" marker-end="url(#m11_purp)"/><text x="475" y="70" fill="#d8b4fe" font-size="9.3" font-weight="700" text-anchor="middle">Tự kéo</text>
+      <rect x="504" y="42" width="146" height="74" rx="9" fill="#27183d" stroke="#a855f7"/><text x="577" y="70" fill="#f8fafc" font-size="10.8" font-weight="700" text-anchor="middle">Máy làm (Consumer)</text><text x="577" y="90" fill="#d8b4fe" font-size="9.5" text-anchor="middle">Rảnh mới kéo 1 việc</text>
+      <line x1="650" y1="62" x2="676" y2="62" stroke="#34d399" stroke-width="2" marker-end="url(#m11_green)"/>
+      <rect x="680" y="42" width="70" height="38" rx="7" fill="#14532d" stroke="#22c55e"/><text x="715" y="65" fill="#ecfdf5" font-size="10.2" font-weight="700" text-anchor="middle">Xong ✅</text>
+      <line x1="650" y1="96" x2="676" y2="96" stroke="#fb7185" stroke-width="2" marker-end="url(#m11_rose)"/>
+      <rect x="680" y="86" width="70" height="38" rx="7" fill="#4c0519" stroke="#fb7185"/><text x="715" y="109" fill="#fecdd3" font-size="10" font-weight="700" text-anchor="middle">DLQ / Lỗi</text>
 
-      <rect x="22" y="166" width="736" height="48" rx="8" fill="#131c2e" stroke="#38bdf8"/>
-      <text x="390" y="187" fill="#bae6fd" font-size="10" font-weight="700" text-anchor="middle">🛡️ 3 CƠ CHẾ BẢO VỆ BẮT BUỘC CỦA HÀNG ĐỢI CHUẨN SẢN XUẤT:</text>
-      <text x="390" y="205" fill="#e2e8f0" font-size="9.6" text-anchor="middle">① Ghi đĩa bền (chống mất khi restart) · ② Lũy đẳng Idempotency (chạy lại không đẻ trùng) · ③ DLQ / Cứu hộ khi sập nguồn</text>
+      <path d="M 750 61 L 764 61 L 764 146 L 390 146 L 390 160" fill="none" stroke="#34d399" stroke-width="2" marker-end="url(#m11_green)"/>
+      <text x="580" y="141" fill="#6ee7b7" font-size="9.2" font-weight="700" text-anchor="middle">Worker làm xong → Báo ngược về Client bằng kiểu nào?</text>
+
+      <rect x="22" y="164" width="736" height="82" rx="9" fill="#131c2e" stroke="#38bdf8"/>
+      <text x="390" y="184" fill="#7dd3fc" font-size="10.4" font-weight="700" text-anchor="middle">4 CƠ CHẾ BÁO KẾT QUẢ NGƯỢC VỀ CLIENT (CHỌN ĐÚNG THEO THỜI GIAN CHỜ)</text>
+      <text x="38" y="207" fill="#cbd5e1" font-size="9.8">• <tspan fill="#fca5a5" font-weight="700">Polling (Hỏi lặp):</tspan> App tự hỏi mỗi vài giây (tốn tải)</text>
+      <text x="406" y="207" fill="#cbd5e1" font-size="9.8">• <tspan fill="#fde68a" font-weight="700">SSE (1 chiều):</tspan> Server đẩy chữ liên tục (như AI chat)</text>
+      <text x="38" y="231" fill="#cbd5e1" font-size="9.8">• <tspan fill="#c4b5fd" font-weight="700">WebSocket (2 chiều):</tspan> Ống mở liên tục (Chat / Game)</text>
+      <text x="406" y="231" fill="#cbd5e1" font-size="9.8">• <tspan fill="#6ee7b7" font-weight="700">Push Notification (FCM):</tspan> Tắt màn hình vẫn rung!</text>
+
+      <rect x="22" y="256" width="736" height="44" rx="8" fill="#111827" stroke="#475569"/>
+      <text x="390" y="274" fill="#bae6fd" font-size="9.6" font-weight="700" text-anchor="middle">🛡️ 3 CƠ CHẾ BẢO VỆ BẮT BUỘC CỦA HÀNG ĐỢI CHUẨN SẢN XUẤT:</text>
+      <text x="390" y="291" fill="#e2e8f0" font-size="9.3" text-anchor="middle">① Ghi đĩa bền (chống mất khi restart) · ② Lũy đẳng Idempotency (chạy lại không đẻ trùng) · ③ DLQ / Cứu hộ khi sập nguồn</text>
     </svg>`,
     walkthrough: [
       "**Bước 1 (`Bên gửi → Hàng đợi`):** API nhận đơn xong chỉ thả 1 tờ phiếu nhỏ vào hàng đợi rồi trả ngay `HTTP 202` cho người dùng đỡ phải chờ.",
       "**Bước 2 (`Hàng đợi đứng đệm`):** Nếu 50 người nộp cùng 1 giây, cả 50 tờ phiếu nằm ngoan trong hộp chờ (`Peak Shaving`), máy chủ không bị sập.",
-      "**Bước 3 (`Máy làm tự kéo`):** Worker rảnh mới tự rút 1 phiếu làm (`Backpressure`); làm xong báo `Xong ✅`, lỗi quá số lần đẩy sang kho **`DLQ`** để xử lý riêng!"
+      "**Bước 3 (`Máy làm tự kéo`):** Worker rảnh mới tự rút 1 phiếu làm (`Backpressure`); lỗi quá số lần đẩy sang **`DLQ`**, làm xong lưu DB rồi rẽ xuống mũi tên **`Xong ✅`**!",
+      "**Bước 4 (`Báo ngược về Client`):** Vì người dùng đã ngắt kết nối từ lúc nhận `HTTP 202`, Worker phải chọn đúng 1 trong **4 cơ chế Real-time** (`Polling`, `SSE`, `WebSocket`, `Push FCM`) để báo kết quả về máy khách!"
     ],
     anatomy: [
       { name: "1. Tách rời 3 vai (`Decoupling`): Producer → Broker → Consumer", desc: "Bên tạo việc và bên làm việc **không cần biết nhau tồn tại** — chỉ nói chuyện gián tiếp qua hộp hàng đợi. Muốn tăng gấp đôi tốc độ xử lý, chỉ việc bật thêm Consumer thứ 2 cùng rút việc!" },
       { name: "2. Chế độ Pull bảo vệ chống quá tải (`Backpressure`)", desc: "Thay vì Server cứ ép đẩy 50 việc nặng cùng lúc làm sập Worker, Worker **chủ động kéo (`PULL`) đúng 1 việc khi rảnh** — 49 việc còn lại nằm yên trong hàng đợi." },
-      { name: "3. Hàng đợi phiếu chết (`Dead-Letter Queue / DLQ`) & Cứu hộ", desc: "Khi 1 phiếu bị lỗi liên tục hoặc Consumer sập nguồn giữa chừng sau khi đã rút phiếu, phải có nơi chứa phiếu hỏng (**`DLQ`**) hoặc đồng hồ ngoài cứu hộ." }
+      { name: "3. Hàng đợi phiếu chết (`Dead-Letter Queue / DLQ`) & Cứu hộ", desc: "Khi 1 phiếu bị lỗi liên tục hoặc Consumer sập nguồn giữa chừng sau khi đã rút phiếu, phải có nơi chứa phiếu hỏng (**`DLQ`**) hoặc đồng hồ ngoài cứu hộ." },
+      { name: "4. Chọn đúng 1 trong 4 kiểu Real-time báo kết quả khi Worker làm xong", desc: "Không phải cứ thấy 'cập nhật' là dùng `WebSocket`! Phải xét **thời gian chờ** (vài giây hay nhiều phút) và **trạng thái máy khách** (đang mở màn hình hay khóa máy bỏ túi): chờ nhiều phút + tắt màn hình trên Mobile → **`Push Notification (FCM)`** là lựa chọn duy nhất đúng!" }
     ],
     pitfalls: [
       { trap: "Nhét nguyên file nặng 15MB vào trong tin nhắn Queue", fix: "Hàng đợi chỉ chứa **tờ phiếu nhỏ vài trăm byte** (`{job_id, file_url}`), còn file nặng bắt buộc cất ở Object Storage (S3/MinIO)!" },
-      { trap: "Quên tính lũy đẳng (`Idempotency`) khi Job chạy lại lần 2", fix: "Nếu Job chạy nửa chừng sập rồi chạy lại, lệnh ghi DB phải đảm bảo **không sinh ra 2 bộ dữ liệu trùng nhau** (nhờ `ACID Transaction` + `UNIQUE`)." }
+      { trap: "Quên tính lũy đẳng (`Idempotency`) khi Job chạy lại lần 2", fix: "Nếu Job chạy nửa chừng sập rồi chạy lại, lệnh ghi DB phải đảm bảo **không sinh ra 2 bộ dữ liệu trùng nhau** (nhờ `ACID Transaction` + `UNIQUE`)." },
+      { trap: "Dùng WebSocket để chờ tác vụ nền 6–8 phút trên Mobile", fix: "Sinh viên tắt màn hình bỏ túi 1 phút là Android ngắt luôn kết nối `WebSocket` → mất thông báo! Tác vụ chạy lâu trên Mobile phải dùng **`Push Notification (FCM)`**." }
     ],
     application: {
-      summary: "Lắp nguyên mô hình Producer → Queue → Consumer vào trục **Upload & Xử lý AI (Tab 06 & Tab 07)** của App Ghi Âm AI:",
+      summary: "Lắp trọn vòng khép kín Producer → Queue → Consumer → Push FCM vào trục **Upload & Xử lý AI (Tab 06 & Tab 07)** của App Ghi Âm AI:",
       mapping: [
         { orig: "Producer (Đẩy phiếu + Trả 202)", ours: "**FastAPI `POST /api/v1/recordings/upload`** cất file `.m4a` vào MinIO, ghi phiếu `status='uploading'` vào Postgres, đẩy JSON siêu nhẹ (`{recording_id, audio_url, subject_id}`) bằng **`LPUSH`**, cập nhật `status='queued'` rồi trả ngay **`HTTP 202 < 1s`**." },
         { orig: "Message Broker (Hàng đợi bền đĩa)", ours: "**Redis 7 bật `appendonly yes` (AOF)** để lỡ VPS khởi động lại không bay mất hàng chờ của sinh viên. GĐ 1 dùng 1 hàng FIFO; GĐ 4 thêm 1 hàng ưu tiên `queue:vip` rút trước!" },
         { orig: "Consumer (Rảnh mới kéo việc)", ours: "**PC GPU Worker** dùng lệnh **`BRPOP`** (chặn chờ không tốn CPU) — chỉ rút đúng 1 bài để không bao giờ tràn trần **8GB VRAM**." },
-        { orig: "DLQ / Timeout Rescue", ours: "**Cron `ghiam_scheduler` trên VPS** mỗi 5 phút quét các bài `processing > 15p` kéo về `failed` để sinh viên bấm `[Thử lại]` an toàn." }
+        { orig: "DLQ / Timeout Rescue", ours: "**Cron `ghiam_scheduler` trên VPS** mỗi 5 phút quét các bài `processing > 15p` kéo về `failed` để sinh viên bấm `[Thử lại]` an toàn." },
+        { orig: "Báo kết quả xong (4 Kiểu Real-time)", ours: "Chọn **Firebase Push FCM** (Ô 6 GPU → Ô 9 Firebase → thẳng về Ô 1 App Mobile, không qua Nginx) vì AI chạy **6–8 phút** và sinh viên khóa màn hình bỏ túi đi ăn cơm — tắt app vẫn rung chuông!" }
       ],
       adaptations: [
         "**Tại sao chọn Redis List (`LPUSH/BRPOP`) thay vì RabbitMQ hay Kafka?** Vì MVP lưu lượng vừa phải (< 1.000 bài/ngày) và dự án đã có sẵn Redis cho Refresh Token/Cache — dùng chung Redis giúp bớt 1 container nặng RAM!"
       ]
     },
     quickCheck: {
-      q: "Có nên nhét thẳng file ghi âm `.m4a` nặng 15MB vào tin nhắn Redis Queue để gửi sang máy GPU không?",
-      a: "**TUYỆT ĐỐI KHÔNG!** Redis chạy trên RAM rất đắt và nhỏ — chỉ đẩy **tờ phiếu JSON vài trăm byte** (`{recording_id}`) vào Queue, còn file 15MB cất trong **MinIO** để Worker tự tải về!"
+      q: "Có nên nhét file `.m4a` 15MB vào Redis Queue không, và sau 6–8 phút AI chạy xong thì tại sao lại chọn **Push FCM** thay vì **WebSocket**?",
+      a: "**(1) TUYỆT ĐỐI KHÔNG nhét file 15MB vào Redis** — chỉ đẩy tờ phiếu JSON vài trăm byte (`{recording_id}`), còn file cất trong MinIO. **(2) Chọn Push FCM thay WebSocket** vì sinh viên sẽ khóa màn hình bỏ túi khiến `WebSocket` đứt ngay, còn `Push FCM` vẫn đánh thức điện thoại rung chuông được!"
     },
     targetTabs: [
       { pageId: "p03a_seq_up", label: "Áp dụng tại Tab 06 · Sequence Upload →" },
@@ -1185,45 +1215,49 @@ window.SD_STRUCTURES = [
     tagline: "Kiến trúc gốc để chạy nhiều mô hình AI nặng trên phần cứng giới hạn VRAM (xả bộ nhớ bằng Subprocess + nén Quantization) và mô hình RAG chống AI bịa kiến thức.",
     whyExists: "2 bài toán chết người khi làm AI thực chiến: ① Nạp cùng lúc 2 model AI lên card 8GB sẽ văng lỗi **`CUDA OOM`** sập máy ngay lập tức (ngay cả gọi `gc.collect()` trong Python cũng không nhả sạch VRAM!); ② Đưa cả 15 buổi học vào LLM vừa đắt tiền vừa khiến AI bịa kiến thức! Giải pháp là **Subprocess + Quantization** và **RAG**.",
     analogy: "Card GPU VRAM nhỏ giống mặt bàn bếp gọn: không đặt cùng lúc 2 cái nồi lớn được — phải nấu xong nồi 1, nhấc hẳn nồi 1 khỏi bàn (tắt tiến trình trả sạch 0GB) rồi mới đặt nồi 2 lên!",
-    svg: `<svg viewBox="0 0 780 272" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cấu trúc chuẩn quản lý VRAM AI Pipeline và RAG">
+    svg: `<svg viewBox="0 0 780 288" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cấu trúc chuẩn quản lý VRAM AI Pipeline MVP và Mở rộng RAG GĐ 3">
       <defs>
         <marker id="m16_cyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="#38bdf8"/></marker>
         <marker id="m16_ind" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="#818cf8"/></marker>
         <marker id="m16_green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="#34d399"/></marker>
         <marker id="m16_rose" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="#fb7185"/></marker>
+        <marker id="m16_gold" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="#fbbf24"/></marker>
       </defs>
-      <rect x="8" y="8" width="764" height="256" rx="12" fill="#0b1220" stroke="#334155"/>
-      <text x="24" y="31" fill="#d8b4fe" font-size="11" font-weight="700">1. CÔ LẬP BỘ NHỚ GPU (CHẠY SUBPROCESS XẢ SẠCH VRAM + NÉN QUANTIZATION)</text>
-      <line x1="24" y1="48" x2="756" y2="48" stroke="#fb7185" stroke-width="1.5" stroke-dasharray="6 4"/>
-      <text x="750" y="44" fill="#fda4af" font-size="9.3" font-weight="700" text-anchor="end">Giới hạn cứng VRAM (Vượt trần = CUDA OOM sập máy!)</text>
-      <rect x="24" y="96" width="124" height="36" rx="6" fill="#1e293b" stroke="#38bdf8"/><text x="86" y="118" fill="#bae6fd" font-size="9.8" font-weight="700" text-anchor="middle">Bước 1: Tiền xử lý</text>
-      <line x1="148" y1="114" x2="164" y2="114" stroke="#38bdf8" stroke-width="1.8" marker-end="url(#m16_cyan)"/>
-      <rect x="168" y="82" width="146" height="50" rx="6" fill="#113326" stroke="#34d399"/><text x="241" y="104" fill="#d1fae5" font-size="9.8" font-weight="700" text-anchor="middle">Bước 2: Model A (INT8)</text><text x="241" y="121" fill="#6ee7b7" font-size="9" text-anchor="middle">Chạy Subprocess riêng</text>
-      <line x1="314" y1="114" x2="328" y2="114" stroke="#fb7185" stroke-width="1.8" marker-end="url(#m16_rose)"/>
-      <rect x="332" y="106" width="76" height="24" rx="4" fill="#4c0519" stroke="#fb7185"/><text x="370" y="122" fill="#fecdd3" font-size="9" font-weight="700" text-anchor="middle">TẮT → 0GB</text>
-      <line x1="408" y1="114" x2="422" y2="114" stroke="#34d399" stroke-width="1.8" marker-end="url(#m16_green)"/>
-      <rect x="426" y="56" width="160" height="76" rx="6" fill="#27183d" stroke="#a855f7"/><text x="506" y="84" fill="#f3e8ff" font-size="10" font-weight="700" text-anchor="middle">Bước 3: Model B (4-bit)</text><text x="506" y="102" fill="#d8b4fe" font-size="9" text-anchor="middle">Nén Quantization vừa trần</text><text x="506" y="118" fill="#cbd5e1" font-size="8.8" text-anchor="middle">Temp thấp (chống bịa)</text>
-      <line x1="586" y1="114" x2="600" y2="114" stroke="#34d399" stroke-width="1.8" marker-end="url(#m16_green)"/>
-      <rect x="604" y="82" width="152" height="50" rx="6" fill="#3b2610" stroke="#fbbf24"/><text x="680" y="104" fill="#fef3c7" font-size="9.8" font-weight="700" text-anchor="middle">Bước 4: Kiểm khuôn</text><text x="680" y="121" fill="#fcd34d" font-size="9" text-anchor="middle">Schema Validator → DB</text>
+      <rect x="8" y="8" width="764" height="272" rx="12" fill="#0b1220" stroke="#334155"/>
+      <text x="24" y="30" fill="#d8b4fe" font-size="10.6" font-weight="700">1. DÂY CHUYỀN AI LÕI MVP (TAB 10 · SUBPROCESS XẢ SẠCH VRAM + NÉN QUANTIZATION)</text>
+      <line x1="24" y1="46" x2="756" y2="46" stroke="#fb7185" stroke-width="1.5" stroke-dasharray="6 4"/>
+      <text x="750" y="42" fill="#fda4af" font-size="9.2" font-weight="700" text-anchor="end">Giới hạn cứng 8GB VRAM (Vượt trần = CUDA OOM sập máy!)</text>
+      <rect x="24" y="94" width="124" height="36" rx="6" fill="#1e293b" stroke="#38bdf8"/><text x="86" y="116" fill="#bae6fd" font-size="9.8" font-weight="700" text-anchor="middle">Bước 1: Tiền xử lý</text>
+      <line x1="148" y1="112" x2="164" y2="112" stroke="#38bdf8" stroke-width="1.8" marker-end="url(#m16_cyan)"/>
+      <rect x="168" y="80" width="146" height="50" rx="6" fill="#113326" stroke="#34d399"/><text x="241" y="102" fill="#d1fae5" font-size="9.8" font-weight="700" text-anchor="middle">Bước 2: Model A (INT8)</text><text x="241" y="119" fill="#6ee7b7" font-size="9" text-anchor="middle">Chạy Subprocess riêng</text>
+      <line x1="314" y1="112" x2="328" y2="112" stroke="#fb7185" stroke-width="1.8" marker-end="url(#m16_rose)"/>
+      <rect x="332" y="104" width="76" height="24" rx="4" fill="#4c0519" stroke="#fb7185"/><text x="370" y="120" fill="#fecdd3" font-size="9" font-weight="700" text-anchor="middle">TẮT → 0GB</text>
+      <line x1="408" y1="112" x2="422" y2="112" stroke="#34d399" stroke-width="1.8" marker-end="url(#m16_green)"/>
+      <rect x="426" y="54" width="160" height="76" rx="6" fill="#27183d" stroke="#a855f7"/><text x="506" y="82" fill="#f3e8ff" font-size="10" font-weight="700" text-anchor="middle">Bước 3: Model B (4-bit)</text><text x="506" y="100" fill="#d8b4fe" font-size="9" text-anchor="middle">Nén Quantization vừa trần</text><text x="506" y="116" fill="#cbd5e1" font-size="8.8" text-anchor="middle">Temp thấp (chống bịa)</text>
+      <line x1="586" y1="112" x2="600" y2="112" stroke="#34d399" stroke-width="1.8" marker-end="url(#m16_green)"/>
+      <rect x="604" y="80" width="152" height="50" rx="6" fill="#3b2610" stroke="#fbbf24"/><text x="680" y="102" fill="#fef3c7" font-size="9.8" font-weight="700" text-anchor="middle">Bước 4: Kiểm khuôn</text><text x="680" y="119" fill="#fcd34d" font-size="9" text-anchor="middle">Pydantic → Lưu DB sạch</text>
 
-      <line x1="24" y1="148" x2="756" y2="148" stroke="#334155" stroke-dasharray="4 4"/>
-      <text x="24" y="170" fill="#7dd3fc" font-size="11" font-weight="700">2. KIẾN TRÚC RAG CHUẨN (TRA CỨU NGỮ NGHĨA RỒI MỚI ĐƯA LLM TRẢ LỜI)</text>
-      <rect x="22" y="184" width="136" height="58" rx="7" fill="#0c2d48" stroke="#38bdf8"/><text x="90" y="207" fill="#f8fafc" font-size="10.2" font-weight="700" text-anchor="middle">1. Cắt đoạn (Chunk)</text><text x="90" y="225" fill="#93c5fd" font-size="9.1" text-anchor="middle">Tách tài liệu thành khúc</text>
-      <line x1="158" y1="213" x2="180" y2="213" stroke="#38bdf8" stroke-width="2" marker-end="url(#m16_cyan)"/>
-      <rect x="184" y="184" width="146" height="58" rx="7" fill="#1e1b38" stroke="#818cf8"/><text x="257" y="207" fill="#f8fafc" font-size="10.2" font-weight="700" text-anchor="middle">2. Số hóa (Embedding)</text><text x="257" y="225" fill="#c7d2fe" font-size="9.1" text-anchor="middle">Đổi chữ → Dãy số Vector</text>
-      <line x1="330" y1="213" x2="352" y2="213" stroke="#818cf8" stroke-width="2" marker-end="url(#m16_ind)"/>
-      <rect x="356" y="184" width="164" height="58" rx="7" fill="#113326" stroke="#34d399"/><text x="438" y="207" fill="#f8fafc" font-size="10.2" font-weight="700" text-anchor="middle">3. Kho Vector DB</text><text x="438" y="225" fill="#6ee7b7" font-size="9.1" text-anchor="middle">Tìm Top-K đoạn sát ý nhất</text>
-      <line x1="520" y1="213" x2="542" y2="213" stroke="#34d399" stroke-width="2" marker-end="url(#m16_green)"/>
-      <rect x="546" y="184" width="212" height="58" rx="7" fill="#3b2610" stroke="#fbbf24"/><text x="652" y="207" fill="#fef3c7" font-size="10.2" font-weight="700" text-anchor="middle">4. LLM Sinh Đáp Án Có Nguồn</text><text x="652" y="225" fill="#fcd34d" font-size="9.1" text-anchor="middle">Chỉ dựa trên Top-K đó (cấm bịa!)</text>
+      <path d="M 680 130 L 680 156 L 90 156 L 90 198" fill="none" stroke="#fbbf24" stroke-width="1.8" stroke-dasharray="5 3" marker-end="url(#m16_gold)"/>
+      <text x="390" y="151" fill="#fde68a" font-size="9" font-weight="700" text-anchor="middle">Lên GĐ 3 (Thi thử): Lấy chính 10–15 buổi học sạch từ DB trên đem nhúng sang dây chuyền RAG bên dưới ↓</text>
+
+      <text x="112" y="185" fill="#7dd3fc" font-size="10.6" font-weight="700">2. MỞ RỘNG GĐ 3 · KIẾN TRÚC RAG (TRA CỨU NGỮ NGHĨA RỒI MỚI ĐƯA LLM TẠO ĐỀ THI)</text>
+      <rect x="22" y="202" width="136" height="58" rx="7" fill="#0c2d48" stroke="#38bdf8"/><text x="90" y="225" fill="#f8fafc" font-size="10.2" font-weight="700" text-anchor="middle">1. Cắt đoạn (Chunk)</text><text x="90" y="243" fill="#93c5fd" font-size="9.1" text-anchor="middle">Tách bài sạch thành khúc</text>
+      <line x1="158" y1="231" x2="180" y2="231" stroke="#38bdf8" stroke-width="2" marker-end="url(#m16_cyan)"/>
+      <rect x="184" y="202" width="146" height="58" rx="7" fill="#1e1b38" stroke="#818cf8"/><text x="257" y="225" fill="#f8fafc" font-size="10.2" font-weight="700" text-anchor="middle">2. Số hóa (Embedding)</text><text x="257" y="243" fill="#c7d2fe" font-size="9.1" text-anchor="middle">Đổi chữ → Dãy số Vector</text>
+      <line x1="330" y1="231" x2="352" y2="231" stroke="#818cf8" stroke-width="2" marker-end="url(#m16_ind)"/>
+      <rect x="356" y="202" width="164" height="58" rx="7" fill="#113326" stroke="#34d399"/><text x="438" y="225" fill="#f8fafc" font-size="10.2" font-weight="700" text-anchor="middle">3. Kho Vector DB</text><text x="438" y="243" fill="#6ee7b7" font-size="9.1" text-anchor="middle">Tìm Top-K đoạn sát ý nhất</text>
+      <line x1="520" y1="231" x2="542" y2="231" stroke="#34d399" stroke-width="2" marker-end="url(#m16_green)"/>
+      <rect x="546" y="202" width="212" height="58" rx="7" fill="#3b2610" stroke="#fbbf24"/><text x="652" y="225" fill="#fef3c7" font-size="10.2" font-weight="700" text-anchor="middle">4. LLM Sinh Đề Có Nguồn</text><text x="652" y="243" fill="#fcd34d" font-size="9.1" text-anchor="middle">Chỉ dựa trên Top-K đó (cấm bịa!)</text>
     </svg>`,
     walkthrough: [
-      "**Nửa trên (Kỷ luật VRAM):** Chạy Model A trong `Subprocess` riêng → **Tắt hẳn tiến trình xả VRAM về `0GB`** → mới nạp Model B nén `4-bit` vừa khít dưới đường đỏ giới hạn!",
-      "**Nửa dưới (Dây chuyền RAG `1 → 2 → 3 → 4`):** Cắt tài liệu (`Chunking`) → đổi thành số (`Embedding`) → cất vào `Vector DB` → khi hỏi chỉ lôi đúng Top-K đoạn sát ý nhất mớm cho LLM!"
+      "**Nửa trên — MVP chạy thật tại Tab 10 (`Kỷ luật 8GB VRAM`):** Chạy Model A (`PhoWhisper`) trong `Subprocess` riêng → **Tắt hẳn tiến trình xả VRAM về `0GB`** → mới nạp Model B (`Qwen 4-bit`) vừa khít dưới đường đỏ giới hạn → kiểm khuôn `Pydantic` rồi lưu DB sạch!",
+      "**Mũi tên vàng nét đứt (Nối MVP → GĐ 3):** Tab 10 MVP dừng ở việc lưu DB sạch từng buổi; sang **GĐ 3 (Phòng thi thử)**, hệ thống lấy chính 10–15 buổi sạch đã lưu ở DB trên đưa vào dây chuyền **RAG** bên dưới.",
+      "**Nửa dưới — Mở rộng GĐ 3 (`RAG 1 → 2 → 3 → 4`):** Cắt đoạn (`Chunking`) → đổi thành số (`Embedding`) → cất vào `Qdrant Vector DB` → khi tạo đề thi chỉ lôi đúng Top-K đoạn trọng tâm mớm cho LLM!"
     ],
     anatomy: [
       { name: "1. Cô lập VRAM bằng `Subprocess` (thay vì `gc.collect()`)", desc: "Các framework GPU (PyTorch/CUDA) thường giữ lại bộ nhớ đã cấp phát dù biến Python đã bị xóa. Chạy Model A trong 1 **tiến trình hệ điều hành con (`subprocess`)** đảm bảo khi tiến trình tắt, hệ điều hành thu hồi sạch 100% VRAM về `0GB`!" },
       { name: "2. Kỹ thuật nén `Quantization` (`INT8 / 4-bit`)", desc: "Giảm độ chính xác trọng số từ 16-bit xuống 4-bit/8-bit giúp thu nhỏ kích thước mô hình gấp 3–4 lần (14GB → ~5.7GB) mà chất lượng giữ lại > 97%." },
-      { name: "3. Cấu trúc `RAG` (Tra cứu ngữ nghĩa rồi mới hỏi LLM)", desc: "Thay vì nhồi hàng trăm trang tài liệu vượt giới hạn context của LLM, `RAG` cắt đoạn (`Chunking`) → đổi thành `Vector` (`Embedding`) lưu vào `Vector DB` → mỗi lần hỏi chỉ rút đúng `Top-K` đoạn sát ý nhất đưa cho AI kèm yêu cầu trích nguồn." }
+      { name: "3. Cấu trúc `RAG` (GĐ 3 — Tra cứu ngữ nghĩa rồi mới hỏi LLM)", desc: "Thay vì nhồi hàng trăm trang tài liệu vượt giới hạn context của LLM, `RAG` cắt đoạn (`Chunking`) → đổi thành `Vector` (`Embedding`) lưu vào `Vector DB` → mỗi lần hỏi chỉ rút đúng `Top-K` đoạn sát ý nhất đưa cho AI kèm yêu cầu trích nguồn." }
     ],
     pitfalls: [
       { trap: "Tin mù quáng chuỗi JSON do LLM sinh ra", fix: "LLM có thể quên ngoặc hoặc bịa số liệu → bắt buộc ép qua cổng kiểm chuẩn **`Schema Validator` (`Pydantic`)** trước khi lưu vào Database." },
@@ -1258,51 +1292,65 @@ window.SD_STRUCTURES = [
     primaryPageId: "p08_deploy",
     code: "CẤU TRÚC 10",
     title: "Cấu Trúc Mạng Docker/VPN & 6 Viên Gạch Scale Triệu Người",
-    tagline: "Toàn bộ lộ trình tiến hóa hạ tầng chuẩn Big Tech: từ mạng kín Docker/VPN gọn nhẹ cho MVP đến 6 viên gạch mở rộng triệu người (CDN · LB · Stateless · Replica · Sharding/Hash Ring · Sentinel · Circuit Breaker).",
-    whyExists: "Một máy chủ đơn lẻ sớm muộn cũng chạm trần CPU/RAM/Ổ đĩa khi người dùng tăng gấp 100 lần! Hiểu sẵn **6 viên gạch mở rộng chuẩn Big Tech** giúp bạn: ① Thiết kế app `Stateless` đúng ngay từ MVP (tốn 0đ!), và ② Tự tin trả lời câu hỏi phỏng vấn *'Nếu ngày mai có 1 triệu người dùng thì bạn mở rộng thế nào?'*.",
-    analogy: "MVP giống 1 quán ăn gọn gàng khóa cửa bếp cẩn thận (Docker + VPN). Khi thành chuỗi 1 triệu khách (Scale), bạn thêm lễ tân chia bàn (Load Balancer), mở thêm 3 bếp phụ chỉ bán món sẵn (Read Replica) và chia chi nhánh theo quận (Sharding + Hash Ring)!",
-    svg: `<svg viewBox="0 0 780 268" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cấu trúc chuẩn 6 viên gạch Scale triệu người">
+    tagline: "Toàn bộ lộ trình tiến hóa hạ tầng: từ mạng kín Docker Bridge + đường hầm WireGuard VPN 1 chiều đang chạy thật ở MVP (Tab 11) đến 6 viên gạch mở rộng triệu người (CDN · LB · Stateless · Replica · Sharding · Sentinel · Circuit Breaker).",
+    whyExists: "Hai nỗi đau thực tế về hạ tầng: ① Khi mới dựng MVP trên VPS + PC nhà, nếu mở bừa cổng DB (`:5432`) hay cổng modem gia đình ra Internet là bị hacker quét sập ngay! ② Khi người dùng tăng gấp 100 lần, 1 máy đơn lẻ sẽ chạm trần CPU/RAM! Hiểu đúng **Mạng Docker kín + VPN 1 chiều** (để triển khai thật ở Tab 11) nối tiếp sang **6 viên gạch Scale** giúp bạn vừa chạy an toàn hôm nay vừa tự tin phỏng vấn Big Tech.",
+    analogy: "MVP giống 1 quán ăn khóa chặt cửa bếp bằng 1 cửa trước duy nhất (`Nginx :443`), đầu bếp nhà nối điện thoại nội bộ lên quán (`WireGuard VPN`). Khi thành chuỗi 1 triệu khách (`Scale`), bạn thêm lễ tân chia bàn (`Load Balancer`), mở thêm 3 bếp phụ (`Read Replica`) và chia chi nhánh theo quận (`Sharding + Hash Ring`)!",
+    svg: `<svg viewBox="0 0 780 374" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cấu trúc mạng Docker VPN MVP và 6 viên gạch Scale triệu người">
       <defs>
         <marker id="m17_cyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="#38bdf8"/></marker>
         <marker id="m17_ind" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="#818cf8"/></marker>
         <marker id="m17_gold" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="#fbbf24"/></marker>
         <marker id="m17_green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="#34d399"/></marker>
+        <marker id="m17_purp" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="#a855f7"/></marker>
       </defs>
-      <rect x="8" y="8" width="764" height="252" rx="12" fill="#0b1220" stroke="#334155"/>
-      <text x="24" y="31" fill="#fde68a" font-size="11" font-weight="700">KIẾN TRÚC MỞ RỘNG CHUẨN (HIGH-SCALE ARCHITECTURE · 100 → 1.000.000+ USERS)</text>
-      <rect x="20" y="46" width="106" height="54" rx="8" fill="#0c2d48" stroke="#38bdf8"/><text x="73" y="70" fill="#f8fafc" font-size="10.5" font-weight="700" text-anchor="middle">1M Người dùng</text><text x="73" y="88" fill="#93c5fd" font-size="9.2" text-anchor="middle">Mobile &amp; Web</text>
-      <line x1="126" y1="73" x2="150" y2="73" stroke="#38bdf8" stroke-width="2" marker-end="url(#m17_cyan)"/>
-      <rect x="154" y="46" width="110" height="54" rx="8" fill="#1e1b38" stroke="#818cf8"/><text x="209" y="68" fill="#e0e7ff" font-size="10.5" font-weight="700" text-anchor="middle">1. Mạng CDN</text><text x="209" y="86" fill="#c7d2fe" font-size="9.2" text-anchor="middle">Gánh file tĩnh</text>
-      <line x1="264" y1="73" x2="288" y2="73" stroke="#818cf8" stroke-width="2" marker-end="url(#m17_ind)"/>
-      <rect x="292" y="46" width="140" height="54" rx="8" fill="#3b2610" stroke="#fbbf24"/><text x="362" y="68" fill="#fde68a" font-size="10.5" font-weight="700" text-anchor="middle">2. Chia tải (LB)</text><text x="362" y="86" fill="#fef3c7" font-size="9.2" text-anchor="middle">Round-Robin / LeastConn</text>
-      <line x1="432" y1="73" x2="458" y2="73" stroke="#fbbf24" stroke-width="2" marker-end="url(#m17_gold)"/>
-      <rect x="462" y="40" width="136" height="66" rx="8" fill="#113326" stroke="#34d399"/><text x="530" y="62" fill="#d1fae5" font-size="10.5" font-weight="700" text-anchor="middle">N Máy Stateless</text><text x="530" y="80" fill="#6ee7b7" font-size="9.2" text-anchor="middle">API 1 · API 2 · API N</text><text x="530" y="96" fill="#fca5a5" font-size="8.8" text-anchor="middle">+ Cầu dao Circuit Breaker</text>
-      <line x1="598" y1="73" x2="622" y2="73" stroke="#34d399" stroke-width="2" marker-end="url(#m17_green)"/>
-      <rect x="626" y="40" width="134" height="66" rx="8" fill="#3b2610" stroke="#f59e0b"/><text x="693" y="62" fill="#fef3c7" font-size="10.2" font-weight="700" text-anchor="middle">3. Cụm Cache</text><text x="693" y="80" fill="#fcd34d" font-size="9.2" text-anchor="middle">+ Sentinel tự chuyển</text><text x="693" y="96" fill="#cbd5e1" font-size="8.8" text-anchor="middle">Phiên &amp; Hàng đợi chung</text>
+      <rect x="8" y="8" width="764" height="358" rx="12" fill="#0b1220" stroke="#334155"/>
 
-      <rect x="20" y="126" width="360" height="120" rx="9" fill="#131c2e" stroke="#60a5fa"/>
-      <text x="200" y="148" fill="#93c5fd" font-size="10.5" font-weight="700" text-anchor="middle">4. MỞ RỘNG DATABASE: REPLICA &amp; SHARDING</text>
-      <text x="34" y="170" fill="#e2e8f0" font-size="9.8">• <tspan fill="#86efac" font-weight="700">Read Replica (Bản đọc):</tspan> 1 máy Chính GHI → nhân bản</text>
-      <text x="44" y="186" fill="#cbd5e1" font-size="9.5">sang 3 máy Phụ chuyên ĐỌC (gánh 90% lưu lượng đọc).</text>
-      <text x="34" y="208" fill="#e2e8f0" font-size="9.8">• <tspan fill="#fde68a" font-weight="700">Sharding + Vòng băm (Hash Ring):</tspan> Hết ổ đĩa → cắt</text>
-      <text x="44" y="224" fill="#cbd5e1" font-size="9.5">ngang bảng theo user_id chia đều lên nhiều máy DB!</text>
+      <text x="24" y="30" fill="#6ee7b7" font-size="10.6" font-weight="700">1. HẠ TẦNG MVP CHẠY THẬT (TAB 11 · MẠNG DOCKER KÍN + ĐƯỜNG HẦM WIREGUARD VPN 1 CHIỀU)</text>
+      <rect x="20" y="42" width="112" height="58" rx="8" fill="#4c0519" stroke="#fb7185" stroke-dasharray="4 3"/><text x="76" y="66" fill="#fecdd3" font-size="10" font-weight="700" text-anchor="middle">Internet</text><text x="76" y="84" fill="#fda4af" font-size="8.8" text-anchor="middle">Chỉ chạm :443</text>
+      <line x1="132" y1="71" x2="154" y2="71" stroke="#fbbf24" stroke-width="2" marker-end="url(#m17_gold)"/>
+      <rect x="158" y="42" width="334" height="58" rx="8" fill="#113326" stroke="#34d399"/><text x="325" y="63" fill="#d1fae5" font-size="10.2" font-weight="700" text-anchor="middle">Cloud VPS · Mạng Docker Bridge Kín</text><text x="325" y="81" fill="#6ee7b7" font-size="8.9" text-anchor="middle">Nginx (:443) → FastAPI · Postgres · Redis · MinIO (+ Volume)</text>
+      <line x1="572" y1="71" x2="496" y2="71" stroke="#a855f7" stroke-width="2.2" stroke-dasharray="5 3" marker-end="url(#m17_purp)"/><text x="534" y="62" fill="#d8b4fe" font-size="8.8" font-weight="700" text-anchor="middle">VPN 1 chiều</text><text x="534" y="86" fill="#c4b5fd" font-size="8.4" text-anchor="middle">UDP :51820</text>
+      <rect x="576" y="42" width="184" height="58" rx="8" fill="#1e1b38" stroke="#818cf8"/><text x="668" y="64" fill="#e0e7ff" font-size="10" font-weight="700" text-anchor="middle">PC GPU Tại Nhà (8GB)</text><text x="668" y="82" fill="#c7d2fe" font-size="8.8" text-anchor="middle">Tự nối ra · 0 mở port modem</text>
 
-      <rect x="398" y="126" width="362" height="120" rx="9" fill="#131c2e" stroke="#a855f7"/>
-      <text x="579" y="148" fill="#d8b4fe" font-size="10.5" font-weight="700" text-anchor="middle">5. CHỐNG SẬP &amp; TỰ PHỤC HỒI (HIGH AVAILABILITY)</text>
-      <text x="412" y="170" fill="#e2e8f0" font-size="9.8">• <tspan fill="#fcd34d" font-weight="700">Redis Sentinel (Tự chuyển):</tspan> Máy chính chết → tự bầu</text>
-      <text x="422" y="186" fill="#cbd5e1" font-size="9.5">máy phụ lên thay trong vài giây (không gián đoạn).</text>
-      <text x="412" y="208" fill="#e2e8f0" font-size="9.8">• <tspan fill="#fca5a5" font-weight="700">Circuit Breaker (Cầu dao):</tspan> Đối tác lỗi liên tiếp → tự</text>
-      <text x="422" y="224" fill="#cbd5e1" font-size="9.5">ngắt tạm 30s trả fallback, không kéo sập toàn hệ thống!</text>
+      <line x1="390" y1="100" x2="390" y2="122" stroke="#fbbf24" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#m17_gold)"/>
+      <text x="404" y="116" fill="#fde68a" font-size="9" font-weight="700">Đông khách (10k → 1M): Giữ code Stateless &amp; bật 6 Viên Gạch ↓</text>
+
+      <line x1="20" y1="128" x2="760" y2="128" stroke="#334155" stroke-dasharray="4 4"/>
+      <text x="24" y="148" fill="#fde68a" font-size="10.6" font-weight="700">2. LỘ TRÌNH MỞ RỘNG CHUẨN BIG TECH (HIGH-SCALE · 10.000 → 1.000.000+ USERS)</text>
+      <rect x="20" y="160" width="106" height="54" rx="8" fill="#0c2d48" stroke="#38bdf8"/><text x="73" y="184" fill="#f8fafc" font-size="10.5" font-weight="700" text-anchor="middle">1M Người dùng</text><text x="73" y="202" fill="#93c5fd" font-size="9.2" text-anchor="middle">Mobile &amp; Web</text>
+      <line x1="126" y1="187" x2="150" y2="187" stroke="#38bdf8" stroke-width="2" marker-end="url(#m17_cyan)"/>
+      <rect x="154" y="160" width="110" height="54" rx="8" fill="#1e1b38" stroke="#818cf8"/><text x="209" y="182" fill="#e0e7ff" font-size="10.5" font-weight="700" text-anchor="middle">1. Mạng CDN</text><text x="209" y="200" fill="#c7d2fe" font-size="9.2" text-anchor="middle">Gánh file tĩnh</text>
+      <line x1="264" y1="187" x2="288" y2="187" stroke="#818cf8" stroke-width="2" marker-end="url(#m17_ind)"/>
+      <rect x="292" y="160" width="140" height="54" rx="8" fill="#3b2610" stroke="#fbbf24"/><text x="362" y="182" fill="#fde68a" font-size="10.5" font-weight="700" text-anchor="middle">2. Chia tải (LB)</text><text x="362" y="200" fill="#fef3c7" font-size="9.2" text-anchor="middle">Round-Robin / LeastConn</text>
+      <line x1="432" y1="187" x2="458" y2="187" stroke="#fbbf24" stroke-width="2" marker-end="url(#m17_gold)"/>
+      <rect x="462" y="156" width="136" height="62" rx="8" fill="#113326" stroke="#34d399"/><text x="530" y="176" fill="#d1fae5" font-size="10.4" font-weight="700" text-anchor="middle">N Máy Stateless</text><text x="530" y="193" fill="#6ee7b7" font-size="9.1" text-anchor="middle">API 1 · API 2 · API N</text><text x="530" y="209" fill="#fca5a5" font-size="8.6" text-anchor="middle">+ Cầu dao Circuit Breaker</text>
+      <line x1="598" y1="187" x2="622" y2="187" stroke="#34d399" stroke-width="2" marker-end="url(#m17_green)"/>
+      <rect x="626" y="156" width="134" height="62" rx="8" fill="#3b2610" stroke="#f59e0b"/><text x="693" y="176" fill="#fef3c7" font-size="10.2" font-weight="700" text-anchor="middle">3. Cụm Cache</text><text x="693" y="193" fill="#fcd34d" font-size="9.1" text-anchor="middle">+ Sentinel tự chuyển</text><text x="693" y="209" fill="#cbd5e1" font-size="8.6" text-anchor="middle">Phiên &amp; Hàng đợi chung</text>
+
+      <rect x="20" y="234" width="360" height="120" rx="9" fill="#131c2e" stroke="#60a5fa"/>
+      <text x="200" y="256" fill="#93c5fd" font-size="10.5" font-weight="700" text-anchor="middle">4. MỞ RỘNG DATABASE: REPLICA &amp; SHARDING</text>
+      <text x="34" y="278" fill="#e2e8f0" font-size="9.8">• <tspan fill="#86efac" font-weight="700">Read Replica (Bản đọc):</tspan> 1 máy Chính GHI → nhân bản</text>
+      <text x="44" y="294" fill="#cbd5e1" font-size="9.5">sang 3 máy Phụ chuyên ĐỌC (gánh 90% lưu lượng đọc).</text>
+      <text x="34" y="316" fill="#e2e8f0" font-size="9.8">• <tspan fill="#fde68a" font-weight="700">Sharding + Vòng băm (Hash Ring):</tspan> Hết ổ đĩa → cắt</text>
+      <text x="44" y="332" fill="#cbd5e1" font-size="9.5">ngang bảng theo user_id chia đều lên nhiều máy DB!</text>
+
+      <rect x="398" y="234" width="362" height="120" rx="9" fill="#131c2e" stroke="#a855f7"/>
+      <text x="579" y="256" fill="#d8b4fe" font-size="10.5" font-weight="700" text-anchor="middle">5. CHỐNG SẬP &amp; TỰ PHỤC HỒI (HIGH AVAILABILITY)</text>
+      <text x="412" y="278" fill="#e2e8f0" font-size="9.8">• <tspan fill="#fcd34d" font-weight="700">Redis Sentinel (Tự chuyển):</tspan> Máy chính chết → tự bầu</text>
+      <text x="422" y="294" fill="#cbd5e1" font-size="9.5">máy phụ lên thay trong vài giây (không gián đoạn).</text>
+      <text x="412" y="316" fill="#e2e8f0" font-size="9.8">• <tspan fill="#fca5a5" font-weight="700">Circuit Breaker (Cầu dao):</tspan> Đối tác lỗi liên tiếp → tự</text>
+      <text x="422" y="332" fill="#cbd5e1" font-size="9.5">ngắt tạm 30s trả fallback, không kéo sập toàn hệ thống!</text>
     </svg>`,
     walkthrough: [
-      "**Hàng trên (`1 → 2 → N Máy Stateless → 3`):** CDN gánh file tĩnh ở vòng ngoài → Load Balancer chia đều khách vào N máy Backend giống hệt nhau → mọi phiên đăng nhập để chung trên Cụm Cache.",
-      "**Hộp xanh dưới trái (`Mở rộng DB`):** Bật **`Read Replica`** trước cho dễ (gánh 90% lượt đọc); tới hàng chục triệu dòng mới cần cắt ngang **`Sharding + Hash Ring`**.",
-      "**Hộp tím dưới phải (`Chống sập`):** **`Redis Sentinel`** tự chuyển dự phòng khi máy chết, còn **`Circuit Breaker`** tự ngắt cầu dao khi API bên thứ 3 bị lỗi!"
+      "**Khung 1 — Hạ tầng MVP đang chạy thật (Tab 11):** Toàn bộ Backend + 3 Kho nằm kín trong **Mạng Docker Bridge** (chỉ duy nhất `Nginx :443` mở ra Internet), còn **PC GPU ở nhà** tự chủ động gọi đường hầm **`WireGuard VPN 1 chiều`** lên VPS nên không cần mở port modem gia đình!",
+      "**Khung 2 (Hàng trên `1 → 2 → N Máy Stateless → 3`):** Khi lên 10k–1M người dùng, gắn thêm CDN gánh file tĩnh → Load Balancer chia đều khách vào N máy Backend `Stateless` giống hệt nhau → mọi phiên đăng nhập để chung trên Cụm Cache.",
+      "**Khung 2 (Hộp xanh & hộp tím bên dưới):** Bật **`Read Replica`** gánh 90% lượt đọc trước, cực lớn mới cắt **`Sharding + Hash Ring`**; chống sập bằng **`Redis Sentinel`** & **`Circuit Breaker`**!"
     ],
     anatomy: [
-      { name: "1. `Load Balancer` & Máy chủ `Stateless` (Ngang vs Dọc)", desc: "Tăng RAM/CPU 1 máy gọi là **`Vertical Scaling`** (dễ nhưng chạm trần). Nhân bản 1 Server thành N Server giống hệt nhau đặt sau **`Load Balancer`** gọi là **`Horizontal Scaling`** — điều kiện bắt buộc: Server phải **`Stateless`** (không cất phiên đăng nhập trên RAM máy lẻ mà đẩy sang Redis dùng chung!)." },
-      { name: "2. `Read Replica` · `Sharding` · `Consistent Hashing` (`Hash Ring`)", desc: "• **`Read Replica`:** Tách Đọc sang các máy phụ (làm trước vì dễ và gánh 90% tải).\n• **`Sharding`:** Cắt ngang bảng khổng lồ thành nhiều mảnh trên nhiều máy.\n• **`Hash Ring` (`Consistent Hashing`):** Xếp máy chủ lên vòng tròn băm — khi thêm/bớt 1 máy chỉ phải dời phần nhỏ dữ liệu thay vì đảo lộn toàn bộ!" },
-      { name: "3. Tự chuyển dự phòng (`Redis Sentinel`) & Cầu dao (`Circuit Breaker`)", desc: "**`Redis Sentinel`** tự bầu máy phụ lên thay khi máy chính chết; **`Circuit Breaker`** như cầu dao điện — hễ API bên thứ 3 lỗi liên tiếp thì tự ngắt tạm 30s để bảo vệ phần lõi hệ thống vẫn sống." }
+      { name: "1. Mạng Docker Bridge Kín (`Internal Network`) & Đường hầm `WireGuard VPN 1 chiều`", desc: "• **Docker Internal Network:** Các container (`FastAPI`, `Postgres`, `Redis`, `MinIO`) gọi nhau bằng **tên dịch vụ nội bộ** (`postgres:5432`, `redis:6379`) và **không ánh xạ `ports:` ra ngoài Internet** — khóa kín 100% bề mặt tấn công.\n• **WireGuard VPN 1 chiều (`UDP :51820`):** Mạng gia đình thường bị nhà mạng khóa sau **`CGNAT`** (không có IP công khai). PC GPU nhà chủ động mở đường hầm mã hóa gọi ra IP tĩnh của Cloud VPS → nối thông mạng nội bộ như đặt cùng phòng máy mà **không mở bất kỳ cổng nào trên modem nhà**!" },
+      { name: "2. `Load Balancer` & Máy chủ `Stateless` (Ngang vs Dọc)", desc: "Tăng RAM/CPU 1 máy gọi là **`Vertical Scaling`** (dễ nhưng chạm trần). Nhân bản 1 Server thành N Server giống hệt nhau đặt sau **`Load Balancer`** gọi là **`Horizontal Scaling`** — điều kiện bắt buộc: Server phải **`Stateless`** (không cất phiên đăng nhập trên RAM máy lẻ mà đẩy sang Redis dùng chung!)." },
+      { name: "3. `Read Replica` · `Sharding` · `Consistent Hashing` (`Hash Ring`)", desc: "• **`Read Replica`:** Tách Đọc sang các máy phụ (làm trước vì dễ và gánh 90% tải).\n• **`Sharding`:** Cắt ngang bảng khổng lồ thành nhiều mảnh trên nhiều máy.\n• **`Hash Ring` (`Consistent Hashing`):** Xếp máy chủ lên vòng tròn băm — khi thêm/bớt 1 máy chỉ phải dời phần nhỏ dữ liệu thay vì đảo lộn toàn bộ!" },
+      { name: "4. Tự chuyển dự phòng (`Redis Sentinel`) & Cầu dao (`Circuit Breaker`)", desc: "**`Redis Sentinel`** tự bầu máy phụ lên thay khi máy chính chết; **`Circuit Breaker`** như cầu dao điện — hễ API bên thứ 3 lỗi liên tiếp thì tự ngắt tạm 30s để bảo vệ phần lõi hệ thống vẫn sống." }
     ],
     pitfalls: [
       { trap: "Lôi Kubernetes, Sharding, Hash Ring vào dự án MVP 100 người", fix: "Đó là **Over-engineering** đốt tiền & thời gian! Hiểu chắc 6 viên gạch này để thiết kế sẵn kiến trúc **`Stateless`** ngay từ ngày 1 và biết chính xác cột mốc nào mới bấm nút nâng cấp." }
