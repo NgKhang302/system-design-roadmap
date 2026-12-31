@@ -3,7 +3,7 @@ window.REAL_PROJECT_REFS = {
   "tabs": {
     "p00_master": {
       "id": "p00_master",
-      "name": "12. Master Map (Tổng Hợp 12 Tab)",
+      "name": "12. Master Map (Architecture Index)",
       "items": [
         {
           "title": "Tài Liệu Đề Bài: BRD / PRD (Notion)",
@@ -14,7 +14,7 @@ window.REAL_PROJECT_REFS = {
           ]
         },
         {
-          "title": "Tab 01 · Story Map (Chốt Phạm Vi MVP)",
+          "title": "Tab 01 · User Story Map (Chốt Phạm Vi MVP)",
           "bullets": [
             "🎯 Mục đích: Cắt rõ ranh giới đỏ: MVP làm 12 Task trước, tính năng mở rộng để sau.",
             "MVP làm: Đăng nhập/Môn → Thu âm 90p Offline → 4 Tab AI & Tua loa.",
@@ -22,7 +22,7 @@ window.REAL_PROJECT_REFS = {
           ]
         },
         {
-          "title": "Tab 09 · Flowchart (Offline 4G & Bảo Mật)",
+          "title": "Tab 09 · Flowchart ISO 5807 (Offline 4G & Bảo Mật)",
           "bullets": [
             "🎯 Mục đích: 2 sơ đồ rẽ nhánh Có/Không xử lý mất mạng & chặn xem trộm.",
             "Gồm: Lưu SQLite đẩy bù (Backoff) · Chặn xem trộm IDOR · Ẩn audio Web Share.",
@@ -30,7 +30,7 @@ window.REAL_PROJECT_REFS = {
           ]
         },
         {
-          "title": "Tab 02 · Architecture (Tổng Thể 9 Khối)",
+          "title": "Tab 02 · C4 Container (Tổng Thể 9 Khối)",
           "bullets": [
             "🎯 Mục đích: Nhìn 1 lượt thấy hết 9 khối phần mềm & đường nối của dự án.",
             "Mạch: App → Nginx → FastAPI + Redis + GPU → MinIO + Postgres + FCM.",
@@ -38,14 +38,14 @@ window.REAL_PROJECT_REFS = {
           ]
         },
         {
-          "title": "Tab 06 · Sequence Upload 202 & AI",
+          "title": "Tab 06 · UML Sequence (Upload 202 & AI)",
           "bullets": [
             "🎯 Mục đích: Theo dõi từng bước từ lúc bấm Nộp bài tới khi chạm chữ nghe loa.",
             "Điểm hay: Upload 🔧 Đối chiếu khi code Task 04–07, 11 · Upload HTTP 202 ("
           ]
         },
         {
-          "title": "Tab 08 · Sequence Đăng Nhập & Thanh Toán",
+          "title": "Tab 08 · UML Sequence (Auth JWT & Webhook)",
           "bullets": [
             "🎯 Mục đích: Bảo vệ mật khẩu/tài khoản (MVP) & chống hack tiền VIP (GĐ 4).",
             "Chốt chặn: Mật khẩu Argon2 + thẻ JWT · Webhook MoMo khóa chữ ký HMAC.",
@@ -53,7 +53,7 @@ window.REAL_PROJECT_REFS = {
           ]
         },
         {
-          "title": "Tab 07 · State Machine (5 Trạng Thái)",
+          "title": "Tab 07 · Finite State Machine (5 Trạng Thái)",
           "bullets": [
             "🎯 Mục đích: Khóa đường đi của bài ghi âm & tự cứu hộ khi PC GPU cúp điện.",
             "Vòng đời: uploading → queued → processing → done / failed · Cron 5p & [Thử lại].",
@@ -61,7 +61,7 @@ window.REAL_PROJECT_REFS = {
           ]
         },
         {
-          "title": "Tab 10 · Data Flow (4 Trạm AI · 8GB VRAM)",
+          "title": "Tab 10 · Data Flow Pipeline (4 Trạm AI · 8GB)",
           "bullets": [
             "🎯 Mục đích: Giải thích cách chạy AI mượt trên card 8GB ở nhà không tràn bộ nhớ.",
             "4 Trạm: Cắt im lặng → Chép lời (xả 2GB) → Dọn chữ → Sinh 4 Tab + Kiểm Pydantic.",
@@ -69,7 +69,7 @@ window.REAL_PROJECT_REFS = {
           ]
         },
         {
-          "title": "Tab 03 · DB Toàn Cảnh (6 Cụm · 19 Bảng)",
+          "title": "Tab 03 · Conceptual ERD (Toàn Cảnh 6 Cụm · 19 Bảng)",
           "bullets": [
             "🎯 Mục đích: Bản đồ quy hoạch 6 cụm bảng & 3 luật xóa dữ liệu.",
             "Luật xóa: Bài học xóa theo (CASCADE) · Slide giữ lại (SET NULL) · Tiền cấm xóa (RESTRICT).",
@@ -77,7 +77,7 @@ window.REAL_PROJECT_REFS = {
           ]
         },
         {
-          "title": "Tab 04 · DB Schema (10 Bảng Lõi MVP)",
+          "title": "Tab 04 · Physical ERD (10 Bảng Lõi MVP · 3NF)",
           "bullets": [
             "🎯 Mục đích: Soi chi tiết từng cột, kiểu dữ liệu & Index của 10 bảng code ngay.",
             "Gồm: Tài khoản, Thiết bị, Môn học, Từ khóa, Bài ghi âm & 5 bảng AI/Báo lỗi.",
@@ -85,7 +85,7 @@ window.REAL_PROJECT_REFS = {
           ]
         },
         {
-          "title": "Tab 05 · DB Schema (9 Bảng Sau MVP & 8 ENUM)",
+          "title": "Tab 05 · Physical ERD (9 Bảng GĐ 2–4 & 8 ENUM)",
           "bullets": [
             "🎯 Mục đích: Khóa sẵn cấu trúc cho Slide, Thi thử, Tiền bạc VIP & 8 bộ nhãn ENUM.",
             "Gồm: slides, exams, orders, subscriptions, subscription_members.",
@@ -93,7 +93,7 @@ window.REAL_PROJECT_REFS = {
           ]
         },
         {
-          "title": "Tab 11 · Deployment (2 Máy VPS & PC GPU)",
+          "title": "Tab 11 · Deployment Topology (VPS Docker & VPN)",
           "bullets": [
             "🎯 Mục đích: Cách lắp đặt 6 hộp Docker kín lên VPS & nối VPN về máy GPU nhà.",
             "Ưu điểm: VPS chạy 24/7 (~150k/tháng) · Chạy AI máy nhà ~0đ!",
@@ -138,7 +138,7 @@ window.REAL_PROJECT_REFS = {
     },
     "p01_arch": {
       "id": "p01_arch",
-      "name": "02. Architecture (9 Khối & 4 Trục)",
+      "name": "02. Architecture · C4 Container",
       "items": [
         {
           "title": "1. App Điện Thoại (React Native / Expo) [Task 09–11]",
@@ -232,7 +232,7 @@ window.REAL_PROJECT_REFS = {
     },
     "p02_db_5c": {
       "id": "p02_db_5c",
-      "name": "03. DB Toàn Cảnh (6 Cụm · 19 Bảng)",
+      "name": "03. Conceptual ERD (6 Cụm · 19 Bảng)",
       "items": [
         {
           "title": "users",
@@ -450,7 +450,7 @@ window.REAL_PROJECT_REFS = {
     },
     "p02a_db_mvp": {
       "id": "p02a_db_mvp",
-      "name": "04. DB Schema MVP (Cụm 1–3 · 10 Bảng)",
+      "name": "04. Physical ERD MVP (10 Bảng)",
       "items": [
         {
           "title": "users",
@@ -579,7 +579,7 @@ window.REAL_PROJECT_REFS = {
     },
     "p02b_db_ext": {
       "id": "p02b_db_ext",
-      "name": "05. DB Schema Mở Rộng (Cụm 4–6 · 9 Bảng)",
+      "name": "05. Physical ERD Mở Rộng (9 Bảng)",
       "items": [
         {
           "title": "slides",
@@ -705,7 +705,7 @@ window.REAL_PROJECT_REFS = {
     },
     "p03a_seq_up": {
       "id": "p03a_seq_up",
-      "name": "06. Sequence: Upload 202 & AI",
+      "name": "06. UML Sequence: Upload 202 & AI",
       "items": [
         {
           "title": "PHẦN 1 · Pha Đồng Bộ < 1s (HTTP 202)",
@@ -740,7 +740,7 @@ window.REAL_PROJECT_REFS = {
     },
     "p03b_seq_auth": {
       "id": "p03b_seq_auth",
-      "name": "08. Sequence: Auth JWT & Webhook",
+      "name": "08. UML Sequence: Auth JWT & Webhook",
       "items": [
         {
           "title": "PHẦN A [TASK 02 · MVP]: Đăng Nhập Argon2id + JWT & Đăng Ký Thiết Bị FCM",
@@ -770,7 +770,7 @@ window.REAL_PROJECT_REFS = {
     },
     "p04_state": {
       "id": "p04_state",
-      "name": "07. State Machine (5 Trạng Thái & Cron)",
+      "name": "07. State Machine (FSM · 5 Trạng Thái)",
       "items": [
         {
           "title": "1. Đang Thu Âm Trong Giảng Đường (90p)",
@@ -857,7 +857,7 @@ window.REAL_PROJECT_REFS = {
     },
     "p05_dflow": {
       "id": "p05_dflow",
-      "name": "10. Data Flow: 4 Trạm AI & 8GB VRAM",
+      "name": "10. Data Flow Pipeline (4 Trạm AI)",
       "items": [
         {
           "title": "Chuẩn Bị Nguyên Liệu",
@@ -1104,7 +1104,7 @@ window.REAL_PROJECT_REFS = {
     },
     "p08_deploy": {
       "id": "p08_deploy",
-      "name": "11. Deployment: VPS Docker & VPN",
+      "name": "11. Deployment Topology (VPS & VPN)",
       "items": [
         {
           "title": "Thiết Bị Người Dùng",

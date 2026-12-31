@@ -931,7 +931,7 @@ window.MASTER_12TABS = [
     "tabCode": "Tab 06",
     "title": "Sequence — Luồng Upload HTTP 202, Xử Lý AI & Tua Loa",
     "oneLineGoal": "Đọc thông suốt cả 12 mũi tên đánh số từ `1.` tới `12.` — giải thích rõ vì sao Upload trả về dưới 1 giây, nhánh ALT lỗi xử lý sao, và tua loa hoạt động thế nào.",
-    "diagramType": "Sequence Diagram (5 cột dọc = 5 nhân vật · Trục thời gian chạy từ TRÊN xuống DƯỚI · Có khung rẽ nhánh ALT Thành công / Lỗi)",
+    "diagramType": "UML Sequence Diagram (5 cột dọc = 5 nhân vật · Trục thời gian chạy từ TRÊN xuống DƯỚI · Async HTTP 202 + Khung ALT Thành công / Lỗi)",
     "howToRead": "Nhìn 5 cột từ trái sang phải: **1. App Mobile → 2. FastAPI → 3. MinIO & Postgres → 4. Redis Queue → 5. GPU Worker & FCM**. Đọc tuần tự mũi tên `1` → `12` từ trên xuống dưới; chú ý khung **ALT** chia 2 nhánh `8a–9a` (Thành công) và `8b–9b` (Gặp lỗi ROLLBACK).",
     "sqlTables": [
       "recordings",
@@ -1068,7 +1068,7 @@ window.MASTER_12TABS = [
     "tabCode": "Tab 07",
     "title": "State Machine — Vòng Đời 5 Trạng Thái & Tự Cứu Hộ",
     "oneLineGoal": "Giải thích mạch lạc hành trình bài giảng từ Offline trên máy → 5 trạng thái Postgres (`uploading → queued → processing → done / failed`) → Cron cứu hộ `>15p` & nút **[Thử lại]**.",
-    "diagramType": "State Machine Diagram (3 Vùng: Local Điện thoại · 5 Trạng thái DB Server · Vòng Tự Cứu Hộ & Thử Lại)",
+    "diagramType": "Finite State Machine (FSM) Diagram (3 Vùng: Local Điện thoại · 5 Trạng thái DB Server · Vòng Tự Cứu Hộ & Guard/Timeout Rescue)",
     "howToRead": "Đọc từ **TRÁI (Điện thoại)** → sang **GIỮA (5 Trạng thái cột `recordings.status` trong Postgres)** → nhìn **Vùng Đỏ/Cam phía dưới** là 2 cơ chế cứu hộ: **Cron 5p/lần** kéo bài kẹt `>15p` về `failed`, và nút **[Thử lại]** đẩy ngược `failed → queued`.",
     "sqlTables": [
       "recordings"
@@ -1184,7 +1184,7 @@ window.MASTER_12TABS = [
     "tabCode": "Tab 08",
     "title": "Sequence — Đăng Nhập Argon2/JWT (MVP) & Đối Soát Tiền HMAC (GĐ 4)",
     "oneLineGoal": "Giải thích trọn vẹn 13 mũi tên trên Tab 08: nửa trên bảo vệ đăng nhập & thiết bị (làm ngay Task 02), nửa dưới chống hacker giả mạo thanh toán VIP (GĐ 4).",
-    "diagramType": "Sequence Diagram 2 Phần (Phần A: Auth + FCM Device [MVP] · Phần B: Tạo đơn + Webhook HMAC-SHA256 [GĐ 4])",
+    "diagramType": "UML Sequence Diagram 2 Phần (Phần A: Sync Auth Argon2/JWT + FCM [MVP] · Phần B: Tạo đơn + Webhook HMAC-SHA256 Khung ALT [GĐ 4])",
     "howToRead": "Đọc **Nửa Trên (Mũi tên 1 → 5 · Phần A)** — đây là thứ bạn code ngay ở **Task 02**! Sau đó đọc **Nửa Dưới (Mũi tên 6 → 13 · Phần B + Khung ALT)** để hiểu cách các app thanh toán thật chống hack tiền ở GĐ 4.",
     "sqlTables": [
       "users",
@@ -1309,7 +1309,7 @@ window.MASTER_12TABS = [
     "tabCode": "Tab 09",
     "title": "Flowchart — 2 Thuật Toán Rẽ Nhánh: Offline 4G & Chống Xem Trộm IDOR",
     "oneLineGoal": "Giải thích rành mạch từng hình thoi `IF / ELSE` trên cả 2 luồng: Bên trái cứu file khi rớt Wi-Fi/4G, Bên phải khóa chặt lỗ hổng IDOR và bảo vệ bản quyền giọng thầy.",
-    "diagramType": "Flowchart Diagram (2 Luồng song song với các hình thoi câu hỏi Đúng/Sai `IF / ELSE`)",
+    "diagramType": "Flowchart Diagram (ISO 5807 · 2 Luồng song song với các hình thoi câu hỏi Đúng/Sai `IF / ELSE`)",
     "howToRead": "Tab chia làm **2 cột trái–phải độc lập**: **LUỒNG A (Trái)** đi từ nút **[Dừng ghi âm]** qua 2 hình thoi mạng & HTTP 202; **LUỒNG B (Phải)** đi từ yêu cầu mở xem bài qua 3 hình thoi phân luồng App/Web, kiểm IDOR và bộ lọc Zero Raw Audio.",
     "sqlTables": [
       "recordings",
@@ -1434,7 +1434,7 @@ window.MASTER_12TABS = [
     "tabCode": "Tab 10",
     "title": "Data Flow — Dây Chuyền 4 Trạm AI & Kỷ Luật Xả 8GB VRAM",
     "oneLineGoal": "Giải thích từng con số cực kỳ cụ thể trên Tab 10 (`VAD >500ms`, **cụm ≤20s**, `Offset Map`, `CT2 int8`, **subprocess xả 2GB**, `Qwen 5.7GB temp=0.1`, **khúc ≤15p**, **3 mức A/B,C**, `Pydantic`)!",
-    "diagramType": "Data Flow / 3-Tier AI Pipeline (3 Tầng ngang: Điều phối VRAM · 4 Trạm AI chính · Dữ liệu sạch ghi DB × 5 Bước dọc)",
+    "diagramType": "Data Flow Pipeline Diagram (3 Tầng ngang × 5 Bước dọc: Điều phối VRAM · 4 Trạm AI chính · Dữ liệu sạch ghi DB)",
     "howToRead": "Đọc từ **TRÁI sang PHẢI qua 5 Bước (**BƯỚC 01 → BƯỚC 05**)**: xem dữ liệu biến hóa từ **file `.m4a` 15MB** → cụm `≤20s` → chữ thô → câu sạch → khúc `≤15p` → JSON thô → kiểm duyệt Pydantic → ghi ACID 4 bảng DB. Nhìn **Tầng 1 (phía trên)** để hiểu cách ép vừa khít 8GB VRAM!",
     "sqlTables": [
       "subject_keywords",
@@ -1579,7 +1579,7 @@ window.MASTER_12TABS = [
     "tabCode": "Tab 11",
     "title": "Deployment — 2 Máy (VPS Docker Kín + PC GPU WireGuard VPN)",
     "oneLineGoal": "Giải thích tường tận 3 Zone hạ tầng, từng Container trong 6 Container VPS, từng số cổng (`:443`, `:8000`, `:5432`, `:6379`, `:9000`, `UDP :51820`) và cách chạy AI ~0đ an toàn tuyệt đối.",
-    "diagramType": "Deployment / Infrastructure Topology (3 Zone vật lý: Internet · Cloud VPS Ubuntu Docker Compose · PC GPU Nhà qua WireGuard VPN)",
+    "diagramType": "Deployment Topology Diagram (3 Vùng Tin Cậy Trust Zones: Internet Untrusted · Cloud VPS Docker Compose · PC GPU Nhà qua WireGuard VPN)",
     "howToRead": "Nhìn **3 VÙNG LỚN**: **Zone 1 (Internet bên ngoài)** chỉ được chạm đúng 1 cổng duy nhất **`HTTPS :443`** của `nginx`. **Zone 2 (Cloud VPS)** có vòng chấm đứt **MẠNG DOCKER NỘI BỘ KÍN** giấu toàn bộ Backend & 3 Kho dữ liệu. **Zone 3 (PC GPU tại nhà)** nối xuyên hầm **WireGuard UDP :51820** vào VPS kéo việc!",
     "sqlTables": [],
     "foundations": [
@@ -1717,7 +1717,7 @@ window.MASTER_12TABS = [
     "tabCode": "Tab 12",
     "title": "Master Map — Ghép Trọn 12 Tab & Ánh Xạ Sang 12 Task Code Thật",
     "oneLineGoal": "Tự tin thuyết trình trọn bộ dự án App Ghi Âm AI trong 3 phút chỉ bằng 1 cái nhìn lên Tab 12, nối mượt từ Nghiệp vụ → Kiến trúc → DB/Hạ tầng → 12 Task Code!",
-    "diagramType": "Architecture Master Index (Bản đồ 4 Tầng từ trên xuống dưới liên kết 100% 11 Tab còn lại sang thư mục Code)",
+    "diagramType": "Architecture Master Index (C4 + 4+1 Views · Bản đồ 4 Tầng liên kết 100% 11 Tab còn lại sang thư mục Code & 12 Task)",
     "howToRead": "Đọc từ **TRÊN xuống DƯỚI qua 4 TẦNG**: **Tầng 1 (WHY & WHAT — Nghiệp vụ)** → **Tầng 2 (HOW IT WORKS — Kiến trúc & Luồng động)** → **Tầng 3 (DATA & INFRA — 19 Bảng & 2 Máy)** → **Tầng 4 (CODE THẬT `/home/khang/APP-GHI-AM` — 5 Nhóm 12 Task `INFRA NỀN → BE → AI → FE → INFRA PROD`)**.",
     "sqlTables": [
       "users",
