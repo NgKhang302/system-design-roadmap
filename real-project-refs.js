@@ -137,28 +137,24 @@ window.REAL_PROJECT_REFS = {
     },
     "p01_userflow": {
       "id": "p01_userflow",
-      "name": "02. Wireframe & User Flow (5 Màn MVP)",
+      "name": "02. User Flow (5 Màn Hình & Nhánh Lỗi)",
       "items": [
         {
-          "title": "01. Đăng nhập / Đăng ký",
+          "title": "📱 01. Đăng nhập / Đăng ký",
           "bullets": [
             "features/auth/ · Task 09"
           ]
         },
         {
-          "title": "Ô nhập: Email sinh viên",
+          "title": "✉️ Ô nhập: Email sinh viên",
           "bullets": []
         },
         {
-          "title": "Ô nhập: Mật khẩu (••••••)",
+          "title": "🔑 Ô nhập: Mật khẩu (••••••••)",
           "bullets": []
         },
         {
-          "title": "Mở app: Có sẵn JWT hợp lệ trong SecureStore → tự vào thẳng 02",
-          "bullets": []
-        },
-        {
-          "title": "[ Đăng nhập ]",
+          "title": "⚡ Mở App: Có sẵn JWT còn hạn trong SecureStore → tự vào thẳng Màn 02",
           "bullets": []
         },
         {
@@ -166,49 +162,57 @@ window.REAL_PROJECT_REFS = {
           "bullets": []
         },
         {
-          "title": "02. Danh sách Môn & Từ điển AI",
+          "title": "[ Đăng nhập → ]",
+          "bullets": []
+        },
+        {
+          "title": "📚 02. Danh sách Môn & Từ điển",
           "bullets": [
             "features/subjects/ · Task 09"
           ]
         },
         {
-          "title": "[+ Tạo môn mới] | Học kỳ HK2",
+          "title": "➕ [+ Tạo môn mới] | Học kỳ HK2",
           "bullets": []
         },
         {
-          "title": "Ô từ khóa AI: backpropagation, cash flow",
+          "title": "🔤 Từ khóa mồi AI: backpropagation, cash flow",
           "bullets": []
         },
         {
-          "title": "▣ Môn: Giải tích 2 (12 buổi đã thu)",
+          "title": "📘 Giải tích 2 (12 buổi đã thu)",
           "bullets": []
         },
         {
-          "title": "[ ● Ghi âm môn này ]",
+          "title": "[ 📂 Xem danh sách buổi đã thu ]",
           "bullets": []
         },
         {
-          "title": "[ Xem danh sách buổi ]",
+          "title": "[ ● Ghi âm môn này → ]",
           "bullets": []
         },
         {
-          "title": "03. Đang ghi âm nền (90 phút)",
+          "title": "🎙️ 03. Đang ghi âm nền (90 phút)",
           "bullets": [
             "features/recording/ · Task 10"
           ]
         },
         {
-          "title": "[ ← Quay lại 02 ]",
+          "title": "← Quay lại 02",
           "bullets": []
         },
         {
-          "title": "⏱ 00:45:12 · Sóng âm (.m4a ~15MB)",
+          "title": "🔴 00:45:12 · Sóng âm (.m4a ~15MB)",
           "bullets": [
-            "Foreground Service ghim thanh thông báo"
+            "Foreground Service ghim thông báo · Flush 30s"
           ]
         },
         {
-          "title": "[ ⭐ Đánh dấu đoạn khó ]",
+          "title": "[ ⭐ Đánh dấu mốc đoạn khó ]",
+          "bullets": []
+        },
+        {
+          "title": "🔒 Tắt màn hình bỏ túi vẫn thu xuyên suốt",
           "bullets": []
         },
         {
@@ -216,45 +220,41 @@ window.REAL_PROJECT_REFS = {
           "bullets": []
         },
         {
-          "title": "Flush bộ đệm 30s/lần chống mất file",
-          "bullets": []
-        },
-        {
-          "title": "04. Danh sách Buổi (5 Trạng thái)",
+          "title": "📋 04. Danh sách Buổi (5 Trạng thái)",
           "bullets": [
             "features/recording/ · Task 10–11"
           ]
         },
         {
-          "title": "[ ← Quay lại 02 ]",
+          "title": "← Quay lại 02",
           "bullets": []
         },
         {
-          "title": "⏳ Buổi 8: processing (AI 6–8p)",
+          "title": "⏳ Buổi 8: processing (AI chạy 6–8p)",
           "bullets": [
             "Đang mở màn: tự hỏi trạng thái 10–15s"
           ]
         },
         {
-          "title": "[ ✅ Mở Buổi 7 (Đã xong) ]",
+          "title": "⚠️ Buổi lỗi (failed) → [ ↻ Thử lại ]",
           "bullets": []
         },
         {
-          "title": "[ ↻ Thử lại ] (khi bài failed)",
+          "title": "[ ✅ Mở Buổi 7 (done) → ]",
           "bullets": []
         },
         {
-          "title": "[ ● Thu buổi mới ]",
+          "title": "💡 Có thể đóng App — xong sẽ rung chuông FCM",
           "bullets": []
         },
         {
-          "title": "05. Chi tiết 4 Tab & Tua loa",
+          "title": "🎓 05. Chi tiết 4 Tab AI & Tua loa",
           "bullets": [
             "features/lecture-detail/ · Task 11"
           ]
         },
         {
-          "title": "[ ← Quay lại 04 ]",
+          "title": "← Quay lại 04",
           "bullets": []
         },
         {
@@ -262,40 +262,39 @@ window.REAL_PROJECT_REFS = {
           "bullets": []
         },
         {
-          "title": "[12:34] Chạm dòng chữ → Tua loa đúng giây",
+          "title": "🔊 [12:34] Chạm dòng chữ → Loa tua đúng giây",
           "bullets": [
-            "Presigned URL (60p) + HTTP Range 206"
+            "Presigned GET URL (60p) + HTTP Range 206"
           ]
         },
         {
-          "title": "▶ Thanh phát âm thanh 12:34 / 90:00 [1.0x]",
+          "title": "▶ 12:34 / 90:00 ━━━━━━●──── [1.25x]",
           "bullets": []
         },
         {
-          "title": "[ 🚩 Báo chữ sai ]",
+          "title": "[ 🚩 Báo chữ sai ] (góp từ sửa từ điển AI)",
           "bullets": []
         },
         {
-          "title": "Trạng thái phụ Màn 01",
+          "title": "⚡ Trạng thái phụ & Lỗi Màn 01",
           "bullets": [
             "• Đang tải: Khóa nút [Đăng nhập] chống bấm đúp.",
             "• Lỗi 401: Báo chung \"Sai email hoặc mật khẩu\".",
-            "• Lỗi mạng: Báo kiểm tra kết nối Wi-Fi/4G."
+            "• Sau login: Tự gọi ngầm POST /devices lưu FCM."
           ]
         },
         {
-          "title": "Trạng thái phụ Màn 02",
+          "title": "⚡ Trạng thái phụ Màn 02",
           "bullets": [
-            "• Trống (Empty): Hiện khung hướng dẫn + nút lớn [+ Tạo môn đầu tiên].",
-            "• Đang tải: Khung xám Skeleton.",
-            "• Lỗi tải: Hiện nút [Thử lại]."
+            "• Màn trống (Empty): Hiện nút lớn [+ Tạo môn đầu tiên].",
+            "• Đang tải: Khung Skeleton · Lỗi mạng: Nút [Thử lại]."
           ]
         },
         {
-          "title": "Từ chối quyền & Gián đoạn (Màn 03)",
+          "title": "🛑 Từ chối quyền & Bị gián đoạn (Màn 03)",
           "bullets": [
-            "• Từ chối quyền Micro: Hiện hộp thoại dẫn mở Cài đặt Android.",
-            "• Bị gián đoạn (Cuộc gọi đến / Tắt màn hình / Pin yếu): Foreground Service giữ tiến trình + tự chốt buffer 30s không mất file; đầy bộ nhớ báo dọn trước khi thu."
+            "• Từ chối quyền Micro: Mở hộp thoại dẫn vào Cài đặt Android.",
+            "• Gián đoạn (Cuộc gọi đến / Tắt màn / Pin yếu): Foreground Service giữ tiến trình + chốt file mỗi 30s không mất bài!"
           ]
         },
         {
@@ -305,49 +304,47 @@ window.REAL_PROJECT_REFS = {
           ]
         },
         {
-          "title": "Gián đoạn mạng → Hàng đợi SQLite Offline",
+          "title": "📥 Mất sóng 4G → Hàng đợi SQLite Offline",
           "bullets": [
             "• Cất tạm .m4a + client_uuid vào SQLite trên máy.",
-            "• Hiện nhãn \"Chờ có sóng tự gửi bù\" (10s → 30s → 2p).",
-            "• Chỉ xóa nháp sau khi nhận HTTP 202!"
+            "• Hiện badge \"Chờ có sóng tự gửi bù\" (10s → 30s → 2p).",
+            "• Chỉ xóa bản nháp sau khi Server trả HTTP 202!"
           ]
         },
         {
-          "title": "Trạng thái phụ & Thông báo FCM (Màn 04)",
+          "title": "🔔 Chuông Push FCM & Trạng thái Màn 04",
           "bullets": [
-            "• Trống (Empty): Hiện nút [● Thu buổi đầu tiên].",
-            "• Lỗi AI (failed): Bấm [↻ Thử lại] gọi POST /retry (không gửi lại file).",
-            "• Chuông Push FCM: Rung chuông khi AI xong → chạm thông báo mở thẳng Màn 05!"
+            "• Màn trống: Hiện nút [● Thu buổi đầu tiên].",
+            "• AI xong (6–8p): Kể cả đã tắt app, điện thoại nổ chuông FCM → chạm chuông mở thẳng Màn 05!"
           ]
         },
         {
-          "title": "Trạng thái phụ Màn 05",
+          "title": "⚡ Trạng thái phụ Màn 05",
           "bullets": [
-            "• Đang tải: Skeleton tải nội dung 4 Tab.",
-            "• Hết hạn link nghe (>60p): Tự xin Presigned URL mới.",
-            "• Bấm [🚩 Báo chữ sai]: Mở ô nhập góp từ sửa lỗi AI."
+            "• Đang tải: Khung Skeleton tải JSON 4 Tab.",
+            "• Quá hạn link nghe (>60p): Tự gọi API xin Presigned URL mới không gián đoạn tua loa."
           ]
         },
         {
-          "title": "KHÓA PHẠM VI MVP — 3 MÀN HÌNH MỞ RỘNG GIAI ĐOẠN 2 → 4 (VẼ NÉT ĐỨT ĐỂ GIỮ CHỖ, CẤM CODE Ở 12 TASK MVP)",
+          "title": "⛔ KHÓA PHẠM VI MVP — 3 LUỒNG MÀN HÌNH MỞ RỘNG GIAI ĐOẠN 2 → 4 (VẼ NÉT ĐỨT ĐỂ GIỮ CHỖ · CẤM CODE Ở 12 TASK MVP)",
           "bullets": []
         },
         {
-          "title": "[GĐ 2] Từ Màn 05 bấm [Chia sẻ] → Web SPA",
+          "title": "🌐 [GĐ 2] Từ Màn 05 bấm [Chia sẻ] → Web SPA",
           "bullets": [
-            "• Mở trên trình duyệt không cần đăng nhập.",
-            "• Hiện Tóm tắt, Mindmap, Câu hỏi — ẩn 100% file ghi âm gốc (Zero Raw Audio)."
+            "• Bạn học mở trên trình duyệt không cần đăng nhập.",
+            "• Chỉ hiện Tóm tắt, Mindmap, Câu hỏi — khóa 100% giọng gốc (Zero Raw Audio)."
           ]
         },
         {
-          "title": "[GĐ 3] Từ Màn 02 bấm [Thi thử] → Phòng Thi RAG",
+          "title": "📝 [GĐ 3] Từ Màn 02 bấm [Thi thử] → Phòng Thi RAG",
           "bullets": [
-            "• Qdrant gom 10–15 buổi sinh đề 40–60 câu (60p).",
-            "• Nộp bài chấm điểm + báo chương yếu + nhắc ôn câu sai."
+            "• Qdrant gom 10–15 buổi sinh đề 40–60 câu đếm ngược 60p.",
+            "• Nộp bài chấm điểm + chỉ rõ chương yếu + nhắc ôn mỗi sáng."
           ]
         },
         {
-          "title": "[GĐ 4] Chạm giới hạn Free → Màn Paywall Gói VIP",
+          "title": "💎 [GĐ 4] Chạm giới hạn Free → Màn Paywall Gói VIP",
           "bullets": [
             "• Bảng giá: 49k · 149k (Học kỳ) · 279k · 399k (Nhóm 4).",
             "• Mở Deeplink MoMo / VNPay QR → đợi Webhook HMAC mở khóa."

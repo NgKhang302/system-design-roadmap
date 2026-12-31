@@ -33,12 +33,12 @@ window.SD_7_DIAGRAMS_GUIDE = {
       "structId": "sd_userflow",
       "pageId": "p01_userflow",
       "tabCode": "Tab 02",
-      "name": "Wireframe / User Flow",
+      "name": "User Flow & Wireframe",
       "question": "Người dùng đi qua những màn hình nào?",
       "purpose": "Chốt trình tự chuyển màn hình khi bấm nút, đường ← Quay lại và toàn bộ màn phụ/nhánh lỗi trước khi code giao diện để không bị màn hình cụt đường hay sót trạng thái mất mạng/mất quyền.",
       "layout": "Các khung màn hình đánh số 01 → 05 xếp từ Trái sang Phải theo thao tác; toàn bộ nhánh lỗi và trạng thái phụ đặt gọn ở hàng bên dưới.",
-      "howToDraw": "Chỉ dùng đơn sắc Trắng – Đen – Xám; mũi tên bắt buộc xuất phát từ đúng nút bấm; có đủ Đang tải, Trống, Lỗi, Từ chối quyền, Bị gián đoạn & ← Quay lại.",
-      "pitfall": "Sa đà phối màu làm đẹp từ sớm, chỉ vẽ luồng thành công hoặc màn hình không có lối quay lại."
+      "howToDraw": "Phối màu theo đúng ngữ nghĩa luồng (Xanh = Luồng chính/Đích · Đỏ = Đang thu/Lỗi quyền · Cam = Điều kiện/Offline · Tím đứt = Khóa ngoài MVP); mũi tên bắt nguồn từ đúng nút bấm; đủ Đang tải, Trống, Lỗi, Từ chối quyền, Gián đoạn & ← Quay lại.",
+      "pitfall": "Tô màu trang trí lòe loẹt không mang ý nghĩa trạng thái, chỉ vẽ luồng thành công hoặc màn hình không có lối quay lại."
     },
     {
       "num": "03",
@@ -126,7 +126,7 @@ window.SD_LEARNING_ROADMAP = [
         "type": "struct",
         "id": "sd_userflow",
         "fromTab": "p01_userflow",
-        "label": "Sơ đồ 02 · Wireframe & User Flow"
+        "label": "Sơ đồ 02 · User Flow & Wireframe"
       },
       {
         "type": "struct",
@@ -137,7 +137,7 @@ window.SD_LEARNING_ROADMAP = [
       {
         "type": "tab",
         "id": "p01_userflow",
-        "label": "Tab 02 · Wireframe (5 Màn Đơn Sắc)"
+        "label": "Tab 02 · User Flow (5 Màn & Nhánh Lỗi)"
       }
     ]
   },
@@ -328,7 +328,7 @@ window.SD_ROLLING_PHASES = [
   {
     "tabPageId": "p01_userflow",
     "tabCode": "Tab 02",
-    "tabTitle": "Wireframe / User Flow (5 Màn Đơn Sắc & Nhánh Lỗi)",
+    "tabTitle": "User Flow & Wireframe (5 Màn Hình & Nhánh Lỗi)",
     "ids": [
       "sd_userflow",
       "tech_mobile_off"
@@ -498,39 +498,39 @@ window.SD_STRUCTURES = [
     "primaryTab": "Tab 02",
     "primaryPageId": "p01_userflow",
     "code": "SƠ ĐỒ 02",
-    "title": "Wireframe / User Flow — Luồng Màn Hình Đơn Sắc & Nhánh Lỗi",
+    "title": "User Flow & Wireframe — Luồng Màn Hình, Nút Bấm & Nhánh Lỗi",
     "diagramQuestion": "Người dùng đi qua những màn hình nào và bấm nút nào để chuyển trang?",
-    "purposeReal": "**Vẽ ra để làm chi?** Để sau khi biết ''Ai làm được gì'' ở Tab 01, bạn bày toàn bộ các màn hình của ứng dụng ra theo chiều ngang **Trái → Phải**, nối mũi tên **xuất phát từ đúng nút bấm**, kiểm tra mọi màn hình đều có đường **`← Quay lại`**, và ép mình thiết kế đủ các trạng thái **Đang tải · Trống · Lỗi · Từ chối quyền · Bị gián đoạn** trước khi viết code Frontend (Task 09–11).",
-    "layoutRule": "• **Bố cục:** Đánh số và xếp các khung màn hình chính (`01 → 05`) từ **Trái sang Phải** theo trình tự thao tác; toàn bộ **nhánh lỗi & màn hình phụ đặt ở hàng bên dưới**.\n• **Cách vẽ:** Chỉ dùng đơn sắc **Trắng – Đen – Xám** (tuyệt đối không phối màu/chọn font đẹp lúc này); mỗi mũi tên chuyển trang phải **bắt nguồn từ đúng nút bấm**; bắt buộc có nút **`← Quay lại`** và đủ 5 trạng thái phụ ('Đang tải, Trống, Lỗi, Từ chối quyền, Bị gián đoạn').",
-    "tagline": "Phác khung đơn sắc Trắng–Đen–Xám từ Trái sang Phải: mũi tên đi ra từ đúng nút bấm, có lối ← Quay lại và đủ hàng lỗi/gián đoạn bên dưới.",
-    "whyExists": "Nếu nhảy vào code React Native ngay mà không vẽ Wireframe User Flow, 90% người mới chỉ code mỗi 'luồng màu hồng' (khi mạng mạnh, đã có dữ liệu) — tới lúc mở app lần đầu danh sách trống trơn không có nút tạo, sinh viên từ chối quyền Micro hoặc có cuộc gọi đến giữa buổi thu 90 phút là app đơ cứng!",
-    "essenceReal": "Là bản phác khung xương giao diện đơn sắc nối với nhau bằng thao tác bấm nút thật: giúp chốt sạch **luồng đi, đường lùi (`← Quay lại`) và mọi tình huống bất trắc trên điện thoại** chỉ trong 15 phút.",
+    "purposeReal": "**Vẽ ra để làm chi?** Để sau khi biết 'Ai làm được gì' ở Tab 01, bạn bày toàn bộ các màn hình của ứng dụng ra theo chiều ngang **Trái → Phải**, nối mũi tên **xuất phát thẳng từ đúng nút bấm**, kiểm tra mọi màn hình đều có đường **`← Quay lại`**, và ép mình thiết kế đủ các trạng thái **Đang tải · Trống · Lỗi · Từ chối quyền · Bị gián đoạn** trước khi viết code Frontend (Task 09–11).",
+    "layoutRule": "• **Bố cục:** Đánh số và xếp các khung màn hình chính (`01 → 05`) từ **Trái sang Phải** theo trình tự thao tác; toàn bộ **nhánh lỗi & màn hình phụ đặt ở hàng bên dưới**.\n• **Cách vẽ:** Khi phác nháp trên giấy có thể vẽ chì xám, còn khi dựng **User Flow kỹ thuật trên Dark Mode** thì **phối màu đúng theo vai trò ngữ nghĩa** (**Xanh dương/ngọc** = Định danh & Môn học · **Đỏ hồng** = Đang thu âm Live & Lỗi quyền · **Vàng cam** = Hình thoi mạng & SQLite Offline · **Xanh lá** = Đích hoàn tất · **Tím nét đứt** = Khóa GĐ 2–4); mỗi mũi tên chuyển trang phải **bắt nguồn từ đúng nút bấm** và có nút **`← Quay lại`**.",
+    "tagline": "Xếp 5 màn hình từ Trái sang Phải phối màu theo ngữ nghĩa: mũi tên thẳng từ đúng nút bấm, có lối ← Quay lại và đủ hàng lỗi/gián đoạn bên dưới.",
+    "whyExists": "Nếu nhảy vào code React Native ngay mà không vẽ User Flow, 90% người mới chỉ code mỗi 'luồng màu hồng' (khi mạng mạnh, đã có dữ liệu) — tới lúc mở app lần đầu danh sách trống trơn không có nút tạo, sinh viên từ chối quyền Micro hoặc có cuộc gọi đến giữa buổi thu 90 phút là app đơ cứng!",
+    "essenceReal": "Là bản đồ hành trình màn hình nối với nhau bằng thao tác bấm nút thật và phân màu rõ ràng giữa Luồng chính – Đang thu – Cứu hộ Offline – Nhánh lỗi: giúp chốt sạch **luồng đi, đường lùi (`← Quay lại`) và mọi tình huống bất trắc trên điện thoại** chỉ trong 15 phút.",
     "realFlow": [
-      "**Bước 1 (Xếp 5 màn chính Trái → Phải):** `01. Đăng nhập` → `02. Danh sách Môn & Từ điển` → `03. Đang ghi âm 90p` → `04. Danh sách Buổi (5 trạng thái)` → `05. Chi tiết 4 Tab & Tua loa`.",
-      "**Bước 2 (Nối mũi tên từ đúng Nút bấm + đường lùi):** Từ `[Đăng nhập]` sang `02`; từ `[● Ghi âm môn này]` sang `03`; từ `[■ Dừng & Nộp]` qua kiểm sóng sang `04`; từ `[✅ Mở bài done]` sang `05`; gắn `[← Quay lại]` ở `03, 04, 05`.",
-      "**Bước 3 (Rải hàng trạng thái phụ & lỗi ngay bên dưới):** Dưới `01–02` đặt 'Đang tải / Lỗi 401 / Màn trống'; dưới `03` đặt 'Từ chối Micro / Gián đoạn cuộc gọi / Rớt 4G SQLite'; dưới `04–05` đặt 'Chuông FCM / Nút `[↻ Thử lại]` / Hết hạn link nghe 60p'."
+      "**Bước 1 (Xếp 5 màn chính Trái → Phải):** `01. Đăng nhập` (Xanh dương) → `02. Danh sách Môn & Từ điển` (Xanh ngọc) → `03. Đang ghi âm 90p` (Đỏ hồng Live) → `04. Danh sách Buổi 5 trạng thái` (Vàng cam) → `05. Chi tiết 4 Tab & Tua loa` (Xanh lá Đích).",
+      "**Bước 2 (Nối mũi tên thẳng tắp từ đúng Nút bấm + đường lùi):** Từ `[Đăng nhập →]` sang `02`; từ `[● Ghi âm môn này →]` sang `03`; từ `[■ Dừng & Lưu nộp bài]` qua kiểm sóng sang `04`; từ `[✅ Mở Buổi 7 (done) →]` sang `05`; gắn `← Quay lại` ở `03, 04, 05`.",
+      "**Bước 3 (Rải hàng trạng thái phụ & lỗi ngay bên dưới):** Dưới `01–02` đặt 'Đang tải / Lỗi 401 / Màn trống'; dưới `03` đặt 'Từ chối Micro / Gián đoạn cuộc gọi / Rớt 4G SQLite'; dưới `04–05` đặt 'Chuông Push FCM / Hết hạn link nghe 60p'."
     ],
     "techChoice": {
-      "pick": "Wireframe đơn sắc Trắng–Đen–Xám + Khóa đủ 5 trạng thái phụ & nhánh Offline ngay trên bản vẽ",
-      "skip": "Ngồi chỉnh màu Gradient, bo góc Figma bóng bẩy hàng tuần lễ trước khi chốt luồng nút bấm và nhánh lỗi",
-      "why": "Đơn sắc giúp não tập trung 100% vào luồng bấm nút có bị cụt đường không, đã có chỗ bấm `[↻ Thử lại]` khi AI `failed` chưa — chốt xong code Task 09–11 nhanh gấp đôi.",
-      "cost": "Bản vẽ nhìn thô mộc màu xám, chưa lung linh như giao diện hoàn thiện cuối cùng."
+      "pick": "User Flow phân màu theo vai trò ngữ nghĩa (Luồng chính / Thu âm / Offline / Lỗi / Khóa GĐ 2–4) + mũi tên đi thẳng từ Nút bấm",
+      "skip": "Vẽ một mảng xám xịt khó phân biệt hoặc sa đà vẽ chi tiết icon/bo bóng Figma bóng bẩy trước khi chốt luồng lỗi",
+      "why": "Màu ngữ nghĩa trên nền tối giúp liếc 3 giây tách bạch ngay đâu là đường đi chính (Xanh), đâu là chỗ mất mạng/từ chối quyền (Cam/Đỏ), đâu là phần cấm code ở MVP (Tím đứt).",
+      "cost": "Cần giữ kỷ luật đúng bảng màu ngữ nghĩa thống nhất với cả 7 Tab."
     },
-    "svg": "<svg viewBox=\"0 0 800 256\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Bố cục chuẩn Wireframe User Flow đơn sắc\">\n  <defs>\n    <marker id=\"wf_arr\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\">\n      <path d=\"M0 1 L10 5 L0 9 z\" fill=\"#e5e5e5\"/>\n    </marker>\n    <marker id=\"wf_back\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\">\n      <path d=\"M1 1 L9 5 L1 9\" fill=\"none\" stroke=\"#a3a3a3\" stroke-width=\"1.8\"/>\n    </marker>\n  </defs>\n  <rect x=\"6\" y=\"6\" width=\"788\" height=\"244\" rx=\"12\" fill=\"#141414\" stroke=\"#404040\"/>\n  <!-- Screen 01 -->\n  <rect x=\"24\" y=\"24\" width=\"206\" height=\"132\" rx=\"6\" fill=\"#222222\" stroke=\"#d4d4d4\" stroke-width=\"1.8\"/>\n  <text x=\"36\" y=\"44\" fill=\"#f5f5f5\" font-size=\"11\" font-weight=\"700\">01. Danh sách Môn</text>\n  <rect x=\"36\" y=\"54\" width=\"182\" height=\"24\" rx=\"4\" fill=\"#2e2e2e\" stroke=\"#737373\"/>\n  <text x=\"44\" y=\"70\" fill=\"#d4d4d4\" font-size=\"9.8\">▣ Giải tích 2 (12 buổi)</text>\n  <rect x=\"36\" y=\"86\" width=\"182\" height=\"26\" rx=\"5\" fill=\"#e5e5e5\" stroke=\"#ffffff\"/>\n  <text x=\"127\" y=\"103\" fill=\"#111111\" font-size=\"10.5\" font-weight=\"700\" text-anchor=\"middle\">[ ● Ghi âm môn này ]</text>\n  <text x=\"36\" y=\"136\" fill=\"#a3a3a3\" font-size=\"9.2\">Đơn sắc Trắng – Đen – Xám</text>\n\n  <!-- Screen 02 -->\n  <rect x=\"296\" y=\"24\" width=\"206\" height=\"132\" rx=\"6\" fill=\"#222222\" stroke=\"#d4d4d4\" stroke-width=\"1.8\"/>\n  <text x=\"308\" y=\"44\" fill=\"#f5f5f5\" font-size=\"11\" font-weight=\"700\">02. Đang ghi âm 90p</text>\n  <rect x=\"308\" y=\"52\" width=\"84\" height=\"20\" rx=\"4\" fill=\"#333333\" stroke=\"#a3a3a3\"/>\n  <text x=\"350\" y=\"66\" fill=\"#e5e5e5\" font-size=\"9.2\" text-anchor=\"middle\">← Quay lại</text>\n  <rect x=\"308\" y=\"78\" width=\"182\" height=\"24\" rx=\"4\" fill=\"#2e2e2e\" stroke=\"#737373\"/>\n  <text x=\"399\" y=\"94\" fill=\"#d4d4d4\" font-size=\"9.8\" text-anchor=\"middle\">⏱ 00:45:12 · .m4a ~15MB</text>\n  <rect x=\"308\" y=\"110\" width=\"182\" height=\"26\" rx=\"5\" fill=\"#e5e5e5\" stroke=\"#ffffff\"/>\n  <text x=\"399\" y=\"127\" fill=\"#111111\" font-size=\"10.5\" font-weight=\"700\" text-anchor=\"middle\">[ ■ Dừng &amp; Nộp bài ]</text>\n\n  <!-- Screen 03 -->\n  <rect x=\"568\" y=\"24\" width=\"206\" height=\"132\" rx=\"6\" fill=\"#222222\" stroke=\"#d4d4d4\" stroke-width=\"1.8\"/>\n  <text x=\"580\" y=\"44\" fill=\"#f5f5f5\" font-size=\"11\" font-weight=\"700\">03. Danh sách &amp; 4 Tab</text>\n  <rect x=\"580\" y=\"52\" width=\"84\" height=\"20\" rx=\"4\" fill=\"#333333\" stroke=\"#a3a3a3\"/>\n  <text x=\"622\" y=\"66\" fill=\"#e5e5e5\" font-size=\"9.2\" text-anchor=\"middle\">← Quay lại</text>\n  <rect x=\"580\" y=\"78\" width=\"182\" height=\"26\" rx=\"4\" fill=\"#2e2e2e\" stroke=\"#737373\"/>\n  <text x=\"671\" y=\"95\" fill=\"#d4d4d4\" font-size=\"9.8\" text-anchor=\"middle\">✅ Buổi 7: done (Mở 4 Tab)</text>\n  <rect x=\"580\" y=\"110\" width=\"182\" height=\"26\" rx=\"5\" fill=\"#333333\" stroke=\"#a3a3a3\"/>\n  <text x=\"671\" y=\"127\" fill=\"#f5f5f5\" font-size=\"10\" font-weight=\"700\" text-anchor=\"middle\">[ ↻ Thử lại ] (khi failed)</text>\n\n  <!-- Arrows from EXACT buttons -->\n  <line x1=\"218\" y1=\"99\" x2=\"292\" y2=\"99\" stroke=\"#e5e5e5\" stroke-width=\"2\" marker-end=\"url(#wf_arr)\"/>\n  <line x1=\"308\" y1=\"62\" x2=\"234\" y2=\"62\" stroke=\"#a3a3a3\" stroke-width=\"1.5\" stroke-dasharray=\"4 3\" marker-end=\"url(#wf_back)\"/>\n  <line x1=\"490\" y1=\"123\" x2=\"564\" y2=\"123\" stroke=\"#e5e5e5\" stroke-width=\"2\" marker-end=\"url(#wf_arr)\"/>\n\n  <!-- Bottom Error & Interrupted Row -->\n  <rect x=\"24\" y=\"178\" width=\"236\" height=\"56\" rx=\"6\" fill=\"#1b1b1b\" stroke=\"#737373\" stroke-dasharray=\"5 3\"/>\n  <text x=\"36\" y=\"198\" fill=\"#e5e5e5\" font-size=\"10.2\" font-weight=\"700\">Màn phụ: Trống &amp; Đang tải</text>\n  <text x=\"36\" y=\"216\" fill=\"#a3a3a3\" font-size=\"9.5\">Chưa có môn → [+ Tạo môn đầu tiên]</text>\n\n  <rect x=\"282\" y=\"178\" width=\"244\" height=\"56\" rx=\"6\" fill=\"#1b1b1b\" stroke=\"#737373\" stroke-dasharray=\"5 3\"/>\n  <text x=\"294\" y=\"198\" fill=\"#e5e5e5\" font-size=\"10.2\" font-weight=\"700\">Từ chối Micro &amp; Bị gián đoạn</text>\n  <text x=\"294\" y=\"216\" fill=\"#a3a3a3\" font-size=\"9.5\">Cuộc gọi / Tắt màn → giữ mic + flush 30s</text>\n\n  <rect x=\"548\" y=\"178\" width=\"226\" height=\"56\" rx=\"6\" fill=\"#1b1b1b\" stroke=\"#737373\" stroke-dasharray=\"5 3\"/>\n  <text x=\"560\" y=\"198\" fill=\"#e5e5e5\" font-size=\"10.2\" font-weight=\"700\">Rớt 4G &amp; Lỗi AI (failed)</text>\n  <text x=\"560\" y=\"216\" fill=\"#a3a3a3\" font-size=\"9.5\">SQLite đẩy bù · Bấm [↻ Thử lại]</text>\n\n  <line x1=\"127\" y1=\"156\" x2=\"127\" y2=\"176\" stroke=\"#a3a3a3\" stroke-width=\"1.4\" stroke-dasharray=\"3 3\"/>\n  <line x1=\"399\" y1=\"156\" x2=\"399\" y2=\"176\" stroke=\"#a3a3a3\" stroke-width=\"1.4\" stroke-dasharray=\"3 3\"/>\n  <line x1=\"660\" y1=\"156\" x2=\"660\" y2=\"176\" stroke=\"#a3a3a3\" stroke-width=\"1.4\" stroke-dasharray=\"3 3\"/>\n</svg>",
+    "svg": "<svg viewBox=\"0 0 800 256\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Bố cục chuẩn User Flow phối màu theo ngữ nghĩa\">\n  <defs>\n    <marker id=\"wf_go\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\">\n      <path d=\"M0 1 L10 5 L0 9 z\" fill=\"#22c55e\"/>\n    </marker>\n    <marker id=\"wf_back\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\">\n      <path d=\"M1 1 L9 5 L1 9\" fill=\"none\" stroke=\"#94a3b8\" stroke-width=\"1.8\"/>\n    </marker>\n  </defs>\n  <rect x=\"6\" y=\"6\" width=\"788\" height=\"244\" rx=\"12\" fill=\"#0b1220\" stroke=\"#334155\"/>\n  <!-- Screen 01 (Teal Subjects) -->\n  <rect x=\"24\" y=\"24\" width=\"206\" height=\"132\" rx=\"8\" fill=\"#102326\" stroke=\"#14b8a6\" stroke-width=\"2\"/>\n  <text x=\"36\" y=\"44\" fill=\"#5eead4\" font-size=\"11\" font-weight=\"700\">📚 01. Danh sách Môn</text>\n  <rect x=\"36\" y=\"54\" width=\"182\" height=\"24\" rx=\"5\" fill=\"#1e293b\" stroke=\"#475569\"/>\n  <text x=\"44\" y=\"70\" fill=\"#e2e8f0\" font-size=\"9.8\">📘 Giải tích 2 (12 buổi)</text>\n  <rect x=\"36\" y=\"88\" width=\"182\" height=\"28\" rx=\"6\" fill=\"#0d9488\" stroke=\"#5eead4\" stroke-width=\"1.5\"/>\n  <text x=\"127\" y=\"106\" fill=\"#ffffff\" font-size=\"10.5\" font-weight=\"700\" text-anchor=\"middle\">[ ● Ghi âm môn này → ]</text>\n  <text x=\"36\" y=\"138\" fill=\"#94a3b8\" font-size=\"9.2\">Màu theo vai trò ngữ nghĩa</text>\n\n  <!-- Screen 02 (Rose Live Recording) -->\n  <rect x=\"296\" y=\"24\" width=\"206\" height=\"132\" rx=\"8\" fill=\"#26121c\" stroke=\"#fb7185\" stroke-width=\"2\"/>\n  <text x=\"308\" y=\"44\" fill=\"#fda4af\" font-size=\"11\" font-weight=\"700\">🎙️ 02. Đang ghi âm 90p</text>\n  <rect x=\"308\" y=\"52\" width=\"84\" height=\"20\" rx=\"5\" fill=\"#1e293b\" stroke=\"#94a3b8\"/>\n  <text x=\"350\" y=\"66\" fill=\"#e2e8f0\" font-size=\"9.2\" font-weight=\"700\" text-anchor=\"middle\">← Quay lại</text>\n  <rect x=\"308\" y=\"78\" width=\"182\" height=\"24\" rx=\"5\" fill=\"#3b1322\" stroke=\"#f43f5e\"/>\n  <text x=\"399\" y=\"94\" fill=\"#ffe4e6\" font-size=\"9.8\" text-anchor=\"middle\">🔴 00:45:12 · .m4a ~15MB</text>\n  <rect x=\"308\" y=\"110\" width=\"182\" height=\"28\" rx=\"6\" fill=\"#e11d48\" stroke=\"#fda4af\" stroke-width=\"1.5\"/>\n  <text x=\"399\" y=\"128\" fill=\"#ffffff\" font-size=\"10.5\" font-weight=\"700\" text-anchor=\"middle\">[ ■ Dừng &amp; Nộp bài ]</text>\n\n  <!-- Screen 03 (Emerald 4-Tab Result) -->\n  <rect x=\"568\" y=\"24\" width=\"206\" height=\"132\" rx=\"8\" fill=\"#0f241c\" stroke=\"#22c55e\" stroke-width=\"2\"/>\n  <text x=\"580\" y=\"44\" fill=\"#86efac\" font-size=\"11\" font-weight=\"700\">🎓 03. Danh sách &amp; 4 Tab</text>\n  <rect x=\"580\" y=\"52\" width=\"84\" height=\"20\" rx=\"5\" fill=\"#1e293b\" stroke=\"#94a3b8\"/>\n  <text x=\"622\" y=\"66\" fill=\"#e2e8f0\" font-size=\"9.2\" font-weight=\"700\" text-anchor=\"middle\">← Quay lại</text>\n  <rect x=\"580\" y=\"78\" width=\"182\" height=\"26\" rx=\"5\" fill=\"#14532d\" stroke=\"#4ade80\"/>\n  <text x=\"671\" y=\"95\" fill=\"#f0fdf4\" font-size=\"9.8\" font-weight=\"700\" text-anchor=\"middle\">✅ Buổi 7: done (Mở 4 Tab)</text>\n  <rect x=\"580\" y=\"110\" width=\"182\" height=\"28\" rx=\"6\" fill=\"#3b181e\" stroke=\"#fb7185\"/>\n  <text x=\"671\" y=\"128\" fill=\"#fecdd3\" font-size=\"10\" font-weight=\"700\" text-anchor=\"middle\">[ ↻ Thử lại ] (khi failed)</text>\n\n  <!-- Straight Arrows from EXACT buttons -->\n  <line x1=\"218\" y1=\"102\" x2=\"292\" y2=\"102\" stroke=\"#22c55e\" stroke-width=\"2.2\" marker-end=\"url(#wf_go)\"/>\n  <line x1=\"308\" y1=\"62\" x2=\"234\" y2=\"62\" stroke=\"#94a3b8\" stroke-width=\"1.6\" stroke-dasharray=\"4 3\" marker-end=\"url(#wf_back)\"/>\n  <line x1=\"490\" y1=\"124\" x2=\"564\" y2=\"124\" stroke=\"#22c55e\" stroke-width=\"2.2\" marker-end=\"url(#wf_go)\"/>\n\n  <!-- Bottom Semantic Secondary, Denied & Offline Row -->\n  <rect x=\"24\" y=\"178\" width=\"236\" height=\"56\" rx=\"6\" fill=\"#152033\" stroke=\"#60a5fa\" stroke-dasharray=\"5 3\"/>\n  <text x=\"36\" y=\"198\" fill=\"#93c5fd\" font-size=\"10.2\" font-weight=\"700\">⚡ Màn phụ: Trống &amp; Đang tải</text>\n  <text x=\"36\" y=\"216\" fill=\"#cbd5e1\" font-size=\"9.5\">Chưa có môn → [+ Tạo môn đầu tiên]</text>\n\n  <rect x=\"282\" y=\"178\" width=\"244\" height=\"56\" rx=\"6\" fill=\"#33121b\" stroke=\"#fb7185\"/>\n  <text x=\"294\" y=\"198\" fill=\"#fda4af\" font-size=\"10.2\" font-weight=\"700\">🛑 Từ chối Micro &amp; Bị gián đoạn</text>\n  <text x=\"294\" y=\"216\" fill=\"#ffe4e6\" font-size=\"9.5\">Cuộc gọi / Tắt màn → giữ mic + flush 30s</text>\n\n  <rect x=\"548\" y=\"178\" width=\"226\" height=\"56\" rx=\"6\" fill=\"#332210\" stroke=\"#f59e0b\"/>\n  <text x=\"560\" y=\"198\" fill=\"#fde047\" font-size=\"10.2\" font-weight=\"700\">📥 Rớt 4G &amp; Chuông Push FCM</text>\n  <text x=\"560\" y=\"216\" fill=\"#fef3c7\" font-size=\"9.5\">SQLite tự gửi bù · FCM mở thẳng 4 Tab</text>\n\n  <line x1=\"127\" y1=\"156\" x2=\"127\" y2=\"176\" stroke=\"#60a5fa\" stroke-width=\"1.5\" stroke-dasharray=\"3 3\"/>\n  <line x1=\"399\" y1=\"156\" x2=\"399\" y2=\"176\" stroke=\"#fb7185\" stroke-width=\"1.6\" stroke-dasharray=\"3 3\"/>\n  <line x1=\"660\" y1=\"156\" x2=\"660\" y2=\"176\" stroke=\"#f59e0b\" stroke-width=\"1.6\" stroke-dasharray=\"3 3\"/>\n</svg>",
     "walkthrough": [
-      "**Nhìn 3 khung màn hình hàng trên (`01 → 02 → 03`):** Toàn bộ dùng tông xám đơn sắc; mũi tên trắng đi ra **trực tiếp từ mép nút bấm `[● Ghi âm môn này]` và `[■ Dừng & Nộp bài]`**.",
+      "**Nhìn 3 khung màn hình hàng trên (`01 → 02 → 03`):** Mỗi màn có màu viền & nút CTA theo đúng vai trò; mũi tên xanh lá đi ra **trực tiếp từ mép nút bấm `[● Ghi âm môn này →]` và `[■ Dừng & Nộp bài]`**.",
       "**Nhìn nút `← Quay lại` kèm mũi tên nét đứt quay ngược:** Đảm bảo không có màn hình nào bị 'nhốt cụt đường'.",
-      "**Nhìn 3 hộp nét đứt ở hàng dưới:** Chốt đủ 'Màn trống (Empty)', 'Từ chối quyền Micro & Gián đoạn cuộc gọi', 'Rớt 4G SQLite & Lỗi AI `[↻ Thử lại]`'."
+      "**Nhìn 3 hộp màu ngữ nghĩa ở hàng dưới:** Xanh lam nhạt = 'Màn trống & Đang tải' · Đỏ hồng = 'Từ chối quyền Micro & Gián đoạn cuộc gọi' · Cam vàng = 'Rớt 4G SQLite & Chuông FCM'."
     ],
     "whenToUse": "Dùng ngay sau Use Case (Tab 01) để khóa luồng màn hình Frontend và danh sách API mà từng nút bấm cần gọi.",
     "anatomy": [
       {
-        "name": "Quy luật Đơn sắc (Trắng – Đen – Xám) & Đánh số màn hình",
-        "desc": "Mỗi màn hình đặt tên dạng `01. Tên màn hình`, nút bấm bắt đầu bằng động từ mạnh (`Đăng nhập`, `Ghi âm`, `Dừng & Nộp`). Tuyệt đối không tô màu trang trí."
+        "name": "Phối màu theo Ngữ nghĩa User Flow & Đánh số màn hình",
+        "desc": "Đặt tên dạng `01. Tên màn hình`, nút bấm bắt đầu bằng động từ rõ ràng (`Đăng nhập`, `Ghi âm`, `Dừng & Nộp`). Màu chỉ dùng để phân biệt **vai trò trạng thái** (Chính / Đang thu / Offline / Lỗi / Mở rộng), không tô màu trang trí vô nghĩa."
       },
       {
-        "name": "Mũi tên xuất phát từ Nút bấm & Đường `← Quay lại`",
-        "desc": "Không nối mũi tên chung chung giữa 2 khung lớn khi có thể trỏ thẳng từ nút bấm kích hoạt nó; mọi màn hình con phải có nút `← Quay lại` màn trước."
+        "name": "Mũi tên thẳng từ Nút bấm & Đường `← Quay lại`",
+        "desc": "Mũi tên chuyển trang phải xuất phát từ đúng nút bấm kích hoạt nó; mọi màn hình con phải có nút `← Quay lại` màn trước."
       },
       {
         "name": "5 Trạng thái phụ sống còn trên Mobile (Đặt ở hàng dưới)",
@@ -540,7 +540,7 @@ window.SD_STRUCTURES = [
     "pitfalls": [
       {
         "trap": "Chỉ vẽ luồng thành công (Happy Path), quên màn hình Trống và Từ chối quyền",
-        "fix": "Luôn tự hỏi dưới mỗi màn hình: *'Mở lần đầu chưa có dữ liệu thì hiện gì? Mất mạng hay từ chối Micro lúc bấm nút này thì hiện gì?'*"
+        "fix": "Luôn tự hỏi dưới mỗi màn hình: 'Mở lần đầu chưa có dữ liệu thì hiện gì? Mất mạng hay từ chối Micro lúc bấm nút này thì hiện gì?'"
       },
       {
         "trap": "Màn hình chờ xử lý ngầm (6–8 phút) không có cơ chế tự cập nhật",
@@ -552,25 +552,25 @@ window.SD_STRUCTURES = [
       "mapping": [
         {
           "orig": "5 Màn hình chính xếp ngang `01 → 05`",
-          "ours": "`01. Đăng nhập/Đăng ký` (`auth/`) → `02. Danh sách Môn & Từ điển` (`subjects/`) → `03. Đang ghi âm nền 90p` (`recording/`) → `04. Danh sách Buổi 5 trạng thái` (`recording/`) → `05. Chi tiết 4 Tab & Tua loa` (`lecture-detail/`)."
+          "ours": "`01. Đăng nhập/Đăng ký` (Xanh dương · `auth/`) → `02. Danh sách Môn & Từ điển` (Xanh ngọc · `subjects/`) → `03. Đang ghi âm nền 90p` (Đỏ hồng · `recording/`) → `04. Danh sách Buổi 5 trạng thái` (Vàng cam · `recording/`) → `05. Chi tiết 4 Tab & Tua loa` (Xanh lá · `lecture-detail/`)."
         },
         {
-          "orig": "Hàng xử lý Gián đoạn & Lỗi bên dưới",
-          "ours": "Từ chối Micro dẫn mở Cài đặt; cuộc gọi đến / tắt màn hình có `Foreground Service` + flush buffer 30s; mất 4G rẽ xuống `SQLite Offline`; bài `failed` có nút `[↻ Thử lại]`; link nghe quá 60p tự xin `Presigned URL` mới."
+          "orig": "Hàng xử lý Gián đoạn, Offline & FCM bên dưới",
+          "ours": "Từ chối Micro dẫn mở Cài đặt; cuộc gọi đến / tắt màn hình có `Foreground Service` + chốt file 30s; mất 4G rẽ xuống `SQLite Offline` (Cam); AI xong bắn `Push FCM` (Cyan) chạm mở thẳng Màn 05."
         }
       ],
       "adaptations": [
-        "**Khóa 3 màn GĐ 2–4 bằng dải nét đứt riêng ở đáy:** Ghi rõ điểm xuất phát ('Từ Màn 05 `[Chia sẻ]`', 'Từ Màn 02 `[Thi thử]`', 'Chạm giới hạn Free') mà không kéo dây cắt chéo làm rối luồng MVP."
+        "**Khóa 3 màn GĐ 2–4 bằng dải tím nét đứt riêng ở đáy:** Ghi rõ điểm xuất phát ('Từ Màn 05 `[Chia sẻ]`', 'Từ Màn 02 `[Thi thử]`', 'Chạm giới hạn Free') mà không kéo dây cắt chéo làm rối luồng MVP."
       ]
     },
     "quickCheck": {
-      "q": "Tại sao khi vẽ Wireframe / User Flow ở Tab 02 ta bắt buộc chỉ dùng Trắng–Đen–Xám và phải đặt thêm hàng trạng thái phụ bên dưới mỗi màn hình?",
-      "a": "Đơn sắc giúp **không sa đà trang trí giao diện làm chậm chốt luồng**; còn hàng dưới ép ta thiết kế đủ **Đang tải, Trống, Lỗi, Từ chối Micro, Gián đoạn cuộc gọi & Rớt 4G** để khi code Frontend không bị đơ app ở các tình huống thật!"
+      "q": "Khi vẽ User Flow ở Tab 02, màu sắc được dùng theo nguyên tắc nào và hàng thẻ bên dưới 5 màn hình chính dùng để khóa những trường hợp nào?",
+      "a": "Màu dùng theo **ngữ nghĩa trạng thái** (Xanh = Luồng chính/Đích · Đỏ = Thu âm/Lỗi quyền · Cam = Điều kiện mạng & Offline · Tím đứt = Khóa ngoài MVP); còn hàng dưới khóa đủ **Đang tải, Trống, Lỗi, Từ chối Micro, Gián đoạn cuộc gọi & Rớt 4G**!"
     },
     "targetTabs": [
       {
         "pageId": "p01_userflow",
-        "label": "Xem bản vẽ thật tại Tab 02 · Wireframe / User Flow →"
+        "label": "Xem bản vẽ thật tại Tab 02 · User Flow & Wireframe →"
       }
     ]
   },
@@ -921,7 +921,7 @@ window.SD_STRUCTURES = [
       }
     ],
     "diagramQuestion": "Trong một kịch bản, các thành phần gọi nhau theo đúng thứ tự trước–sau nào?",
-    "purposeReal": "**Vẽ ra để làm chi?** Các sơ đồ kiến trúc chỉ cho biết ''ai nối với ai'', không cho biết ''ai gọi trước, ai gọi sau''. **Sequence Diagram** ép hiện rõ trình tự thời gian từ trên xuống dưới để diệt sạch lỗi **Race Condition** (như đẩy việc vào Redis trước khi cất file xong lên MinIO!) và khóa hợp đồng Request/Response + nhánh lỗi giữa Frontend với Backend.",
+    "purposeReal": "**Vẽ ra để làm chi?** Các sơ đồ kiến trúc chỉ cho biết 'ai nối với ai', không cho biết 'ai gọi trước, ai gọi sau'. **Sequence Diagram** ép hiện rõ trình tự thời gian từ trên xuống dưới để diệt sạch lỗi **Race Condition** (như đẩy việc vào Redis trước khi cất file xong lên MinIO!) và khóa hợp đồng Request/Response + nhánh lỗi giữa Frontend với Backend.",
     "layoutRule": "• **Bố cục:** Xếp các thành phần tham gia theo **hàng ngang trên đỉnh** theo đúng thứ tự gọi, mỗi thành phần thả **đường đời nét đứt dọc** xuống dưới; thời gian chảy tuyệt đối **từ Trên xuống Dưới**.\n• **Cách vẽ:** **Gọi đồng bộ** = nét liền đầu đặc (`──▶`) · **Đẩy bất đồng bộ** = nét liền đầu hở (`──>`) · **Trả kết quả về** = nét đứt (`- ->`). Dùng khung **`alt`** chia ngăn `[thành công]` / `[else: lỗi]`, và khung **`opt` / `loop`** cho bước tùy chọn (như hỏi trạng thái 10–15s khi đang mở màn chờ)."
   },
   {

@@ -196,10 +196,10 @@ window.MASTER_12TABS = [
     },
     "stageId": "st1",
     "tabCode": "Tab 02",
-    "title": "Wireframe / User Flow — 5 Màn Hình Đơn Sắc, Nút Bấm & Nhánh Lỗi",
+    "title": "User Flow & Wireframe — 5 Màn Hình Phối Màu Chuẩn, Nút Bấm & Nhánh Lỗi",
     "oneLineGoal": "Chốt luồng chuyển màn hình MVP (Task 09–11), nhánh rớt 4G SQLite, chuông Push FCM và đủ trạng thái phụ Empty / Loading / Error (gồm từ chối quyền Micro).",
-    "diagramType": "Monochrome Wireframe / User Flow (Đơn sắc Trắng–Đen–Xám · Mũi tên xuất phát từ nút bấm · Hàng lỗi bên dưới)",
-    "howToRead": "Đọc **hàng trên từ Trái sang Phải (`01 → 05`)**: mỗi mũi tên đi ra từ đúng **Nút bấm** và có nút **`← Quay lại`**; sau đó liếc xuống **hàng dưới** để kiểm đủ 5 tình huống thực chiến (*Đang tải · Trống · Từ chối Micro · Gián đoạn cuộc gọi/tắt màn hình · Rớt 4G SQLite & Chuông FCM*).",
+    "diagramType": "Semantic Color-Coded User Flow & Wireframe (5 Màn hình theo màu vai trò · Mũi tên thẳng từ nút bấm · Hàng lỗi/Offline/FCM bên dưới)",
+    "howToRead": "Đọc **hàng trên từ Trái sang Phải (`01 Xanh dương → 02 Xanh ngọc → 03 Đỏ thu âm → 04 Vàng tiến trình → 05 Xanh lá 4 Tab`)**: mỗi mũi tên đi thẳng từ đúng **Nút bấm** và có nút **`← Quay lại`**; sau đó liếc xuống **hàng dưới** để kiểm đủ 5 tình huống thực chiến ('Đang tải · Trống · Từ chối Micro · Gián đoạn cuộc gọi · Rớt 4G SQLite & Chuông FCM').",
     "sqlTables": [
       "users",
       "user_devices",
@@ -312,7 +312,7 @@ window.MASTER_12TABS = [
     },
     "diagramQuestion": "Người dùng đi qua những màn hình nào?",
     "diagramPurpose": "Chốt trình tự chuyển màn hình khi bấm nút, đường ← Quay lại và toàn bộ màn phụ/nhánh lỗi trước khi code giao diện để không bị màn hình cụt đường hay sót trạng thái mất mạng/mất quyền.",
-    "layoutStandard": "**Bố cục:** Các khung màn hình đánh số 01 → 05 xếp từ Trái sang Phải theo thao tác; toàn bộ nhánh lỗi và trạng thái phụ đặt gọn ở hàng bên dưới. — **Cách vẽ:** Chỉ dùng đơn sắc Trắng – Đen – Xám; mũi tên bắt buộc xuất phát từ đúng nút bấm; có đủ Đang tải, Trống, Lỗi, Từ chối quyền, Bị gián đoạn & ← Quay lại."
+    "layoutStandard": "**Bố cục:** Các khung màn hình đánh số 01 → 05 xếp từ Trái sang Phải theo thao tác; toàn bộ nhánh lỗi và trạng thái phụ đặt gọn ở hàng bên dưới. — **Cách vẽ:** Phối màu theo đúng ngữ nghĩa luồng (Xanh = Luồng chính/Đích · Đỏ = Đang thu/Lỗi quyền · Cam = Điều kiện/Offline · Tím đứt = Khóa ngoài MVP); mũi tên bắt nguồn từ đúng nút bấm; đủ Đang tải, Trống, Lỗi, Từ chối quyền, Gián đoạn & ← Quay lại."
   },
   {
     "step": 3,
