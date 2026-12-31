@@ -1,6 +1,6 @@
 // ============================================================================
-// REAL PROJECT REFERENCES (v37 — 9 Tabs chuẩn 3 Nhóm + 19 Bảng SQL + 8 ENUM)
-// Auto-synced 1-to-1 from AppGhiAmBaiGiang_SystemDesign_v3.0.drawio & 001_schema.sql
+// REAL PROJECT REFERENCES (v38 — Đúng 7 Tab Chuẩn 3 Nhóm + 19 Bảng SQL + 8 ENUM)
+// Auto-synced 1-to-1 from AppGhiAmBaiGiang_SystemDesign_v3.0.drawio
 // ============================================================================
 window.REAL_PROJECT_REFS = {
   "tabs": {
@@ -135,6 +135,10 @@ window.REAL_PROJECT_REFS = {
             "Cách hoạt động: Quét QR MoMo/VNPay → ngân hàng báo ngầm (Webhook HMAC) → tự bật VIP cá nhân hoặc nhóm 4 bạn.",
             "📌 GĐ 4–5 (Sau MVP) · Tháng 49k · Học kỳ 149k · Năm 279k · Nhóm 399k · Webhook HMAC-SHA256 · RESTRICT"
           ]
+        },
+        {
+          "title": "👥 3 TÁC NHÂN (ACTORS): ① Sinh viên Minh (Chính · MVP): Đăng nhập · Tạo môn & từ điển · Thu âm 90p · Xem 4 Tab AI & tua loa · Báo chữ sai | ② Bạn cùng lớp (GĐ 2): Mở link Web Share xem bài (không cần login, khóa audio gốc) | ③ Hệ thống tự động: Cron VPS 5p cứu kẹt >15p (MVP) · MoMo/VNPay IPN mở VIP (GĐ 4)",
+          "bullets": []
         }
       ]
     },
@@ -152,7 +156,8 @@ window.REAL_PROJECT_REFS = {
             "• Mở App: Đọc JWT trong SecureStore → còn hạn nhảy thẳng Màn 2.",
             "• Chưa login: Form Email + Mật khẩu (báo lỗi chung 'Sai email hoặc mật khẩu').",
             "• Sau đăng nhập: Lưu Access/Refresh JWT & tự gọi ngầm POST /devices gửi FCM Token.",
-            "API: POST /auth/register · /auth/login · /devices"
+            "API: POST /auth/register · /auth/login · /devices",
+            "⚡ Trạng thái phụ: Loading (khóa nút chống bấm đúp) · Error (báo chung \"Sai email hoặc mật khẩu\")."
           ]
         },
         {
@@ -161,7 +166,8 @@ window.REAL_PROJECT_REFS = {
             "• Cây môn học: Xem danh sách môn theo học kỳ (VD: Giải tích 2), bấm [+ Tạo môn].",
             "• Từ điển thuật ngữ: Thêm từ chuyên ngành (VD: backpropagation, cash flow) nạp cho AI đỡ nghe nhầm.",
             "• Bắt buộc chọn môn trước khi thu để không tạo 20 file vô danh.",
-            "API: GET/POST /subjects · /subjects/{id}/keywords"
+            "API: GET/POST /subjects · /subjects/{id}/keywords",
+            "⚡ Trạng thái phụ: Empty (chưa có môn → nút lớn [+ Tạo môn đầu tiên]) · Loading (skeleton) · Error (mất mạng → [Thử lại])."
           ]
         },
         {
@@ -170,7 +176,8 @@ window.REAL_PROJECT_REFS = {
             "• Bấm [● Ghi âm]: Bật Foreground Service ghim đồng hồ đếm trên thanh thông báo → tắt màn hình vẫn thu 90p.",
             "• Trong giờ học: Bấm [⭐ Đánh dấu] lưu mốc giây đoạn khó hiểu; nén nhẹ .m4a (~15MB).",
             "• Hết giờ: Bấm [■ Dừng & Nộp] → xác nhận tên buổi → kiểm sóng 4G/Wi-Fi.",
-            "Local: Foreground Service · .m4a · SQLite Offline"
+            "Local: Foreground Service · .m4a · SQLite Offline",
+            "⚡ Trạng thái phụ (Sống còn): Error Từ chối quyền Micro (nhắc mở Cài đặt Android) · Cảnh báo hết bộ nhớ máy."
           ]
         },
         {
@@ -179,7 +186,8 @@ window.REAL_PROJECT_REFS = {
             "• Hiện trạng thái live: uploading → queued → processing → done ✅ / failed ⚠️.",
             "• Nếu processing: Hiện 'AI đang xử lý 6–8p — bạn có thể tắt app'.",
             "• Nếu failed: Hiện nút [↻ Thử lại] gọi POST /retry không cần thu lại.",
-            "API: GET /subjects/{id}/recordings · POST /retry"
+            "API: GET /subjects/{id}/recordings · POST /retry",
+            "⚡ Trạng thái phụ: Empty (chưa có buổi → nút [● Thu buổi đầu tiên]) · Loading (processing) · Error (failed → [↻ Thử lại])."
           ]
         },
         {
@@ -188,7 +196,8 @@ window.REAL_PROJECT_REFS = {
             "• 4 Tab học tập: 1. Tóm tắt · 2. Chi tiết (có mốc [12:34]) · 3. Mindmap · 4. Câu hỏi ôn.",
             "• Audio Sync: Chạm bất kỳ dòng chữ nào → loa tua thẳng đúng mili-giây qua Presigned URL + HTTP Range.",
             "• Sửa sai AI: Bấm [🚩 Báo chữ sai] gửi POST /reports góp từ cho từ điển.",
-            "API: GET /recordings/{id} · POST /reports"
+            "API: GET /recordings/{id} · POST /reports",
+            "⚡ Trạng thái phụ: Loading (tải JSON 4 Tab) · Error (Presigned URL quá 60p → tự gọi API xin link nghe mới)."
           ]
         },
         {
@@ -243,73 +252,84 @@ window.REAL_PROJECT_REFS = {
     },
     "p07_flow": {
       "id": "p07_flow",
-      "name": "03. Flowchart (Offline 4G & IDOR)",
+      "name": "03. Flowchart (4 Luồng >3 IF/ELSE)",
       "items": [
         {
-          "title": "LUỒNG A: ĐỒNG BỘ FILE ÂM THANH OFFLINE TRÊN ĐIỆN THOẠI (TASK 10)",
+          "title": "LUỒNG 1 [MVP · TASK 04 & 10] — THU ÂM, NÉN & ĐẨY BÙ OFFLINE 4G (CÓ CHỐT THOÁT CHỐNG LẶP VÔ TẬN)",
           "bullets": []
         },
         {
-          "title": "LUỒNG B: PHÂN QUYỀN CHỦ SỞ HỮU (IDOR) & LỌC ZERO RAW AUDIO (TASK 03, 07 & GĐ 2)",
+          "title": "Bắt đầu: Sinh viên bấm [■ Dừng ghi âm]",
           "bullets": []
         },
         {
-          "title": "Sinh viên bấm [Dừng ghi âm]",
-          "bullets": []
-        },
-        {
-          "title": "Bước 1: Nén Nhỏ File Ngay Trên Điện Thoại",
+          "title": "Bước 1 · Nén & Khóa bản ghi cục bộ",
           "bullets": [
-            "🎯 Mục đích: Nén buổi học 90p từ ~500MB xuống chỉ ~15MB (.m4a) và lưu giờ thu thật (recorded_at).",
-            "🔧 Công cụ: Bộ nén âm thanh trên App (Expo) · Chuẩn .m4a (24–32kbps) ~15MB · Chốt giờ gốc recorded_at (UTC)"
+            "• Nén 90p → .m4a (~15MB), chốt recorded_at & sinh mã chống trùng client_uuid."
           ]
         },
         {
-          "title": "Có kết nối",
+          "title": "Có mạng",
           "bullets": [
             "Wi-Fi / 4G?"
           ]
         },
         {
-          "title": "Cất Tạm Vào Bộ Nhớ Máy (SQLite)",
+          "title": "Cất tạm vào SQLite cục bộ",
           "bullets": [
-            "🎯 Mục đích: Mất sóng 4G → giữ nguyên file, môn học & Bookmark (→ flagged_segments) trên máy; vừa có mạng lại tự đẩy bù!",
-            "🔧 Công cụ: SQLite (pending_uploads: file_path, subject_id, recorded_at, client_uuid) · Có sóng đẩy ngay sang Bước 2"
+            "• Lưu pending_uploads (file + môn + Bookmark + client_uuid).",
+            "• Hiện badge 'Chờ có sóng tự gửi bù'."
           ]
         },
         {
-          "title": "Bước 2: Gửi File Lên Server",
+          "title": "Bước 2 · Gọi POST /api/v1/recordings/upload",
           "bullets": [
-            "🎯 Mục đích: Gửi file nén .m4a + mã môn + thẻ JWT + mã chống trùng (client_uuid) tới POST /api/v1/recordings/upload.",
-            "🔧 API: POST /api/v1/recordings/upload (multipart/form-data + Bearer JWT + client_uuid chống nộp đúp)"
+            "• Gửi Bearer JWT + .m4a + subject_id + client_uuid (Idempotency Key chống đúp)."
           ]
         },
         {
-          "title": "Server trả về",
+          "title": "Server trả",
           "bullets": [
             "HTTP 202?"
           ]
         },
         {
-          "title": "Giữ Nguyên File & Chờ Gửi Lại Từ Từ",
+          "title": "Lỗi 4xx (file/JWT)",
           "bullets": [
-            "🎯 Mục đích: Mạng yếu/Server bận → KHÔNG xóa file! Chờ giãn dần 10s → 30s → 2p (Backoff) rồi gửi lại.",
-            "🔧 Chiến lược: Exponential Backoff (chờ 10s → 30s → 2p) · Chống tốn pin & chống spam sập Server (Retry Storm)"
+            "hay quá 5 lần?"
           ]
         },
         {
-          "title": "Bước 3: Nhận 'Đã Nhận 202' → Mới Xóa Bản Nháp",
+          "title": "Giữ file & Chờ Exponential Backoff",
           "bullets": [
-            "🎯 Mục đích: Chắc chắn Server đã giữ file an toàn mới xóa file tạm / bản nháp SQLite (nếu có), rồi chờ chuông FCM!",
-            "🔧 Luật an toàn: Chỉ xóa file tạm & DELETE SQLite (nếu có) SAU KHI nhận đúng HTTP 202 · Lưu recording_id chờ FCM"
+            "• KHÔNG xóa file! Giãn dần 10s → 30s → 2p chống hao pin & Retry Storm, tăng retry_count++."
           ]
         },
         {
-          "title": "Hoàn tất gửi bài an toàn",
+          "title": "Kết thúc (Cần xử lý tay):",
+          "bullets": [
+            "Giữ nguyên file trong SQLite",
+            "& báo đỏ để sinh viên đăng nhập / gửi lại!"
+          ]
+        },
+        {
+          "title": "Bước 3 · Nhận '202 Accepted' → Mới xóa nháp",
+          "bullets": [
+            "• Chỉ khi Server xác nhận 202 mới xóa file tạm / dòng pending_uploads trong SQLite!"
+          ]
+        },
+        {
+          "title": "Kết thúc thành công:",
+          "bullets": [
+            "Bài đã an toàn trong Redis Queue!"
+          ]
+        },
+        {
+          "title": "LUỒNG 2 [MVP + GĐ 2] — PHÂN QUYỀN CHỐNG XEM TRỘM IDOR (TÁCH 401 vs 403) & ZERO RAW AUDIO",
           "bullets": []
         },
         {
-          "title": "Yêu cầu mở xem nội dung buổi học",
+          "title": "Bắt đầu: Yêu cầu mở xem nội dung buổi học",
           "bullets": []
         },
         {
@@ -319,198 +339,211 @@ window.REAL_PROJECT_REFS = {
           ]
         },
         {
-          "title": "JWT hợp lệ &",
+          "title": "Thẻ JWT",
           "bullets": [
-            "đúng chủ môn?"
+            "hợp lệ?"
           ]
         },
         {
-          "title": "Chặn Đứng Kẻ Lạ: Báo Lỗi 401 / 403",
+          "title": "Kết thúc lỗi — HTTP 401 Unauthorized:",
           "bullets": [
-            "🎯 Mục đích: Chưa đăng nhập hoặc thẻ JWT hết hạn → chặn 401. Cố đổi ID xem trộm bài bạn khác (IDOR) → chặn 403!",
-            "🔧 Mã lỗi: 401 Unauthorized (thiếu/hết hạn JWT) · 403 Forbidden (sai chủ subjects.user_id — chặn IDOR 100%)"
+            "Chưa đăng nhập / JWT sai hoặc hết hạn",
+            "→ Yêu cầu Refresh / Login lại!"
           ]
         },
         {
-          "title": "Đúng Chính Chủ Mở Trên App",
+          "title": "Đúng chủ môn?",
           "bullets": [
-            "🎯 Mục đích: Trả đầy đủ 4 Tab học bài + từng dòng chữ tua loa + Link nghe tạm 60 phút từ MinIO.",
-            "🔧 API: GET /api/v1/recordings/{id} · Trả 4 bảng AI + transcript_lines + Presigned URL 60p (HTTP Range tua loa)"
+            "(user_id == JWT)"
           ]
         },
         {
-          "title": "Mã share_token",
+          "title": "Kết thúc lỗi — HTTP 403 Forbidden:",
           "bullets": [
-            "có tồn tại?"
+            "Chặn xem trộm IDOR! (Khác chủ sở hữu)"
           ]
         },
         {
-          "title": "Link Không Tồn Tại: Báo Lỗi 404",
+          "title": "Chính chủ mở trên App [Task 07]",
           "bullets": [
-            "🎯 Mục đích: Sai mã chia sẻ → trả 404 + Nginx giới hạn tốc độ bấm (Rate Limit) chặn tool tự động dò link!",
-            "🔧 Mã lỗi: 404 Not Found · Kết hợp Nginx Rate Limit chặn tool tự động dò quét share_token (Brute-force)"
+            "• Trả đủ 4 Tab AI + transcript_lines.",
+            "• Ký Presigned URL (60p) nghe tua loa."
           ]
         },
         {
-          "title": "Bộ Lọc Bảo Vệ Giọng Thầy (Zero Raw Audio) [GĐ 2]",
+          "title": "share_token",
           "bullets": [
-            "🎯 Mục đích: Chỉ lấy Tóm tắt & Câu hỏi — cắt bỏ 100% file ghi âm gốc & lời thô ngay tại Server!",
-            "🔧 API: GET /api/v1/share/{share_token} (GĐ 2) · Chỉ SELECT ai_outputs & recording_questions · Cắt sạch audio tại Server"
+            "tồn tại?"
           ]
         },
         {
-          "title": "Trả JSON đúng phạm vi quyền hạn",
+          "title": "Kết thúc lỗi — HTTP 404 Not Found:",
+          "bullets": [
+            "Sai mã chia sẻ + Nginx Rate Limit chống dò!"
+          ]
+        },
+        {
+          "title": "Bộ lọc Zero Raw Audio [GĐ 2]",
+          "bullets": [
+            "• SQL chỉ SELECT ai_outputs & recording_questions.",
+            "• Cắt 100% audio_url & lời giảng thô!"
+          ]
+        },
+        {
+          "title": "Kết thúc thành công:",
+          "bullets": [
+            "Trả JSON đúng phạm vi quyền hạn!"
+          ]
+        },
+        {
+          "title": "LUỒNG 3 [MVP · TASK 05–07] — DÂY CHUYỀN 4 TRẠM AI TRÊN 8GB VRAM (SUBPROCESS XẢ 2GB · MỨC A/B/C · PYDANTIC · FINALLY /tmp)",
           "bullets": []
-        }
-      ]
-    },
-    "p05_dflow": {
-      "id": "p05_dflow",
-      "name": "04. AI Pipeline (4 Trạm · 8GB VRAM)",
-      "items": [
+        },
         {
-          "title": "BƯỚC 01",
+          "title": "Bắt đầu: PC GPU rút 1 phiếu BRPOP → Đổi status='processing' & tải .m4a về /tmp",
+          "bullets": []
+        },
+        {
+          "title": "Trạm 1 · Silero VAD (~5MB CPU)",
           "bullets": [
-            "LỌC IM LẶNG (VAD)"
+            "• Cắt khoảng lặng >500ms, gom cụm ≤20s chống Whisper ảo giác.",
+            "• Lập sổ Offset Map cộng bù mốc giây gốc để tua loa không lệch!"
           ]
         },
         {
-          "title": "BƯỚC 02",
+          "title": "Trạm 2 · PhoWhisper CT2 int8 (~2GB VRAM · Subprocess riêng!)",
           "bullets": [
-            "BÓC CHỮ VIỆT-ANH"
+            "• Bóc giọng Việt–Anh thành chữ kèm mili-giây + nạp từ điển subject_keywords.",
+            "• Chạy xong TẮT HẲN tiến trình con → OS thu hồi sạch 2GB VRAM về 0GB!"
           ]
         },
         {
-          "title": "BƯỚC 03",
+          "title": "Trạm 3 · Qwen2.5-7B 4-bit (~5.7GB VRAM · temp=0.1)",
           "bullets": [
-            "DỌN TỪ ĐỆM"
+            "• Dọn từ đệm 'ờ, à', thêm dấu câu, sửa thuật ngữ theo ID dòng giữ nguyên mốc giây gốc."
           ]
         },
         {
-          "title": "BƯỚC 04",
+          "title": "Đánh giá đoạn nghe",
           "bullets": [
-            "PROMPT V5 (4 ĐẦU RA)"
+            "(Prompt V5 Mức A/B/C)"
           ]
         },
         {
-          "title": "BƯỚC 05",
+          "title": "Luật chống bịa (prompt_v5.txt):",
           "bullets": [
-            "PYDANTIC & LƯU DB"
+            "• Mức A (Rõ 1 nghĩa): Tự sửa thẳng.",
+            "• Mức B (Đoán hợp lý): Giữ + gắn cờ flagged_segments.",
+            "• Mức C (Vô nghĩa): CẤM đoán vào tóm tắt, chỉ ghi flagged_segments!"
           ]
         },
         {
-          "title": "TẦNG 1",
+          "title": "Trạm 4 · LLM Chính (Prompt V5 + Anti-Injection)",
           "bullets": [
-            "ĐIỀU PHỐI",
-            "& VRAM 8GB"
+            "• Chia khúc ≤15p, sinh đủ 4 Tab (Tóm tắt · Chi tiết · Mindmap · 10 Câu hỏi).",
+            "• Quy tắc #1: Coi Transcript là dữ liệu thô, bỏ qua mọi câu ra lệnh ẩn!"
           ]
         },
         {
-          "title": "TẦNG 2",
+          "title": "KCS Pydantic",
           "bullets": [
-            "4 TRẠM AI",
-            "XỬ LÝ CHÍNH"
+            "đạt chuẩn JSON?"
           ]
         },
         {
-          "title": "TẦNG 3",
+          "title": "1 ACID Transaction (COMMIT 4 bảng)",
           "bullets": [
-            "DỮ LIỆU SẠCH",
-            "GHI DATABASE"
+            "• Ghi transcript_lines, ai_outputs, recording_questions, flagged_segments.",
+            "• Đổi status='done' → Bắn Push FCM báo xong!"
           ]
         },
         {
-          "title": "Chuẩn Bị Nguyên Liệu",
+          "title": "Bắt lỗi an toàn (ROLLBACK + Xả CUDA)",
           "bullets": [
-            "🎯 Mục đích: Lấy đủ file âm thanh & từ điển môn trước khi chạy AI.",
-            "1. Tải file .m4a (~15MB) từ kho MinIO về ổ tạm /tmp.",
-            "2. Đọc danh sách từ khó của môn (subject_keywords) từ Postgres.",
-            "🔧 Công cụ: MinIO Client tải .m4a về /tmp + asyncpg SELECT subject_keywords từ PostgreSQL → Đưa vào Trạm 1"
+            "• Hủy sạch ghi dở dang, đổi status='failed' + ghi error_message.",
+            "• Bắn Push FCM báo sinh viên bấm nút [↻ Thử lại]!"
           ]
         },
         {
-          "title": "Bí Quyết Không Tràn 8GB VRAM",
+          "title": "Khối finally: (CHẠY Ở CẢ 2 NHÁNH!) — Xóa sạch file tạm trong /tmp chống đầy ổ SSD!",
+          "bullets": []
+        },
+        {
+          "title": "Kết thúc AI thành công (done ✅)",
+          "bullets": []
+        },
+        {
+          "title": "Kết thúc AI lỗi an toàn (failed ⚠️)",
+          "bullets": []
+        },
+        {
+          "title": "LUỒNG 4 [GĐ 3 · VẼ SẴN NÉT ĐỨT] — THI THỬ CUỐI KỲ RAG & NHẮC ÔN NGẮT QUÃNG (NOTION PAGE 3)",
+          "bullets": []
+        },
+        {
+          "title": "Bắt đầu: Bấm [📝 Tạo đề thi thử] cho môn học [GĐ 3]",
+          "bullets": []
+        },
+        {
+          "title": "Tài khoản VIP",
           "bullets": [
-            "🎯 Mục đích: Giúp card RTX 8GB chạy mượt cả 2 model mà không sập (OOM).",
-            "Cách làm: Mở hẳn 1 chương trình con (subprocess) chạy Trạm 2 (~2GB) → bóc xong tắt hẳn chương trình là hệ điều hành trả sạch về 0GB cho Trạm 3 (~5.7GB)!",
-            "🔧 Kỹ thuật: Python subprocess (process riêng) · Trạm 2 (~2GB) tắt trả sạch 0GB → Trạm 3 (~5.7GB) · Đỉnh ~5.7GB"
+            "đang active?"
           ]
         },
         {
-          "title": "Cắt Nhỏ Bài Dài & Dọn Ổ Tạm",
+          "title": "Kết thúc (Chặn Free):",
           "bullets": [
-            "🎯 Mục đích: Giúp AI đọc kỹ không sót ý & không làm đầy ổ cứng PC.",
-            "1. Cắt khúc: Chia bài 90p thành từng khúc ≤15p để Trạm 4 tóm tắt đủ chi tiết.",
-            "2. Dọn rác: Khối finally luôn tự xóa file tạm trong /tmp dù chạy thành công hay lỗi.",
-            "🔧 Kỹ thuật: Chunking ≤ 15p chống quên ý giữa bài (Lost in the Middle) · Khối finally luôn dọn sạch /tmp"
+            "Mở màn Paywall gói VIP (49k/149k/399k · GĐ 4)!"
           ]
         },
         {
-          "title": "Trạm 1: Cắt Đoạn Im Lặng (Silero VAD)",
+          "title": "Bước 1 · Truy vấn RAG trên Qdrant (:6333)",
           "bullets": [
-            "🎯 Mục đích: Loại bỏ đoạn thầy viết bảng im lặng & tiếng quạt để AI chạy nhanh hơn.",
-            "1. Lọc gọn: Cắt bỏ khoảng lặng >0.5s (giảm 20–30% độ dài), chia cụm nhỏ ≤20s.",
-            "2. Giữ đúng giây: Ghi lại bảng quy đổi Offset Map để không bị lệch giây lúc tua loa.",
-            "🔧 File: worker/step1_vad.py · Thư viện Silero VAD · Bỏ im lặng > 0.5s · Xuất cụm ≤ 20s + bảng Offset Map"
+            "• Đo Cosine lấy Top-K đoạn trọng tâm 10–15 buổi.",
+            "• LLM sinh 40–60 câu kèm đồng hồ 60 phút."
           ]
         },
         {
-          "title": "Trạm 2: Nghe Giọng Ra Chữ (PhoWhisper)",
+          "title": "Bước 2 · Nộp bài & Chấm điểm tự động",
           "bullets": [
-            "🎯 Mục đích: Chép lời bài giảng tiếng Việt xen tiếng Anh kèm mốc mili-giây.",
-            "1. Nghe chuẩn: Dùng model VinAI chuyên giọng Việt, mớm từ điển môn vào initial_prompt.",
-            "2. Trả mốc giây: Cộng ngược bảng Offset Map về đúng giây gốc của file 90 phút.",
-            "🔧 File: worker/step2_asr.py · PhoWhisper (CT2 int8 · ~2.0GB VRAM) · Mớm subject_keywords → Cộng ngược Offset Map"
+            "• Tính điểm, lưu exam_results + phân tích chương yếu (weak_chapters_json)."
           ]
         },
         {
-          "title": "Trạm 3: Dọn Từ Đệm & Sửa Thuật Ngữ (Qwen2.5-7B 4-bit)",
+          "title": "Từng câu trả lời",
           "bullets": [
-            "🎯 Mục đích: Biến lời nói thô thành văn bản sạch đúng thuật ngữ môn mà KHÔNG xê dịch giây.",
-            "1. Làm đẹp & sửa chữ: Bỏ từ đệm ('ờ, à, thì, là'), thêm dấu câu & sửa chữ nghe nhầm theo subject_keywords (temp=0.1).",
-            "2. Khóa thời gian: Sửa theo từng mã dòng nên mốc bắt đầu/kết thúc giữ nguyên 100%.",
-            "🔧 File: worker/step3_llm_small.py · Qwen2.5-7B 4-bit (~5.7GB VRAM · temp=0.1) · Giữ 100% mốc giây"
+            "ĐÚNG hay SAI?"
           ]
         },
         {
-          "title": "Trạm 4: Sinh 4 Tab Học Bài (Prompt V5)",
+          "title": "Câu ĐÚNG → Giãn lịch ôn",
           "bullets": [
-            "🎯 Mục đích: Phân loại content_type & sinh Tóm tắt, Chi tiết, Mindmap, Câu hỏi linh hoạt ([] nếu ít nội dung).",
-            "1. An toàn: Chống Prompt Injection (coi Transcript luôn là dữ liệu thô), lọc tên riêng nhạy cảm.",
-            "2. 3 mức lỗi ASR: Mức A tự sửa · Mức B viết phương án đoán + flag · Mức C cấm đoán bừa, chỉ đẩy flagged_segments.",
-            "🔧 File: worker/step4_llm_main.py · Prompt V5 qua LLM API · content_type · Mức A vs B vs C"
+            "• Cập nhật next_review_at:",
+            "+24h → +3 ngày → +7 ngày."
           ]
         },
         {
-          "title": "Bước 5: Kiểm Duyệt Khuôn (Pydantic)",
+          "title": "Câu SAI → Kéo lịch về gần",
           "bullets": [
-            "🎯 Mục đích: Nhân viên KCS kiểm tra kết quả AI trước khi cho lưu vào Database.",
-            "1. Đúng khuôn: Bắt buộc đủ 4 phần JSON và đúng kiểu số mili-giây decimal(10,3).",
-            "2. Chặn AI bịa: Từ chối ngay nếu AI bịa ra số giây lớn hơn tổng độ dài bài giảng!",
-            "🔧 File: worker/schemas.py (Pydantic v2) · Ép kiểu JSON + decimal(10,3) + chặn giây vượt tổng thời lượng"
+            "• Cập nhật next_review_at:",
+            "+12 giờ trong question_responses."
           ]
         },
         {
-          "title": "Đầu Ra 1: Từng Câu Kèm Mốc Giây (Giữ RAM → Bước 5)",
+          "title": "Bước 3 · Cron 8:00 AM nhắc ôn câu sai",
           "bullets": [
-            "🎯 Mục đích: Phục vụ chạm chữ nào loa tua đúng câu đó; CHƯA ghi DB sớm để tránh đụng UNIQUE khi [Thử lại].",
-            "Ghi DB: Gom cùng Bước 5 ghi vào bảng transcript_lines trong ĐÚNG 1 lượt ACID 4 bảng.",
-            "🔧 Đích lưu (chung Bước 5): transcript_lines (1-N · UNIQUE recording_id, order_index) → Tua loa & RAG GĐ 3"
+            "• Quét Index kép (user_id, next_review_at) (~1ms) → Bắn Push FCM nhắc làm lại đúng câu yếu!"
           ]
         },
         {
-          "title": "Đầu Ra 2: Ghi ACID Trọn Gói 4 Bảng AI",
-          "bullets": [
-            "🎯 Mục đích: Chốt sạch toàn bộ kết quả cùng 1 lượt 'được ăn cả ngã về không' rồi mới đổi status='done'.",
-            "Lưu 4 bảng: transcript_lines, ai_outputs, recording_questions và flagged_segments trong ĐÚNG 1 ACID Tx.",
-            "🔧 Đích lưu: 1 ACID Tx ghi đủ 4 bảng (transcript_lines, ai_outputs, recording_questions, flagged_segments) + status='done'"
-          ]
+          "title": "Kết thúc: Đã chấm điểm & đặt lịch nhắc ôn GĐ 3!",
+          "bullets": []
         }
       ]
     },
     "p04_state": {
       "id": "p04_state",
-      "name": "05. State Machine (5 Trạng Thái)",
+      "name": "04. State Machine (5 Trạng Thái)",
       "items": [
         {
           "title": "GIAI ĐOẠN TRÊN ĐIỆN THOẠI (LOCAL APP & SQLITE — TASK 10)",
@@ -583,8 +616,9 @@ window.REAL_PROJECT_REFS = {
           ]
         },
         {
-          "title": "Nút [Thử Lại] Trên App (Không Cần Gửi Lại File 4G) [Task 07 & 11]",
+          "title": "📌 CHÚ THÍCH HÀNH ĐỘNG (KHÔNG PHẢI TRẠNG THÁI DB)",
           "bullets": [
+            "Nút [Thử Lại] Trên App (Không Cần Gửi Lại File 4G) [Task 07 & 11]",
             "🎯 Mục đích: Cho sinh viên bấm chạy lại AI chỉ bằng 1 chạm khi bài bị lỗi.",
             "1. Không tốn 4G: Vì file âm thanh gốc vẫn còn nguyên trên MinIO từ lần đầu.",
             "2. Chống bấm đúp: API chỉ chấp nhận bài đang ở trạng thái 'failed', đổi ngược thành 'queued' rồi thả lại vé vào Redis.",
@@ -592,8 +626,9 @@ window.REAL_PROJECT_REFS = {
           ]
         },
         {
-          "title": "Đồng Hồ Cứu Hộ Tự Động (Chạy 5 Phút/Lần Trên VPS) [Task 08]",
+          "title": "📌 CHÚ THÍCH SỰ KIỆN (KHÔNG PHẢI TRẠNG THÁI DB)",
           "bullets": [
+            "Đồng Hồ Cứu Hộ Tự Động (Chạy 5 Phút/Lần Trên VPS) [Task 08]",
             "🎯 Mục đích: Tự cứu các bài bị kẹt treo nếu PC GPU ở nhà bị cúp điện đột ngột.",
             "1. Tại sao cần: Khi mất điện hoặc máy tắt ngang (kill -9), code Python chết đứng không kịp tự báo lỗi.",
             "2. Cách tự cứu: Mỗi 5 phút VPS quét bài nào đứng ở 'processing' quá 15 phút (theo updated_at) → tự ép về 'failed' để bấm [Thử lại].",
@@ -608,12 +643,18 @@ window.REAL_PROJECT_REFS = {
             "• Bắn chuông báo lỗi để sinh viên mở App bấm nút [Thử lại] chạy lại từ đầu.",
             "🔧 Quyền ghi: Worker (try/except) hoặc Cron 5p · ROLLBACK DB + ghi error_message · File .m4a gốc vẫn an toàn trên MinIO!"
           ]
+        },
+        {
+          "title": "◉ KẾT THÚC (FINAL STATE)",
+          "bullets": [
+            "Không bao giờ quay ngược lại!"
+          ]
         }
       ]
     },
     "p02_db_5c": {
       "id": "p02_db_5c",
-      "name": "06. ERD Schema (6 Cụm · 19 Bảng)",
+      "name": "05. ERD Schema (19 Bảng · Crow's Foot)",
       "items": [
         {
           "title": "CỤM 1 · ĐỊNH DANH KHÁCH HÀNG & THIẾT BỊ (2 BẢNG — MVP · auth/ · CASCADE)",
@@ -769,7 +810,7 @@ window.REAL_PROJECT_REFS = {
     },
     "p03a_seq_up": {
       "id": "p03a_seq_up",
-      "name": "07. Sequence: Upload 202 & AI",
+      "name": "06. Sequence (Upload 202 · Auth & Webhook)",
       "items": [
         {
           "title": "ALT — KẾT QUẢ CHẠY 4 TRẠM AI TRÊN MÁY GPU",
@@ -808,13 +849,7 @@ window.REAL_PROJECT_REFS = {
           "bullets": [
             "4 Trạm AI + Push"
           ]
-        }
-      ]
-    },
-    "p03b_seq_auth": {
-      "id": "p03b_seq_auth",
-      "name": "08. Sequence: Auth JWT & Webhook",
-      "items": [
+        },
         {
           "title": "PHẦN A — ĐĂNG NHẬP ARGON2 + JWT & ĐĂNG KÝ THIẾT BỊ FCM [TASK 02]",
           "bullets": []
@@ -861,7 +896,7 @@ window.REAL_PROJECT_REFS = {
     },
     "p01_arch": {
       "id": "p01_arch",
-      "name": "09. System Architecture & VPS/VPN",
+      "name": "07. System Architecture & VPS/VPN",
       "items": [
         {
           "title": "VÙNG 1 (C4 EDGE): CLIENT & REVERSE PROXY NGINX",

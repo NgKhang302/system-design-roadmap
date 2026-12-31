@@ -1,6 +1,6 @@
 // ============================================================================
-// THƯ VIỆN 17 CẤU TRÚC GỐC (7 SƠ ĐỒ + 10 KỸ THUẬT THỰC CHIẾN · v37 ZERO RÁC)
-// Sắp chuẩn 3 Nhóm · 9 Tab (khớp ảnh quy trình & kế hoạch gốc Notion / AGENTS.md)
+// THƯ VIỆN 16 CẤU TRÚC GỐC (6 SƠ ĐỒ PHỦ 7 TAB + 10 KỸ THUẬT THỰC CHIẾN · v38)
+// Khớp 1-đối-1 với 7 loại sơ đồ chuẩn quy trình 3 Nhóm (01 → 07)
 // ============================================================================
 
 window.SD_LEARNING_ROADMAP = [
@@ -8,8 +8,8 @@ window.SD_LEARNING_ROADMAP = [
     "id": "st1",
     "code": "NHÓM 1",
     "time": "~45 phút",
-    "title": "Chốt Ý Tưởng, Phạm Vi MVP & Giao Diện Màn Hình",
-    "gate": "Vẽ được đường cắt Release Cut khóa MVP (Tab 01) và kể trôi chảy 5 màn hình App Mobile + nhánh mất 4G SQLite (Tab 02).",
+    "title": "Chốt Ý Tưởng (Tab 01) & Luồng Màn Hình (Tab 02)",
+    "gate": "Nêu rõ 3 Actors + đường đỏ Release Cut khóa MVP (Tab 01) và 5 màn hình App Mobile đủ Empty / Loading / Error + nhánh mất 4G (Tab 02).",
     "steps": [
       {
         "type": "struct",
@@ -20,7 +20,7 @@ window.SD_LEARNING_ROADMAP = [
       {
         "type": "tab",
         "id": "p06_story",
-        "label": "Tab 01 · Story Map (MVP)"
+        "label": "Tab 01 · Story Map (Use Case)"
       },
       {
         "type": "struct",
@@ -39,62 +39,51 @@ window.SD_LEARNING_ROADMAP = [
     "id": "st2",
     "code": "NHÓM 2",
     "time": "~1.5 giờ",
-    "title": "Chốt Logic Nghiệp Vụ, Lõi AI 8GB & Vòng Đời Trạng Thái",
-    "gate": "Giải thích rõ nhánh IF/ELSE Offline & IDOR (Tab 03), vì sao Trạm 2 chạy Subprocess xả sạch 2GB VRAM (Tab 04) và vì sao Cron cứu kẹt đặt trên VPS (Tab 05).",
+    "title": "Chốt Logic Nghiệp Vụ (Tab 03) & Trạng Thái (Tab 04)",
+    "gate": "Giải thích mẹo lọc Flowchart (>3 nhánh IF/ELSE), 4 luồng Tab 03 (0 ngõ cụt, 0 vòng lặp vô tận, 8GB VRAM) và State Machine có ◉ Final State ở Tab 04.",
     "steps": [
       {
         "type": "struct",
         "id": "sd_flow",
         "fromTab": "p07_flow",
-        "label": "Sơ đồ Flowchart (IF / ELSE)"
-      },
-      {
-        "type": "tab",
-        "id": "p07_flow",
-        "label": "Tab 03 · Flowchart Offline & IDOR"
-      },
-      {
-        "type": "struct",
-        "id": "sd_pipe_dep",
-        "fromTab": "p05_dflow",
-        "label": "Sơ đồ Data Flow Pipeline"
+        "label": "Sơ đồ Flowchart (Mẹo >3 IF/ELSE)"
       },
       {
         "type": "struct",
         "id": "tech_ai_rag",
-        "fromTab": "p05_dflow",
+        "fromTab": "p07_flow",
         "label": "AI 8GB VRAM (Subprocess) & RAG"
       },
       {
         "type": "tab",
-        "id": "p05_dflow",
-        "label": "Tab 04 · AI Pipeline (4 Trạm)"
+        "id": "p07_flow",
+        "label": "Tab 03 · Flowchart (4 Luồng)"
       },
       {
         "type": "struct",
         "id": "sd_state",
         "fromTab": "p04_state",
-        "label": "Sơ đồ State Machine (FSM)"
+        "label": "Sơ đồ State Machine (◉ Final)"
       },
       {
         "type": "tab",
         "id": "p04_state",
-        "label": "Tab 05 · State Machine 5 Trạng Thái"
+        "label": "Tab 04 · State Machine (5 Trạng Thái)"
       }
     ]
   },
   {
     "id": "st3",
     "code": "NHÓM 3A",
-    "time": "~2 giờ",
-    "title": "Chốt Dữ Liệu (1 Bản ERD 19 Bảng) & Luồng Gọi API Sequence",
-    "gate": "Đọc thông 1 bản ERD 6 Cụm · 19 Bảng · 8 ENUM + Index kép (Tab 06), luồng HTTP 202 + Tua loa Range 206 (Tab 07) và Auth JWT + Webhook HMAC (Tab 08).",
+    "time": "~1.5 giờ",
+    "title": "Chốt Dữ Liệu ERD (Tab 05) & Luồng API Sequence (Tab 06)",
+    "gate": "Đọc thông 1 bản ERD 19 Bảng · 24 cạnh Crow's Foot + Index kép (Tab 05) và 2 phần Sequence Upload 202/AI + Auth JWT/Webhook (Tab 06).",
     "steps": [
       {
         "type": "struct",
         "id": "sd_erd",
         "fromTab": "p02_db_5c",
-        "label": "Sơ đồ ERD · Chuẩn 3NF & DBML"
+        "label": "Sơ đồ ERD · Crow's Foot & 3NF"
       },
       {
         "type": "struct",
@@ -105,13 +94,13 @@ window.SD_LEARNING_ROADMAP = [
       {
         "type": "tab",
         "id": "p02_db_5c",
-        "label": "Tab 06 · ERD 19 Bảng & 8 ENUM"
+        "label": "Tab 05 · ERD 19 Bảng (Crow's Foot)"
       },
       {
         "type": "struct",
         "id": "sd_seq",
         "fromTab": "p03a_seq_up",
-        "label": "Sơ đồ Sequence (Sync vs Async)"
+        "label": "Sơ đồ Sequence (Liền vs Đứt · ALT)"
       },
       {
         "type": "struct",
@@ -126,20 +115,15 @@ window.SD_LEARNING_ROADMAP = [
         "label": "MinIO S3 · Presigned URL · Range 206"
       },
       {
-        "type": "tab",
-        "id": "p03a_seq_up",
-        "label": "Tab 07 · Sequence Upload 202 & AI"
-      },
-      {
         "type": "struct",
         "id": "tech_auth_sec",
-        "fromTab": "p03b_seq_auth",
+        "fromTab": "p03a_seq_up",
         "label": "Argon2id · JWT · IDOR & HMAC"
       },
       {
         "type": "tab",
-        "id": "p03b_seq_auth",
-        "label": "Tab 08 · Sequence Auth & Webhook"
+        "id": "p03a_seq_up",
+        "label": "Tab 06 · Sequence (Upload & Auth)"
       }
     ]
   },
@@ -147,14 +131,14 @@ window.SD_LEARNING_ROADMAP = [
     "id": "st4",
     "code": "NHÓM 3B",
     "time": "~1.5 giờ",
-    "title": "Chốt Kiến Trúc Tổng Thể 9 Khối & Hạ Tầng VPS / WireGuard VPN",
-    "gate": "Tự vẽ nháp 3 Vùng · 9 Khối, giải thích tường tận Nginx :443, bụng Ô 4 Modular Monolith 3 tầng, Cache Redis TTL, Docker Bridge kín & WireGuard VPN 1 chiều!",
+    "title": "Chốt Kiến Trúc Tổng Thể 9 Khối & Hạ Tầng VPS/VPN (Tab 07)",
+    "gate": "Vẽ nháp 3 Vùng · 9 Khối, tách luồng nóng API vs luồng tĩnh MinIO, hiểu rõ Nginx :443, bụng Ô 4 Modular Monolith, Cache Redis & WireGuard VPN 1 chiều!",
     "steps": [
       {
         "type": "struct",
         "id": "sd_c4",
         "fromTab": "p01_arch",
-        "label": "Sơ đồ C4 Container (3 Vùng · 9 Khối)"
+        "label": "Sơ đồ System Architecture (3 Vùng)"
       },
       {
         "type": "struct",
@@ -183,7 +167,7 @@ window.SD_LEARNING_ROADMAP = [
       {
         "type": "tab",
         "id": "p01_arch",
-        "label": "Tab 09 · System Architecture & VPS/VPN"
+        "label": "Tab 07 · System Architecture & VPS/VPN"
       }
     ]
   }
@@ -200,11 +184,8 @@ window.TAB_STRUCTURES_MAP = {
   "p07_flow": [
     "sd_flow",
     "tech_mobile_off",
+    "tech_ai_rag",
     "tech_auth_sec"
-  ],
-  "p05_dflow": [
-    "sd_pipe_dep",
-    "tech_ai_rag"
   ],
   "p04_state": [
     "sd_state",
@@ -217,10 +198,7 @@ window.TAB_STRUCTURES_MAP = {
   "p03a_seq_up": [
     "sd_seq",
     "tech_queue",
-    "tech_obj_range"
-  ],
-  "p03b_seq_auth": [
-    "sd_seq",
+    "tech_obj_range",
     "tech_auth_sec"
   ],
   "p01_arch": [
@@ -236,7 +214,7 @@ window.SD_ROLLING_PHASES = [
   {
     "tabPageId": "p06_story",
     "tabCode": "Tab 01",
-    "tabTitle": "Story Map (Use Case & Phạm Vi MVP)",
+    "tabTitle": "Story Map (Use Case & 3 Actors)",
     "ids": [
       "sd_story"
     ]
@@ -244,7 +222,7 @@ window.SD_ROLLING_PHASES = [
   {
     "tabPageId": "p01_userflow",
     "tabCode": "Tab 02",
-    "tabTitle": "User Flow (5 Màn Hình App Mobile)",
+    "tabTitle": "User Flow (5 Màn MVP + Empty/Loading/Error)",
     "ids": [
       "tech_mobile_off"
     ]
@@ -252,32 +230,24 @@ window.SD_ROLLING_PHASES = [
   {
     "tabPageId": "p07_flow",
     "tabCode": "Tab 03",
-    "tabTitle": "Flowchart (Offline 4G & Chống IDOR)",
+    "tabTitle": "Flowchart (Đủ 4 Luồng >3 IF/ELSE)",
     "ids": [
-      "sd_flow"
-    ]
-  },
-  {
-    "tabPageId": "p05_dflow",
-    "tabCode": "Tab 04",
-    "tabTitle": "AI Pipeline (4 Trạm AI · 8GB VRAM)",
-    "ids": [
-      "sd_pipe_dep",
+      "sd_flow",
       "tech_ai_rag"
     ]
   },
   {
     "tabPageId": "p04_state",
-    "tabCode": "Tab 05",
-    "tabTitle": "State Machine (5 Trạng Thái & Cứu Hộ)",
+    "tabCode": "Tab 04",
+    "tabTitle": "State Machine (5 Trạng Thái + ◉ Final)",
     "ids": [
       "sd_state"
     ]
   },
   {
     "tabPageId": "p02_db_5c",
-    "tabCode": "Tab 06",
-    "tabTitle": "ERD Schema (6 Cụm · 19 Bảng · 8 ENUM)",
+    "tabCode": "Tab 05",
+    "tabTitle": "ERD Schema (19 Bảng · 24 Crow's Foot)",
     "ids": [
       "sd_erd",
       "tech_db_btree"
@@ -285,25 +255,18 @@ window.SD_ROLLING_PHASES = [
   },
   {
     "tabPageId": "p03a_seq_up",
-    "tabCode": "Tab 07",
-    "tabTitle": "Sequence: Upload HTTP 202, AI & Tua Loa",
+    "tabCode": "Tab 06",
+    "tabTitle": "Sequence (Upload 202/AI & Auth/Webhook)",
     "ids": [
       "sd_seq",
       "tech_queue",
-      "tech_obj_range"
-    ]
-  },
-  {
-    "tabPageId": "p03b_seq_auth",
-    "tabCode": "Tab 08",
-    "tabTitle": "Sequence: Auth JWT & Webhook MoMo",
-    "ids": [
+      "tech_obj_range",
       "tech_auth_sec"
     ]
   },
   {
     "tabPageId": "p01_arch",
-    "tabCode": "Tab 09",
+    "tabCode": "Tab 07",
     "tabTitle": "System Architecture (9 Khối & VPS/VPN)",
     "ids": [
       "sd_c4",
@@ -318,15 +281,15 @@ window.SD_ROLLING_PHASES = [
 window.SD_STRUCTURES_GROUPS = [
   {
     "id": "grp_diagrams",
-    "code": "PHẦN A · 7 LOẠI SƠ ĐỒ GỐC",
-    "title": "7 Kiến Trúc Sơ Đồ Chuẩn Quy Trình (Nhóm 1 → Nhóm 3)",
-    "desc": "Đúng 7 loại bản vẽ thực chiến theo trình tự đi làm thật: Ý tưởng & Màn hình → Logic rẽ nhánh & Trạng thái → Dữ liệu ERD, API Sequence & Kiến trúc 3 Vùng."
+    "code": "PHẦN A · 6 KIẾN TRÚC SƠ ĐỒ GỐC (PHỦ TRỌN 7 TAB)",
+    "title": "6 Kiến Trúc Sơ Đồ Chuẩn Quy Trình (Nhóm 1 → Nhóm 3)",
+    "desc": "Gồm trọn quy tắc vẽ & lỗi cần tránh của đúng 7 loại sơ đồ thực chiến: Story Map & User Flow → Flowchart (mẹo >3 câu Nếu... thì...) → State Machine → ERD Crow's Foot → Sequence → System Architecture."
   },
   {
     "id": "grp_tech",
     "code": "PHẦN B · 10 CẤU TRÚC KỸ THUẬT THỰC CHIẾN",
     "title": "10 Cấu Trúc Ruột Kỹ Thuật Đang Chạy Thật Trong Dự Án",
-    "desc": "100% chỉ học đúng 10 kỹ thuật thật sự dùng trong 12 Task MVP & Notion (Offline SQLite · AI 8GB VRAM · B-Tree/ACID · Redis Queue/Cache · MinIO Range · JWT/IDOR/HMAC · Nginx · Modular Monolith · Docker/WireGuard VPN) — 0 rác 1 triệu user!"
+    "desc": "100% chỉ học đúng 10 kỹ thuật thật sự dùng trong 12 Task MVP & Notion — 0 rác Big Tech 1 triệu user!"
   }
 ];
 
@@ -345,7 +308,7 @@ window.SD_STRUCTURES = [
       "**Bước 1 (Vẽ xương sống ngang):** Xếp 4 chặng thật của sinh viên: `Tạo môn → Thu âm 90p → Xem 4 Tab & Tua loa → Chia sẻ / Thi thử / Mua VIP`.",
       "**Bước 2 (Xếp tính năng xuống dưới từng chặng):** Đặt việc sống còn ở hàng trên cùng (`Thu âm nền 90p + Offline SQLite`), việc mở rộng ở hàng dưới (`Slide PDF`, `Thi thử RAG`, `MoMo`).",
       "**Bước 3 (Gạch đường đỏ `RELEASE CUT`):** Khóa cứng **12 Task MVP** ở trên đường đỏ để code xong trước; mọi yêu cầu phát sinh ngoài đường đỏ bị đẩy xuống GĐ 2–5 (chặn bệnh `Scope Creep`).",
-      "**Bước 4 (Bàn giao sang Tab 09 & Tab 06):** Chỉ cần dựng kiến trúc & bảng lõi cho phần trên đường đỏ trước, phần dưới chỉ khóa sẵn khung DB."
+      "**Bước 4 (Bàn giao sang Tab 07 & Tab 05):** Chỉ cần dựng kiến trúc & bảng lõi cho phần trên đường đỏ trước, phần dưới chỉ khóa sẵn khung DB."
     ],
     "techChoice": {
       "pick": "User Story Map 2 chiều + đường cắt `RELEASE CUT` (12 Task MVP trước, GĐ 2–5 sau)",
@@ -372,6 +335,10 @@ window.SD_STRUCTURES = [
       {
         "name": "Đường cắt đỏ (`Release Cut`) & Thẻ Rủi ro",
         "desc": "Vạch đỏ khóa cứng phạm vi bản 1.0 chống phình phạm vi (`Scope Creep`). Ô nào có rủi ro kỹ thuật lớn nhất phải tô cảnh báo để test trên máy thật sớm nhất."
+      },
+      {
+        "name": "Quy tắc vẽ chuẩn thực chiến (Use Case/Story Map & User Flow)",
+        "desc": "• **Story Map (Tab 01):** Ghi rõ **Actors** (ai dùng) + tên tính năng dạng **Động từ + Danh từ** (*Thu âm bài giảng, Báo chữ sai*); không nối Actor với Actor và không bỏ qua đường cắt `Release Cut`.\n• **User Flow (Tab 02):** Mũi tên đi ra từ đúng nút bấm, và **BẮT BUỘC chốt đủ 3 trạng thái phụ `Empty / Loading / Error`** (VD: chưa có môn học, từ chối quyền Micro) — đừng sa đà tô vẽ font đẹp trước khi thông luồng!"
       }
     ],
     "pitfalls": [
@@ -406,7 +373,7 @@ window.SD_STRUCTURES = [
       ],
       "adaptations": [
         "**Cắt bớt gì cho 1 người làm MVP?** Bỏ hoàn toàn Web App & iOS trong bản 1.0, chỉ tập trung 1 app Android Expo để ra mắt nhanh trong 6–8 tuần.",
-        "**Giữ khe mở rộng gì?** Tuy cắt tính năng GĐ 2–4 khỏi code MVP, ta vẫn thiết kế sẵn 9 bảng phụ trong Database (Tab 06) để sau này bật lên không phải đập đi xây lại."
+        "**Giữ khe mở rộng gì?** Tuy cắt tính năng GĐ 2–4 khỏi code MVP, ta vẫn thiết kế sẵn 9 bảng phụ trong Database (Tab 05) để sau này bật lên không phải đập đi xây lại."
       ]
     },
     "quickCheck": {
@@ -430,7 +397,7 @@ window.SD_STRUCTURES = [
     "primaryTab": "Tab 03",
     "primaryPageId": "p07_flow",
     "code": "SƠ ĐỒ 02",
-    "title": "Cấu Trúc Flowchart (Lưu Đồ Thuật Toán Rẽ Nhánh IF / ELSE)",
+    "title": "Sơ Đồ Flowchart (ISO 5807 · Mẹo Lọc >3 IF/ELSE & Pipeline)",
     "tagline": "Chuẩn quốc tế biến mọi quy tắc logic phức tạp thành chuỗi 3 hình khối: Oval (Đầu/Cuối) → Hình chữ nhật (Hành động) → Hình thoi (Rẽ nhánh Đúng/Sai).",
     "whyExists": "Lúc code hàm có 3–4 tầng `if / else` (kiểm tra mạng, kiểm tra quyền, thử lại nhiều lần), viết chay trong đầu rất dễ sót 1 nhánh `else` gây mất file hoặc lọt lỗ hổng bảo mật! **Flowchart** ép mọi hình thoi bắt buộc phải vẽ đủ cả 2 lối ra Đúng và Sai.",
     "essenceReal": "Là **lưu đồ thuật toán chuẩn ISO 5807** dùng 3 hình khối (`Oval` Đầu/Cuối · `Chữ nhật` Hành động · `Hình thoi` Câu hỏi `IF / ELSE`) — bắt buộc mọi hình thoi phải vẽ rõ **2 lối ra ĐÚNG và SAI** để không bao giờ bỏ sót nhánh lỗi khi viết code.",
@@ -459,6 +426,10 @@ window.SD_STRUCTURES = [
       {
         "name": "Kỷ luật 2 lối ra bắt buộc ở mọi Hình thoi",
         "desc": "Không bao giờ chỉ vẽ nhánh `Đúng` — chính nhánh `Sai` mới là chỗ khóa lỗ hổng bảo mật (`401/403/404`) và cứu dữ liệu khi rớt mạng."
+      },
+      {
+        "name": "Mẹo lọc tính năng cần vẽ Flowchart & 3 Luật sắt ISO 5807",
+        "desc": "• **Mẹo lọc cực nhạy:** Nhìn danh sách tính năng ở Tab 01 — **cái nào giải thích bằng lời mất > 3 câu `'Nếu... thì... ngược lại...'` mới lôi ra vẽ Flowchart** (bỏ CRUD/Login đơn giản!).\n• **3 Luật sắt:** ① Chỉ **1 điểm Bắt đầu (Elip)** nhưng có thể có nhiều điểm **Kết thúc (Elip xanh/đỏ)** · ② Mỗi hình thoi bắt buộc **≥ 2 đầu ra có ghi chữ nhãn** · ③ **CẤM ngõ cụt** (hình chữ nhật `out=0`) và **CẤM vòng lặp vô tận** (retry luôn phải có chốt thoát `4xx` / max 5 lần, AI luôn có `finally` dọn `/tmp`)!"
       }
     ],
     "pitfalls": [
@@ -490,88 +461,16 @@ window.SD_STRUCTURES = [
     "targetTabs": [
       {
         "pageId": "p07_flow",
-        "label": "Áp dụng tại Tab 03 · Flowchart →"
-      }
-    ]
-  },
-  {
-    "id": "sd_pipe_dep",
-    "group": "grp_diagrams",
-    "primaryTab": "Tab 04",
-    "primaryPageId": "p05_dflow",
-    "code": "SƠ ĐỒ 03",
-    "title": "Sơ Đồ Data Flow Pipeline (Dây Chuyền Biến Đổi Dữ Liệu)",
-    "tagline": "Sơ đồ biến đổi dữ liệu từng trạm cho tác vụ nặng: Đầu vào thô → Trạm 1..N → Kiểm khuôn KCS (Pydantic) → Lưu đích ACID & khối finally dọn rác.",
-    "whyExists": "Với bài toán xử lý AI nhiều bước trên phần cứng chật hẹp (**8GB VRAM**), vẽ gộp 1 cục 'Chạy AI' sẽ làm bạn sót lỗi tràn VRAM, lệch mốc thời gian hoặc rác đầy ổ đĩa. Tách từng Trạm rõ ràng giúp định mức RAM/VRAM và test độc lập từng bước!",
-    "essenceReal": "Là **sơ đồ dây chuyền biến đổi dữ liệu (Data Flow Pipeline)**: theo sát 1 dữ liệu nặng (file `.m4a` 90 phút) đi qua từng Trạm biến đổi độc lập, chốt bằng cổng kiểm khuôn `Pydantic`, lưu trọn gói `ACID`, và **luôn có khối `finally` dọn file tạm `/tmp`** dù thành công hay lỗi.",
-    "realFlow": [
-      "**Bước 1 (Đầu vào thô):** Worker tải file `.m4a` (~15MB) từ MinIO về thư mục tạm `/tmp` trên ổ SSD.",
-      "**Bước 2 (4 Trạm tuần tự):** Đi qua từng Trạm (`Silero VAD → PhoWhisper subprocess → Qwen 4-bit → Prompt V5`), mỗi Trạm có đầu vào/đầu ra và mức VRAM cố định.",
-      "**Bước 3 (Cổng KCS Pydantic):** Kiểm chặt JSON đầu ra (đủ 4 Tab, đúng kiểu số) — sai khuôn chặn ngay trước khi chạm Database.",
-      "**Bước 4 (ACID & `finally`):** Đạt chuẩn thì `COMMIT` trọn 4 bảng (`done ✅`); văng lỗi thì `ROLLBACK` + ghi `failed ⚠️` — và **cả 2 nhánh đều bắt buộc chạy `finally` xóa sạch `/tmp`**!"
-    ],
-    "techChoice": {
-      "pick": "Hybrid 2 Máy: Cloud VPS 24/7 (~150k/tháng) + PC GPU sẵn có tại nhà qua WireGuard VPN (~0đ phí GPU)",
-      "skip": "Thuê Server GPU đám mây chạy 24/7 (tốn vài triệu/tháng) hoặc chạy cả Web/DB trên PC ở nhà",
-      "why": "VPS giữ API, DB và Cron sống ổn định 24/7 với IP tĩnh; PC nhà chỉ làm Worker chạy AI nền tốn ~0đ và không cần mở cổng modem nhà.",
-      "cost": "PC nhà tắt máy thì bài mới sẽ nằm chờ trong Redis Queue trên VPS tới khi bật lại (nhờ AOF không mất bài)."
-    },
-    "svg": "<svg viewBox=\"0 0 780 218\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Sơ đồ chuẩn Data Flow Pipeline 4 Trạm kèm KCS Pydantic và finally dọn rác\">\n      <defs>\n        <marker id=\"m7_cyan\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0 1 L10 5 L0 9 z\" fill=\"#38bdf8\"/></marker>\n        <marker id=\"m7_green\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0 1 L10 5 L0 9 z\" fill=\"#34d399\"/></marker>\n        <marker id=\"m7_rose\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0 1 L10 5 L0 9 z\" fill=\"#fb7185\"/></marker>\n      </defs>\n      <rect x=\"8\" y=\"8\" width=\"764\" height=\"202\" rx=\"12\" fill=\"#0b1220\" stroke=\"#334155\"/>\n      <text x=\"24\" y=\"31\" fill=\"#7dd3fc\" font-size=\"10.8\" font-weight=\"700\">DATA FLOW PIPELINE — ĐẦU VÀO THÔ → CÁC TRẠM BIẾN ĐỔI → KIỂM CHUẨN (KCS) → LƯU ĐÍCH &amp; DỌN RÁC</text>\n\n      <rect x=\"22\" y=\"48\" width=\"114\" height=\"62\" rx=\"8\" fill=\"#1e293b\" stroke=\"#38bdf8\"/>\n      <text x=\"79\" y=\"72\" fill=\"#e0f2fe\" font-size=\"10.2\" font-weight=\"700\" text-anchor=\"middle\">1. Đầu vào thô</text>\n      <text x=\"79\" y=\"90\" fill=\"#93c5fd\" font-size=\"8.6\" text-anchor=\"middle\">Tải về /tmp (~15MB)</text>\n      <line x1=\"136\" y1=\"79\" x2=\"162\" y2=\"79\" stroke=\"#38bdf8\" stroke-width=\"2\" marker-end=\"url(#m7_cyan)\"/>\n\n      <rect x=\"166\" y=\"48\" width=\"214\" height=\"62\" rx=\"8\" fill=\"#27183d\" stroke=\"#a855f7\"/>\n      <text x=\"273\" y=\"70\" fill=\"#f3e8ff\" font-size=\"10.2\" font-weight=\"700\" text-anchor=\"middle\">2. Trạm 1 → Trạm 4 (Xử lý tuần tự)</text>\n      <text x=\"273\" y=\"88\" fill=\"#d8b4fe\" font-size=\"8.5\" text-anchor=\"middle\">Biến đổi định dạng · Khóa trần tài nguyên</text>\n      <line x1=\"380\" y1=\"79\" x2=\"406\" y2=\"79\" stroke=\"#38bdf8\" stroke-width=\"2\" marker-end=\"url(#m7_cyan)\"/>\n\n      <rect x=\"410\" y=\"48\" width=\"150\" height=\"62\" rx=\"8\" fill=\"#3b2610\" stroke=\"#f59e0b\"/>\n      <text x=\"485\" y=\"70\" fill=\"#fef3c7\" font-size=\"10.2\" font-weight=\"700\" text-anchor=\"middle\">3. Kiểm khuôn (KCS)</text>\n      <text x=\"485\" y=\"88\" fill=\"#fcd34d\" font-size=\"8.5\" text-anchor=\"middle\">Pydantic (sai → báo lỗi!)</text>\n      <line x1=\"560\" y1=\"79\" x2=\"586\" y2=\"79\" stroke=\"#34d399\" stroke-width=\"2\" marker-end=\"url(#m7_green)\"/>\n\n      <rect x=\"590\" y=\"48\" width=\"166\" height=\"62\" rx=\"8\" fill=\"#133326\" stroke=\"#22c55e\"/>\n      <text x=\"673\" y=\"70\" fill=\"#ecfdf5\" font-size=\"10.2\" font-weight=\"700\" text-anchor=\"middle\">4. Đích lưu (ACID)</text>\n      <text x=\"673\" y=\"88\" fill=\"#86efac\" font-size=\"8.5\" text-anchor=\"middle\">COMMIT 4 bảng → done ✅</text>\n\n      <path d=\"M 273 110 L 273 148 L 444 148\" fill=\"none\" stroke=\"#fb7185\" stroke-width=\"1.8\" stroke-dasharray=\"4 3\" marker-end=\"url(#m7_rose)\"/>\n      <path d=\"M 485 110 L 485 136\" fill=\"none\" stroke=\"#fb7185\" stroke-width=\"1.8\" stroke-dasharray=\"4 3\" marker-end=\"url(#m7_rose)\"/>\n      <path d=\"M 673 110 L 673 148 L 570 148\" fill=\"none\" stroke=\"#34d399\" stroke-width=\"1.8\" marker-end=\"url(#m7_green)\"/>\n\n      <rect x=\"448\" y=\"138\" width=\"120\" height=\"24\" rx=\"6\" fill=\"#4c0519\" stroke=\"#fb7185\"/>\n      <text x=\"508\" y=\"153\" fill=\"#fecdd3\" font-size=\"9.2\" font-weight=\"700\" text-anchor=\"middle\">finally: Xóa /tmp</text>\n\n      <rect x=\"22\" y=\"172\" width=\"734\" height=\"28\" rx=\"6\" fill=\"#111827\" stroke=\"#334155\"/>\n      <text x=\"389\" y=\"189\" fill=\"#bae6fd\" font-size=\"9\" font-weight=\"700\" text-anchor=\"middle\">🛡️ Luật Pipeline: Thành công (COMMIT → done) hay Lỗi (ROLLBACK → failed) ĐỀU phải chạy finally xóa sạch rác tạm /tmp!</text>\n    </svg>",
-    "walkthrough": [
-      "**Lưu ý cấu trúc 2 khung:** Bài này tóm gọn 2 sơ đồ kỹ thuật cuối — **Khung 1 (Nửa trên · Pipeline)** dùng cho **Tab 04**, còn **Khung 2 (Nửa dưới · Deployment)** dùng cho **Tab 09**.",
-      "**Nửa trên (Pipeline · Tab 04):** Dữ liệu thô chảy qua từng Trạm biến hình → bắt buộc qua **Cổng kiểm khuôn (`KCS`)** trước khi lưu vào Kho đích → dù lỗi hay xong đều chạy `finally` dọn rác tạm!",
-      "**Nửa dưới (Deployment · Tab 09):** Chia rõ 3 hàng rào bảo mật (`Trust Zones`): Internet chỉ chạm được duy nhất cổng `:443`, toàn bộ DB/Queue đóng kín bên trong; mũi tên tím **`VPN 1 chiều`** từ Vùng 3 gọi lên Vùng 2 nên không cần mở cổng mạng nhà!"
-    ],
-    "whenToUse": "Dùng **Pipeline** cho dây chuyền biến đổi dữ liệu/AI nhiều trạm, và **Deployment Topology** để chốt máy chủ vật lý, cổng mạng, ổ đĩa bền (`Volume`) & vùng bảo mật trước khi triển khai thật.",
-    "anatomy": [
-      {
-        "name": "Data Flow Pipeline",
-        "desc": "Làm rõ **đầu vào → biến đổi gì ở từng trạm → ngân sách RAM/VRAM → cổng kiểm khuôn (`Schema Validator`) → đích lưu (`Sink`) + dọn rác (`finally`)**."
-      },
-      {
-        "name": "Vùng Tin Cậy (`Trust Zones`) trên Deployment",
-        "desc": "Phân tách rạch ròi mạng công khai (Internet) với mạng nội bộ kín (Docker Internal Network) + chỉ rõ mọi kho dữ liệu phải gắn **Persistent Volume**."
-      }
-    ],
-    "pitfalls": [
-      {
-        "trap": "Vẽ Deployment quên gắn ổ đĩa bền vững (`Volume`)",
-        "fix": "Container Docker có thể bị xóa/tạo lại bất kỳ lúc nào — mọi DB/Storage container bắt buộc gắn Volume ra ngoài đĩa thật của máy chủ."
-      }
-    ],
-    "application": {
-      "summary": "Một cấu trúc vẽ chuẩn nhưng phục vụ trọn **2 Tab cuối kỹ thuật (Tab 04 & Tab 09)** của App Ghi Âm AI:",
-      "mapping": [
-        {
-          "orig": "Data Flow Pipeline (Tab 04)",
-          "ours": "File `.m4a` → **Trạm 1** Silero VAD (Offset Map) → **Trạm 2** PhoWhisper `subprocess` → **Trạm 3** Qwen2.5-7B 4-bit dọn từ đệm & sửa thuật ngữ → **Trạm 4** LLM V5 + **Pydantic Validator** → `COMMIT` 4 bảng Postgres + `finally` xóa `/tmp`."
-        },
-        {
-          "orig": "Deployment Trust Zones (Tab 09)",
-          "ours": "**Zone 1:** Điện thoại 4G → **Zone 2:** Cloud VPS 24/7 chạy Docker kín (`Nginx :443` là cửa duy nhất; `Postgres`, `Redis`, `MinIO` khóa nội bộ + 3 Volume `pg_data`, `redis_data`, `minio_data`) → **Zone 3:** PC GPU nhà chủ động mở đường hầm **WireGuard VPN (`UDP :51820`)** vượt rào CGNAT!"
-        }
-      ],
-      "adaptations": [
-        "**Tối ưu chi phí 0 đồng GPU:** Thay vì thuê server GPU đám mây tốn hàng triệu đồng mỗi tháng, ta ghép mô hình **Hybrid Cloud + Home PC GPU qua WireGuard VPN** vẫn giữ an toàn như mạng nội bộ công ty."
-      ]
-    },
-    "quickCheck": {
-      "q": "Tại sao trong Deployment Topology, container PostgreSQL/MinIO bắt buộc phải gắn ổ đĩa ngoài (`Volume`)?",
-      "a": "Vì bản chất **Container là tạm thời** (xóa/nâng cấp container là mất sạch bên trong) — gắn **`Volume`** tách dữ liệu ra ổ cứng thật của máy chủ để nâng cấp code thoải mái mà dữ liệu sống mãi!"
-    },
-    "targetTabs": [
-      {
-        "pageId": "p05_dflow",
-        "label": "Áp dụng tại Tab 04 · AI Pipeline →"
+        "label": "Áp dụng 4 Luồng tại Tab 03 · Flowchart →"
       }
     ]
   },
   {
     "id": "sd_state",
     "group": "grp_diagrams",
-    "primaryTab": "Tab 05",
+    "primaryTab": "Tab 04",
     "primaryPageId": "p04_state",
-    "code": "SƠ ĐỒ 04",
+    "code": "SƠ ĐỒ 03",
     "title": "Cấu Trúc State Machine (Máy Trạng Thái Hữu Hạn & Tự Cứu)",
     "tagline": "Khóa chặt vòng đời của 1 đối tượng qua tập trạng thái hữu hạn — chỉ chuyển theo mũi tên hợp lệ, có điều kiện khóa (Guard) và đồng hồ cứu kẹt (Timeout).",
     "whyExists": "Nếu không khóa trạng thái, người dùng bấm nút 'Thử lại' 5 lần liên tục sẽ tạo 5 job AI chạy đúp làm nổ GPU; hoặc máy xử lý cúp điện giữa chừng thì bài cứ xoay vòng `'Đang xử lý'` mãi mãi đến sang năm! **State Machine** khóa chết mọi đường đi sai và gắn đồng hồ tự cứu hộ.",
@@ -607,6 +506,10 @@ window.SD_STRUCTURES = [
       {
         "name": "Điều kiện khóa (`Guard`) & Đồng hồ cứu kẹt (`Timeout Rescue`)",
         "desc": "Mọi mũi tên quay lại (Retry) bắt buộc có `Guard` ở tầng SQL; mọi trạng thái đang chạy (`Running`) bắt buộc có đồng hồ ngoài kéo về `Failed` nếu quá hạn."
+      },
+      {
+        "name": "3 Quy tắc vàng của State Diagram (Tránh lỗi nhầm Hành động vs Trạng thái)",
+        "desc": "• **Tên ô Trạng thái** phải là danh từ/tính từ chỉ trạng thái DB (`uploading`, `queued`, `processing`, `done`, `failed`) — **KHÔNG** vẽ hành động (`Bấm nút Thử lại`, `Cron 5p`) thành ô trạng thái, mà ghi lên **nhãn mũi tên (Event)** hoặc **Note chú thích nét đứt**!\n• **Chốt rõ `◉ Final State`:** Đánh dấu rõ `done` là trạng thái cuối không bao giờ quay ngược (khác với `failed` vẫn quay lại `queued` qua `POST /retry`)."
       }
     ],
     "pitfalls": [
@@ -616,7 +519,7 @@ window.SD_STRUCTURES = [
       }
     ],
     "application": {
-      "summary": "Áp dụng State Machine chuẩn vào **vòng đời bài ghi âm (`recordings.status`) ở Tab 05**:",
+      "summary": "Áp dụng State Machine chuẩn vào **vòng đời bài ghi âm (`recordings.status`) ở Tab 04**:",
       "mapping": [
         {
           "orig": "5 Trạng thái hữu hạn (`ENUM`)",
@@ -646,16 +549,16 @@ window.SD_STRUCTURES = [
     "targetTabs": [
       {
         "pageId": "p04_state",
-        "label": "Áp dụng tại Tab 05 · State Machine →"
+        "label": "Áp dụng tại Tab 04 · State Machine →"
       }
     ]
   },
   {
     "id": "sd_erd",
     "group": "grp_diagrams",
-    "primaryTab": "Tab 06",
+    "primaryTab": "Tab 05",
     "primaryPageId": "p02_db_5c",
-    "code": "SƠ ĐỒ 05",
+    "code": "SƠ ĐỒ 04",
     "title": "Cấu Trúc Sơ Đồ Cơ Sở Dữ Liệu (ERD · Chuẩn 3NF · DBML)",
     "tagline": "Chuẩn quốc tế biến yêu cầu nghiệp vụ thành Bảng (Thực thể), Cột (Thuộc tính), 3 kiểu Quan hệ (1-1 · 1-N · N-N) và 3 Luật Xóa bảo vệ dữ liệu.",
     "whyExists": "Nếu cứ nghĩ tới đâu tạo cột tới đó (nhồi nhiều giá trị vào 1 ô, không có Khóa ngoại, xóa tài khoản xóa luôn cả hóa đơn tiền), cơ sở dữ liệu sẽ nhanh chóng bị trùng lặp, rác và mất chứng từ! **Sơ đồ ERD chuẩn 3NF** giúp khóa sạch toàn vẹn dữ liệu ngay từ bản vẽ trước khi gõ dòng SQL đầu tiên.",
@@ -690,6 +593,10 @@ window.SD_STRUCTURES = [
       {
         "name": "Gom Cụm Nghiệp Vụ (`Bounded Context`) & `ENUM`",
         "desc": "Khi hệ thống vượt 10 bảng, phải gom các bảng cùng chức năng vào từng Cụm màu riêng; mọi cột có tập giá trị cố định phải khóa bằng `ENUM` ở tầng DB."
+      },
+      {
+        "name": "Quy tắc vẽ ERD chuẩn Crow's Foot & Bẫy máy móc `updated_at`",
+        "desc": "• **Ký hiệu chân chim (Crow's Foot):** Dùng đúng `||` (1 bắt buộc), `o|` (0..1 tùy chọn `SET NULL`), `o<` (0..nhiều) trên toàn bộ 24 cạnh FK; quan hệ N–N tách bảng trung gian (`subscription_members`); cấm nhét nhiều ID cách nhau dấu phẩy vào 1 ô.\n• **Không áp dụng máy móc `updated_at` cho mọi bảng:** Chỉ bảng đổi trạng thái (`recordings`) mới cần `updated_at` (cho Cron cứu kẹt `>15p`); bảng bất biến ghi 1 lần (`transcript_lines`, `exam_questions`) KHÔNG cần nhồi thêm cột thừa!"
       }
     ],
     "pitfalls": [
@@ -703,7 +610,7 @@ window.SD_STRUCTURES = [
       }
     ],
     "application": {
-      "summary": "Áp dụng chuẩn ERD 3NF vào **App Ghi Âm AI (Tab 06)**, ta thiết kế trọn vẹn **6 Cụm Nghiệp Vụ · 19 Bảng · 8 Kiểu ENUM** khớp 100% file `database/001_schema.sql` và `dbdiagram.io`:",
+      "summary": "Áp dụng chuẩn ERD 3NF vào **App Ghi Âm AI (Tab 05)**, ta thiết kế trọn vẹn **6 Cụm Nghiệp Vụ · 19 Bảng · 8 Kiểu ENUM** khớp 100% file `database/001_schema.sql` và `dbdiagram.io`:",
       "mapping": [
         {
           "orig": "Gom Cụm Nghiệp Vụ (`Bounded Context`)",
@@ -724,7 +631,7 @@ window.SD_STRUCTURES = [
       ],
       "adaptations": [
         "**Cố tình phá 3NF có kiểm soát (`JSONB`) ở 3 chỗ:** Lưu `mindmap_json`, `options_json`, `weak_chapters_json` bằng kiểu `JSONB` thay vì tách thêm 5–6 bảng vụn, vì App luôn đọc nguyên khối này 1 lần.",
-        "**Tách đôi để dễ học & dễ code:** Tab 06 nhìn toàn cảnh 6 Cụm + code DBML; Tab 06 soi kỹ 10 bảng MVP (Cụm 1–3) để code Ngày 1; Tab 06 soi 9 bảng mở rộng (Cụm 4–6) & 8 ENUM."
+        "**Tách đôi để dễ học & dễ code:** Tab 05 nhìn toàn cảnh 6 Cụm + code DBML; Tab 05 soi kỹ 10 bảng MVP (Cụm 1–3) để code Ngày 1; Tab 05 soi 9 bảng mở rộng (Cụm 4–6) & 8 ENUM."
       ]
     },
     "quickCheck": {
@@ -734,16 +641,16 @@ window.SD_STRUCTURES = [
     "targetTabs": [
       {
         "pageId": "p02_db_5c",
-        "label": "Áp dụng tại Tab 06 · ERD 19 Bảng →"
+        "label": "Áp dụng tại Tab 05 · ERD 19 Bảng →"
       }
     ]
   },
   {
     "id": "sd_seq",
     "group": "grp_diagrams",
-    "primaryTab": "Tab 07–08",
+    "primaryTab": "Tab 06",
     "primaryPageId": "p03a_seq_up",
-    "code": "SƠ ĐỒ 06",
+    "code": "SƠ ĐỒ 05",
     "title": "Cấu Trúc Sequence Diagram (Sơ Đồ Tuần Tự Sync vs Async)",
     "tagline": "Diễn tả cuộc đối thoại từng bước theo trục thời gian từ trên xuống dưới: nét liền là gọi đi, nét đứt là trả về, khung ALT là rẽ nhánh Thành công / Lỗi.",
     "whyExists": "Sơ đồ C4 chỉ cho biết *'ai nối với ai'*, KHÔNG cho biết *'bước nào chạy trước, bước nào chạy sau, và nếu bước 5 bị lỗi thì xử lý sao?'*. **Sequence Diagram** giải quyết triệt để chuyện đó bằng trục thời gian chảy từ trên xuống dưới!",
@@ -779,6 +686,10 @@ window.SD_STRUCTURES = [
       {
         "name": "Khung `ALT` (Rẽ nhánh Thành công / Lỗi)",
         "desc": "Hộp chia 2 phần bởi đường nét đứt ngang để bắt buộc vẽ cả **Happy Path** lẫn nhánh **`[else: Lỗi]`** — không bao giờ bỏ quên xử lý lỗi."
+      },
+      {
+        "name": "4 Luật sắt của UML Sequence Diagram",
+        "desc": "① Thời gian tuyệt đối từ **trên xuống dưới** · ② **Mũi tên nét liền = Request** (kể cả cuộc gọi `POST /webhook` từ MoMo/VNPay!) · ③ **Mũi tên nét đứt = Response** (`202`, `401`, `400`, Push FCM) · ④ Dùng khung **`ALT`** tách nhánh Thành công / Thất bại và **tuyệt đối cấm Frontend gọi thẳng Database**!"
       }
     ],
     "pitfalls": [
@@ -795,11 +706,11 @@ window.SD_STRUCTURES = [
       "summary": "Cấu trúc Sequence Diagram chuẩn được áp dụng ở **2 luồng xương sống** của App Ghi Âm AI:",
       "mapping": [
         {
-          "orig": "Tab 07 · Luồng Upload & AI (12 bước)",
+          "orig": "Tab 06 · Luồng Upload & AI (12 bước)",
           "ours": "**Pha Sync (Bước 1–5):** App gửi file `.m4a` → FastAPI cất MinIO + lưu Postgres (`uploading`) + `LPUSH` Redis + đổi `queued` → trả ngay **`HTTP 202 < 1s`**. **Pha Async (Bước 6–9):** PC GPU kéo `BRPOP` chạy 4 Trạm AI → `COMMIT` 4 bảng (`done`) + bắn Push FCM (hoặc `8b/9b` lỗi → `failed` + FCM). **Pha Đọc (Bước 10–12):** Mở bài → xin Presigned URL → tua loa `HTTP 206`."
         },
         {
-          "orig": "Tab 08 · Luồng Auth & Thanh toán",
+          "orig": "Tab 06 · Luồng Auth & Thanh toán",
           "ours": "**Nửa trên:** Đăng nhập `Argon2id` → cấp `Access JWT (15–30p) + Refresh (Redis TTL)`. **Nửa dưới:** Thanh toán MoMo/VNPay dùng khung `ALT` kiểm chữ ký `HMAC-SHA256` — `[Sai chữ ký]` chặn `400 Bad Request`, `[Đúng chữ ký]` mở VIP (`orders` + `subscriptions` + `subscription_members`) trong `ACID Transaction`."
         }
       ],
@@ -814,20 +725,16 @@ window.SD_STRUCTURES = [
     "targetTabs": [
       {
         "pageId": "p03a_seq_up",
-        "label": "Áp dụng tại Tab 07 · Sequence Upload →"
-      },
-      {
-        "pageId": "p03b_seq_auth",
-        "label": "Áp dụng tại Tab 08 · Sequence Auth/Webhook →"
+        "label": "Áp dụng 2 Phần tại Tab 06 · Sequence →"
       }
     ]
   },
   {
     "id": "sd_c4",
     "group": "grp_diagrams",
-    "primaryTab": "Tab 09",
+    "primaryTab": "Tab 07",
     "primaryPageId": "p01_arch",
-    "code": "SƠ ĐỒ 07",
+    "code": "SƠ ĐỒ 06",
     "title": "Cấu Trúc Kiến Trúc Tổng Thể (C4 Container & 3 Vùng Không Gian)",
     "tagline": "Chuẩn quốc tế vẽ bản đồ toàn cảnh hệ thống: chia 3 vùng từ ngoài vào trong, mỗi hộp đủ 3 phần (Tên · Việc · Công nghệ) và mũi tên có hướng + giao thức.",
     "whyExists": "Khi mới học System Design, nhiều bạn vẽ hộp lộn xộn: chỗ thì vẽ bảng DB, chỗ thì vẽ tên hàm code, mũi tên trơn không ghi gửi cái gì — nhìn vào rối mù! **Sơ đồ C4 Container chia 3 vùng** giúp bất kỳ ai nhìn 30 giây cũng nắm được toàn bộ phần mềm có bao nhiêu khối chạy độc lập và chúng nói chuyện với nhau ra sao.",
@@ -862,6 +769,10 @@ window.SD_STRUCTURES = [
       {
         "name": "Mũi tên có hướng & nhãn giao thức",
         "desc": "Cấm vẽ mũi tên trơn! Mỗi đường nối phải có đầu mũi tên rõ chiều chủ động gọi và ghi giao thức (`HTTPS`, `SQL`, `LPUSH`, `BRPOP`)."
+      },
+      {
+        "name": "3 Quy tắc vẽ System Architecture thực chiến",
+        "desc": "① **Gom khung bảo mật:** Tách rõ Internet (không tin cậy) ↔ Tường lửa `:443` ↔ Mạng Docker kín ↔ Hầm WireGuard VPN · ② **Ghi rõ giao thức trên mũi tên** (`HTTPS :443`, `HTTP :8000`, `SQL`, `LPUSH/BRPOP`, `UDP :51820`) · ③ **Tách luồng dữ liệu nóng (API) và luồng file tĩnh nặng** (App tải thẳng MinIO qua `Presigned URL + HTTP Range 206`, không đi qua FastAPI) — và cấm vẽ chi tiết cột DB hay dòng code vào sơ đồ kiến trúc!"
       }
     ],
     "pitfalls": [
@@ -875,7 +786,7 @@ window.SD_STRUCTURES = [
       }
     ],
     "application": {
-      "summary": "Lắp đúng khung **3 Vùng C4 chuẩn** vào **Tab 09 · Architecture**, ta có trọn vẹn **9 Khối hạ tầng thật** của App Ghi Âm AI:",
+      "summary": "Lắp đúng khung **3 Vùng C4 chuẩn** vào **Tab 07 · Architecture**, ta có trọn vẹn **9 Khối hạ tầng thật** của App Ghi Âm AI:",
       "mapping": [
         {
           "orig": "Vùng 1 · Người dùng & Cổng gác",
@@ -902,7 +813,7 @@ window.SD_STRUCTURES = [
     "targetTabs": [
       {
         "pageId": "p01_arch",
-        "label": "Áp dụng tại Tab 09 · System Architecture →"
+        "label": "Áp dụng tại Tab 07 · System Architecture →"
       }
     ]
   },
@@ -963,7 +874,7 @@ window.SD_STRUCTURES = [
           "ours": "Khai báo quyền `FOREGROUND_SERVICE_MICROPHONE` trên Android kèm thông báo ghim `'Đang ghi âm bài giảng...'` để thu bền suốt **90 phút** kể cả khi sinh viên tắt màn hình."
         },
         {
-          "orig": "Đệm SQLite Offline (Tab 05 & Tab 03)",
+          "orig": "Đệm SQLite Offline (Tab 04 & Tab 03)",
           "ours": "Khi bấm Dừng, App nén ngay thành `.m4a` (~15MB) + chốt `recorded_at` & `client_uuid`; nếu giảng đường mất 4G thì cất ngay vào bảng `pending_uploads` của **`expo-sqlite`** kèm danh sách mốc Bookmark (đổ vào `flagged_segments`)!"
         },
         {
@@ -986,15 +897,15 @@ window.SD_STRUCTURES = [
       },
       {
         "pageId": "p07_flow",
-        "label": "Áp dụng tại Tab 03 · Flowchart →"
+        "label": "Áp dụng Luồng 1 tại Tab 03 →"
       }
     ]
   },
   {
     "id": "tech_ai_rag",
     "group": "grp_tech",
-    "primaryTab": "Tab 04",
-    "primaryPageId": "p05_dflow",
+    "primaryTab": "Tab 03",
+    "primaryPageId": "p07_flow",
     "code": "CẤU TRÚC 02",
     "title": "Cấu Trúc Dây Chuyền AI (VRAM Subprocess · Quantization) & RAG",
     "tagline": "Kiến trúc gốc để chạy nhiều mô hình AI nặng trên phần cứng giới hạn VRAM (xả bộ nhớ bằng Subprocess + nén Quantization) và mô hình RAG chống AI bịa kiến thức.",
@@ -1015,8 +926,8 @@ window.SD_STRUCTURES = [
     "analogy": "Card GPU VRAM nhỏ giống mặt bàn bếp gọn: không đặt cùng lúc 2 cái nồi lớn được — phải nấu xong nồi 1, nhấc hẳn nồi 1 khỏi bàn (tắt tiến trình trả sạch 0GB) rồi mới đặt nồi 2 lên!",
     "svg": "<svg viewBox=\"0 0 780 288\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Cấu trúc chuẩn quản lý VRAM AI Pipeline MVP và Mở rộng RAG GĐ 3\">\n      <defs>\n        <marker id=\"m16_cyan\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0 1 L10 5 L0 9 z\" fill=\"#38bdf8\"/></marker>\n        <marker id=\"m16_ind\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0 1 L10 5 L0 9 z\" fill=\"#818cf8\"/></marker>\n        <marker id=\"m16_green\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0 1 L10 5 L0 9 z\" fill=\"#34d399\"/></marker>\n        <marker id=\"m16_rose\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0 1 L10 5 L0 9 z\" fill=\"#fb7185\"/></marker>\n        <marker id=\"m16_gold\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0 1 L10 5 L0 9 z\" fill=\"#fbbf24\"/></marker>\n      </defs>\n      <rect x=\"8\" y=\"8\" width=\"764\" height=\"272\" rx=\"12\" fill=\"#0b1220\" stroke=\"#334155\"/>\n      <text x=\"24\" y=\"30\" fill=\"#d8b4fe\" font-size=\"10.6\" font-weight=\"700\">1. DÂY CHUYỀN AI LÕI MVP (TAB 10 · SUBPROCESS XẢ SẠCH VRAM + NÉN QUANTIZATION)</text>\n      <line x1=\"24\" y1=\"46\" x2=\"756\" y2=\"46\" stroke=\"#fb7185\" stroke-width=\"1.5\" stroke-dasharray=\"6 4\"/>\n      <text x=\"750\" y=\"42\" fill=\"#fda4af\" font-size=\"9.2\" font-weight=\"700\" text-anchor=\"end\">Giới hạn cứng 8GB VRAM (Vượt trần = CUDA OOM sập máy!)</text>\n      <rect x=\"24\" y=\"94\" width=\"124\" height=\"36\" rx=\"6\" fill=\"#1e293b\" stroke=\"#38bdf8\"/><text x=\"86\" y=\"116\" fill=\"#bae6fd\" font-size=\"9.8\" font-weight=\"700\" text-anchor=\"middle\">Bước 1: Tiền xử lý</text>\n      <line x1=\"148\" y1=\"112\" x2=\"164\" y2=\"112\" stroke=\"#38bdf8\" stroke-width=\"1.8\" marker-end=\"url(#m16_cyan)\"/>\n      <rect x=\"168\" y=\"80\" width=\"146\" height=\"50\" rx=\"6\" fill=\"#113326\" stroke=\"#34d399\"/><text x=\"241\" y=\"102\" fill=\"#d1fae5\" font-size=\"9.8\" font-weight=\"700\" text-anchor=\"middle\">Bước 2: Model A (INT8)</text><text x=\"241\" y=\"119\" fill=\"#6ee7b7\" font-size=\"9\" text-anchor=\"middle\">Chạy Subprocess riêng</text>\n      <line x1=\"314\" y1=\"112\" x2=\"328\" y2=\"112\" stroke=\"#fb7185\" stroke-width=\"1.8\" marker-end=\"url(#m16_rose)\"/>\n      <rect x=\"332\" y=\"104\" width=\"76\" height=\"24\" rx=\"4\" fill=\"#4c0519\" stroke=\"#fb7185\"/><text x=\"370\" y=\"120\" fill=\"#fecdd3\" font-size=\"9\" font-weight=\"700\" text-anchor=\"middle\">TẮT → 0GB</text>\n      <line x1=\"408\" y1=\"112\" x2=\"422\" y2=\"112\" stroke=\"#34d399\" stroke-width=\"1.8\" marker-end=\"url(#m16_green)\"/>\n      <rect x=\"426\" y=\"54\" width=\"160\" height=\"76\" rx=\"6\" fill=\"#27183d\" stroke=\"#a855f7\"/><text x=\"506\" y=\"82\" fill=\"#f3e8ff\" font-size=\"10\" font-weight=\"700\" text-anchor=\"middle\">Bước 3: Model B (4-bit)</text><text x=\"506\" y=\"100\" fill=\"#d8b4fe\" font-size=\"9\" text-anchor=\"middle\">Nén Quantization vừa trần</text><text x=\"506\" y=\"116\" fill=\"#cbd5e1\" font-size=\"8.8\" text-anchor=\"middle\">Temp thấp (chống bịa)</text>\n      <line x1=\"586\" y1=\"112\" x2=\"600\" y2=\"112\" stroke=\"#34d399\" stroke-width=\"1.8\" marker-end=\"url(#m16_green)\"/>\n      <rect x=\"604\" y=\"80\" width=\"152\" height=\"50\" rx=\"6\" fill=\"#3b2610\" stroke=\"#fbbf24\"/><text x=\"680\" y=\"102\" fill=\"#fef3c7\" font-size=\"9.8\" font-weight=\"700\" text-anchor=\"middle\">Bước 4: Kiểm khuôn</text><text x=\"680\" y=\"119\" fill=\"#fcd34d\" font-size=\"9\" text-anchor=\"middle\">Pydantic → Lưu DB sạch</text>\n\n      <path d=\"M 680 130 L 680 156 L 90 156 L 90 198\" fill=\"none\" stroke=\"#fbbf24\" stroke-width=\"1.8\" stroke-dasharray=\"5 3\" marker-end=\"url(#m16_gold)\"/>\n      <text x=\"390\" y=\"151\" fill=\"#fde68a\" font-size=\"9\" font-weight=\"700\" text-anchor=\"middle\">Lên GĐ 3 (Thi thử): Lấy chính 10–15 buổi học sạch từ DB trên đem nhúng sang dây chuyền RAG bên dưới ↓</text>\n\n      <text x=\"112\" y=\"185\" fill=\"#7dd3fc\" font-size=\"10.6\" font-weight=\"700\">2. MỞ RỘNG GĐ 3 · KIẾN TRÚC RAG (TRA CỨU NGỮ NGHĨA RỒI MỚI ĐƯA LLM TẠO ĐỀ THI)</text>\n      <rect x=\"22\" y=\"202\" width=\"136\" height=\"58\" rx=\"7\" fill=\"#0c2d48\" stroke=\"#38bdf8\"/><text x=\"90\" y=\"225\" fill=\"#f8fafc\" font-size=\"10.2\" font-weight=\"700\" text-anchor=\"middle\">1. Cắt đoạn (Chunk)</text><text x=\"90\" y=\"243\" fill=\"#93c5fd\" font-size=\"9.1\" text-anchor=\"middle\">Tách bài sạch thành khúc</text>\n      <line x1=\"158\" y1=\"231\" x2=\"180\" y2=\"231\" stroke=\"#38bdf8\" stroke-width=\"2\" marker-end=\"url(#m16_cyan)\"/>\n      <rect x=\"184\" y=\"202\" width=\"146\" height=\"58\" rx=\"7\" fill=\"#1e1b38\" stroke=\"#818cf8\"/><text x=\"257\" y=\"225\" fill=\"#f8fafc\" font-size=\"10.2\" font-weight=\"700\" text-anchor=\"middle\">2. Số hóa (Embedding)</text><text x=\"257\" y=\"243\" fill=\"#c7d2fe\" font-size=\"9.1\" text-anchor=\"middle\">Đổi chữ → Dãy số Vector</text>\n      <line x1=\"330\" y1=\"231\" x2=\"352\" y2=\"231\" stroke=\"#818cf8\" stroke-width=\"2\" marker-end=\"url(#m16_ind)\"/>\n      <rect x=\"356\" y=\"202\" width=\"164\" height=\"58\" rx=\"7\" fill=\"#113326\" stroke=\"#34d399\"/><text x=\"438\" y=\"225\" fill=\"#f8fafc\" font-size=\"10.2\" font-weight=\"700\" text-anchor=\"middle\">3. Kho Vector DB</text><text x=\"438\" y=\"243\" fill=\"#6ee7b7\" font-size=\"9.1\" text-anchor=\"middle\">Tìm Top-K đoạn sát ý nhất</text>\n      <line x1=\"520\" y1=\"231\" x2=\"542\" y2=\"231\" stroke=\"#34d399\" stroke-width=\"2\" marker-end=\"url(#m16_green)\"/>\n      <rect x=\"546\" y=\"202\" width=\"212\" height=\"58\" rx=\"7\" fill=\"#3b2610\" stroke=\"#fbbf24\"/><text x=\"652\" y=\"225\" fill=\"#fef3c7\" font-size=\"10.2\" font-weight=\"700\" text-anchor=\"middle\">4. LLM Sinh Đề Có Nguồn</text><text x=\"652\" y=\"243\" fill=\"#fcd34d\" font-size=\"9.1\" text-anchor=\"middle\">Chỉ dựa trên Top-K đó (cấm bịa!)</text>\n    </svg>",
     "walkthrough": [
-      "**Nửa trên — MVP chạy thật tại Tab 04 (`Kỷ luật 8GB VRAM`):** Chạy Model A (`PhoWhisper`) trong `Subprocess` riêng → **Tắt hẳn tiến trình xả VRAM về `0GB`** → mới nạp Model B (`Qwen 4-bit`) vừa khít dưới đường đỏ giới hạn → kiểm khuôn `Pydantic` rồi lưu DB sạch!",
-      "**Mũi tên vàng nét đứt (Nối MVP → GĐ 3):** Tab 04 MVP dừng ở việc lưu DB sạch từng buổi; sang **GĐ 3 (Phòng thi thử)**, hệ thống lấy chính 10–15 buổi sạch đã lưu ở DB trên đưa vào dây chuyền **RAG** bên dưới.",
+      "**Nửa trên — MVP chạy thật tại Tab 03 (`Kỷ luật 8GB VRAM`):** Chạy Model A (`PhoWhisper`) trong `Subprocess` riêng → **Tắt hẳn tiến trình xả VRAM về `0GB`** → mới nạp Model B (`Qwen 4-bit`) vừa khít dưới đường đỏ giới hạn → kiểm khuôn `Pydantic` rồi lưu DB sạch!",
+      "**Mũi tên vàng nét đứt (Nối MVP → GĐ 3):** Tab 03 MVP dừng ở việc lưu DB sạch từng buổi; sang **GĐ 3 (Phòng thi thử)**, hệ thống lấy chính 10–15 buổi sạch đã lưu ở DB trên đưa vào dây chuyền **RAG** bên dưới.",
       "**Nửa dưới — Mở rộng GĐ 3 (`RAG 1 → 2 → 3 → 4`):** Cắt đoạn (`Chunking`) → đổi thành số (`Embedding`) → cất vào `Qdrant Vector DB` → khi tạo đề thi chỉ lôi đúng Top-K đoạn trọng tâm mớm cho LLM!"
     ],
     "anatomy": [
@@ -1044,7 +955,7 @@ window.SD_STRUCTURES = [
       }
     ],
     "application": {
-      "summary": "Lắp chuẩn cô lập VRAM + Quantization + RAG vào **4 Trạm AI trên PC 8GB VRAM (Tab 04 & Task 05–07)** của App Ghi Âm AI:",
+      "summary": "Lắp chuẩn cô lập VRAM + Quantization + RAG vào **4 Trạm AI trên PC 8GB VRAM (Tab 03 & Task 05–07)** của App Ghi Âm AI:",
       "mapping": [
         {
           "orig": "Bước 1 · Tiền xử lý",
@@ -1077,19 +988,19 @@ window.SD_STRUCTURES = [
     },
     "targetTabs": [
       {
-        "pageId": "p05_dflow",
-        "label": "Áp dụng tại Tab 04 · AI Pipeline →"
+        "pageId": "p07_flow",
+        "label": "Áp dụng Luồng 3 & 4 tại Tab 03 →"
       },
       {
         "pageId": "p02_db_5c",
-        "label": "Xem bảng RAG Cụm 6 ở Tab 06 →"
+        "label": "Xem bảng AI & RAG tại Tab 05 →"
       }
     ]
   },
   {
     "id": "tech_db_btree",
     "group": "grp_tech",
-    "primaryTab": "Tab 06",
+    "primaryTab": "Tab 05",
     "primaryPageId": "p02_db_5c",
     "code": "CẤU TRÚC 03",
     "title": "Cấu Trúc Ruột Database (Cây B-Tree Index · ACID & Row Lock)",
@@ -1139,7 +1050,7 @@ window.SD_STRUCTURES = [
       }
     ],
     "application": {
-      "summary": "Áp dụng trực tiếp cơ chế `B-Tree Index`, `ACID` và `Row Lock` vào **19 Bảng PostgreSQL 16 (Tab 06)** của App Ghi Âm AI:",
+      "summary": "Áp dụng trực tiếp cơ chế `B-Tree Index`, `ACID` và `Row Lock` vào **19 Bảng PostgreSQL 16 (Tab 05)** của App Ghi Âm AI:",
       "mapping": [
         {
           "orig": "Đánh Index cho Khóa ngoại (`FK`)",
@@ -1169,14 +1080,14 @@ window.SD_STRUCTURES = [
     "targetTabs": [
       {
         "pageId": "p02_db_5c",
-        "label": "Áp dụng tại Tab 06 · ERD 19 Bảng →"
+        "label": "Áp dụng tại Tab 05 · ERD 19 Bảng →"
       }
     ]
   },
   {
     "id": "tech_queue",
     "group": "grp_tech",
-    "primaryTab": "Tab 07",
+    "primaryTab": "Tab 06",
     "primaryPageId": "p03a_seq_up",
     "code": "CẤU TRÚC 04",
     "title": "Cấu Trúc Hàng Đợi Việc (Message Queue · Async Worker & Push FCM)",
@@ -1227,7 +1138,7 @@ window.SD_STRUCTURES = [
       }
     ],
     "application": {
-      "summary": "Lắp trọn vòng khép kín `FastAPI → Redis Queue → GPU Worker → Push FCM` vào **Tab 07 & Tab 05**:",
+      "summary": "Lắp trọn vòng khép kín `FastAPI → Redis Queue → GPU Worker → Push FCM` vào **Tab 06 & Tab 04**:",
       "mapping": [
         {
           "orig": "Producer (Đẩy phiếu + Trả 202)",
@@ -1261,18 +1172,18 @@ window.SD_STRUCTURES = [
     "targetTabs": [
       {
         "pageId": "p03a_seq_up",
-        "label": "Áp dụng tại Tab 07 · Sequence Upload →"
+        "label": "Áp dụng Phần A tại Tab 06 →"
       },
       {
         "pageId": "p04_state",
-        "label": "Cơ chế cứu hộ tại Tab 05 · State →"
+        "label": "Cơ chế cứu hộ tại Tab 04 · State →"
       }
     ]
   },
   {
     "id": "tech_obj_range",
     "group": "grp_tech",
-    "primaryTab": "Tab 07",
+    "primaryTab": "Tab 06",
     "primaryPageId": "p03a_seq_up",
     "code": "CẤU TRÚC 05",
     "title": "Cấu Trúc Object Storage (S3), Presigned URL & HTTP Range 206",
@@ -1322,7 +1233,7 @@ window.SD_STRUCTURES = [
       }
     ],
     "application": {
-      "summary": "Lắp chuẩn Object Storage + Presigned URL + HTTP 206 vào **Khối 7 (MinIO) & Luồng Chạm Chữ Tua Loa (Tab 09 & Tab 07)**:",
+      "summary": "Lắp chuẩn Object Storage + Presigned URL + HTTP 206 vào **Khối 7 (MinIO) & Luồng Chạm Chữ Tua Loa (Tab 07 & Tab 06)**:",
       "mapping": [
         {
           "orig": "Object Storage (S3 API)",
@@ -1352,19 +1263,19 @@ window.SD_STRUCTURES = [
     "targetTabs": [
       {
         "pageId": "p03a_seq_up",
-        "label": "Áp dụng tại Tab 07 · Sequence Upload →"
+        "label": "Áp dụng Tua loa tại Tab 06 →"
       },
       {
         "pageId": "p01_arch",
-        "label": "Xem Khối 7 MinIO ở Tab 09 →"
+        "label": "Xem Khối 7 MinIO tại Tab 07 →"
       }
     ]
   },
   {
     "id": "tech_auth_sec",
     "group": "grp_tech",
-    "primaryTab": "Tab 08",
-    "primaryPageId": "p03b_seq_auth",
+    "primaryTab": "Tab 06",
+    "primaryPageId": "p03a_seq_up",
     "code": "CẤU TRÚC 06",
     "title": "Cấu Trúc Bảo Mật & Xác Thực (JWT · Argon2 · Chống IDOR · HMAC)",
     "tagline": "Giải phẫu 3 phần ruột của thẻ JWT, cặp Access + Refresh Token, phân biệt băm/mã hóa/Base64 và 4 lớp khiên bảo vệ mọi ứng dụng web/mobile.",
@@ -1411,7 +1322,7 @@ window.SD_STRUCTURES = [
       }
     ],
     "application": {
-      "summary": "Lắp đủ 4 lớp khiên bảo mật chuẩn vào **Task 02, Task 03, Task 04 & Task 07 (Tab 08 & Tab 03)** của App Ghi Âm AI:",
+      "summary": "Lắp đủ 4 lớp khiên bảo mật chuẩn vào **Task 02, Task 03, Task 04 & Task 07 (Tab 06 & Tab 03)** của App Ghi Âm AI:",
       "mapping": [
         {
           "orig": "Lớp 1 · Băm mật khẩu (`Argon2id`)",
@@ -1427,7 +1338,7 @@ window.SD_STRUCTURES = [
         },
         {
           "orig": "Lớp 4 · HMAC Webhook (GĐ 4)",
-          "ours": "Đối soát MoMo/VNPay ở Tab 08 kiểm đủ 3 điều kiện: ① Chữ ký `HMAC-SHA256`, ② Đúng `amount` gói cước, ③ `WHERE status='pending'` trong 1 ACID Transaction."
+          "ours": "Đối soát MoMo/VNPay ở Tab 06 kiểm đủ 3 điều kiện: ① Chữ ký `HMAC-SHA256`, ② Đúng `amount` gói cước, ③ `WHERE status='pending'` trong 1 ACID Transaction."
         }
       ],
       "adaptations": [
@@ -1440,19 +1351,19 @@ window.SD_STRUCTURES = [
     },
     "targetTabs": [
       {
-        "pageId": "p03b_seq_auth",
-        "label": "Áp dụng tại Tab 08 · Auth & Webhook →"
+        "pageId": "p03a_seq_up",
+        "label": "Áp dụng Phần B tại Tab 06 →"
       },
       {
         "pageId": "p07_flow",
-        "label": "Nhánh IDOR tại Tab 03 · Flowchart →"
+        "label": "Nhánh 401/403 tại Tab 03 →"
       }
     ]
   },
   {
     "id": "tech_proxy_rt",
     "group": "grp_tech",
-    "primaryTab": "Tab 09",
+    "primaryTab": "Tab 07",
     "primaryPageId": "p01_arch",
     "code": "CẤU TRÚC 07",
     "title": "Vùng 1 (C4 Edge): Client (Ô 1–2) & Cổng Biên Reverse Proxy (Ô 3)",
@@ -1473,12 +1384,12 @@ window.SD_STRUCTURES = [
       "cost": "Dev cục bộ (Task 01–11) gọi thẳng `:8000` cho lẹ; tới Task 12 triển khai VPS mới cần cấu hình file `nginx.conf` & chứng chỉ Let's Encrypt."
     },
     "analogy": "Giống sân bay quốc tế: hành khách đi xe máy hay taxi tới (App Mobile / Web SPA ngoài đường) ĐỀU phải đi qua đúng **1 cổng an ninh duy nhất (Reverse Proxy)** — soi hộ chiếu có tem chống giả (`TLS`), giới hạn lượt khách mỗi phút (`Rate Limit`), cân hành lý quá khổ (`Max Body Size`) rồi mới cho vào phòng chờ máy bay (`Backend`).",
-    "svg": "<svg viewBox=\"0 0 780 264\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Cấu trúc chuẩn Client App Web và Cổng biên Reverse Proxy TLS Rate Limiter\">\n      <defs>\n        <marker id=\"m8_cyan\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0 1 L10 5 L0 9 z\" fill=\"#38bdf8\"/></marker>\n        <marker id=\"m8_ind\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0 1 L10 5 L0 9 z\" fill=\"#818cf8\"/></marker>\n        <marker id=\"m8_gold\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0 1 L10 5 L0 9 z\" fill=\"#fbbf24\"/></marker>\n        <marker id=\"m8_green\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0 1 L10 5 L0 9 z\" fill=\"#34d399\"/></marker>\n      </defs>\n      <rect x=\"8\" y=\"8\" width=\"764\" height=\"248\" rx=\"12\" fill=\"#0b1220\" stroke=\"#334155\"/>\n\n      <rect x=\"18\" y=\"20\" width=\"144\" height=\"174\" rx=\"9\" fill=\"#111827\" stroke=\"#475569\" stroke-dasharray=\"4 3\"/>\n      <text x=\"90\" y=\"36\" fill=\"#94a3b8\" font-size=\"9.2\" font-weight=\"700\" text-anchor=\"middle\">CLIENT NGOÀI INTERNET</text>\n      <rect x=\"26\" y=\"45\" width=\"128\" height=\"52\" rx=\"7\" fill=\"#0c2d48\" stroke=\"#38bdf8\"/><text x=\"90\" y=\"67\" fill=\"#f8fafc\" font-size=\"10.2\" font-weight=\"700\" text-anchor=\"middle\">1. App Mobile</text><text x=\"90\" y=\"84\" fill=\"#93c5fd\" font-size=\"8.8\" text-anchor=\"middle\">Có Login (JWT + File)</text>\n      <rect x=\"26\" y=\"106\" width=\"128\" height=\"52\" rx=\"7\" fill=\"#1e1b38\" stroke=\"#818cf8\" stroke-dasharray=\"4 3\"/><text x=\"90\" y=\"128\" fill=\"#e0e7ff\" font-size=\"10.2\" font-weight=\"700\" text-anchor=\"middle\">2. Web SPA</text><text x=\"90\" y=\"145\" fill=\"#c7d2fe\" font-size=\"8.8\" text-anchor=\"middle\">Xem link (Không login)</text>\n      <text x=\"90\" y=\"182\" fill=\"#fcd34d\" font-size=\"8.6\" font-weight=\"700\" text-anchor=\"middle\">+ Webhook đối tác (GĐ 4)</text>\n\n      <line x1=\"176\" y1=\"20\" x2=\"176\" y2=\"196\" stroke=\"#f87171\" stroke-width=\"1.6\" stroke-dasharray=\"5 3\"/>\n      <text x=\"176\" y=\"210\" fill=\"#fca5a5\" font-size=\"8.5\" font-weight=\"700\" text-anchor=\"middle\">Tường lửa :443</text>\n\n      <path d=\"M 154 71 L 194 71 L 194 96 L 210 96\" fill=\"none\" stroke=\"#38bdf8\" stroke-width=\"2\" marker-end=\"url(#m8_cyan)\"/>\n      <path d=\"M 154 132 L 194 132 L 194 114 L 210 114\" fill=\"none\" stroke=\"#818cf8\" stroke-width=\"2\" stroke-dasharray=\"4 2\" marker-end=\"url(#m8_ind)\"/>\n\n      <rect x=\"214\" y=\"24\" width=\"388\" height=\"148\" rx=\"10\" fill=\"#1e222a\" stroke=\"#fbbf24\" stroke-dasharray=\"5 3\"/>\n      <text x=\"408\" y=\"42\" fill=\"#fde68a\" font-size=\"10.4\" font-weight=\"700\" text-anchor=\"middle\">3. CỔNG GÁC TRÊN VPS (REVERSE PROXY / NGINX)</text>\n      <rect x=\"224\" y=\"54\" width=\"114\" height=\"74\" rx=\"7\" fill=\"#3b2610\" stroke=\"#f59e0b\"/><text x=\"281\" y=\"76\" fill=\"#fef3c7\" font-size=\"9.8\" font-weight=\"700\" text-anchor=\"middle\">Chốt 1: TLS</text><text x=\"281\" y=\"94\" fill=\"#fde68a\" font-size=\"8.8\" text-anchor=\"middle\">Mở khóa HTTPS</text><text x=\"281\" y=\"110\" fill=\"#fde68a\" font-size=\"8.8\" text-anchor=\"middle\">Chứng chỉ SSL</text>\n      <line x1=\"338\" y1=\"91\" x2=\"352\" y2=\"91\" stroke=\"#fbbf24\" stroke-width=\"2\" marker-end=\"url(#m8_gold)\"/>\n      <rect x=\"356\" y=\"54\" width=\"114\" height=\"74\" rx=\"7\" fill=\"#4c0519\" stroke=\"#fb7185\"/><text x=\"413\" y=\"76\" fill=\"#fecdd3\" font-size=\"9.8\" font-weight=\"700\" text-anchor=\"middle\">Chốt 2: Spam</text><text x=\"413\" y=\"94\" fill=\"#fda4af\" font-size=\"8.8\" text-anchor=\"middle\">Rate Limiter / IP</text><text x=\"413\" y=\"110\" fill=\"#fda4af\" font-size=\"8.8\" text-anchor=\"middle\">Quá tải → 429</text>\n      <line x1=\"470\" y1=\"91\" x2=\"484\" y2=\"91\" stroke=\"#34d399\" stroke-width=\"2\" marker-end=\"url(#m8_green)\"/>\n      <rect x=\"488\" y=\"54\" width=\"104\" height=\"74\" rx=\"7\" fill=\"#113326\" stroke=\"#34d399\"/><text x=\"540\" y=\"76\" fill=\"#d1fae5\" font-size=\"9.8\" font-weight=\"700\" text-anchor=\"middle\">Chốt 3: Proxy</text><text x=\"540\" y=\"94\" fill=\"#6ee7b7\" font-size=\"8.8\" text-anchor=\"middle\">Cỡ file ≤ 100MB</text><text x=\"540\" y=\"110\" fill=\"#6ee7b7\" font-size=\"8.8\" text-anchor=\"middle\">Chặn lớn → 413</text>\n      <text x=\"408\" y=\"152\" fill=\"#cbd5e1\" font-size=\"9.2\" text-anchor=\"middle\">Mọi luồng Internet đều phải qua đủ 3 chốt này mới được chạm vào mạng kín!</text>\n\n      <line x1=\"602\" y1=\"88\" x2=\"634\" y2=\"88\" stroke=\"#34d399\" stroke-width=\"2.2\" marker-end=\"url(#m8_green)\"/>\n      <line x1=\"634\" y1=\"118\" x2=\"606\" y2=\"118\" stroke=\"#38bdf8\" stroke-width=\"1.8\" stroke-dasharray=\"4 3\" marker-end=\"url(#m8_cyan)\"/>\n      <text x=\"618\" y=\"136\" fill=\"#7dd3fc\" font-size=\"8.6\" font-weight=\"700\" text-anchor=\"middle\">Trả &lt;1s</text>\n\n      <rect x=\"638\" y=\"46\" width=\"124\" height=\"106\" rx=\"9\" fill=\"#113326\" stroke=\"#22c55e\"/><text x=\"700\" y=\"80\" fill=\"#f8fafc\" font-size=\"10.8\" font-weight=\"700\" text-anchor=\"middle\">Máy chủ App</text><text x=\"700\" y=\"100\" fill=\"#86efac\" font-size=\"9.2\" text-anchor=\"middle\">Mạng kín nội bộ</text><text x=\"700\" y=\"118\" fill=\"#cbd5e1\" font-size=\"8.8\" text-anchor=\"middle\">(Upstream :8000)</text>\n\n      <rect x=\"214\" y=\"186\" width=\"548\" height=\"60\" rx=\"8\" fill=\"#131c2e\" stroke=\"#38bdf8\"/>\n      <text x=\"488\" y=\"204\" fill=\"#7dd3fc\" font-size=\"9.5\" font-weight=\"700\" text-anchor=\"middle\">💡 PHÂN BIỆT 2 CHIỀU TRẢ KẾT QUẢ</text>\n      <text x=\"488\" y=\"221\" fill=\"#cbd5e1\" font-size=\"9.2\" text-anchor=\"middle\">• Việc nhanh (&lt;1s: Login, Xem bài): trả thẳng trên đường HTTP này</text>\n      <text x=\"488\" y=\"237\" fill=\"#cbd5e1\" font-size=\"9.2\" text-anchor=\"middle\">• Việc AI lâu (6–8p): trả HTTP 202 → báo qua Push FCM (Cấu Trúc 04 · Tab 07)</text>\n    </svg>",
+    "svg": "<svg viewBox=\"0 0 780 264\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Cấu trúc chuẩn Client App Web và Cổng biên Reverse Proxy TLS Rate Limiter\">\n      <defs>\n        <marker id=\"m8_cyan\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0 1 L10 5 L0 9 z\" fill=\"#38bdf8\"/></marker>\n        <marker id=\"m8_ind\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0 1 L10 5 L0 9 z\" fill=\"#818cf8\"/></marker>\n        <marker id=\"m8_gold\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0 1 L10 5 L0 9 z\" fill=\"#fbbf24\"/></marker>\n        <marker id=\"m8_green\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0 1 L10 5 L0 9 z\" fill=\"#34d399\"/></marker>\n      </defs>\n      <rect x=\"8\" y=\"8\" width=\"764\" height=\"248\" rx=\"12\" fill=\"#0b1220\" stroke=\"#334155\"/>\n\n      <rect x=\"18\" y=\"20\" width=\"144\" height=\"174\" rx=\"9\" fill=\"#111827\" stroke=\"#475569\" stroke-dasharray=\"4 3\"/>\n      <text x=\"90\" y=\"36\" fill=\"#94a3b8\" font-size=\"9.2\" font-weight=\"700\" text-anchor=\"middle\">CLIENT NGOÀI INTERNET</text>\n      <rect x=\"26\" y=\"45\" width=\"128\" height=\"52\" rx=\"7\" fill=\"#0c2d48\" stroke=\"#38bdf8\"/><text x=\"90\" y=\"67\" fill=\"#f8fafc\" font-size=\"10.2\" font-weight=\"700\" text-anchor=\"middle\">1. App Mobile</text><text x=\"90\" y=\"84\" fill=\"#93c5fd\" font-size=\"8.8\" text-anchor=\"middle\">Có Login (JWT + File)</text>\n      <rect x=\"26\" y=\"106\" width=\"128\" height=\"52\" rx=\"7\" fill=\"#1e1b38\" stroke=\"#818cf8\" stroke-dasharray=\"4 3\"/><text x=\"90\" y=\"128\" fill=\"#e0e7ff\" font-size=\"10.2\" font-weight=\"700\" text-anchor=\"middle\">2. Web SPA</text><text x=\"90\" y=\"145\" fill=\"#c7d2fe\" font-size=\"8.8\" text-anchor=\"middle\">Xem link (Không login)</text>\n      <text x=\"90\" y=\"182\" fill=\"#fcd34d\" font-size=\"8.6\" font-weight=\"700\" text-anchor=\"middle\">+ Webhook đối tác (GĐ 4)</text>\n\n      <line x1=\"176\" y1=\"20\" x2=\"176\" y2=\"196\" stroke=\"#f87171\" stroke-width=\"1.6\" stroke-dasharray=\"5 3\"/>\n      <text x=\"176\" y=\"210\" fill=\"#fca5a5\" font-size=\"8.5\" font-weight=\"700\" text-anchor=\"middle\">Tường lửa :443</text>\n\n      <path d=\"M 154 71 L 194 71 L 194 96 L 210 96\" fill=\"none\" stroke=\"#38bdf8\" stroke-width=\"2\" marker-end=\"url(#m8_cyan)\"/>\n      <path d=\"M 154 132 L 194 132 L 194 114 L 210 114\" fill=\"none\" stroke=\"#818cf8\" stroke-width=\"2\" stroke-dasharray=\"4 2\" marker-end=\"url(#m8_ind)\"/>\n\n      <rect x=\"214\" y=\"24\" width=\"388\" height=\"148\" rx=\"10\" fill=\"#1e222a\" stroke=\"#fbbf24\" stroke-dasharray=\"5 3\"/>\n      <text x=\"408\" y=\"42\" fill=\"#fde68a\" font-size=\"10.4\" font-weight=\"700\" text-anchor=\"middle\">3. CỔNG GÁC TRÊN VPS (REVERSE PROXY / NGINX)</text>\n      <rect x=\"224\" y=\"54\" width=\"114\" height=\"74\" rx=\"7\" fill=\"#3b2610\" stroke=\"#f59e0b\"/><text x=\"281\" y=\"76\" fill=\"#fef3c7\" font-size=\"9.8\" font-weight=\"700\" text-anchor=\"middle\">Chốt 1: TLS</text><text x=\"281\" y=\"94\" fill=\"#fde68a\" font-size=\"8.8\" text-anchor=\"middle\">Mở khóa HTTPS</text><text x=\"281\" y=\"110\" fill=\"#fde68a\" font-size=\"8.8\" text-anchor=\"middle\">Chứng chỉ SSL</text>\n      <line x1=\"338\" y1=\"91\" x2=\"352\" y2=\"91\" stroke=\"#fbbf24\" stroke-width=\"2\" marker-end=\"url(#m8_gold)\"/>\n      <rect x=\"356\" y=\"54\" width=\"114\" height=\"74\" rx=\"7\" fill=\"#4c0519\" stroke=\"#fb7185\"/><text x=\"413\" y=\"76\" fill=\"#fecdd3\" font-size=\"9.8\" font-weight=\"700\" text-anchor=\"middle\">Chốt 2: Spam</text><text x=\"413\" y=\"94\" fill=\"#fda4af\" font-size=\"8.8\" text-anchor=\"middle\">Rate Limiter / IP</text><text x=\"413\" y=\"110\" fill=\"#fda4af\" font-size=\"8.8\" text-anchor=\"middle\">Quá tải → 429</text>\n      <line x1=\"470\" y1=\"91\" x2=\"484\" y2=\"91\" stroke=\"#34d399\" stroke-width=\"2\" marker-end=\"url(#m8_green)\"/>\n      <rect x=\"488\" y=\"54\" width=\"104\" height=\"74\" rx=\"7\" fill=\"#113326\" stroke=\"#34d399\"/><text x=\"540\" y=\"76\" fill=\"#d1fae5\" font-size=\"9.8\" font-weight=\"700\" text-anchor=\"middle\">Chốt 3: Proxy</text><text x=\"540\" y=\"94\" fill=\"#6ee7b7\" font-size=\"8.8\" text-anchor=\"middle\">Cỡ file ≤ 100MB</text><text x=\"540\" y=\"110\" fill=\"#6ee7b7\" font-size=\"8.8\" text-anchor=\"middle\">Chặn lớn → 413</text>\n      <text x=\"408\" y=\"152\" fill=\"#cbd5e1\" font-size=\"9.2\" text-anchor=\"middle\">Mọi luồng Internet đều phải qua đủ 3 chốt này mới được chạm vào mạng kín!</text>\n\n      <line x1=\"602\" y1=\"88\" x2=\"634\" y2=\"88\" stroke=\"#34d399\" stroke-width=\"2.2\" marker-end=\"url(#m8_green)\"/>\n      <line x1=\"634\" y1=\"118\" x2=\"606\" y2=\"118\" stroke=\"#38bdf8\" stroke-width=\"1.8\" stroke-dasharray=\"4 3\" marker-end=\"url(#m8_cyan)\"/>\n      <text x=\"618\" y=\"136\" fill=\"#7dd3fc\" font-size=\"8.6\" font-weight=\"700\" text-anchor=\"middle\">Trả &lt;1s</text>\n\n      <rect x=\"638\" y=\"46\" width=\"124\" height=\"106\" rx=\"9\" fill=\"#113326\" stroke=\"#22c55e\"/><text x=\"700\" y=\"80\" fill=\"#f8fafc\" font-size=\"10.8\" font-weight=\"700\" text-anchor=\"middle\">Máy chủ App</text><text x=\"700\" y=\"100\" fill=\"#86efac\" font-size=\"9.2\" text-anchor=\"middle\">Mạng kín nội bộ</text><text x=\"700\" y=\"118\" fill=\"#cbd5e1\" font-size=\"8.8\" text-anchor=\"middle\">(Upstream :8000)</text>\n\n      <rect x=\"214\" y=\"186\" width=\"548\" height=\"60\" rx=\"8\" fill=\"#131c2e\" stroke=\"#38bdf8\"/>\n      <text x=\"488\" y=\"204\" fill=\"#7dd3fc\" font-size=\"9.5\" font-weight=\"700\" text-anchor=\"middle\">💡 PHÂN BIỆT 2 CHIỀU TRẢ KẾT QUẢ</text>\n      <text x=\"488\" y=\"221\" fill=\"#cbd5e1\" font-size=\"9.2\" text-anchor=\"middle\">• Việc nhanh (&lt;1s: Login, Xem bài): trả thẳng trên đường HTTP này</text>\n      <text x=\"488\" y=\"237\" fill=\"#cbd5e1\" font-size=\"9.2\" text-anchor=\"middle\">• Việc AI lâu (6–8p): trả HTTP 202 → báo qua Push FCM (Cấu Trúc 04 · Tab 06)</text>\n    </svg>",
     "walkthrough": [
-      "**Cột Trái (`Client ngoài Internet` — khớp Ô 1 & Ô 2 Tab 09):** Dù là **App Mobile** (đã đăng nhập JWT, gửi audio) hay **Web SPA** (mở link công khai không login) — cả hai đều chạy trên thiết bị người dùng ngoài mạng không tin cậy.",
+      "**Cột Trái (`Client ngoài Internet` — khớp Ô 1 & Ô 2 Tab 07):** Dù là **App Mobile** (đã đăng nhập JWT, gửi audio) hay **Web SPA** (mở link công khai không login) — cả hai đều chạy trên thiết bị người dùng ngoài mạng không tin cậy.",
       "**Vạch Đỏ (`Tường lửa VPS :443`):** Ngăn cách tuyệt đối thế giới Internet với máy chủ VPS; mọi kết nối vào server đều bị ép gom qua duy nhất 1 cổng **`HTTPS :443`**.",
-      "**Khối Giữa (`Cổng gác Reverse Proxy` — khớp Ô 3 Tab 09):** Chạy liên tiếp 3 chốt: **Chốt 1** giải mã ổ khóa `TLS` → **Chốt 2** chặn spam theo IP bằng **`Rate Limiter` (`HTTP 429`)** → **Chốt 3** kiểm cỡ file (`≤100MB`, vượt trả `HTTP 413`) rồi mới chuyển vào **Máy chủ App (`:8000`)** nằm kín bên trong!",
-      "**Mũi tên trả về (`Trả <1s`):** Mọi tác vụ nhanh trả thẳng kết quả qua cùng đường HTTP này. Còn tác vụ AI nặng 6–8 phút thì chỉ trả ngay `HTTP 202` rồi báo kết quả sau bằng **`Push FCM`** (xem tại **Cấu Trúc 04 · Tab 07**!)."
+      "**Khối Giữa (`Cổng gác Reverse Proxy` — khớp Ô 3 Tab 07):** Chạy liên tiếp 3 chốt: **Chốt 1** giải mã ổ khóa `TLS` → **Chốt 2** chặn spam theo IP bằng **`Rate Limiter` (`HTTP 429`)** → **Chốt 3** kiểm cỡ file (`≤100MB`, vượt trả `HTTP 413`) rồi mới chuyển vào **Máy chủ App (`:8000`)** nằm kín bên trong!",
+      "**Mũi tên trả về (`Trả <1s`):** Mọi tác vụ nhanh trả thẳng kết quả qua cùng đường HTTP này. Còn tác vụ AI nặng 6–8 phút thì chỉ trả ngay `HTTP 202` rồi báo kết quả sau bằng **`Push FCM`** (xem tại **Cấu Trúc 04 · Tab 06**!)."
     ],
     "anatomy": [
       {
@@ -1505,50 +1416,50 @@ window.SD_STRUCTURES = [
       }
     ],
     "application": {
-      "summary": "Ánh xạ khớp **1-đối-1 với toàn bộ 3 Ô ở Vùng 1 (Tab 09 · Architecture)** và cấu hình thực tế tại **Tab 09**:",
+      "summary": "Ánh xạ khớp **1-đối-1 với toàn bộ 3 Ô ở Vùng 1 (Tab 07 · Architecture)** và cấu hình thực tế tại **Tab 07**:",
       "mapping": [
         {
-          "orig": "Client 1 · App Di động (Ô 1 Tab 09)",
+          "orig": "Client 1 · App Di động (Ô 1 Tab 07)",
           "ours": "**App Android (React Native / Expo TS)** gọi qua `[A1] HTTPS :443` kèm thẻ `JWT` & file `.m4a` (~15MB); khi mất mạng lưu tạm vào SQLite."
         },
         {
-          "orig": "Client 2 · Web SPA Trình duyệt (Ô 2 Tab 09 · GĐ 2)",
+          "orig": "Client 2 · Web SPA Trình duyệt (Ô 2 Tab 07 · GĐ 2)",
           "ours": "**Trang Web xem link chia sẻ** gọi qua `[A2] GET /api/v1/share/{share_token}` (không login), chỉ hiện Tóm tắt/Mindmap/Câu hỏi — bị khóa 100% giọng gốc (`Zero Raw Audio`)."
         },
         {
-          "orig": "Cổng Biên Reverse Proxy (Ô 3 Tab 09 · Nginx)",
+          "orig": "Cổng Biên Reverse Proxy (Ô 3 Tab 07 · Nginx)",
           "ours": "**Nginx 1.27** trong Docker trên VPS mở duy nhất cổng `HTTPS :443` (SSL miễn phí **Let's Encrypt**), bật `limit_req_zone` chặn spam (`HTTP 429`) và chỉnh `client_max_body_size 100M;` chống dính `HTTP 413`."
         },
         {
-          "orig": "Máy chủ App nội bộ (`Upstream` · Ô 4 Tab 09)",
+          "orig": "Máy chủ App nội bộ (`Upstream` · Ô 4 Tab 07)",
           "ours": "Chuyển tiếp yêu cầu sạch qua `[A3] HTTP nội bộ` về **`FastAPI (:8000)`** nằm trong mạng kín Docker (tuyệt đối không mở cổng `8000` ra Internet)."
         }
       ],
       "adaptations": [
         "**Khi nào mới bật Nginx?** Trong Dev (Task 01–11) ta chạy thẳng FastAPI cục bộ cho lẹ; tới **Task 12 (Infra Prod)** mới dựng đầy đủ `infra/nginx/` + SSL + Rate Limit lên VPS.",
-        "**Tách bạch đường báo kết quả AI (6–8 phút):** Đường HTTPS qua Nginx chỉ lo nhận file trả `HTTP 202` (<1s) và phục vụ API đọc; còn lúc AI làm xong báo rung chuông thì đi theo đường **Push FCM** — xem trọn vẹn tại **Cấu Trúc 04 (Tab 07)**!"
+        "**Tách bạch đường báo kết quả AI (6–8 phút):** Đường HTTPS qua Nginx chỉ lo nhận file trả `HTTP 202` (<1s) và phục vụ API đọc; còn lúc AI làm xong báo rung chuông thì đi theo đường **Push FCM** — xem trọn vẹn tại **Cấu Trúc 04 (Tab 06)**!"
       ]
     },
     "quickCheck": {
-      "q": "Tại sao trong Vùng 1 (Tab 09), cả App Mobile lẫn Web SPA đều không được gọi thẳng vào FastAPI `:8000` mà bắt buộc đi qua Nginx `:443` với `client_max_body_size 100M`?",
+      "q": "Tại sao trong Vùng 1 (Tab 07), cả App Mobile lẫn Web SPA đều không được gọi thẳng vào FastAPI `:8000` mà bắt buộc đi qua Nginx `:443` với `client_max_body_size 100M`?",
       "a": "Để **Nginx** đứng làm 1 chốt chặn duy nhất ở ranh giới VPS: mở khóa **`HTTPS/TLS`** chống nghe lén Wi-Fi, chặn spam bằng **`Rate Limiter` (`HTTP 429`)**, và nâng giới hạn từ 1MB mặc định lên **`100M`** để sinh viên nộp file ghi âm 90–180 phút không bị chặn **`HTTP 413`**!"
     },
     "targetTabs": [
       {
         "pageId": "p01_arch",
-        "label": "Áp dụng tại Tab 09 · System Architecture →"
+        "label": "Áp dụng Vùng 1 tại Tab 07 →"
       }
     ]
   },
   {
     "id": "tech_backend_mod",
     "group": "grp_tech",
-    "primaryTab": "Tab 09",
+    "primaryTab": "Tab 07",
     "primaryPageId": "p01_arch",
     "code": "CẤU TRÚC 08",
     "title": "Vùng 2 (C4 Core): Mở Ruột Ô 4 Backend (Modular Monolith + 3 Tầng)",
     "tagline": "Định vị 3 khối của Vùng 2 (Ô 4 FastAPI · Ô 5 Redis · Ô 6 GPU), rồi mở nắp bụng Ô 4 xem 1 container chia 4 ngăn nghiệp vụ & gọi 1 chiều router → service → repository nối ra các kho thế nào.",
-    "whyExists": "Trên Tab 09, **Vùng 2 (C4 Core)** đã tách phần AI nặng 6–8 phút sang **Ô 6 (PC GPU)** qua **Ô 5 (Redis)**. Còn toàn bộ API nhanh (`<1s`) & Cron cứu hộ gom vào **Ô 4 (`FastAPI`)**. Nếu trong Ô 4 bạn nhồi hết code vào 1–2 file ('mì tôm'), sửa Đăng nhập dễ làm gãy Ghi âm; ngược lại tách Ô 4 thành 4–5 Microservices riêng cho 1 người code lại tốn RAM VPS, phát sinh lỗi mạng và khó giao dịch ACID. **Modular Monolith + 3 Tầng** là cấu trúc vừa gọn 1 container vừa giữ ranh giới sạch như Microservices!",
+    "whyExists": "Trên Tab 07, **Vùng 2 (C4 Core)** đã tách phần AI nặng 6–8 phút sang **Ô 6 (PC GPU)** qua **Ô 5 (Redis)**. Còn toàn bộ API nhanh (`<1s`) & Cron cứu hộ gom vào **Ô 4 (`FastAPI`)**. Nếu trong Ô 4 bạn nhồi hết code vào 1–2 file ('mì tôm'), sửa Đăng nhập dễ làm gãy Ghi âm; ngược lại tách Ô 4 thành 4–5 Microservices riêng cho 1 người code lại tốn RAM VPS, phát sinh lỗi mạng và khó giao dịch ACID. **Modular Monolith + 3 Tầng** là cấu trúc vừa gọn 1 container vừa giữ ranh giới sạch như Microservices!",
     "essenceReal": "**Tầm Vùng 2 (C4 Core):** Vùng 2 gồm **3 container** (`Ô 4 FastAPI` · `Ô 5 Redis` · `Ô 6 GPU Worker`) — tách `Ô 6 GPU` ra máy riêng ở nhà vì AI chạy nặng, còn mọi API nhanh (`<1s`) gom chung vào **1 container `Ô 4 FastAPI`**. **Bên trong bụng Ô 4 (`Modular Monolith + 3 Tầng`):** chia code thành **4 ngăn nghiệp vụ khóa cửa riêng** (`auth/`, `subjects/`, `recordings/`, `system/`) đặt trên đế dùng chung `platform/`; trong mỗi ngăn luôn chạy đúng 1 chiều **`router.py → service.py → repository.py`**.",
     "realFlow": [
       "**Bước ① (`Ô 3 Nginx → recordings/router.py`):** Nginx bơm `POST /api/v1/recordings/upload` (`HTTP :8000` + `JWT + .m4a`) vào đúng cửa **`recordings/router.py`**. Router dùng `Pydantic` kiểm khuôn dữ liệu — **rẽ nhánh lỗi: sai khuôn đuổi thẳng `HTTP 422`**, chưa đụng xuống dưới.",
@@ -1564,9 +1475,9 @@ window.SD_STRUCTURES = [
       "cost": "Phải giữ kỷ luật: mỗi ngăn chỉ chạm bảng DB của mình và gọi chéo bắt buộc đi qua cửa `service.py`."
     },
     "analogy": "Vùng 2 giống xưởng gồm 3 khu tách biệt (Văn phòng `Ô 4` · Quầy phiếu `Ô 5` · Xưởng nặng `Ô 6`), trong đó Văn phòng `Ô 4` chia 4 phòng nghiệp vụ khóa cửa riêng dùng chung tầng hạ tầng `platform/`.",
-    "svg": "<svg viewBox=\"0 0 780 416\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Vùng 2 C4 Core phóng to ruột Ô 4 FastAPI Modular Monolith 3 tầng và nối sang Ô 3, 5, 6, 7, 8\">\n      <defs>\n        <marker id=\"m9_cyan\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0 1 L10 5 L0 9 z\" fill=\"#38bdf8\"/></marker>\n        <marker id=\"m9_green\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0 1 L10 5 L0 9 z\" fill=\"#34d399\"/></marker>\n        <marker id=\"m9_gold\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0 1 L10 5 L0 9 z\" fill=\"#fbbf24\"/></marker>\n        <marker id=\"m9_rose\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0 1 L10 5 L0 9 z\" fill=\"#fb7185\"/></marker>\n        <marker id=\"m9_blue\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0 1 L10 5 L0 9 z\" fill=\"#60a5fa\"/></marker>\n        <marker id=\"m9_purp\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0 1 L10 5 L0 9 z\" fill=\"#a855f7\"/></marker>\n      </defs>\n      <rect x=\"6\" y=\"6\" width=\"768\" height=\"404\" rx=\"12\" fill=\"#0b1220\" stroke=\"#334155\"/>\n\n      <text x=\"20\" y=\"25\" fill=\"#6ee7b7\" font-size=\"9.6\" font-weight=\"700\">📍 ĐỊNH VỊ TRÊN TAB 09: VÙNG 2 (C4 CORE) GỒM 3 Ô — BÀI NÀY MỞ RUỘT Ô 4 (MODULAR MONOLITH)</text>\n      <rect x=\"18\" y=\"36\" width=\"84\" height=\"34\" rx=\"7\" fill=\"#1e293b\" stroke=\"#fbbf24\"/>\n      <text x=\"60\" y=\"50\" fill=\"#fde68a\" font-size=\"9.2\" font-weight=\"700\" text-anchor=\"middle\">Ô 3 · Nginx</text>\n      <text x=\"60\" y=\"63\" fill=\"#cbd5e1\" font-size=\"7.8\" text-anchor=\"middle\">Vùng 1 (:443)</text>\n      <line x1=\"102\" y1=\"53\" x2=\"128\" y2=\"53\" stroke=\"#fbbf24\" stroke-width=\"1.8\" marker-end=\"url(#m9_gold)\"/>\n\n      <rect x=\"132\" y=\"31\" width=\"490\" height=\"44\" rx=\"8\" fill=\"#0f1f1a\" stroke=\"#34d399\" stroke-dasharray=\"4 3\"/>\n      <rect x=\"140\" y=\"36\" width=\"174\" height=\"34\" rx=\"7\" fill=\"#064e3b\" stroke=\"#34d399\" stroke-width=\"2\"/>\n      <text x=\"227\" y=\"50\" fill=\"#ecfdf5\" font-size=\"9.4\" font-weight=\"700\" text-anchor=\"middle\">🔍 Ô 4 · FastAPI Backend</text>\n      <text x=\"227\" y=\"63\" fill=\"#6ee7b7\" font-size=\"8\" font-weight=\"700\" text-anchor=\"middle\">Modular Monolith · Mở ruột ↓</text>\n\n      <line x1=\"314\" y1=\"53\" x2=\"344\" y2=\"53\" stroke=\"#fbbf24\" stroke-width=\"1.6\" marker-end=\"url(#m9_gold)\"/>\n      <text x=\"329\" y=\"47\" fill=\"#fcd34d\" font-size=\"7.4\" font-weight=\"700\" text-anchor=\"middle\">LPUSH</text>\n      <rect x=\"348\" y=\"36\" width=\"114\" height=\"34\" rx=\"7\" fill=\"#3b2610\" stroke=\"#f59e0b\"/>\n      <text x=\"405\" y=\"50\" fill=\"#fef3c7\" font-size=\"9.2\" font-weight=\"700\" text-anchor=\"middle\">Ô 5 · Redis 7</text>\n      <text x=\"405\" y=\"63\" fill=\"#fcd34d\" font-size=\"7.8\" text-anchor=\"middle\">Cache/Queue (CT 4, 9)</text>\n\n      <line x1=\"462\" y1=\"53\" x2=\"492\" y2=\"53\" stroke=\"#a855f7\" stroke-width=\"1.6\" marker-end=\"url(#m9_purp)\"/>\n      <text x=\"477\" y=\"47\" fill=\"#d8b4fe\" font-size=\"7.4\" font-weight=\"700\" text-anchor=\"middle\">BRPOP</text>\n      <rect x=\"496\" y=\"36\" width=\"118\" height=\"34\" rx=\"7\" fill=\"#27183d\" stroke=\"#a855f7\"/>\n      <text x=\"555\" y=\"50\" fill=\"#f3e8ff\" font-size=\"9.2\" font-weight=\"700\" text-anchor=\"middle\">Ô 6 · PC GPU AI</text>\n      <text x=\"555\" y=\"63\" fill=\"#d8b4fe\" font-size=\"7.8\" text-anchor=\"middle\">Tách riêng ở nhà (CT 2)</text>\n\n      <line x1=\"622\" y1=\"53\" x2=\"644\" y2=\"53\" stroke=\"#60a5fa\" stroke-width=\"1.8\" marker-end=\"url(#m9_blue)\"/>\n      <rect x=\"648\" y=\"36\" width=\"114\" height=\"34\" rx=\"7\" fill=\"#172554\" stroke=\"#60a5fa\"/>\n      <text x=\"705\" y=\"50\" fill=\"#dbeafe\" font-size=\"9.1\" font-weight=\"700\" text-anchor=\"middle\">Vùng 3 · Kho lưu</text>\n      <text x=\"705\" y=\"63\" fill=\"#93c5fd\" font-size=\"7.8\" text-anchor=\"middle\">Ô 7 MinIO · Ô 8 PG</text>\n\n      <line x1=\"140\" y1=\"70\" x2=\"126\" y2=\"96\" stroke=\"#34d399\" stroke-width=\"1.2\" stroke-dasharray=\"3 3\" opacity=\"0.75\"/>\n      <line x1=\"314\" y1=\"70\" x2=\"594\" y2=\"96\" stroke=\"#34d399\" stroke-width=\"1.2\" stroke-dasharray=\"3 3\" opacity=\"0.75\"/>\n\n      <rect x=\"14\" y=\"152\" width=\"76\" height=\"68\" rx=\"8\" fill=\"#1e293b\" stroke=\"#fbbf24\"/>\n      <text x=\"52\" y=\"173\" fill=\"#fde68a\" font-size=\"9.2\" font-weight=\"700\" text-anchor=\"middle\">Ô 3 · Nginx</text>\n      <text x=\"52\" y=\"189\" fill=\"#e2e8f0\" font-size=\"8.2\" text-anchor=\"middle\">HTTP :8000</text>\n      <text x=\"52\" y=\"204\" fill=\"#94a3b8\" font-size=\"7.8\" text-anchor=\"middle\">JWT + .m4a</text>\n\n      <rect x=\"126\" y=\"96\" width=\"468\" height=\"282\" rx=\"10\" fill=\"#0f172a\" stroke=\"#34d399\" stroke-width=\"1.8\"/>\n      <text x=\"138\" y=\"114\" fill=\"#6ee7b7\" font-size=\"9.5\" font-weight=\"700\">🔍 RUỘT Ô 4 · FASTAPI MODULAR MONOLITH (1 CONTAINER CHUNG · 4 NGĂN ĐỘC LẬP)</text>\n\n      <line x1=\"90\" y1=\"170\" x2=\"142\" y2=\"170\" stroke=\"#38bdf8\" stroke-width=\"2\" marker-end=\"url(#m9_cyan)\"/>\n      <text x=\"108\" y=\"162\" fill=\"#7dd3fc\" font-size=\"8.2\" font-weight=\"700\" text-anchor=\"middle\">① POST</text>\n      <line x1=\"142\" y1=\"202\" x2=\"92\" y2=\"202\" stroke=\"#34d399\" stroke-width=\"2\" stroke-dasharray=\"4 2\" marker-end=\"url(#m9_green)\"/>\n      <text x=\"108\" y=\"216\" fill=\"#6ee7b7\" font-size=\"8.2\" font-weight=\"700\" text-anchor=\"middle\">⑤ 202</text>\n\n      <rect x=\"136\" y=\"124\" width=\"448\" height=\"110\" rx=\"8\" fill=\"#0d261e\" stroke=\"#22c55e\" stroke-width=\"1.4\"/>\n      <text x=\"146\" y=\"140\" fill=\"#86efac\" font-size=\"8.9\" font-weight=\"700\">NGĂN recordings/ — Chủ 6 bảng AI Core (Mỗi ngăn đều chia đúng 3 tầng 1 chiều này!)</text>\n\n      <rect x=\"144\" y=\"148\" width=\"120\" height=\"78\" rx=\"7\" fill=\"#0c2d48\" stroke=\"#38bdf8\"/>\n      <text x=\"204\" y=\"164\" fill=\"#f8fafc\" font-size=\"9.6\" font-weight=\"700\" text-anchor=\"middle\">1. router.py</text>\n      <text x=\"204\" y=\"178\" fill=\"#93c5fd\" font-size=\"8.2\" text-anchor=\"middle\">Nhận HTTP · JWT</text>\n      <text x=\"204\" y=\"191\" fill=\"#93c5fd\" font-size=\"8.2\" text-anchor=\"middle\">Pydantic kiểm khuôn</text>\n      <rect x=\"150\" y=\"200\" width=\"108\" height=\"19\" rx=\"4\" fill=\"#4c0519\" stroke=\"#fb7185\"/>\n      <text x=\"204\" y=\"213\" fill=\"#fecdd3\" font-size=\"7.9\" font-weight=\"700\" text-anchor=\"middle\">❌ Sai khuôn → 422</text>\n\n      <line x1=\"264\" y1=\"184\" x2=\"294\" y2=\"184\" stroke=\"#38bdf8\" stroke-width=\"2\" marker-end=\"url(#m9_cyan)\"/>\n      <text x=\"279\" y=\"176\" fill=\"#7dd3fc\" font-size=\"8.8\" font-weight=\"700\" text-anchor=\"middle\">②</text>\n\n      <rect x=\"296\" y=\"148\" width=\"128\" height=\"78\" rx=\"7\" fill=\"#113326\" stroke=\"#34d399\"/>\n      <text x=\"360\" y=\"164\" fill=\"#f8fafc\" font-size=\"9.6\" font-weight=\"700\" text-anchor=\"middle\">2. service.py</text>\n      <text x=\"360\" y=\"178\" fill=\"#6ee7b7\" font-size=\"8.2\" text-anchor=\"middle\">Luật nghiệp vụ</text>\n      <text x=\"360\" y=\"191\" fill=\"#6ee7b7\" font-size=\"8.2\" text-anchor=\"middle\">Chống xem trộm IDOR</text>\n      <rect x=\"302\" y=\"200\" width=\"116\" height=\"19\" rx=\"4\" fill=\"#4c0519\" stroke=\"#fb7185\"/>\n      <text x=\"360\" y=\"213\" fill=\"#fecdd3\" font-size=\"7.9\" font-weight=\"700\" text-anchor=\"middle\">❌ Sai chủ môn → 403</text>\n\n      <line x1=\"424\" y1=\"184\" x2=\"454\" y2=\"184\" stroke=\"#34d399\" stroke-width=\"2\" marker-end=\"url(#m9_green)\"/>\n      <text x=\"439\" y=\"176\" fill=\"#6ee7b7\" font-size=\"8.8\" font-weight=\"700\" text-anchor=\"middle\">③</text>\n\n      <rect x=\"456\" y=\"148\" width=\"120\" height=\"78\" rx=\"7\" fill=\"#172554\" stroke=\"#60a5fa\"/>\n      <text x=\"516\" y=\"164\" fill=\"#f8fafc\" font-size=\"9.6\" font-weight=\"700\" text-anchor=\"middle\">3. repository.py</text>\n      <text x=\"516\" y=\"178\" fill=\"#bfdbfe\" font-size=\"8.2\" text-anchor=\"middle\">Chỉ ghi 6 bảng</text>\n      <text x=\"516\" y=\"191\" fill=\"#bfdbfe\" font-size=\"8.2\" text-anchor=\"middle\">của recordings/</text>\n      <rect x=\"462\" y=\"200\" width=\"108\" height=\"19\" rx=\"4\" fill=\"#0f172a\" stroke=\"#60a5fa\"/>\n      <text x=\"516\" y=\"213\" fill=\"#93c5fd\" font-size=\"7.9\" font-weight=\"700\" text-anchor=\"middle\">🔒 Bảng của mình</text>\n\n      <rect x=\"136\" y=\"264\" width=\"98\" height=\"56\" rx=\"7\" fill=\"#27183d\" stroke=\"#a855f7\"/>\n      <text x=\"185\" y=\"282\" fill=\"#f3e8ff\" font-size=\"9\" font-weight=\"700\" text-anchor=\"middle\">NGĂN auth/</text>\n      <text x=\"185\" y=\"296\" fill=\"#d8b4fe\" font-size=\"8\" text-anchor=\"middle\">users · devices</text>\n      <text x=\"185\" y=\"310\" fill=\"#94a3b8\" font-size=\"7.6\" text-anchor=\"middle\">(cũng 3 tầng)</text>\n\n      <rect x=\"244\" y=\"264\" width=\"232\" height=\"56\" rx=\"7\" fill=\"#102a43\" stroke=\"#0ea5e9\"/>\n      <rect x=\"252\" y=\"272\" width=\"102\" height=\"26\" rx=\"5\" fill=\"#113326\" stroke=\"#34d399\"/>\n      <text x=\"303\" y=\"288\" fill=\"#ecfdf5\" font-size=\"8.4\" font-weight=\"700\" text-anchor=\"middle\">service.py ✅</text>\n      <rect x=\"366\" y=\"272\" width=\"102\" height=\"26\" rx=\"5\" fill=\"#3b0d1b\" stroke=\"#fb7185\" stroke-dasharray=\"3 2\"/>\n      <text x=\"417\" y=\"288\" fill=\"#fecdd3\" font-size=\"8.4\" font-weight=\"700\" text-anchor=\"middle\">repository.py 🔒</text>\n      <text x=\"360\" y=\"312\" fill=\"#7dd3fc\" font-size=\"8.3\" font-weight=\"700\" text-anchor=\"middle\">NGĂN subjects/ (Chủ bảng subjects)</text>\n\n      <rect x=\"486\" y=\"264\" width=\"98\" height=\"56\" rx=\"7\" fill=\"#3b2610\" stroke=\"#f59e0b\"/>\n      <text x=\"535\" y=\"282\" fill=\"#fef3c7\" font-size=\"9\" font-weight=\"700\" text-anchor=\"middle\">NGĂN system/</text>\n      <text x=\"535\" y=\"296\" fill=\"#fcd34d\" font-size=\"8\" text-anchor=\"middle\">/health · Cron 5p</text>\n      <text x=\"535\" y=\"310\" fill=\"#94a3b8\" font-size=\"7.6\" text-anchor=\"middle\">(cứu kẹt &gt;15p)</text>\n\n      <line x1=\"322\" y1=\"226\" x2=\"322\" y2=\"270\" stroke=\"#34d399\" stroke-width=\"2\" marker-end=\"url(#m9_green)\"/>\n      <rect x=\"184\" y=\"240\" width=\"130\" height=\"17\" rx=\"4\" fill=\"#064e3b\" stroke=\"#34d399\"/>\n      <text x=\"249\" y=\"251\" fill=\"#ecfdf5\" font-size=\"8\" font-weight=\"700\" text-anchor=\"middle\">②b ✅ Gọi service.py</text>\n\n      <line x1=\"404\" y1=\"226\" x2=\"404\" y2=\"270\" stroke=\"#fb7185\" stroke-width=\"1.8\" stroke-dasharray=\"3 2\" marker-end=\"url(#m9_rose)\"/>\n      <rect x=\"412\" y=\"240\" width=\"136\" height=\"17\" rx=\"4\" fill=\"#4c0519\" stroke=\"#fb7185\"/>\n      <text x=\"480\" y=\"251\" fill=\"#fecdd3\" font-size=\"8\" font-weight=\"700\" text-anchor=\"middle\">❌ Cấm chọc repo.py!</text>\n\n      <rect x=\"136\" y=\"332\" width=\"448\" height=\"36\" rx=\"7\" fill=\"#1e293b\" stroke=\"#64748b\"/>\n      <text x=\"360\" y=\"347\" fill=\"#e2e8f0\" font-size=\"8.9\" font-weight=\"700\" text-anchor=\"middle\">Tầng Đáy Dùng Chung — platform/ (Cả 4 ngăn gọi xuống đây để nối ra kho)</text>\n      <text x=\"360\" y=\"361\" fill=\"#94a3b8\" font-size=\"8\" text-anchor=\"middle\">storage.py (MinIO) · database.py (Postgres) · redis.py (Redis) · security.py (JWT)</text>\n\n      <path d=\"M 576 184 L 610 184 M 584 350 L 610 350 M 610 166 L 610 350\" fill=\"none\" stroke=\"#60a5fa\" stroke-width=\"1.8\"/>\n      <line x1=\"610\" y1=\"166\" x2=\"624\" y2=\"166\" stroke=\"#38bdf8\" stroke-width=\"1.8\" marker-end=\"url(#m9_cyan)\"/>\n      <line x1=\"610\" y1=\"238\" x2=\"624\" y2=\"238\" stroke=\"#60a5fa\" stroke-width=\"1.8\" marker-end=\"url(#m9_blue)\"/>\n      <line x1=\"610\" y1=\"318\" x2=\"624\" y2=\"318\" stroke=\"#fbbf24\" stroke-width=\"1.8\" marker-end=\"url(#m9_gold)\"/>\n      <rect x=\"600\" y=\"196\" width=\"20\" height=\"18\" rx=\"4\" fill=\"#0f172a\" stroke=\"#60a5fa\"/>\n      <text x=\"610\" y=\"208\" fill=\"#93c5fd\" font-size=\"8.8\" font-weight=\"700\" text-anchor=\"middle\">④</text>\n\n      <rect x=\"626\" y=\"138\" width=\"136\" height=\"56\" rx=\"8\" fill=\"#0f2940\" stroke=\"#38bdf8\"/>\n      <text x=\"694\" y=\"156\" fill=\"#e0f2fe\" font-size=\"9.3\" font-weight=\"700\" text-anchor=\"middle\">Ô 7 · MinIO (:9000)</text>\n      <text x=\"694\" y=\"171\" fill=\"#7dd3fc\" font-size=\"8.2\" text-anchor=\"middle\">PUT file .m4a</text>\n      <text x=\"694\" y=\"185\" fill=\"#94a3b8\" font-size=\"7.8\" text-anchor=\"middle\">(Vùng 3 · Object S3)</text>\n\n      <rect x=\"626\" y=\"210\" width=\"136\" height=\"56\" rx=\"8\" fill=\"#172554\" stroke=\"#60a5fa\"/>\n      <text x=\"694\" y=\"228\" fill=\"#dbeafe\" font-size=\"9.3\" font-weight=\"700\" text-anchor=\"middle\">Ô 8 · Postgres (:5432)</text>\n      <text x=\"694\" y=\"243\" fill=\"#93c5fd\" font-size=\"8.2\" text-anchor=\"middle\">INSERT recordings</text>\n      <text x=\"694\" y=\"257\" fill=\"#94a3b8\" font-size=\"7.8\" text-anchor=\"middle\">(Vùng 3 · 19 Bảng)</text>\n\n      <rect x=\"626\" y=\"282\" width=\"136\" height=\"72\" rx=\"8\" fill=\"#3b2610\" stroke=\"#f59e0b\"/>\n      <text x=\"694\" y=\"300\" fill=\"#fef3c7\" font-size=\"9.3\" font-weight=\"700\" text-anchor=\"middle\">Ô 5 · Redis (:6379)</text>\n      <text x=\"694\" y=\"315\" fill=\"#fcd34d\" font-size=\"8.2\" text-anchor=\"middle\">LPUSH phiếu việc</text>\n      <text x=\"694\" y=\"330\" fill=\"#d8b4fe\" font-size=\"8.1\" font-weight=\"700\" text-anchor=\"middle\">→ Ô 6 GPU rút BRPOP</text>\n      <text x=\"694\" y=\"344\" fill=\"#94a3b8\" font-size=\"7.6\" text-anchor=\"middle\">(Vùng 2 · CT 04 &amp; 09)</text>\n\n      <rect x=\"16\" y=\"384\" width=\"746\" height=\"20\" rx=\"5\" fill=\"#111827\" stroke=\"#334155\"/>\n      <text x=\"389\" y=\"397\" fill=\"#bae6fd\" font-size=\"8.5\" font-weight=\"700\" text-anchor=\"middle\">① Nginx → router (sai→422) → ② service (②b gọi service ngăn khác / sai→403) → ③ repo + platform/ → ④ Ô 5, 7, 8 → ⑤ Trả 202!</text>\n    </svg>",
+    "svg": "<svg viewBox=\"0 0 780 416\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Vùng 2 C4 Core phóng to ruột Ô 4 FastAPI Modular Monolith 3 tầng và nối sang Ô 3, 5, 6, 7, 8\">\n      <defs>\n        <marker id=\"m9_cyan\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0 1 L10 5 L0 9 z\" fill=\"#38bdf8\"/></marker>\n        <marker id=\"m9_green\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0 1 L10 5 L0 9 z\" fill=\"#34d399\"/></marker>\n        <marker id=\"m9_gold\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0 1 L10 5 L0 9 z\" fill=\"#fbbf24\"/></marker>\n        <marker id=\"m9_rose\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0 1 L10 5 L0 9 z\" fill=\"#fb7185\"/></marker>\n        <marker id=\"m9_blue\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0 1 L10 5 L0 9 z\" fill=\"#60a5fa\"/></marker>\n        <marker id=\"m9_purp\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0 1 L10 5 L0 9 z\" fill=\"#a855f7\"/></marker>\n      </defs>\n      <rect x=\"6\" y=\"6\" width=\"768\" height=\"404\" rx=\"12\" fill=\"#0b1220\" stroke=\"#334155\"/>\n\n      <text x=\"20\" y=\"25\" fill=\"#6ee7b7\" font-size=\"9.6\" font-weight=\"700\">📍 ĐỊNH VỊ TRÊN TAB 07: VÙNG 2 (C4 CORE) GỒM 3 Ô — BÀI NÀY MỞ RUỘT Ô 4 (MODULAR MONOLITH)</text>\n      <rect x=\"18\" y=\"36\" width=\"84\" height=\"34\" rx=\"7\" fill=\"#1e293b\" stroke=\"#fbbf24\"/>\n      <text x=\"60\" y=\"50\" fill=\"#fde68a\" font-size=\"9.2\" font-weight=\"700\" text-anchor=\"middle\">Ô 3 · Nginx</text>\n      <text x=\"60\" y=\"63\" fill=\"#cbd5e1\" font-size=\"7.8\" text-anchor=\"middle\">Vùng 1 (:443)</text>\n      <line x1=\"102\" y1=\"53\" x2=\"128\" y2=\"53\" stroke=\"#fbbf24\" stroke-width=\"1.8\" marker-end=\"url(#m9_gold)\"/>\n\n      <rect x=\"132\" y=\"31\" width=\"490\" height=\"44\" rx=\"8\" fill=\"#0f1f1a\" stroke=\"#34d399\" stroke-dasharray=\"4 3\"/>\n      <rect x=\"140\" y=\"36\" width=\"174\" height=\"34\" rx=\"7\" fill=\"#064e3b\" stroke=\"#34d399\" stroke-width=\"2\"/>\n      <text x=\"227\" y=\"50\" fill=\"#ecfdf5\" font-size=\"9.4\" font-weight=\"700\" text-anchor=\"middle\">🔍 Ô 4 · FastAPI Backend</text>\n      <text x=\"227\" y=\"63\" fill=\"#6ee7b7\" font-size=\"8\" font-weight=\"700\" text-anchor=\"middle\">Modular Monolith · Mở ruột ↓</text>\n\n      <line x1=\"314\" y1=\"53\" x2=\"344\" y2=\"53\" stroke=\"#fbbf24\" stroke-width=\"1.6\" marker-end=\"url(#m9_gold)\"/>\n      <text x=\"329\" y=\"47\" fill=\"#fcd34d\" font-size=\"7.4\" font-weight=\"700\" text-anchor=\"middle\">LPUSH</text>\n      <rect x=\"348\" y=\"36\" width=\"114\" height=\"34\" rx=\"7\" fill=\"#3b2610\" stroke=\"#f59e0b\"/>\n      <text x=\"405\" y=\"50\" fill=\"#fef3c7\" font-size=\"9.2\" font-weight=\"700\" text-anchor=\"middle\">Ô 5 · Redis 7</text>\n      <text x=\"405\" y=\"63\" fill=\"#fcd34d\" font-size=\"7.8\" text-anchor=\"middle\">Cache/Queue (CT 4, 9)</text>\n\n      <line x1=\"462\" y1=\"53\" x2=\"492\" y2=\"53\" stroke=\"#a855f7\" stroke-width=\"1.6\" marker-end=\"url(#m9_purp)\"/>\n      <text x=\"477\" y=\"47\" fill=\"#d8b4fe\" font-size=\"7.4\" font-weight=\"700\" text-anchor=\"middle\">BRPOP</text>\n      <rect x=\"496\" y=\"36\" width=\"118\" height=\"34\" rx=\"7\" fill=\"#27183d\" stroke=\"#a855f7\"/>\n      <text x=\"555\" y=\"50\" fill=\"#f3e8ff\" font-size=\"9.2\" font-weight=\"700\" text-anchor=\"middle\">Ô 6 · PC GPU AI</text>\n      <text x=\"555\" y=\"63\" fill=\"#d8b4fe\" font-size=\"7.8\" text-anchor=\"middle\">Tách riêng ở nhà (CT 2)</text>\n\n      <line x1=\"622\" y1=\"53\" x2=\"644\" y2=\"53\" stroke=\"#60a5fa\" stroke-width=\"1.8\" marker-end=\"url(#m9_blue)\"/>\n      <rect x=\"648\" y=\"36\" width=\"114\" height=\"34\" rx=\"7\" fill=\"#172554\" stroke=\"#60a5fa\"/>\n      <text x=\"705\" y=\"50\" fill=\"#dbeafe\" font-size=\"9.1\" font-weight=\"700\" text-anchor=\"middle\">Vùng 3 · Kho lưu</text>\n      <text x=\"705\" y=\"63\" fill=\"#93c5fd\" font-size=\"7.8\" text-anchor=\"middle\">Ô 7 MinIO · Ô 8 PG</text>\n\n      <line x1=\"140\" y1=\"70\" x2=\"126\" y2=\"96\" stroke=\"#34d399\" stroke-width=\"1.2\" stroke-dasharray=\"3 3\" opacity=\"0.75\"/>\n      <line x1=\"314\" y1=\"70\" x2=\"594\" y2=\"96\" stroke=\"#34d399\" stroke-width=\"1.2\" stroke-dasharray=\"3 3\" opacity=\"0.75\"/>\n\n      <rect x=\"14\" y=\"152\" width=\"76\" height=\"68\" rx=\"8\" fill=\"#1e293b\" stroke=\"#fbbf24\"/>\n      <text x=\"52\" y=\"173\" fill=\"#fde68a\" font-size=\"9.2\" font-weight=\"700\" text-anchor=\"middle\">Ô 3 · Nginx</text>\n      <text x=\"52\" y=\"189\" fill=\"#e2e8f0\" font-size=\"8.2\" text-anchor=\"middle\">HTTP :8000</text>\n      <text x=\"52\" y=\"204\" fill=\"#94a3b8\" font-size=\"7.8\" text-anchor=\"middle\">JWT + .m4a</text>\n\n      <rect x=\"126\" y=\"96\" width=\"468\" height=\"282\" rx=\"10\" fill=\"#0f172a\" stroke=\"#34d399\" stroke-width=\"1.8\"/>\n      <text x=\"138\" y=\"114\" fill=\"#6ee7b7\" font-size=\"9.5\" font-weight=\"700\">🔍 RUỘT Ô 4 · FASTAPI MODULAR MONOLITH (1 CONTAINER CHUNG · 4 NGĂN ĐỘC LẬP)</text>\n\n      <line x1=\"90\" y1=\"170\" x2=\"142\" y2=\"170\" stroke=\"#38bdf8\" stroke-width=\"2\" marker-end=\"url(#m9_cyan)\"/>\n      <text x=\"108\" y=\"162\" fill=\"#7dd3fc\" font-size=\"8.2\" font-weight=\"700\" text-anchor=\"middle\">① POST</text>\n      <line x1=\"142\" y1=\"202\" x2=\"92\" y2=\"202\" stroke=\"#34d399\" stroke-width=\"2\" stroke-dasharray=\"4 2\" marker-end=\"url(#m9_green)\"/>\n      <text x=\"108\" y=\"216\" fill=\"#6ee7b7\" font-size=\"8.2\" font-weight=\"700\" text-anchor=\"middle\">⑤ 202</text>\n\n      <rect x=\"136\" y=\"124\" width=\"448\" height=\"110\" rx=\"8\" fill=\"#0d261e\" stroke=\"#22c55e\" stroke-width=\"1.4\"/>\n      <text x=\"146\" y=\"140\" fill=\"#86efac\" font-size=\"8.9\" font-weight=\"700\">NGĂN recordings/ — Chủ 6 bảng AI Core (Mỗi ngăn đều chia đúng 3 tầng 1 chiều này!)</text>\n\n      <rect x=\"144\" y=\"148\" width=\"120\" height=\"78\" rx=\"7\" fill=\"#0c2d48\" stroke=\"#38bdf8\"/>\n      <text x=\"204\" y=\"164\" fill=\"#f8fafc\" font-size=\"9.6\" font-weight=\"700\" text-anchor=\"middle\">1. router.py</text>\n      <text x=\"204\" y=\"178\" fill=\"#93c5fd\" font-size=\"8.2\" text-anchor=\"middle\">Nhận HTTP · JWT</text>\n      <text x=\"204\" y=\"191\" fill=\"#93c5fd\" font-size=\"8.2\" text-anchor=\"middle\">Pydantic kiểm khuôn</text>\n      <rect x=\"150\" y=\"200\" width=\"108\" height=\"19\" rx=\"4\" fill=\"#4c0519\" stroke=\"#fb7185\"/>\n      <text x=\"204\" y=\"213\" fill=\"#fecdd3\" font-size=\"7.9\" font-weight=\"700\" text-anchor=\"middle\">❌ Sai khuôn → 422</text>\n\n      <line x1=\"264\" y1=\"184\" x2=\"294\" y2=\"184\" stroke=\"#38bdf8\" stroke-width=\"2\" marker-end=\"url(#m9_cyan)\"/>\n      <text x=\"279\" y=\"176\" fill=\"#7dd3fc\" font-size=\"8.8\" font-weight=\"700\" text-anchor=\"middle\">②</text>\n\n      <rect x=\"296\" y=\"148\" width=\"128\" height=\"78\" rx=\"7\" fill=\"#113326\" stroke=\"#34d399\"/>\n      <text x=\"360\" y=\"164\" fill=\"#f8fafc\" font-size=\"9.6\" font-weight=\"700\" text-anchor=\"middle\">2. service.py</text>\n      <text x=\"360\" y=\"178\" fill=\"#6ee7b7\" font-size=\"8.2\" text-anchor=\"middle\">Luật nghiệp vụ</text>\n      <text x=\"360\" y=\"191\" fill=\"#6ee7b7\" font-size=\"8.2\" text-anchor=\"middle\">Chống xem trộm IDOR</text>\n      <rect x=\"302\" y=\"200\" width=\"116\" height=\"19\" rx=\"4\" fill=\"#4c0519\" stroke=\"#fb7185\"/>\n      <text x=\"360\" y=\"213\" fill=\"#fecdd3\" font-size=\"7.9\" font-weight=\"700\" text-anchor=\"middle\">❌ Sai chủ môn → 403</text>\n\n      <line x1=\"424\" y1=\"184\" x2=\"454\" y2=\"184\" stroke=\"#34d399\" stroke-width=\"2\" marker-end=\"url(#m9_green)\"/>\n      <text x=\"439\" y=\"176\" fill=\"#6ee7b7\" font-size=\"8.8\" font-weight=\"700\" text-anchor=\"middle\">③</text>\n\n      <rect x=\"456\" y=\"148\" width=\"120\" height=\"78\" rx=\"7\" fill=\"#172554\" stroke=\"#60a5fa\"/>\n      <text x=\"516\" y=\"164\" fill=\"#f8fafc\" font-size=\"9.6\" font-weight=\"700\" text-anchor=\"middle\">3. repository.py</text>\n      <text x=\"516\" y=\"178\" fill=\"#bfdbfe\" font-size=\"8.2\" text-anchor=\"middle\">Chỉ ghi 6 bảng</text>\n      <text x=\"516\" y=\"191\" fill=\"#bfdbfe\" font-size=\"8.2\" text-anchor=\"middle\">của recordings/</text>\n      <rect x=\"462\" y=\"200\" width=\"108\" height=\"19\" rx=\"4\" fill=\"#0f172a\" stroke=\"#60a5fa\"/>\n      <text x=\"516\" y=\"213\" fill=\"#93c5fd\" font-size=\"7.9\" font-weight=\"700\" text-anchor=\"middle\">🔒 Bảng của mình</text>\n\n      <rect x=\"136\" y=\"264\" width=\"98\" height=\"56\" rx=\"7\" fill=\"#27183d\" stroke=\"#a855f7\"/>\n      <text x=\"185\" y=\"282\" fill=\"#f3e8ff\" font-size=\"9\" font-weight=\"700\" text-anchor=\"middle\">NGĂN auth/</text>\n      <text x=\"185\" y=\"296\" fill=\"#d8b4fe\" font-size=\"8\" text-anchor=\"middle\">users · devices</text>\n      <text x=\"185\" y=\"310\" fill=\"#94a3b8\" font-size=\"7.6\" text-anchor=\"middle\">(cũng 3 tầng)</text>\n\n      <rect x=\"244\" y=\"264\" width=\"232\" height=\"56\" rx=\"7\" fill=\"#102a43\" stroke=\"#0ea5e9\"/>\n      <rect x=\"252\" y=\"272\" width=\"102\" height=\"26\" rx=\"5\" fill=\"#113326\" stroke=\"#34d399\"/>\n      <text x=\"303\" y=\"288\" fill=\"#ecfdf5\" font-size=\"8.4\" font-weight=\"700\" text-anchor=\"middle\">service.py ✅</text>\n      <rect x=\"366\" y=\"272\" width=\"102\" height=\"26\" rx=\"5\" fill=\"#3b0d1b\" stroke=\"#fb7185\" stroke-dasharray=\"3 2\"/>\n      <text x=\"417\" y=\"288\" fill=\"#fecdd3\" font-size=\"8.4\" font-weight=\"700\" text-anchor=\"middle\">repository.py 🔒</text>\n      <text x=\"360\" y=\"312\" fill=\"#7dd3fc\" font-size=\"8.3\" font-weight=\"700\" text-anchor=\"middle\">NGĂN subjects/ (Chủ bảng subjects)</text>\n\n      <rect x=\"486\" y=\"264\" width=\"98\" height=\"56\" rx=\"7\" fill=\"#3b2610\" stroke=\"#f59e0b\"/>\n      <text x=\"535\" y=\"282\" fill=\"#fef3c7\" font-size=\"9\" font-weight=\"700\" text-anchor=\"middle\">NGĂN system/</text>\n      <text x=\"535\" y=\"296\" fill=\"#fcd34d\" font-size=\"8\" text-anchor=\"middle\">/health · Cron 5p</text>\n      <text x=\"535\" y=\"310\" fill=\"#94a3b8\" font-size=\"7.6\" text-anchor=\"middle\">(cứu kẹt &gt;15p)</text>\n\n      <line x1=\"322\" y1=\"226\" x2=\"322\" y2=\"270\" stroke=\"#34d399\" stroke-width=\"2\" marker-end=\"url(#m9_green)\"/>\n      <rect x=\"184\" y=\"240\" width=\"130\" height=\"17\" rx=\"4\" fill=\"#064e3b\" stroke=\"#34d399\"/>\n      <text x=\"249\" y=\"251\" fill=\"#ecfdf5\" font-size=\"8\" font-weight=\"700\" text-anchor=\"middle\">②b ✅ Gọi service.py</text>\n\n      <line x1=\"404\" y1=\"226\" x2=\"404\" y2=\"270\" stroke=\"#fb7185\" stroke-width=\"1.8\" stroke-dasharray=\"3 2\" marker-end=\"url(#m9_rose)\"/>\n      <rect x=\"412\" y=\"240\" width=\"136\" height=\"17\" rx=\"4\" fill=\"#4c0519\" stroke=\"#fb7185\"/>\n      <text x=\"480\" y=\"251\" fill=\"#fecdd3\" font-size=\"8\" font-weight=\"700\" text-anchor=\"middle\">❌ Cấm chọc repo.py!</text>\n\n      <rect x=\"136\" y=\"332\" width=\"448\" height=\"36\" rx=\"7\" fill=\"#1e293b\" stroke=\"#64748b\"/>\n      <text x=\"360\" y=\"347\" fill=\"#e2e8f0\" font-size=\"8.9\" font-weight=\"700\" text-anchor=\"middle\">Tầng Đáy Dùng Chung — platform/ (Cả 4 ngăn gọi xuống đây để nối ra kho)</text>\n      <text x=\"360\" y=\"361\" fill=\"#94a3b8\" font-size=\"8\" text-anchor=\"middle\">storage.py (MinIO) · database.py (Postgres) · redis.py (Redis) · security.py (JWT)</text>\n\n      <path d=\"M 576 184 L 610 184 M 584 350 L 610 350 M 610 166 L 610 350\" fill=\"none\" stroke=\"#60a5fa\" stroke-width=\"1.8\"/>\n      <line x1=\"610\" y1=\"166\" x2=\"624\" y2=\"166\" stroke=\"#38bdf8\" stroke-width=\"1.8\" marker-end=\"url(#m9_cyan)\"/>\n      <line x1=\"610\" y1=\"238\" x2=\"624\" y2=\"238\" stroke=\"#60a5fa\" stroke-width=\"1.8\" marker-end=\"url(#m9_blue)\"/>\n      <line x1=\"610\" y1=\"318\" x2=\"624\" y2=\"318\" stroke=\"#fbbf24\" stroke-width=\"1.8\" marker-end=\"url(#m9_gold)\"/>\n      <rect x=\"600\" y=\"196\" width=\"20\" height=\"18\" rx=\"4\" fill=\"#0f172a\" stroke=\"#60a5fa\"/>\n      <text x=\"610\" y=\"208\" fill=\"#93c5fd\" font-size=\"8.8\" font-weight=\"700\" text-anchor=\"middle\">④</text>\n\n      <rect x=\"626\" y=\"138\" width=\"136\" height=\"56\" rx=\"8\" fill=\"#0f2940\" stroke=\"#38bdf8\"/>\n      <text x=\"694\" y=\"156\" fill=\"#e0f2fe\" font-size=\"9.3\" font-weight=\"700\" text-anchor=\"middle\">Ô 7 · MinIO (:9000)</text>\n      <text x=\"694\" y=\"171\" fill=\"#7dd3fc\" font-size=\"8.2\" text-anchor=\"middle\">PUT file .m4a</text>\n      <text x=\"694\" y=\"185\" fill=\"#94a3b8\" font-size=\"7.8\" text-anchor=\"middle\">(Vùng 3 · Object S3)</text>\n\n      <rect x=\"626\" y=\"210\" width=\"136\" height=\"56\" rx=\"8\" fill=\"#172554\" stroke=\"#60a5fa\"/>\n      <text x=\"694\" y=\"228\" fill=\"#dbeafe\" font-size=\"9.3\" font-weight=\"700\" text-anchor=\"middle\">Ô 8 · Postgres (:5432)</text>\n      <text x=\"694\" y=\"243\" fill=\"#93c5fd\" font-size=\"8.2\" text-anchor=\"middle\">INSERT recordings</text>\n      <text x=\"694\" y=\"257\" fill=\"#94a3b8\" font-size=\"7.8\" text-anchor=\"middle\">(Vùng 3 · 19 Bảng)</text>\n\n      <rect x=\"626\" y=\"282\" width=\"136\" height=\"72\" rx=\"8\" fill=\"#3b2610\" stroke=\"#f59e0b\"/>\n      <text x=\"694\" y=\"300\" fill=\"#fef3c7\" font-size=\"9.3\" font-weight=\"700\" text-anchor=\"middle\">Ô 5 · Redis (:6379)</text>\n      <text x=\"694\" y=\"315\" fill=\"#fcd34d\" font-size=\"8.2\" text-anchor=\"middle\">LPUSH phiếu việc</text>\n      <text x=\"694\" y=\"330\" fill=\"#d8b4fe\" font-size=\"8.1\" font-weight=\"700\" text-anchor=\"middle\">→ Ô 6 GPU rút BRPOP</text>\n      <text x=\"694\" y=\"344\" fill=\"#94a3b8\" font-size=\"7.6\" text-anchor=\"middle\">(Vùng 2 · CT 04 &amp; 09)</text>\n\n      <rect x=\"16\" y=\"384\" width=\"746\" height=\"20\" rx=\"5\" fill=\"#111827\" stroke=\"#334155\"/>\n      <text x=\"389\" y=\"397\" fill=\"#bae6fd\" font-size=\"8.5\" font-weight=\"700\" text-anchor=\"middle\">① Nginx → router (sai→422) → ② service (②b gọi service ngăn khác / sai→403) → ③ repo + platform/ → ④ Ô 5, 7, 8 → ⑤ Trả 202!</text>\n    </svg>",
     "walkthrough": [
-      "**Thanh định vị trên cùng:** Vùng 2 (C4 Core) của Tab 09 có 3 container (`Ô 4 FastAPI` · `Ô 5 Redis` · `Ô 6 GPU`); bài này phóng to mở bụng **Ô 4 (Modular Monolith)**.",
+      "**Thanh định vị trên cùng:** Vùng 2 (C4 Core) của Tab 07 có 3 container (`Ô 4 FastAPI` · `Ô 5 Redis` · `Ô 6 GPU`); bài này phóng to mở bụng **Ô 4 (Modular Monolith)**.",
       "**Bên trong Ô 4 (`NGĂN recordings/`):** Request từ **Ô 3 Nginx (`①`)** đi đúng 1 chiều `router.py` (sai→`422`) → `service.py` (`②b` gọi chéo `subjects/service.py ✅`, cấm chọc `subjects/repository.py ❌`; sai→`403`) → `repository.py` (`③`).",
       "**Đáy `platform/` → 3 container ngoài (`④`):** Mọi ngăn gọi qua tầng đáy `platform/` để đẩy ra **Ô 7 MinIO**, **Ô 8 Postgres**, và **Ô 5 Redis** (để **Ô 6 GPU** rút `BRPOP`), rồi trả ngược **`⑤ HTTP 202`** về Nginx!"
     ],
@@ -1595,7 +1506,7 @@ window.SD_STRUCTURES = [
       }
     ],
     "application": {
-      "summary": "Ánh xạ 1-1 từ **Vùng 2 (C4 Core)** xuống cây thư mục thật `backend/app/` của **App Ghi Âm AI (Tab 09 & Task 01–04, 07–08)**:",
+      "summary": "Ánh xạ 1-1 từ **Vùng 2 (C4 Core)** xuống cây thư mục thật `backend/app/` của **App Ghi Âm AI (Tab 07 & Task 01–04, 07–08)**:",
       "mapping": [
         {
           "orig": "3 Khối Vùng 2 (C4 Core)",
@@ -1619,20 +1530,20 @@ window.SD_STRUCTURES = [
       ]
     },
     "quickCheck": {
-      "q": "Trên Tab 09 Vùng 2, vì sao ta tách **`Ô 6 GPU Worker`** ra container/máy riêng nhưng lại gom 4 nghiệp vụ API vào chung **1 `Ô 4 Modular Monolith`** — và khi `recordings/` muốn kiểm chủ môn học trong bảng `subjects`, nó phải gọi vào file nào?",
+      "q": "Trên Tab 07 Vùng 2, vì sao ta tách **`Ô 6 GPU Worker`** ra container/máy riêng nhưng lại gom 4 nghiệp vụ API vào chung **1 `Ô 4 Modular Monolith`** — và khi `recordings/` muốn kiểm chủ môn học trong bảng `subjects`, nó phải gọi vào file nào?",
       "a": "**(1)** Tách `Ô 6 GPU` vì AI chạy 6–8p & cần 8GB VRAM; gom 4 API nhanh (`<1s`) vào `Ô 4 Modular Monolith` để đỡ tốn RAM VPS, gọi nhau trong RAM không độ trễ mạng. **(2)** `recordings/service.py` **cấm query thẳng bảng `subjects`**, mà bắt buộc gọi qua cửa **`subjects/service.py`**!"
     },
     "targetTabs": [
       {
         "pageId": "p01_arch",
-        "label": "Áp dụng tại Tab 09 · System Architecture →"
+        "label": "Áp dụng Vùng 2 tại Tab 07 →"
       }
     ]
   },
   {
     "id": "tech_cache",
     "group": "grp_tech",
-    "primaryTab": "Tab 09",
+    "primaryTab": "Tab 07",
     "primaryPageId": "p01_arch",
     "code": "CẤU TRÚC 09",
     "title": "Vùng 2 · Ô 5 Cache RAM (Redis Cache-Aside · TTL & Xóa Cache)",
@@ -1709,18 +1620,18 @@ window.SD_STRUCTURES = [
     "targetTabs": [
       {
         "pageId": "p01_arch",
-        "label": "Áp dụng tại Tab 09 · System Architecture →"
+        "label": "Áp dụng Ô 5 Redis tại Tab 07 →"
       },
       {
         "pageId": "p02_db_5c",
-        "label": "Xem bảng DB liên quan ở Tab 06 →"
+        "label": "Xem bảng DB liên quan tại Tab 05 →"
       }
     ]
   },
   {
     "id": "tech_infra_scale",
     "group": "grp_tech",
-    "primaryTab": "Tab 09",
+    "primaryTab": "Tab 07",
     "primaryPageId": "p01_arch",
     "code": "CẤU TRÚC 10",
     "title": "Hạ Tầng Thực Chiến 2 Máy: Docker Bridge Kín, 3 Named Volume & WireGuard VPN",
@@ -1771,7 +1682,7 @@ window.SD_STRUCTURES = [
       }
     ],
     "application": {
-      "summary": "Lắp nguyên bản thiết kế 2 máy vào `docker-compose.yml` (**Task 01**), `ghiam_scheduler` (**Task 08**) & `infra/nginx/` + `Dockerfile` + `WireGuard` (**Task 12**) trên **Tab 09**:",
+      "summary": "Lắp nguyên bản thiết kế 2 máy vào `docker-compose.yml` (**Task 01**), `ghiam_scheduler` (**Task 08**) & `infra/nginx/` + `Dockerfile` + `WireGuard` (**Task 12**) trên **Tab 07**:",
       "mapping": [
         {
           "orig": "Mạng Docker Bridge kín (Task 01 & 12)",
@@ -1801,7 +1712,7 @@ window.SD_STRUCTURES = [
     "targetTabs": [
       {
         "pageId": "p01_arch",
-        "label": "Áp dụng tại Tab 09 · System Architecture →"
+        "label": "Áp dụng Hạ tầng tại Tab 07 →"
       }
     ]
   }

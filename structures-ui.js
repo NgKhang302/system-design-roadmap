@@ -142,16 +142,16 @@
     root.innerHTML = `
       <div class="sd-shell">
         <div class="sd-top-bar">
-          <button type="button" class="btn-back" id="sdBackToMapBtn">← Về Bản Đồ 9 Tab Dự Án</button>
+          <button type="button" class="btn-back" id="sdBackToMapBtn">← Về Bản Đồ 7 Tab Dự Án</button>
           <div class="sd-prog-chip">🧱 Tiến độ Cấu Trúc Gốc: <strong>${prog.done}/${prog.total}</strong> (${pct}%)</div>
         </div>
         <header class="sd-hero">
           <div class="t12-intro-kicker">🔄 HỌC CUỐN CHIẾU 2 TẦNG: NẮM KIẾN TRÚC GỐC THUẦN CHUẨN → LẮP GHÉP NGAY VÀO TỪNG TAB</div>
-          <h2>Thư Viện 17 Cấu Trúc Gốc System Design (Chuẩn 3 Nhóm · 0 Rác)</h2>
-          <p><strong>Cách học thông minh (không cần cày hết 17 bài trước!):</strong> Bạn cứ học cuốn chiếu từ <strong>Tab 01 → Tab 09</strong> theo đúng 3 Nhóm. Tới Tab nào, mở đúng <strong>1–5 Cấu Trúc Gốc</strong> của Tab đó ngay tại Bước 0 để nắm <strong>Bản chất → Luồng chạy thật → Chọn công nghệ</strong> rồi ghép vào App Ghi Âm AI!</p>
-          <div class="sd-mode-switch" role="tablist" aria-label="Chế độ xem 17 cấu trúc">
-            <button type="button" class="sd-mode-btn ${overviewMode === "rolling" ? "active" : ""}" data-mode="rolling">🔄 Theo Lộ Trình Cuốn Chiếu (Tab 01 → 09 · Khuyên dùng)</button>
-            <button type="button" class="sd-mode-btn ${overviewMode === "type" ? "active" : ""}" data-mode="type">📚 Nhóm Theo Loại (7 Sơ Đồ · 10 Kỹ Thuật)</button>
+          <h2>Thư Viện ${prog.total} Cấu Trúc Gốc System Design (Chuẩn 3 Nhóm · 0 Rác)</h2>
+          <p><strong>Cách học thông minh (không cần cày hết ${prog.total} bài trước!):</strong> Bạn cứ học cuốn chiếu từ <strong>Tab 01 → Tab 07</strong> theo đúng 3 Nhóm. Tới Tab nào, mở đúng <strong>1–5 Cấu Trúc Gốc</strong> của Tab đó ngay tại Bước 0 để nắm <strong>Bản chất → Luồng chạy thật → Chọn công nghệ</strong> rồi ghép vào App Ghi Âm AI!</p>
+          <div class="sd-mode-switch" role="tablist" aria-label="Chế độ xem ${prog.total} cấu trúc">
+            <button type="button" class="sd-mode-btn ${overviewMode === "rolling" ? "active" : ""}" data-mode="rolling">🔄 Theo Lộ Trình Cuốn Chiếu (Tab 01 → 07 · Khuyên dùng)</button>
+            <button type="button" class="sd-mode-btn ${overviewMode === "type" ? "active" : ""}" data-mode="type">📚 Nhóm Theo Loại (6 Sơ Đồ · 10 Kỹ Thuật)</button>
           </div>
         </header>
         ${sectionsHtml}
@@ -303,7 +303,7 @@
 
     root.innerHTML = `
       <div class="view-lesson">
-        <aside class="lesson-sidebar" id="sdSidebar" aria-label="Lộ trình cuốn chiếu 17 Cấu trúc gốc">
+        <aside class="lesson-sidebar" id="sdSidebar" aria-label="Lộ trình cuốn chiếu ${ITEMS.length} Cấu trúc gốc">
           ${sidebarHtml}
         </aside>
         <div class="lesson-main">
@@ -311,9 +311,9 @@
             <div class="lesson-top-left">
               ${fromTab
                 ? `<button type="button" class="btn-ref btn-ref-green js-jump-tab" data-page-id="${esc(fromTab.pageId)}">← Quay lại áp dụng vào ${esc(fromTab.tabCode)}</button>`
-                : `<button type="button" class="btn-back" id="sdBackOverviewBtn">← Lộ trình 17 Cấu Trúc</button>`
+                : `<button type="button" class="btn-back" id="sdBackOverviewBtn">← Lộ trình ${ITEMS.length} Cấu Trúc</button>`
               }
-              <button type="button" class="btn-back" id="sdBackMapBtn2">🗺️ 9 Tab Dự Án</button>
+              <button type="button" class="btn-back" id="sdBackMapBtn2">🗺️ 7 Tab Dự Án</button>
             </div>
             <div class="lesson-status-bar">
               <button type="button" id="sdToggleDoneBtn" class="st-btn ${isDone ? "active-done" : ""}">

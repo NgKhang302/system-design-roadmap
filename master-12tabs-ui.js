@@ -113,7 +113,7 @@
       if (!next) {
         resumeBtn.textContent = `▶️ Bắt đầu học ${TABS.length} Tab`;
       } else if (done === TABS.length) {
-        resumeBtn.textContent = "🎓 Xem lại Tab 09 · System Architecture";
+        resumeBtn.textContent = "🎓 Xem lại Tab 07 · System Architecture";
       } else if (done === 0 && doing === 0) {
         resumeBtn.textContent = `▶️ Bắt đầu ${next.tabCode} / ${TABS.length}`;
       } else {
@@ -252,9 +252,9 @@
       rmPanel.innerHTML = `
         <div class="rm-panel-head">
           <div class="rm-panel-head-left">
-            <div class="t12-intro-kicker">🗺️ LỘ TRÌNH HỌC SYSTEM DESIGN CHUẨN 3 NHÓM (0 RÁC) · HỌC XONG BÀI NÀO = TỰ ĐỘNG TICK XONG BÀI ĐÓ</div>
-            <h3 class="rm-panel-title">Đi Trọn ${totalStepsAll} Bước (17 Kiến Trúc Gốc + ${TABS.length} Tab Dự Án · Tổng ~5.5 Giờ)</h3>
-            <p class="rm-panel-sub">Đi đúng quy trình thực chiến từ trái sang phải: <strong>Nhóm 1 (Ý tưởng &amp; Màn hình) → Nhóm 2 (Logic &amp; AI) → Nhóm 3 (ERD, API &amp; Kiến trúc VPS/VPN)</strong>. Học xong bước nào ô đó <strong>tự động chuyển xanh ✅</strong> và mở bước kế tiếp!</p>
+            <div class="t12-intro-kicker">🗺️ LỘ TRÌNH HỌC SYSTEM DESIGN CHUẨN 3 NHÓM · ĐÚNG 7 LOẠI SƠ ĐỒ (0 RÁC)</div>
+            <h3 class="rm-panel-title">Đi Trọn ${totalStepsAll} Bước (16 Kiến Trúc Gốc + ${TABS.length} Tab Dự Án · Tổng ~5 Giờ)</h3>
+            <p class="rm-panel-sub">Đi đúng quy trình thực chiến từ trái sang phải: <strong>Nhóm 1 (Ý tưởng &amp; Màn hình) → Nhóm 2 (Logic &amp; Trạng thái) → Nhóm 3 (ERD, Sequence &amp; Kiến trúc VPS/VPN)</strong>. Học xong bước nào ô đó <strong>tự động chuyển xanh ✅</strong> và mở bước kế tiếp!</p>
           </div>
           <div class="rm-panel-head-actions">
             <div class="rm-panel-meter">
@@ -263,7 +263,7 @@
             </div>
             <div class="rm-panel-btns">
               ${firstTodoStep ? `<button type="button" class="btn-ref btn-ref-green" id="rmNextStepBtn">👉 Học tiếp: ${esc(firstTodoStep.label)}</button>` : `<span class="rm-stage-prog is-complete">🎓 ĐÃ HOÀN THÀNH 100% LỘ TRÌNH!</span>`}
-              <button type="button" class="btn-ref btn-ref-struct" id="mapOpenStructBtn">🧱 17 Kiến Trúc Gốc</button>
+              <button type="button" class="btn-ref btn-ref-struct" id="mapOpenStructBtn">🧱 16 Kiến Trúc Gốc</button>
               <a href="${driveUrl("p06_story")}" target="_blank" rel="noopener noreferrer" class="btn-ref btn-ref-drive">🌐 Mở Drive Draw.io ↗</a>
             </div>
           </div>
@@ -281,7 +281,7 @@
       });
     }
 
-    // 3. Render 5 Stages × 9 Tab Cards
+    // 3. Render 3 Groups × 7 Tab Cards
     const flow = document.createElement("div");
     flow.className = "rm-v-flow";
     let shownCount = 0;
