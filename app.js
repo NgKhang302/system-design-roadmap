@@ -111,7 +111,10 @@
         const key = IT_ALIAS_TO_KEY[match.toLowerCase()];
         if (!key) return match;
         const entry = IT_DICT_BY_KEY[key];
-        const tip = escapeHtml(`${entry.term}: ${entry.purpose || entry.plain || entry.essence || ""}`);
+        const tipBody = entry.hook
+          ? `💡 ${entry.hook} — ${entry.plain || ""}`
+          : (entry.purpose || entry.plain || entry.essence || "");
+        const tip = escapeHtml(`${entry.term}: ${tipBody}`);
         return `<button type="button" class="it-inline-term" data-it-key="${escapeHtml(key)}" title="${tip}">${match}</button>`;
       });
     }
@@ -127,37 +130,64 @@
     if (pop) pop.classList.add("hidden");
   }
 
+  function renderTakeNoteBodyHtml(entry) {
+    const fmt = s => formatInlineMd(s).replace(/\n+/g, "<br/>");
+    const plainText = entry.plain || entry.essence || entry.purpose || "";
+    const flowText = entry.flow || "";
+    const inAppText = entry.inApp || "";
+    const hookText = entry.hook || "";
+    return `
+      <div class="it-tn-stack">
+        ${plainText ? `
+          <div class="it-tn-box it-tn-plain">
+            <div class="it-tn-kicker">💬 LÀ GÌ (NÓI DỄ HIỂU)</div>
+            <div class="it-tn-text">${fmt(plainText)}</div>
+          </div>` : ""}
+        ${flowText ? `
+          <div class="it-tn-box it-tn-flow">
+            <div class="it-tn-kicker">⚡ CHẠY SAO</div>
+            <div class="it-tn-text">${fmt(flowText)}</div>
+          </div>` : ""}
+        ${inAppText ? `
+          <div class="it-tn-box it-tn-app">
+            <div class="it-tn-kicker">🎯 VÍ DỤ TRONG APP MÌNH</div>
+            <div class="it-tn-text">${fmt(inAppText)}</div>
+          </div>` : ""}
+        ${hookText ? `
+          <div class="it-pop-hook">
+            <span class="it-hook-badge">💡 Nhớ nhanh</span>
+            <span class="it-hook-text">${fmt(hookText)}</span>
+          </div>` : ""}
+      </div>
+    `;
+  }
+
   function showItPopover(key, anchorEl) {
     const entry = IT_DICT_BY_KEY[key];
     const pop = document.getElementById("itTermPopover");
     if (!entry || !pop || !anchorEl) return;
     const targetTab = resolveTermTargetTab(entry);
-    const plainText = entry.plain || entry.essence || entry.purpose || "";
-    const flowText = entry.flow || "";
-    const inAppText = entry.inApp || "";
     pop.innerHTML = `
       <div class="it-pop-head">
         <div>
           <span class="it-pop-cat">${escapeHtml(entry.cat || "Thuật ngữ IT")}</span>
-          <div class="it-pop-term" style="margin-top:4px;">${escapeHtml(entry.term)}</div>
+          <div class="it-pop-term" style="margin-top:5px;">${escapeHtml(entry.term)}</div>
         </div>
         <button type="button" class="it-pop-close" aria-label="Đóng">&times;</button>
       </div>
       <div class="it-pop-body">
-        ${plainText ? `<div class="it-pop-purpose"><strong>🧠 Bản chất:</strong> ${formatInlineMd(plainText)}</div>` : ""}
-        ${flowText ? `<div class="it-pop-row it-pop-flow"><strong>⚡ Luồng chạy:</strong> ${formatInlineMd(flowText)}</div>` : ""}
-        ${inAppText ? `<div class="it-pop-row"><strong>🎯 Trong App Ghi Âm:</strong><div class="it-pop-inapp">${formatInlineMd(inAppText)}</div></div>` : ""}
+        ${renderTakeNoteBodyHtml(entry)}
       </div>
       ${targetTab ? `
         <div class="it-pop-foot">
-          <button type="button" class="it-pop-jump js-jump-tab" data-page-id="${escapeHtml(targetTab.pageId)}">📖 Học sâu tại ${escapeHtml(targetTab.label)} →</button>
+          <button type="button" class="it-pop-jump js-jump-tab" data-page-id="${escapeHtml(targetTab.pageId)}">📖 Xem trên bản vẽ tại ${escapeHtml(targetTab.label)} →</button>
         </div>` : ""}
     `;
     pop.classList.remove("hidden");
     const rect = anchorEl.getBoundingClientRect();
-    const popW = Math.min(440, window.innerWidth - 24);
+    const popW = Math.min(468, window.innerWidth - 24);
     pop.style.width = popW + "px";
-    const popH = Math.min(pop.offsetHeight || 280, window.innerHeight - 24);
+    const popH = Math.min(pop.offsetHeight || 320, window.innerHeight - 24);
     let left = rect.left;
     if (left + popW > window.innerWidth - 12) left = window.innerWidth - popW - 12;
     if (left < 12) left = 12;
@@ -301,7 +331,7 @@
 
   async function fetchReportDoc() {
     if (cachedDoc) return cachedDoc;
-    const res = await fetch(`${REPORT_FILE.url}?v=20261231v38`, { cache: "no-cache" });
+    const res = await fetch(`${REPORT_FILE.url}?v=20270101v42`, { cache: "no-cache" });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     cachedDoc = parseDrawioXml(await res.text());
     return cachedDoc;
@@ -551,34 +581,41 @@
     if (firstHL) requestAnimationFrame(() => firstHL.scrollIntoView({ behavior: "smooth", block: "center" }));
   }
 
+  const DICT_CAT_ORDER = [
+    "📐 Sơ đồ & Thiết kế",
+    "🌐 Mạng, API & HTTP",
+    "⚙️ Backend & Kiến trúc",
+    "🗄️ Database & SQL",
+    "⚡ Hàng đợi, Cache & Kho file",
+    "🤖 AI Pipeline & GPU",
+    "🔐 Bảo mật & Thanh toán",
+    "📱 Mobile, Docker & Hạ tầng"
+  ];
+
   function renderDictCardsOnly(gridEl, countEl) {
     const q = dictSearchTerm.toLowerCase();
     const filtered = IT_DICT.filter(e => {
       if (dictCatFilter !== "ALL" && (e.cat || "Khác") !== dictCatFilter) return false;
       if (!q) return true;
-      return `${e.term} ${(e.aliases || []).join(" ")} ${e.cat || ""} ${e.plain || ""} ${e.flow || ""} ${e.inApp || ""}`.toLowerCase().includes(q);
+      return `${e.term} ${(e.aliases || []).join(" ")} ${e.cat || ""} ${e.plain || ""} ${e.flow || ""} ${e.inApp || ""} ${e.hook || ""}`.toLowerCase().includes(q);
     });
-    if (countEl) countEl.textContent = `${filtered.length} / ${IT_DICT.length} thuật ngữ`;
+    if (countEl) countEl.textContent = `Hiển thị ${filtered.length} / ${IT_DICT.length} thẻ thuật ngữ (4 nhịp: Là gì → Chạy sao → Trong App mình → Nhớ nhanh)`;
     gridEl.innerHTML = filtered.map(e => {
       const targetTab = resolveTermTargetTab(e);
-      const plainText = e.plain || e.essence || e.purpose || "";
-      const flowText = e.flow || "";
       return `
         <div class="dict-card">
           <div>
             <div class="dict-card-head">
               <span class="it-pop-cat">${escapeHtml(e.cat || "Thuật ngữ IT")}</span>
-              <div class="it-pop-term" style="margin-top:4px;">${escapeHtml(e.term)}</div>
+              <div class="it-pop-term" style="margin-top:5px;">${escapeHtml(e.term)}</div>
             </div>
-            <div class="it-pop-body" style="margin-top:8px;">
-              ${plainText ? `<div class="it-pop-purpose"><strong>🧠 Bản chất:</strong> ${formatInlineMd(plainText)}</div>` : ""}
-              ${flowText ? `<div class="it-pop-row it-pop-flow"><strong>⚡ Luồng chạy:</strong> ${formatInlineMd(flowText)}</div>` : ""}
-              ${e.inApp ? `<div class="it-pop-row"><strong>🎯 Trong App Ghi Âm:</strong><div class="it-pop-inapp">${formatInlineMd(e.inApp)}</div></div>` : ""}
+            <div class="it-pop-body" style="margin-top:9px;">
+              ${renderTakeNoteBodyHtml(e)}
             </div>
           </div>
           ${targetTab ? `
             <div class="it-pop-foot">
-              <button type="button" class="it-pop-jump js-jump-tab" data-page-id="${escapeHtml(targetTab.pageId)}">📖 Học sâu tại ${escapeHtml(targetTab.label)} →</button>
+              <button type="button" class="it-pop-jump js-jump-tab" data-page-id="${escapeHtml(targetTab.pageId)}">📖 Xem trên bản vẽ tại ${escapeHtml(targetTab.label)} →</button>
             </div>` : ""}
         </div>
       `;
@@ -589,17 +626,32 @@
     drawioRenderSeq++;
     clearDrawioTimeout();
     body.classList.remove("mode-live-drawio");
-    const cats = ["ALL", ...new Set(IT_DICT.map(e => e.cat || "Khác"))];
+    const catCounts = {};
+    IT_DICT.forEach(e => {
+      const c = e.cat || "Khác";
+      catCounts[c] = (catCounts[c] || 0) + 1;
+    });
+    const rawCats = [...new Set(IT_DICT.map(e => e.cat || "Khác"))];
+    rawCats.sort((a, b) => {
+      const ia = DICT_CAT_ORDER.indexOf(a);
+      const ib = DICT_CAT_ORDER.indexOf(b);
+      if (ia !== -1 && ib !== -1) return ia - ib;
+      if (ia !== -1) return -1;
+      if (ib !== -1) return 1;
+      return a.localeCompare(b, "vi");
+    });
+    if (dictCatFilter !== "ALL" && !catCounts[dictCatFilter]) dictCatFilter = "ALL";
+    const cats = ["ALL", ...rawCats];
     body.innerHTML = `
       <div class="dict-modal-head">
         <div>
-          <strong>📖 Từ Điển Thuật Ngữ IT Thực Chiến (${IT_DICT.length} từ · Bản chất → Luồng chạy → Ứng dụng)</strong>
-          <p id="dictCountLabel">Bấm bất kỳ từ gạch chân nào trên bài học hoặc tra nhanh ngay tại đây.</p>
+          <strong>📖 Từ Điển Thuật Ngữ IT Thực Chiến (${IT_DICT.length} thẻ Take-Note · Đọc 5 giây hiểu ngay)</strong>
+          <p id="dictCountLabel">Bấm bất kỳ từ gạch chân nào trên bài học hoặc lọc theo 8 nhóm chủ đề dưới đây.</p>
         </div>
-        <input id="dictModalSearch" class="dict-search-input" type="text" placeholder="Tra nhanh (VD: SQLite, JWT, ACID, VRAM, Nginx, WireGuard...)" value="${escapeHtml(dictSearchTerm)}" />
+        <input id="dictModalSearch" class="dict-search-input" type="text" placeholder="Tra nhanh (VD: Endpoint, 403, Presigned URL, JWT, ACID, VRAM...)" value="${escapeHtml(dictSearchTerm)}" />
       </div>
       <div class="ref-tab-pills" id="dictCatPills" style="margin-bottom:14px;">
-        ${cats.map(c => `<button type="button" class="ref-tab-pill ${c === dictCatFilter ? "active" : ""}" data-cat="${escapeHtml(c)}">${c === "ALL" ? `Tất cả (${IT_DICT.length})` : escapeHtml(c)}</button>`).join("")}
+        ${cats.map(c => `<button type="button" class="ref-tab-pill ${c === dictCatFilter ? "active" : ""}" data-cat="${escapeHtml(c)}">${c === "ALL" ? `Tất cả (${IT_DICT.length})` : `${escapeHtml(c)} (${catCounts[c] || 0})`}</button>`).join("")}
       </div>
       <div class="dict-modal-grid" id="dictModalGrid"></div>
     `;
